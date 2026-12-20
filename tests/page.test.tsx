@@ -1,0 +1,461 @@
+import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseHTML } from 'linkedom';
+import { act, useState } from 'react';
+import { DropColors } from '../components/forge/colors';
+import { selectedTheme } from '../filter/colors';
+import { BehaviorBadge } from '../components/forge/behavior-badge';
+import { createRoot } from 'react-dom/client';
+import Home from '../app/page';
+import { newBuild } from '../data/index';
+import { ReleaseLabel } from '../components/forge/release-label';
+import { release } from '../lib/release';
+import { TargetBehavior } from '../components/forge/target-behavior';
+import { AspectIdentity } from '../components/forge/aspects';
+import aspectIcons from '../data/aspect-icons.json';
+
+test('Aspect artwork uses verified URLs and recovers from missing or failed images', async () => {
+  const {window}=parseHTML('<html><body><div id="art-test"></div></body></html>');
+  Object.assign(globalThis,{window,document:window.document,IS_REACT_ACT_ENVIRONMENT:true});
+  const root=createRoot(document.getElementById('art-test')!);
+  const missing=Number(Object.entries(aspectIcons).find(([,url])=>!url)![0]);
+  const available=Number(Object.entries(aspectIcons).find(([,url])=>url)![0]);
+  try {
+    await act(async()=>root.render(<AspectIdentity id={missing} iconOnly/>));
+    assert.equal(document.querySelector('img'),null);
+    assert.ok(document.querySelector('[role="img"]')?.getAttribute('aria-label')?.includes('fallback icon'));
+    await act(async()=>root.render(<AspectIdentity id={available} iconOnly/>));
+    assert.ok(document.querySelector('img'));
+    await act(async()=>document.querySelector('img')!.dispatchEvent(new window.Event('error')));
+    assert.equal(document.querySelector('img'),null);
+    assert.ok(document.querySelector('[role="img"]'));
+  } finally {await act(async()=>root.unmount());}
+});
+
+test('Release label detects changed builds on focus and tolerates offline checks', async () => {
+  const { window } = parseHTML(
+    '<html><body><div id="version-test"></div></body></html>',
+  );
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  const originalFetch = globalThis.fetch;
+  let latest = { ...release };
+  globalThis.fetch = async () => Response.json(latest);
+  const root = createRoot(document.getElementById('version-test')!);
+  try {
+    await act(async () => {
+      root.render(<ReleaseLabel />);
+    });
+    assert.ok(document.body.textContent?.includes('v' + release.version));
+    assert.equal(document.querySelector('button'), null);
+    latest = { ...latest, source: 'changed-source' };
+    await act(async () => {
+      window.dispatchEvent(new window.Event('focus'));
+    });
+    assert.equal(
+      document.querySelector('button')?.textContent,
+      'Update available · Reload',
+    );
+    globalThis.fetch = async () => {
+      throw Error('offline');
+    };
+    await act(async () => {
+      window.dispatchEvent(new window.Event('focus'));
+    });
+    assert.ok(document.querySelector('button'));
+  } finally {
+    await act(async () => root.unmount());
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('Home initializes and handles HTML imports, cancellation, and saved-build switching', async () => {
+  const { window } = parseHTML(
+    '<html><body><div id="root"></div></body></html>',
+  );
+  const storage = new Map<string, string>();
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    HTMLElement: window.HTMLElement,
+    Element: window.Element,
+    Node: window.Node,
+    HTMLInputElement: window.HTMLInputElement,
+    HTMLTextAreaElement: window.HTMLTextAreaElement,
+    MutationObserver: window.MutationObserver,
+    CustomEvent: window.CustomEvent,
+    IS_REACT_ACT_ENVIRONMENT: true,
+    localStorage: {
+      getItem: (key: string) => storage.get(key) ?? null,
+      setItem: (key: string, value: string) => storage.set(key, value),
+      removeItem: (key: string) => storage.delete(key),
+    },
+    ResizeObserver: class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+    requestAnimationFrame: (fn: FrameRequestCallback) =>
+      setTimeout(() => fn(0), 0),
+    cancelAnimationFrame: clearTimeout,
+  });
+  window.matchMedia = () =>
+    ({
+      matches: false,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+    }) as any;
+  window.getComputedStyle = (element: any) => element.style;
+  for (const saved of [false, true]) {
+    storage.clear();
+    if (saved) {
+      const build = newBuild('Druid');
+      build.name = 'Saved hook regression';
+      storage.set(
+        'sanctum.current',
+        JSON.stringify({ build, baseline: build }),
+      );
+    }
+    const errors: unknown[] = [];
+    const root = createRoot(document.getElementById('root')!, {
+      onUncaughtError: (error) => errors.push(error),
+    });
+    await act(async () => {
+      root.render(<Home />);
+    });
+    try {
+      assert.deepEqual(errors, []);
+      assert.ok(
+        document.querySelector('main'),
+        'The loading screen must transition to the editor',
+      );
+      assert.ok(document.querySelector('textarea[aria-label="Build name"]'));
+      assert.equal(document.querySelector('.variant-controls'), null);
+      if (saved)
+        assert.equal(
+          JSON.parse(storage.get('sanctum.current')!).build.name,
+          'Saved hook regression',
+        );
+    } finally {
+      await act(async () => root.unmount());
+    }
+  }
+  storage.clear();
+  const other = newBuild('Barbarian');
+  other.name = 'Other saved build';
+  storage.set('sanctum.saved', JSON.stringify([other]));
+  const root = createRoot(document.getElementById('root')!);
+  const click = async (text: string) => {
+    const button = [...document.querySelectorAll('button')].find((b) =>
+      b.textContent?.trim().startsWith(text),
+    );
+    assert.ok(button, 'Missing button: ' + text);
+    await act(async () => {
+      button.dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+  };
+  const html =
+    '<script>window.__PRELOADED_STATE__ = ' +
+    JSON.stringify(mobalyticsFixture) +
+    '</script>';
+  const drop = async (read: () => Promise<string>) => {
+    const panel = document.querySelector('.import-panel');
+    assert.ok(panel);
+    const event = new window.Event('drop', { bubbles: true, cancelable: true });
+    Object.assign(event, {
+      dataTransfer: {
+        files: [{ name: 'lightning.html', size: html.length, text: read }],
+      },
+    });
+    await act(async () => {
+      panel.dispatchEvent(event);
+    });
+  };
+  try {
+    await act(async () => {
+      root.render(<Home />);
+    });
+    const original = JSON.parse(storage.get('sanctum.current')!).build.id;
+    await click('Import build');
+    let resolve!: (text: string) => void;
+    const pending = new Promise<string>((r) => {
+      resolve = r;
+    });
+    await drop(() => pending);
+    await click('Close import');
+    await act(async () => {
+      resolve(html);
+      await pending;
+    });
+    assert.equal(
+      JSON.parse(storage.get('sanctum.current')!).build.id,
+      original,
+      'Closed imports cannot overwrite the editor',
+    );
+    await click('Import build');
+    await drop(() => Promise.resolve(html));
+    assert.equal(
+      document.querySelector('.import-panel'),
+      null,
+      'Successful HTML import closes the panel',
+    );
+    assert.equal(
+      JSON.parse(storage.get('sanctum.current')!).build.class,
+      'Druid',
+    );
+    assert.ok(document.body.textContent?.includes('lightning.html'));
+    const variants = document.querySelector('.variant-controls');
+    assert.ok(variants, 'Imported variants appear beside build controls');
+    const buttons = [...variants.querySelectorAll('button')];
+    assert.equal(buttons.length, 4);
+    assert.ok(buttons.some((b) => b.textContent?.includes('Balanced')));
+    const previous = JSON.parse(storage.get('sanctum.current')!).build.variants
+      .activeId;
+    const alternate = buttons.find(
+      (b) => b.getAttribute('aria-pressed') === 'false' && !b.disabled,
+    )!;
+    assert.ok(alternate);
+    await act(async () => {
+      alternate.dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+    const current = JSON.parse(storage.get('sanctum.current')!).build.variants
+      .activeId;
+    assert.notEqual(current, previous);
+    assert.equal(
+      document.querySelectorAll('.variant-controls [aria-pressed="true"]')
+        .length,
+      1,
+    );
+    await click('Saved builds');
+    await click('Load build');
+    assert.equal(
+      JSON.parse(storage.get('sanctum.current')!).build.id,
+      other.id,
+    );
+    assert.ok(
+      !document.body.textContent?.includes('lightning.html'),
+      'A different build must not retain the previous file label',
+    );
+    assert.equal(document.querySelector('.import-details'), null);
+    await click('Import build');
+    let finish!: (text: string) => void;
+    const superseded = new Promise<string>((r) => {
+      finish = r;
+    });
+    await drop(() => superseded);
+    await click('Saved builds');
+    await click('Load build');
+    await act(async () => {
+      finish(html);
+      await superseded;
+    });
+    assert.equal(
+      JSON.parse(storage.get('sanctum.current')!).build.id,
+      other.id,
+      'A pending import cannot replace the saved build just loaded',
+    );
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test('Loot themes update live label samples and restore colors without changing build behavior', async () => {
+  let current = newBuild('Druid');
+  const initial = JSON.stringify({ ...current, colors: undefined });
+  function Harness() {
+    const [build, setBuild] = useState(current);
+    return (
+      <DropColors
+        build={build}
+        onChange={(next) => {
+          current = next;
+          setBuild(next);
+        }}
+      />
+    );
+  }
+  const root = createRoot(document.getElementById('root')!);
+  try {
+    await act(async () => {
+      root.render(<Harness />);
+    });
+    assert.equal(document.querySelectorAll('input[type="color"]').length, 10);
+    assert.equal(document.querySelectorAll('.loot-label-sample').length, 10);
+    assert.ok(!document.body.textContent?.includes('Sanctuary'));
+    const select = document.querySelector(
+      'select[aria-label="Loot color theme"]',
+    )!;
+    async function choose(value: string) {
+      Object.defineProperty(select, 'value', { value, configurable: true });
+      await act(async () => {
+        select.dispatchEvent(new window.Event('change', { bubbles: true }));
+      });
+    }
+    await choose('contrast');
+    assert.equal(selectedTheme(current.colors), 'contrast');
+    assert.equal(
+      document
+        .querySelector('input[aria-label="Mythic Uniques color"]')
+        ?.closest('.loot-color-card')
+        ?.querySelector('.loot-label-sample')
+        ?.getAttribute('style'),
+      'color:#e7a6ff',
+    );
+    assert.equal(JSON.stringify({ ...current, colors: undefined }), initial);
+    const swatch = document.querySelector(
+      'input[aria-label="Mythic Uniques color"]',
+    )!;
+    await act(async () => {
+      (swatch as HTMLInputElement).value = '#78aaff';
+      swatch.dispatchEvent(new window.Event('input', { bubbles: true }));
+    });
+    assert.equal(selectedTheme(current.colors), 'custom');
+    assert.equal(
+      document
+        .querySelector('input[aria-label="Mythic Uniques color"]')
+        ?.closest('.loot-color-card')
+        ?.querySelector('.loot-label-sample')
+        ?.getAttribute('style'),
+      'color:#78aaff',
+    );
+    assert.equal(JSON.stringify({ ...current, colors: undefined }), initial);
+    await choose('distinct');
+    assert.equal(selectedTheme(current.colors), 'distinct');
+    assert.equal(
+      document
+        .querySelector('input[aria-label="Mythic Uniques color"]')
+        ?.closest('.loot-color-card')
+        ?.querySelector('.loot-label-sample')
+        ?.getAttribute('style'),
+      'color:#cc79a7',
+    );
+    await choose('game');
+    assert.equal(current.colors, undefined);
+    assert.equal(JSON.stringify({ ...current, colors: undefined }), initial);
+    assert.equal(selectedTheme({ mythic: '#123456' }), 'custom');
+    const progression = document.querySelector(
+      'input[aria-label="2-affix highlight color"]',
+    )!;
+    await act(async () => {
+      (progression as HTMLInputElement).value = '#abcdef';
+      progression.dispatchEvent(new window.Event('input', { bubbles: true }));
+    });
+    assert.equal(current.highlighting?.colors?.[2], '#abcdef');
+    assert.equal(
+      progression
+        .closest('.loot-color-card')
+        ?.querySelector('.loot-label-sample')
+        ?.getAttribute('style'),
+      'color:#abcdef',
+    );
+    assert.equal(
+      JSON.stringify({
+        ...current,
+        colors: undefined,
+        highlighting: undefined,
+      }),
+      initial,
+    );
+    const restore = [...document.querySelectorAll('button')].find(
+      (b) => b.textContent === 'Restore progression defaults',
+    )!;
+    await act(async () => restore.click());
+    assert.equal(current.highlighting, undefined);
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test('Automatic loot behavior describes actual show/highlight policy and protects Mythic Seals', async () => {
+  const root = createRoot(document.getElementById('root')!);
+  const b = newBuild('Necromancer');
+  const slot = b.equipment[0];
+  try {
+    for (const [action, label] of [
+      [2, 'Highlight upgrades'],
+      [0, 'Show normally'],
+    ] as const) {
+      slot.action = action;
+      await act(async () =>
+        root.render(
+          <TargetBehavior build={b} slot={slot} onChange={() => {}} />,
+        ),
+      );
+      assert.equal(
+        document.querySelector('option[value="preset"]')?.textContent,
+        label + ' (preset)',
+      );
+      assert.ok(
+        !document.body.textContent?.includes('Use Best-in-Slot preset'),
+      );
+    }
+    slot.behavior = 'only';
+    slot.baseSelected = true;
+    b.equipment[1] = {
+      ...structuredClone(slot),
+      slot: b.equipment[1].slot,
+      behavior: 'highlight',
+    };
+    await act(async () =>
+      root.render(<TargetBehavior build={b} slot={slot} onChange={() => {}} />),
+    );
+    assert.ok(
+      document.body.textContent?.includes(
+        'Other drops stay visible because another target',
+      ),
+    );
+    assert.ok(!document.body.textContent?.includes('hide other non-Mythic'));
+    const seal = {
+      ...slot,
+      slot: 'Seal',
+      rarity: 32,
+      behavior: 'highlight' as const,
+    };
+    await act(async () =>
+      root.render(<TargetBehavior build={b} slot={seal} onChange={() => {}} />),
+    );
+    assert.ok(document.body.textContent?.includes('Always visible'));
+    assert.equal(document.querySelector('select'), null);
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test('Behavior badges provide text outcomes alongside color and icons', async () => {
+  const root = createRoot(document.getElementById('root')!);
+  try {
+    for (const [visibility, text] of [
+      [0, 'Visible as usual'],
+      [2, 'Highlighted loot label'],
+      [3, 'Hidden from view'],
+    ] as const) {
+      await act(async () => {
+        root.render(
+          <BehaviorBadge
+            label="Build match"
+            rule={{
+              name: 'test',
+              enabled: true,
+              visibility,
+              color: 0xff123456,
+              conditions: [],
+            }}
+          />,
+        );
+      });
+      assert.ok(document.body.textContent?.includes(text));
+      assert.equal(
+        document.querySelectorAll('.loot-behavior-swatch').length,
+        visibility === 2 ? 1 : 0,
+      );
+    }
+  } finally {
+    await act(async () => root.unmount());
+  }
+});

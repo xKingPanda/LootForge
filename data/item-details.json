@@ -1,0 +1,2116 @@
+[
+  {
+    "name": "Ahavarion, Spear of Lycander",
+    "id": 1440,
+    "url": "https://d4guides.gg/en/database/items/ahavarion-spear-of-lycander",
+    "icon": "https://d4guides.gg/assets/img/items/loh/595234048.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Andariel's Visage",
+    "id": 1438,
+    "url": "https://d4guides.gg/en/database/items/andariels-visage",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4138623405.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Doombringer",
+    "id": 1437,
+    "url": "https://d4guides.gg/en/database/items/doombringer",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813516.webp",
+    "classes": "All"
+  },
+  {
+    "name": "El'Druin, Sword of Justice",
+    "id": 1442,
+    "url": "https://d4guides.gg/en/database/items/eldruin-sword-of-justice",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813553.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Harlequin Crest",
+    "id": 1433,
+    "url": "https://d4guides.gg/en/database/items/harlequin-crest",
+    "icon": "https://d4guides.gg/assets/img/items/loh/25610294.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Heir of Perdition",
+    "id": 1430,
+    "url": "https://d4guides.gg/en/database/items/heir-of-perdition",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4198385514.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Melted Heart of Selig",
+    "id": 1436,
+    "url": "https://d4guides.gg/en/database/items/melted-heart-of-selig",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703919.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Nesekem, the Herald",
+    "id": 1441,
+    "url": "https://d4guides.gg/en/database/items/nesekem-the-herald",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2578341234.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Ring of Starless Skies",
+    "id": 1432,
+    "url": "https://d4guides.gg/en/database/items/ring-of-starless-skies",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1903997083.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Shattered Vow",
+    "id": 1439,
+    "url": "https://d4guides.gg/en/database/items/shattered-vow",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3423790504.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Shroud of False Death",
+    "id": 1431,
+    "url": "https://d4guides.gg/en/database/items/shroud-of-false-death",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2406292816.webp",
+    "classes": "All"
+  },
+  {
+    "name": "The Grandfather",
+    "id": 1435,
+    "url": "https://d4guides.gg/en/database/items/the-grandfather",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2952066822.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Tyrael's Might",
+    "id": 1434,
+    "url": "https://d4guides.gg/en/database/items/tyraels-might",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4048803924.webp",
+    "classes": "All"
+  },
+  {
+    "name": "100,000 Steps",
+    "id": 1545,
+    "url": "https://d4guides.gg/en/database/items/100-000-steps",
+    "icon": "https://d4guides.gg/assets/img/items/loh/301491024.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Accord of the Wilds",
+    "id": 1720,
+    "url": "https://d4guides.gg/en/database/items/accord-of-the-wilds",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1903996985.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Ae'grom's Schism",
+    "id": 1513,
+    "url": "https://d4guides.gg/en/database/items/aegroms-schism",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1509866309.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Airidah's Inexorable Will",
+    "id": 1519,
+    "url": "https://d4guides.gg/en/database/items/airidahs-inexorable-will",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4037243005.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Anathema of the Primes",
+    "id": 1458,
+    "url": "https://d4guides.gg/en/database/items/anathema-of-the-primes",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2952066858.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Ancients' Oath",
+    "id": 1552,
+    "url": "https://d4guides.gg/en/database/items/ancients-oath",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1644840210.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Arcadia",
+    "id": 1544,
+    "url": "https://d4guides.gg/en/database/items/arcadia",
+    "icon": "https://d4guides.gg/assets/img/items/loh/76202352.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Argent Veil",
+    "id": 1462,
+    "url": "https://d4guides.gg/en/database/items/argent-veil",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2650964165.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Arreat's Bearing",
+    "id": 1566,
+    "url": "https://d4guides.gg/en/database/items/arreats-bearing",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3825087193.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Asheara's Khanjar",
+    "id": 1617,
+    "url": "https://d4guides.gg/en/database/items/ashearas-khanjar",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628590.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Assassin's Stride",
+    "id": 1590,
+    "url": "https://d4guides.gg/en/database/items/assassins-stride",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1583765741.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Autumnal Crown",
+    "id": 1715,
+    "url": "https://d4guides.gg/en/database/items/autumnal-crown",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3148654398.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Axial Conduit",
+    "id": 1473,
+    "url": "https://d4guides.gg/en/database/items/axial-conduit",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2206693627.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Azurewrath",
+    "id": 1490,
+    "url": "https://d4guides.gg/en/database/items/azurewrath",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813517.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Balazan's Maxtlatl",
+    "id": 1645,
+    "url": "https://d4guides.gg/en/database/items/balazans-maxtlatl",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2779415892.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Band of First Breath",
+    "id": 1553,
+    "url": "https://d4guides.gg/en/database/items/band-of-first-breath",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3723615896.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Bands of Ichorous Rose",
+    "id": 1584,
+    "url": "https://d4guides.gg/en/database/items/bands-of-ichorous-rose",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1449024279.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Bane of Ahjad-Den",
+    "id": 1572,
+    "url": "https://d4guides.gg/en/database/items/bane-of-ahjad-den",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3576379010.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Banished Lord's Talisman",
+    "id": 1454,
+    "url": "https://d4guides.gg/en/database/items/banished-lords-talisman",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703913.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Bastion of Sir Matthias",
+    "id": 1497,
+    "url": "https://d4guides.gg/en/database/items/bastion-of-sir-matthias",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3988898303.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Battle Trance",
+    "id": 1551,
+    "url": "https://d4guides.gg/en/database/items/battle-trance",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3125733839.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Beastfall Boots",
+    "id": 1562,
+    "url": "https://d4guides.gg/en/database/items/beastfall-boots",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1992899505.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Bindings of Attrition",
+    "id": 1696,
+    "url": "https://d4guides.gg/en/database/items/bindings-of-attrition",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1459286542.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Black River",
+    "id": 1505,
+    "url": "https://d4guides.gg/en/database/items/black-river",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2780484814.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Blood Artisan's Cuirass",
+    "id": 1542,
+    "url": "https://d4guides.gg/en/database/items/blood-artisans-cuirass",
+    "icon": "https://d4guides.gg/assets/img/items/loh/788948417.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Blood Moon Breeches",
+    "id": 1455,
+    "url": "https://d4guides.gg/en/database/items/blood-moon-breeches",
+    "icon": "https://d4guides.gg/assets/img/items/loh/969033734.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Blood Wake",
+    "id": 1664,
+    "url": "https://d4guides.gg/en/database/items/blood-wake",
+    "icon": "https://d4guides.gg/assets/img/items/loh/905572209.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Blood-Mad Idol",
+    "id": 1479,
+    "url": "https://d4guides.gg/en/database/items/blood-mad-idol",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703979.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Bloodless Scream",
+    "id": 1496,
+    "url": "https://d4guides.gg/en/database/items/bloodless-scream",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3890975619.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Blue Rose",
+    "id": 1539,
+    "url": "https://d4guides.gg/en/database/items/blue-rose",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537845.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Boots Unique Necro 98",
+    "id": 1741,
+    "url": "https://d4guides.gg/en/database/items/boots-unique-necro-98",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2501302948.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Bridle of Tor'Baalos",
+    "id": 1651,
+    "url": "https://d4guides.gg/en/database/items/bridle-of-torbaalos",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2790172319.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Cage of Madness",
+    "id": 1596,
+    "url": "https://d4guides.gg/en/database/items/cage-of-madness",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2430325015.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Cassia's Grace",
+    "id": 1652,
+    "url": "https://d4guides.gg/en/database/items/cassias-grace",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3931493631.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Cathedral's Song",
+    "id": 1523,
+    "url": "https://d4guides.gg/en/database/items/cathedrals-song",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3988898299.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Chainscourged Mail",
+    "id": 1635,
+    "url": "https://d4guides.gg/en/database/items/chainscourged-mail",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3840023153.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Chest Unique Necro 98",
+    "id": 1753,
+    "url": "https://d4guides.gg/en/database/items/chest-unique-necro-98",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2318774740.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Cluckeye",
+    "id": 1615,
+    "url": "https://d4guides.gg/en/database/items/cluckeye",
+    "icon": "https://d4guides.gg/assets/img/items/loh/175076750.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Cluckonomicon",
+    "id": 1704,
+    "url": "https://d4guides.gg/en/database/items/cluckonomicon",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2226665850.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Condemnation",
+    "id": 1518,
+    "url": "https://d4guides.gg/en/database/items/condemnation",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628588.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Coop de Grâce",
+    "id": 1684,
+    "url": "https://d4guides.gg/en/database/items/coop-de-gr-ce",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1310402153.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Cowl of Malefic Torment",
+    "id": 1585,
+    "url": "https://d4guides.gg/en/database/items/cowl-of-malefic-torment",
+    "icon": "https://d4guides.gg/assets/img/items/loh/243620973.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Cowl of the Nameless",
+    "id": 1511,
+    "url": "https://d4guides.gg/en/database/items/cowl-of-the-nameless",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2499146167.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Craze of the Dead God",
+    "id": 1625,
+    "url": "https://d4guides.gg/en/database/items/craze-of-the-dead-god",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2338544348.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Crown of Lucion",
+    "id": 1464,
+    "url": "https://d4guides.gg/en/database/items/crown-of-lucion",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3290737662.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Cruor's Embrace",
+    "id": 1520,
+    "url": "https://d4guides.gg/en/database/items/cruors-embrace",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4180564399.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Dark Howl",
+    "id": 1716,
+    "url": "https://d4guides.gg/en/database/items/dark-howl",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1932781287.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Dark Stalker's Medallion",
+    "id": 1729,
+    "url": "https://d4guides.gg/en/database/items/dark-stalkers-medallion",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703982.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Dawnfire",
+    "id": 1443,
+    "url": "https://d4guides.gg/en/database/items/dawnfire",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1835017370.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Death's Pavane",
+    "id": 1565,
+    "url": "https://d4guides.gg/en/database/items/deaths-pavane",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4262749484.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Deathgrip",
+    "id": 1601,
+    "url": "https://d4guides.gg/en/database/items/deathgrip",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1386088555.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Deathless Visage",
+    "id": 1533,
+    "url": "https://d4guides.gg/en/database/items/deathless-visage",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1940072207.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Deathmask of Nirmitruq",
+    "id": 1587,
+    "url": "https://d4guides.gg/en/database/items/deathmask-of-nirmitruq",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4279695309.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Deathspeaker's Pendant",
+    "id": 1594,
+    "url": "https://d4guides.gg/en/database/items/deathspeakers-pendant",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703921.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Demon-Eye Sword",
+    "id": 1707,
+    "url": "https://d4guides.gg/en/database/items/demon-eye-sword",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813550.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Desperate March",
+    "id": 1722,
+    "url": "https://d4guides.gg/en/database/items/desperate-march",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4061938947.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Dirge of Airidah",
+    "id": 1709,
+    "url": "https://d4guides.gg/en/database/items/dirge-of-airidah",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537907.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Dirge of Odium",
+    "id": 1703,
+    "url": "https://d4guides.gg/en/database/items/dirge-of-odium",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1644840244.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Dolmen Stone",
+    "id": 1558,
+    "url": "https://d4guides.gg/en/database/items/dolmen-stone",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703915.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Drognan's Anguish",
+    "id": 1732,
+    "url": "https://d4guides.gg/en/database/items/drognans-anguish",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537910.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Eaglehorn",
+    "id": 1531,
+    "url": "https://d4guides.gg/en/database/items/eaglehorn",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3931493632.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Earthbreaker",
+    "id": 1532,
+    "url": "https://d4guides.gg/en/database/items/earthbreaker",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537882.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Ebonpiercer",
+    "id": 1555,
+    "url": "https://d4guides.gg/en/database/items/ebonpiercer",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703945.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Echo of Kwatli",
+    "id": 1697,
+    "url": "https://d4guides.gg/en/database/items/echo-of-kwatli",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703954.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Eggcecutioner",
+    "id": 1662,
+    "url": "https://d4guides.gg/en/database/items/eggcecutioner",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3062826230.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Eggis",
+    "id": 1637,
+    "url": "https://d4guides.gg/en/database/items/eggis",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3381494590.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Elegy",
+    "id": 1683,
+    "url": "https://d4guides.gg/en/database/items/elegy",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813552.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Emberfury",
+    "id": 1731,
+    "url": "https://d4guides.gg/en/database/items/emberfury",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1570652872.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Emblem of Staalbreak",
+    "id": 1711,
+    "url": "https://d4guides.gg/en/database/items/emblem-of-staalbreak",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703917.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Endurant Faith",
+    "id": 1534,
+    "url": "https://d4guides.gg/en/database/items/endurant-faith",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1447566729.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Esadora's Overflowing Cameo",
+    "id": 1452,
+    "url": "https://d4guides.gg/en/database/items/esadoras-overflowing-cameo",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3125733840.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Esu's Heirloom",
+    "id": 1546,
+    "url": "https://d4guides.gg/en/database/items/esus-heirloom",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4161198287.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Etna's Lost Dagger",
+    "id": 1721,
+    "url": "https://d4guides.gg/en/database/items/etnas-lost-dagger",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628615.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Eye of Baal",
+    "id": 1661,
+    "url": "https://d4guides.gg/en/database/items/eye-of-baal",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1160822940.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Eyes in the Dark",
+    "id": 1618,
+    "url": "https://d4guides.gg/en/database/items/eyes-in-the-dark",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1708031346.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Fang of the Vipermagi",
+    "id": 1693,
+    "url": "https://d4guides.gg/en/database/items/fang-of-the-vipermagi",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628648.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Fields of Crimson",
+    "id": 1560,
+    "url": "https://d4guides.gg/en/database/items/fields-of-crimson",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2952066818.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Fist of the Iron Rose",
+    "id": 1672,
+    "url": "https://d4guides.gg/en/database/items/fist-of-the-iron-rose",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3081508517.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Fists of Fate",
+    "id": 1484,
+    "url": "https://d4guides.gg/en/database/items/fists-of-fate",
+    "icon": "https://d4guides.gg/assets/img/items/loh/763398731.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Flamescar",
+    "id": 1582,
+    "url": "https://d4guides.gg/en/database/items/flamescar",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2266174600.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Flameweaver",
+    "id": 1595,
+    "url": "https://d4guides.gg/en/database/items/flameweaver",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3169250237.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Fleshrender",
+    "id": 1591,
+    "url": "https://d4guides.gg/en/database/items/fleshrender",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1012726235.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Fleshwrit Carapace",
+    "id": 1630,
+    "url": "https://d4guides.gg/en/database/items/fleshwrit-carapace",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4051662152.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Flickerstep",
+    "id": 1478,
+    "url": "https://d4guides.gg/en/database/items/flickerstep",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2103676465.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Footfalls of the Waning World",
+    "id": 1600,
+    "url": "https://d4guides.gg/en/database/items/footfalls-of-the-waning-world",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1762440728.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Fractured Runestone",
+    "id": 1710,
+    "url": "https://d4guides.gg/en/database/items/fractured-runestone",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3527117953.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Fractured Winterglass",
+    "id": 1463,
+    "url": "https://d4guides.gg/en/database/items/fractured-winterglass",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703918.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Frostburn",
+    "id": 1475,
+    "url": "https://d4guides.gg/en/database/items/frostburn",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3180767857.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Fury of the Wilds",
+    "id": 1699,
+    "url": "https://d4guides.gg/en/database/items/fury-of-the-wilds",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1903997022.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Galvanic Azurite",
+    "id": 1468,
+    "url": "https://d4guides.gg/en/database/items/galvanic-azurite",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537847.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Gate of the Red Dawn",
+    "id": 1639,
+    "url": "https://d4guides.gg/en/database/items/gate-of-the-red-dawn",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3988898300.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Gathlen's Birthright",
+    "id": 1549,
+    "url": "https://d4guides.gg/en/database/items/gathlens-birthright",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2094142433.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Gauntlets of Sheol",
+    "id": 1620,
+    "url": "https://d4guides.gg/en/database/items/gauntlets-of-sheol",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1794839361.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Gift of Frost",
+    "id": 1738,
+    "url": "https://d4guides.gg/en/database/items/gift-of-frost",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1928117946.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Gladiator's Triumph",
+    "id": 1629,
+    "url": "https://d4guides.gg/en/database/items/gladiators-triumph",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1806057588.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Gloves of the Illuminator",
+    "id": 1586,
+    "url": "https://d4guides.gg/en/database/items/gloves-of-the-illuminator",
+    "icon": "https://d4guides.gg/assets/img/items/loh/943322383.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Gloves Unique Rogue 96",
+    "id": 1755,
+    "url": "https://d4guides.gg/en/database/items/gloves-unique-rogue-96",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1626133936.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Godslayer Crown",
+    "id": 1451,
+    "url": "https://d4guides.gg/en/database/items/godslayer-crown",
+    "icon": "https://d4guides.gg/assets/img/items/loh/360960033.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Gohr's Devastating Grips",
+    "id": 1483,
+    "url": "https://d4guides.gg/en/database/items/gohrs-devastating-grips",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3436104238.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Gospel of the Devotee",
+    "id": 1563,
+    "url": "https://d4guides.gg/en/database/items/gospel-of-the-devotee",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2686474331.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Grasp of Shadow",
+    "id": 1506,
+    "url": "https://d4guides.gg/en/database/items/grasp-of-shadow",
+    "icon": "https://d4guides.gg/assets/img/items/loh/844063043.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Gravewalker's Hand",
+    "id": 1701,
+    "url": "https://d4guides.gg/en/database/items/gravewalkers-hand",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1943118925.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Greatstaff of the Crone",
+    "id": 1524,
+    "url": "https://d4guides.gg/en/database/items/greatstaff-of-the-crone",
+    "icon": "https://d4guides.gg/assets/img/items/loh/445847391.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Greaves of the Empty Tomb",
+    "id": 1541,
+    "url": "https://d4guides.gg/en/database/items/greaves-of-the-empty-tomb",
+    "icon": "https://d4guides.gg/assets/img/items/loh/905572209.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Greenwalker's Oath",
+    "id": 1717,
+    "url": "https://d4guides.gg/en/database/items/greenwalkers-oath",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2495238850.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Greenwalker's Signet",
+    "id": 1719,
+    "url": "https://d4guides.gg/en/database/items/greenwalkers-signet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537882.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Griswold's Opus",
+    "id": 1444,
+    "url": "https://d4guides.gg/en/database/items/griswolds-opus",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813549.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Hail of Verglas",
+    "id": 1559,
+    "url": "https://d4guides.gg/en/database/items/hail-of-verglas",
+    "icon": "https://d4guides.gg/assets/img/items/loh/235533145.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Hand of Apotheosis",
+    "id": 1610,
+    "url": "https://d4guides.gg/en/database/items/hand-of-apotheosis",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2703581493.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Hands of the Worldbreaker",
+    "id": 1650,
+    "url": "https://d4guides.gg/en/database/items/hands-of-the-worldbreaker",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3012687365.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Hangman's Hand",
+    "id": 1751,
+    "url": "https://d4guides.gg/en/database/items/hangmans-hand",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3860261771.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Harmony of Ebewaka",
+    "id": 1480,
+    "url": "https://d4guides.gg/en/database/items/harmony-of-ebewaka",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2139614930.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Heart of Azgar",
+    "id": 1708,
+    "url": "https://d4guides.gg/en/database/items/heart-of-azgar",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1645446642.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Hecaton Chasm",
+    "id": 1606,
+    "url": "https://d4guides.gg/en/database/items/hecaton-chasm",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2882705663.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Hellbrand Signet",
+    "id": 1706,
+    "url": "https://d4guides.gg/en/database/items/hellbrand-signet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537844.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Hellhammer",
+    "id": 1611,
+    "url": "https://d4guides.gg/en/database/items/hellhammer",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2591328072.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Hellhound's Sabatons",
+    "id": 1660,
+    "url": "https://d4guides.gg/en/database/items/hellhounds-sabatons",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1626490101.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Herald of Zakarum",
+    "id": 1456,
+    "url": "https://d4guides.gg/en/database/items/herald-of-zakarum",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3988898301.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Herald's Morningstar",
+    "id": 1461,
+    "url": "https://d4guides.gg/en/database/items/heralds-morningstar",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1012726263.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Hesha e Kesungi",
+    "id": 1517,
+    "url": "https://d4guides.gg/en/database/items/hesha-e-kesungi",
+    "icon": "https://d4guides.gg/assets/img/items/loh/281022526.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Hooves of the Mountain God",
+    "id": 1530,
+    "url": "https://d4guides.gg/en/database/items/hooves-of-the-mountain-god",
+    "icon": "https://d4guides.gg/assets/img/items/loh/279485684.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Howl from Below",
+    "id": 1588,
+    "url": "https://d4guides.gg/en/database/items/howl-from-below",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4220109075.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Hunter's Zenith",
+    "id": 1575,
+    "url": "https://d4guides.gg/en/database/items/hunters-zenith",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1903997113.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Iceheart Brais",
+    "id": 1536,
+    "url": "https://d4guides.gg/en/database/items/iceheart-brais",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3864812508.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Ifeh's Dire Totem",
+    "id": 1718,
+    "url": "https://d4guides.gg/en/database/items/ifehs-dire-totem",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2303637104.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Indira's Memory",
+    "id": 1543,
+    "url": "https://d4guides.gg/en/database/items/indiras-memory",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2785721379.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Infernal Homunculus",
+    "id": 1580,
+    "url": "https://d4guides.gg/en/database/items/infernal-homunculus",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2228457557.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Insatiable Fury",
+    "id": 1498,
+    "url": "https://d4guides.gg/en/database/items/insatiable-fury",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1997530608.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Jacinth Shell",
+    "id": 1627,
+    "url": "https://d4guides.gg/en/database/items/jacinth-shell",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3911734147.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Judgment of Auriel",
+    "id": 1608,
+    "url": "https://d4guides.gg/en/database/items/judgment-of-auriel",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1586130241.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Judicant's Glaivehelm",
+    "id": 1487,
+    "url": "https://d4guides.gg/en/database/items/judicants-glaivehelm",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3095284816.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Kabraxis' Will",
+    "id": 1640,
+    "url": "https://d4guides.gg/en/database/items/kabraxis-will",
+    "icon": "https://d4guides.gg/assets/img/items/loh/36024343.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Kessime's Legacy",
+    "id": 1535,
+    "url": "https://d4guides.gg/en/database/items/kessimes-legacy",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2785721379.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Khamsin Steppewalkers",
+    "id": 1656,
+    "url": "https://d4guides.gg/en/database/items/khamsin-steppewalkers",
+    "icon": "https://d4guides.gg/assets/img/items/loh/257793376.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Kilt of Blackwing",
+    "id": 1613,
+    "url": "https://d4guides.gg/en/database/items/kilt-of-blackwing",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2331951361.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Levin Grasp",
+    "id": 1700,
+    "url": "https://d4guides.gg/en/database/items/levin-grasp",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1596380387.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Lidless Wall",
+    "id": 1577,
+    "url": "https://d4guides.gg/en/database/items/lidless-wall",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3988898267.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "X'Fal's Corroded Signet",
+    "id": 1494,
+    "url": "https://d4guides.gg/en/database/items/xfals-corroded-signet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537876.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Yen's Blessing",
+    "id": 1740,
+    "url": "https://d4guides.gg/en/database/items/yens-blessing",
+    "icon": "https://d4guides.gg/assets/img/items/loh/105319904.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Light's Rebuke",
+    "id": 1599,
+    "url": "https://d4guides.gg/en/database/items/lights-rebuke",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1245922637.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Lightburst Hammer",
+    "id": 1694,
+    "url": "https://d4guides.gg/en/database/items/lightburst-hammer",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1012726263.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Litany of Sable",
+    "id": 1470,
+    "url": "https://d4guides.gg/en/database/items/litany-of-sable",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628649.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Locran's Talisman",
+    "id": 1492,
+    "url": "https://d4guides.gg/en/database/items/locrans-talisman",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3158687767.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Loyalty's Mantle",
+    "id": 1476,
+    "url": "https://d4guides.gg/en/database/items/loyaltys-mantle",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3408472719.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Lurid Pact",
+    "id": 1488,
+    "url": "https://d4guides.gg/en/database/items/lurid-pact",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2882705665.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Mace of King Leoric",
+    "id": 1453,
+    "url": "https://d4guides.gg/en/database/items/mace-of-king-leoric",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1012726267.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Mad Wolf's Glee",
+    "id": 1525,
+    "url": "https://d4guides.gg/en/database/items/mad-wolfs-glee",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2537301564.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Malefic Crescent",
+    "id": 1644,
+    "url": "https://d4guides.gg/en/database/items/malefic-crescent",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703949.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Mantle of Mountain's Fury",
+    "id": 1521,
+    "url": "https://d4guides.gg/en/database/items/mantle-of-mountains-fury",
+    "icon": "https://d4guides.gg/assets/img/items/loh/700667026.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Mantle of the Grey",
+    "id": 1509,
+    "url": "https://d4guides.gg/en/database/items/mantle-of-the-grey",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4091840161.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "March of the Stalwart Soul",
+    "id": 1659,
+    "url": "https://d4guides.gg/en/database/items/march-of-the-stalwart-soul",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1432825617.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Mark of the Old Wolf",
+    "id": 1685,
+    "url": "https://d4guides.gg/en/database/items/mark-of-the-old-wolf",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537848.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Might of Qual-Kehk",
+    "id": 1725,
+    "url": "https://d4guides.gg/en/database/items/might-of-qual-kehk",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1541211176.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Might of the Ursine",
+    "id": 1744,
+    "url": "https://d4guides.gg/en/database/items/might-of-the-ursine",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1903997050.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Misericorde",
+    "id": 1658,
+    "url": "https://d4guides.gg/en/database/items/misericorde",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813491.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Mjölnic Ryng",
+    "id": 1503,
+    "url": "https://d4guides.gg/en/database/items/mjoelnic-ryng",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537843.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Moloch's Beating Flame",
+    "id": 1636,
+    "url": "https://d4guides.gg/en/database/items/molochs-beating-flame",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1817871739.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Molten Band",
+    "id": 1745,
+    "url": "https://d4guides.gg/en/database/items/molten-band",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537940.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Morlu Fleshward",
+    "id": 1669,
+    "url": "https://d4guides.gg/en/database/items/morlu-fleshward",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3876655668.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Mother's Embrace",
+    "id": 1540,
+    "url": "https://d4guides.gg/en/database/items/mothers-embrace",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537878.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Mutilator Plate",
+    "id": 1583,
+    "url": "https://d4guides.gg/en/database/items/mutilator-plate",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3026393891.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Nails of the Gore-Crowned",
+    "id": 1616,
+    "url": "https://d4guides.gg/en/database/items/nails-of-the-gore-crowned",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3055106807.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Night Terror",
+    "id": 1647,
+    "url": "https://d4guides.gg/en/database/items/night-terror",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1817871735.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Nomad's Longing Heart",
+    "id": 1730,
+    "url": "https://d4guides.gg/en/database/items/nomads-longing-heart",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703978.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Okun's Catalyst",
+    "id": 1474,
+    "url": "https://d4guides.gg/en/database/items/okuns-catalyst",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3014663072.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Omen of Pain",
+    "id": 1688,
+    "url": "https://d4guides.gg/en/database/items/omen-of-pain",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537842.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Onyx Soul",
+    "id": 1681,
+    "url": "https://d4guides.gg/en/database/items/onyx-soul",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3014663072.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Ophidian Iris",
+    "id": 1507,
+    "url": "https://d4guides.gg/en/database/items/ophidian-iris",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703981.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Orphan Maker",
+    "id": 1581,
+    "url": "https://d4guides.gg/en/database/items/orphan-maker",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2644322088.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Orsivane",
+    "id": 1446,
+    "url": "https://d4guides.gg/en/database/items/orsivane",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1012726266.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Overkill",
+    "id": 1548,
+    "url": "https://d4guides.gg/en/database/items/overkill",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2591328078.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Pact Amulet",
+    "id": 1666,
+    "url": "https://d4guides.gg/en/database/items/pact-amulet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703919.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Pact of Bone",
+    "id": 1727,
+    "url": "https://d4guides.gg/en/database/items/pact-of-bone",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1903997119.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Paingorger's Gauntlets",
+    "id": 1471,
+    "url": "https://d4guides.gg/en/database/items/paingorgers-gauntlets",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2820920553.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Pants Unique Necro 98",
+    "id": 1748,
+    "url": "https://d4guides.gg/en/database/items/pants-unique-necro-98",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2785721379.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Path of the Emissary",
+    "id": 1649,
+    "url": "https://d4guides.gg/en/database/items/path-of-the-emissary",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4202452917.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Path of Trag'Oul",
+    "id": 1499,
+    "url": "https://d4guides.gg/en/database/items/path-of-tragoul",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2501302948.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Peacemonger's Signet",
+    "id": 1690,
+    "url": "https://d4guides.gg/en/database/items/peacemongers-signet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2674984151.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Penitent Greaves",
+    "id": 1482,
+    "url": "https://d4guides.gg/en/database/items/penitent-greaves",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1923752813.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Pitfighter's Gull",
+    "id": 1528,
+    "url": "https://d4guides.gg/en/database/items/pitfighters-gull",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537848.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Protean Heart",
+    "id": 1670,
+    "url": "https://d4guides.gg/en/database/items/protean-heart",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703950.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Protection of the Prime",
+    "id": 1653,
+    "url": "https://d4guides.gg/en/database/items/protection-of-the-prime",
+    "icon": "https://d4guides.gg/assets/img/items/loh/541970418.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Purified Lightbringer",
+    "id": 1671,
+    "url": "https://d4guides.gg/en/database/items/purified-lightbringer",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2591328109.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Rage of Harrogath",
+    "id": 1557,
+    "url": "https://d4guides.gg/en/database/items/rage-of-harrogath",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2242389054.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Raiment of the Infinite",
+    "id": 1485,
+    "url": "https://d4guides.gg/en/database/items/raiment-of-the-infinite",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3864650843.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Raiment of the Sea",
+    "id": 1674,
+    "url": "https://d4guides.gg/en/database/items/raiment-of-the-sea",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3864650843.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Rakanoth's Wake",
+    "id": 1570,
+    "url": "https://d4guides.gg/en/database/items/rakanoths-wake",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1346449314.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Ramaladni's Magnum Opus",
+    "id": 1493,
+    "url": "https://d4guides.gg/en/database/items/ramaladnis-magnum-opus",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813492.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Razorplate",
+    "id": 1500,
+    "url": "https://d4guides.gg/en/database/items/razorplate",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1987052673.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Red Blessing",
+    "id": 1676,
+    "url": "https://d4guides.gg/en/database/items/red-blessing",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703921.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Red Sermon",
+    "id": 1465,
+    "url": "https://d4guides.gg/en/database/items/red-sermon",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2952066882.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Rictus of Terror",
+    "id": 1579,
+    "url": "https://d4guides.gg/en/database/items/rictus-of-terror",
+    "icon": "https://d4guides.gg/assets/img/items/loh/552726845.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Rimeblood",
+    "id": 1746,
+    "url": "https://d4guides.gg/en/database/items/rimeblood",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3169250237.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Ring of Mendeln",
+    "id": 1467,
+    "url": "https://d4guides.gg/en/database/items/ring-of-mendeln",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1903997119.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Ring of Red Furor",
+    "id": 1569,
+    "url": "https://d4guides.gg/en/database/items/ring-of-red-furor",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1302303719.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Ring of the Midday Hunt",
+    "id": 1691,
+    "url": "https://d4guides.gg/en/database/items/ring-of-the-midday-hunt",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3365484379.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Ring of the Midnight Sun",
+    "id": 1538,
+    "url": "https://d4guides.gg/en/database/items/ring-of-the-midnight-sun",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1238901858.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Ring of the Ravenous",
+    "id": 1603,
+    "url": "https://d4guides.gg/en/database/items/ring-of-the-ravenous",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537880.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Ring of the Sacrilegious Soul",
+    "id": 1486,
+    "url": "https://d4guides.gg/en/database/items/ring-of-the-sacrilegious-soul",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3564293650.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Ring of Writhing Moon",
+    "id": 1678,
+    "url": "https://d4guides.gg/en/database/items/ring-of-writhing-moon",
+    "icon": "https://d4guides.gg/assets/img/items/loh/561861532.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Rod of Kepeleke",
+    "id": 1459,
+    "url": "https://d4guides.gg/en/database/items/rod-of-kepeleke",
+    "icon": "https://d4guides.gg/assets/img/items/loh/518597483.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Rotting Lightbringer",
+    "id": 1457,
+    "url": "https://d4guides.gg/en/database/items/rotting-lightbringer",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2591328109.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Rustbitten Dirk",
+    "id": 1593,
+    "url": "https://d4guides.gg/en/database/items/rustbitten-dirk",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628650.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Saboteur's Signet",
+    "id": 1537,
+    "url": "https://d4guides.gg/en/database/items/saboteurs-signet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537877.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Sabre of Tsasgal",
+    "id": 1564,
+    "url": "https://d4guides.gg/en/database/items/sabre-of-tsasgal",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813556.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Sanctis of Kethamar",
+    "id": 1449,
+    "url": "https://d4guides.gg/en/database/items/sanctis-of-kethamar",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703983.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Sanguivor, Blade of Zir",
+    "id": 1481,
+    "url": "https://d4guides.gg/en/database/items/sanguivor-blade-of-zir",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2952066857.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Sashes of the Wretched",
+    "id": 1679,
+    "url": "https://d4guides.gg/en/database/items/sashes-of-the-wretched",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3567549796.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Scepter of the Three",
+    "id": 1609,
+    "url": "https://d4guides.gg/en/database/items/scepter-of-the-three",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2591328111.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Scorn of the Earth",
+    "id": 1642,
+    "url": "https://d4guides.gg/en/database/items/scorn-of-the-earth",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1965007443.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Scoundrel's Kiss",
+    "id": 1607,
+    "url": "https://d4guides.gg/en/database/items/scoundrels-kiss",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537875.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Scoundrel's Leathers",
+    "id": 1554,
+    "url": "https://d4guides.gg/en/database/items/scoundrels-leathers",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3945315155.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Scourge of Duriel",
+    "id": 1743,
+    "url": "https://d4guides.gg/en/database/items/scourge-of-duriel",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1245922661.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Sea Lord's Fine Gloves",
+    "id": 1626,
+    "url": "https://d4guides.gg/en/database/items/sea-lords-fine-gloves",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2901584865.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Seal of the Ophanim",
+    "id": 1695,
+    "url": "https://d4guides.gg/en/database/items/seal-of-the-ophanim",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2882705664.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Seal of the Second Trumpet",
+    "id": 1491,
+    "url": "https://d4guides.gg/en/database/items/seal-of-the-second-trumpet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537906.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Seed of Horazon",
+    "id": 1504,
+    "url": "https://d4guides.gg/en/database/items/seed-of-horazon",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1817871734.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Sepazontec",
+    "id": 1522,
+    "url": "https://d4guides.gg/en/database/items/sepazontec",
+    "icon": "https://d4guides.gg/assets/img/items/loh/518597450.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Shanar's Resonance",
+    "id": 1736,
+    "url": "https://d4guides.gg/en/database/items/shanars-resonance",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3014663072.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Shard of Verathiel",
+    "id": 1460,
+    "url": "https://d4guides.gg/en/database/items/shard-of-verathiel",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813522.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Shroud of Khanduras",
+    "id": 1624,
+    "url": "https://d4guides.gg/en/database/items/shroud-of-khanduras",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3916253585.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Shrouded Gift",
+    "id": 1723,
+    "url": "https://d4guides.gg/en/database/items/shrouded-gift",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1845380358.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Sidhe Bindings",
+    "id": 1547,
+    "url": "https://d4guides.gg/en/database/items/sidhe-bindings",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1416456735.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Signet of Pelghain",
+    "id": 1673,
+    "url": "https://d4guides.gg/en/database/items/signet-of-pelghain",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537915.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Sire of Sin",
+    "id": 1705,
+    "url": "https://d4guides.gg/en/database/items/sire-of-sin",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537879.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Skyhunter",
+    "id": 1526,
+    "url": "https://d4guides.gg/en/database/items/skyhunter",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3931493629.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Sliver of Hate",
+    "id": 1702,
+    "url": "https://d4guides.gg/en/database/items/sliver-of-hate",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537842.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Soulbrand",
+    "id": 1447,
+    "url": "https://d4guides.gg/en/database/items/soulbrand",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4224498147.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Spine of Tathamet",
+    "id": 1550,
+    "url": "https://d4guides.gg/en/database/items/spine-of-tathamet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1012726264.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Staff of Endless Rage",
+    "id": 1592,
+    "url": "https://d4guides.gg/en/database/items/staff-of-endless-rage",
+    "icon": "https://d4guides.gg/assets/img/items/loh/595234013.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Staff of Lam Esen",
+    "id": 1576,
+    "url": "https://d4guides.gg/en/database/items/staff-of-lam-esen",
+    "icon": "https://d4guides.gg/assets/img/items/loh/595234045.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Staff of Zerae",
+    "id": 1737,
+    "url": "https://d4guides.gg/en/database/items/staff-of-zerae",
+    "icon": "https://d4guides.gg/assets/img/items/loh/595234045.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Starfall Coronet",
+    "id": 1512,
+    "url": "https://d4guides.gg/en/database/items/starfall-coronet",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2778329159.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Stone of Vehemen",
+    "id": 1643,
+    "url": "https://d4guides.gg/en/database/items/stone-of-vehemen",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2776908128.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Storm's Companion",
+    "id": 1527,
+    "url": "https://d4guides.gg/en/database/items/storms-companion",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1997692273.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Strike of Stormhorn",
+    "id": 1605,
+    "url": "https://d4guides.gg/en/database/items/strike-of-stormhorn",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1160822940.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Sunbird's Gorget",
+    "id": 1622,
+    "url": "https://d4guides.gg/en/database/items/sunbirds-gorget",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703953.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Sunbrand",
+    "id": 1646,
+    "url": "https://d4guides.gg/en/database/items/sunbrand",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1245922631.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Sundered Night",
+    "id": 1445,
+    "url": "https://d4guides.gg/en/database/items/sundered-night",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1644840242.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Supplication",
+    "id": 1489,
+    "url": "https://d4guides.gg/en/database/items/supplication",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813551.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Tal Rasha's Iridescent Loop",
+    "id": 1469,
+    "url": "https://d4guides.gg/en/database/items/tal-rashas-iridescent-loop",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1785912170.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Tassets of the Dawning Sky",
+    "id": 1578,
+    "url": "https://d4guides.gg/en/database/items/tassets-of-the-dawning-sky",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1987214338.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Temerity",
+    "id": 1450,
+    "url": "https://d4guides.gg/en/database/items/temerity",
+    "icon": "https://d4guides.gg/assets/img/items/loh/4044736160.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Tempest Roar",
+    "id": 1515,
+    "url": "https://d4guides.gg/en/database/items/tempest-roar",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3328578050.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "The Basilisk",
+    "id": 1516,
+    "url": "https://d4guides.gg/en/database/items/the-basilisk",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1241072967.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "The Blade of Sight Aflame",
+    "id": 1623,
+    "url": "https://d4guides.gg/en/database/items/the-blade-of-sight-aflame",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813550.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "The Butcher's Cleaver",
+    "id": 1573,
+    "url": "https://d4guides.gg/en/database/items/the-butchers-cleaver",
+    "icon": "https://d4guides.gg/assets/img/items/loh/35197506.webp",
+    "classes": "All"
+  },
+  {
+    "name": "The Eightfold Idol",
+    "id": 1714,
+    "url": "https://d4guides.gg/en/database/items/the-eightfold-idol",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2882705667.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "The Fecund Seal",
+    "id": 1687,
+    "url": "https://d4guides.gg/en/database/items/the-fecund-seal",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2882705661.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "The Gloom Ward",
+    "id": 1682,
+    "url": "https://d4guides.gg/en/database/items/the-gloom-ward",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3988898264.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "The Hand of Naz",
+    "id": 1466,
+    "url": "https://d4guides.gg/en/database/items/the-hand-of-naz",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1763195273.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "The Hemat Stone",
+    "id": 1631,
+    "url": "https://d4guides.gg/en/database/items/the-hemat-stone",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1817871736.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "The Maestro",
+    "id": 1712,
+    "url": "https://d4guides.gg/en/database/items/the-maestro",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628585.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "The Mortacrux",
+    "id": 1604,
+    "url": "https://d4guides.gg/en/database/items/the-mortacrux",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628622.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "The Oculus",
+    "id": 1589,
+    "url": "https://d4guides.gg/en/database/items/the-oculus",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2266174607.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "The Open Eye of Gorgorra",
+    "id": 1663,
+    "url": "https://d4guides.gg/en/database/items/the-open-eye-of-gorgorra",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703920.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "The Relentless Heart",
+    "id": 1724,
+    "url": "https://d4guides.gg/en/database/items/the-relentless-heart",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2662964751.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "The Third Blade",
+    "id": 1514,
+    "url": "https://d4guides.gg/en/database/items/the-third-blade",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2397813522.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "The Umbracrux",
+    "id": 1612,
+    "url": "https://d4guides.gg/en/database/items/the-umbracrux",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2853628622.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "The Undercrown",
+    "id": 1510,
+    "url": "https://d4guides.gg/en/database/items/the-undercrown",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3788459071.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "The Unmaker",
+    "id": 1571,
+    "url": "https://d4guides.gg/en/database/items/the-unmaker",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3968382723.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Thousand-Eye Reaver",
+    "id": 1495,
+    "url": "https://d4guides.gg/en/database/items/thousand-eye-reaver",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2160520768.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Thrice-Woven Nightmare",
+    "id": 1657,
+    "url": "https://d4guides.gg/en/database/items/thrice-woven-nightmare",
+    "icon": "https://d4guides.gg/assets/img/items/loh/595318239.webp",
+    "classes": "Warlock"
+  },
+  {
+    "name": "Thundergod's Blessing",
+    "id": 1726,
+    "url": "https://d4guides.gg/en/database/items/thundergods-blessing",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537908.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Tibault's Will",
+    "id": 1448,
+    "url": "https://d4guides.gg/en/database/items/tibaults-will",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3684888856.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Tuskhelm of Joritz the Mighty",
+    "id": 1508,
+    "url": "https://d4guides.gg/en/database/items/tuskhelm-of-joritz-the-mighty",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3033665540.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Twin Strikes",
+    "id": 1638,
+    "url": "https://d4guides.gg/en/database/items/twin-strikes",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3619227779.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Ugly Bastard Helm",
+    "id": 1501,
+    "url": "https://d4guides.gg/en/database/items/ugly-bastard-helm",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3520552153.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Unbroken Chain",
+    "id": 1641,
+    "url": "https://d4guides.gg/en/database/items/unbroken-chain",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703916.webp",
+    "classes": "Barbarian"
+  },
+  {
+    "name": "Unsung Ascetic's Wraps",
+    "id": 1598,
+    "url": "https://d4guides.gg/en/database/items/unsung-ascetics-wraps",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3539575476.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Vasily's Prayer",
+    "id": 1502,
+    "url": "https://d4guides.gg/en/database/items/vasilys-prayer",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3148654398.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Vengeful Sinew",
+    "id": 1675,
+    "url": "https://d4guides.gg/en/database/items/vengeful-sinew",
+    "icon": "https://d4guides.gg/assets/img/items/loh/788948417.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Vision of the Firestorm",
+    "id": 1621,
+    "url": "https://d4guides.gg/en/database/items/vision-of-the-firestorm",
+    "icon": "https://d4guides.gg/assets/img/items/loh/235533145.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Vox Omnium",
+    "id": 1529,
+    "url": "https://d4guides.gg/en/database/items/vox-omnium",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1241072967.webp",
+    "classes": "Sorcerer"
+  },
+  {
+    "name": "Ward of the White Dove",
+    "id": 1472,
+    "url": "https://d4guides.gg/en/database/items/ward-of-the-white-dove",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3988898302.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Waxing Gibbous",
+    "id": 1561,
+    "url": "https://d4guides.gg/en/database/items/waxing-gibbous",
+    "icon": "https://d4guides.gg/assets/img/items/loh/35197504.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Wendigo Brand",
+    "id": 1556,
+    "url": "https://d4guides.gg/en/database/items/wendigo-brand",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3468537873.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Widow's Web",
+    "id": 1698,
+    "url": "https://d4guides.gg/en/database/items/widows-web",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703980.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Wildheart Hunger",
+    "id": 1614,
+    "url": "https://d4guides.gg/en/database/items/wildheart-hunger",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2294078052.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Will of Rathma",
+    "id": 1677,
+    "url": "https://d4guides.gg/en/database/items/will-of-rathma",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703952.webp",
+    "classes": "Necromancer"
+  },
+  {
+    "name": "Will of Stone",
+    "id": 1680,
+    "url": "https://d4guides.gg/en/database/items/will-of-stone",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3328578050.webp",
+    "classes": "Druid"
+  },
+  {
+    "name": "Wilted Potential",
+    "id": 1668,
+    "url": "https://d4guides.gg/en/database/items/wilted-potential",
+    "icon": "https://d4guides.gg/assets/img/items/loh/943322383.webp",
+    "classes": "All"
+  },
+  {
+    "name": "Windforce",
+    "id": 1574,
+    "url": "https://d4guides.gg/en/database/items/windforce",
+    "icon": "https://d4guides.gg/assets/img/items/loh/3931493633.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Word of Hakan",
+    "id": 1597,
+    "url": "https://d4guides.gg/en/database/items/word-of-hakan",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2403703946.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Wound Drinker",
+    "id": 1686,
+    "url": "https://d4guides.gg/en/database/items/wound-drinker",
+    "icon": "https://d4guides.gg/assets/img/items/loh/1807489873.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Wreath of Auric Laurel",
+    "id": 1568,
+    "url": "https://d4guides.gg/en/database/items/wreath-of-auric-laurel",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2650964171.webp",
+    "classes": "Paladin"
+  },
+  {
+    "name": "Writhing Band of Trickery",
+    "id": 1632,
+    "url": "https://d4guides.gg/en/database/items/writhing-band-of-trickery",
+    "icon": "https://d4guides.gg/assets/img/items/loh/929013031.webp",
+    "classes": "Rogue"
+  },
+  {
+    "name": "Wushe Nak Pa",
+    "id": 1477,
+    "url": "https://d4guides.gg/en/database/items/wushe-nak-pa",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2578341230.webp",
+    "classes": "Spiritborn"
+  },
+  {
+    "name": "Wyrdskin",
+    "id": 1567,
+    "url": "https://d4guides.gg/en/database/items/wyrdskin",
+    "icon": "https://d4guides.gg/assets/img/items/loh/2336735612.webp",
+    "classes": "All"
+  }
+]

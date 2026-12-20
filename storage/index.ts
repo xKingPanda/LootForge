@@ -1,0 +1,176 @@
+import type { Build } from '../types/index';
+import { validProgression } from '../filter/progression';
+import { version, classes, slotsFor } from '../data/index';
+export function parseConfig(raw: string): Build {
+  if (raw.length > 1000000) throw Error('Build configuration is too large.');
+  const b = JSON.parse(raw);
+  if (b && !validProgression(b.highlighting))
+    throw Error('Invalid match highlight settings.');
+  if (
+    !b ||
+    b.format !== 1 ||
+    typeof b.id !== 'string' ||
+    typeof b.name !== 'string' ||
+    [...b.name].length > 200 ||
+    typeof b.season !== 'string' ||
+    typeof b.preset !== 'string' ||
+    (b.source !== undefined && typeof b.source !== 'string') ||
+    (b.variant !== undefined && typeof b.variant !== 'string') ||
+    !classes.includes(b.class) ||
+    typeof b.weaponMode !== 'string' ||
+    !['show', 'hide', 'dim'].includes(b.unmatched) ||
+    !Array.isArray(b.equipment) ||
+    b.equipment.length > 22 ||
+    b.equipment.length === 0 ||
+    !Array.isArray(b.warnings) ||
+    !b.warnings.every((w: any) => typeof w === 'string') ||
+    (b.protectGA !== undefined && typeof b.protectGA !== 'boolean') ||
+    (b.hideLowRarity !== undefined && typeof b.hideLowRarity !== 'boolean') ||
+    (b.protectCodex !== undefined && typeof b.protectCodex !== 'boolean') ||
+    (b.categories !== undefined &&
+      (!b.categories ||
+        typeof b.categories !== 'object' ||
+        Array.isArray(b.categories) ||
+        !Object.values(b.categories).every((v) =>
+          ['show', 'dim', 'hide'].includes(String(v)),
+        )))
+  )
+    throw Error(
+      'This is not a Sanctum build configuration. Native filter codes use a different format.',
+    );
+  if (
+    b.colors !== undefined &&
+    (!b.colors ||
+      typeof b.colors !== 'object' ||
+      Array.isArray(b.colors) ||
+      !Object.entries(b.colors).every(
+        ([key, value]) =>
+          [
+            'mythic',
+            'unique',
+            'legendary',
+            'greater',
+            'charm',
+            'seal',
+          ].includes(key) &&
+          typeof value === 'string' &&
+          /^#[0-9a-f]{6}$/i.test(value),
+      ))
+  )
+    throw Error('Invalid drop label colors.');
+  if (b.variants !== undefined) {
+    const variants = b.variants;
+    if (
+      !variants ||
+      !Array.isArray(variants.entries) ||
+      variants.entries.length < 2 ||
+      variants.entries.length > 20 ||
+      typeof variants.activeId !== 'string' ||
+      !variants.entries.some((v: any) => v.id === variants.activeId && v.build)
+    )
+      throw Error('Invalid build variants.');
+    const ids = new Set();
+    variants.entries = variants.entries.map((v: any) => {
+      if (
+        !v ||
+        typeof v.id !== 'string' ||
+        ids.has(v.id) ||
+        typeof v.name !== 'string' ||
+        v.name.length > 200 ||
+        (v.error !== undefined && typeof v.error !== 'string') ||
+        (!v.build && !v.error) ||
+        v.build?.variants !== undefined
+      )
+        throw Error('Invalid variant snapshot.');
+      ids.add(v.id);
+      return {
+        ...v,
+        ...(v.build ? { build: parseConfig(JSON.stringify(v.build)) } : {}),
+      };
+    });
+  }
+  for (const s of b.equipment) {
+    if (
+      !s ||
+      typeof s.slot !== 'string' ||
+      (s.baseSelected !== undefined && typeof s.baseSelected !== 'boolean') ||
+      (s.setId !== undefined && !Number.isInteger(s.setId)) ||
+      !Number.isInteger(s.rarity) ||
+      (s.aspectId !== undefined && !Number.isInteger(s.aspectId)) ||
+      (s.quality !== undefined &&
+        !['unique', 'mythic', 'either'].includes(s.quality)) ||
+      typeof s.enabled !== 'boolean' ||
+      (s.behavior !== undefined &&
+        !['highlight', 'only'].includes(s.behavior)) ||
+      !Array.isArray(s.typeIds) ||
+      !s.typeIds.every(Number.isInteger) ||
+      !Array.isArray(s.specificIds) ||
+      !s.specificIds.every(Number.isInteger) ||
+      !Array.isArray(s.affixes) ||
+      s.affixes.length > 15 ||
+      !s.affixes.every(
+        (a: any) =>
+          a &&
+          Number.isInteger(a.id) &&
+          typeof a.greater === 'boolean' &&
+          (a.mode === undefined ||
+            ['required', 'preferred', 'ignored'].includes(a.mode)),
+      ) ||
+      !Array.isArray(s.unresolved) ||
+      !s.unresolved.every((x: any) => typeof x === 'string') ||
+      !Number.isInteger(s.minimum) ||
+      !Number.isInteger(s.greater) ||
+      (s.minGreater !== undefined &&
+        (!Number.isInteger(s.minGreater) ||
+          s.minGreater < 0 ||
+          s.minGreater > 4)) ||
+      typeof s.ancestral !== 'boolean' ||
+      ![0, 2].includes(s.action) ||
+      (s.minPower !== undefined &&
+        (!Number.isInteger(s.minPower) ||
+          s.minPower < 0 ||
+          s.minPower > 9999)) ||
+      (s.priority !== undefined &&
+        (!Number.isInteger(s.priority) ||
+          s.priority < 0 ||
+          s.priority > 100)) ||
+      (s.notes !== undefined &&
+        (!Array.isArray(s.notes) ||
+          !s.notes.every((n: any) => typeof n === 'string')))
+    )
+      throw Error('The build contains an invalid equipment card.');
+  }
+  if (b.dataVersion !== version)
+    throw Error(
+      'This configuration uses a different game data version. Export from the matching Sanctum version.',
+    );
+  for (const slot of slotsFor(b.class, b.weaponMode).filter((s) =>
+    /Charm|Seal/.test(s.slot),
+  )) {
+    if (!b.equipment.some((s: any) => s.slot === slot.slot))
+      b.equipment.push(slot);
+  }
+  if (
+    !['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot'].includes(b.preset)
+  )
+    b.preset = 'Best-in-Slot';
+  return b;
+}
+export const download = (
+  name: string,
+  content: string,
+  type = 'text/plain',
+) => {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name.replace(/[^a-z0-9_.-]/gi, '-');
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+export function saveCurrent(b: Build, baseline: Build) {
+  localStorage.setItem(
+    'sanctum.current',
+    JSON.stringify({ build: b, baseline }),
+  );
+}

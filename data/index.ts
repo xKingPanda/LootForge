@@ -1,0 +1,413 @@
+import uniqueRollAffixes from './unique-roll-affixes.json';
+import uniqueItemAffixes from './unique-item-affixes.json';
+import affixLabels from './affix-labels.json';
+import extendedAffixes from './extended-affixes.json';
+import currentUniques from './current-uniques.json';
+import seasonalUniques from './seasonal-uniques.json';
+import itemSubtypes from './item-subtypes.json';
+import supplementalAffixes from './supplemental-affixes.json';
+import nativeItems from './native-items.json';
+import sealBonuses from './seal-bonuses.json';
+import raw from './game.json';
+import talismanAffixes from './talisman-affixes.json';
+import uniqueCharms from './unique-charms.json';
+import mythicSeals from './mythic-seals.json';
+import aliases from './affixes.json';
+import type { Build, Equipment } from '../types/index';
+export const version = raw.source;
+export const classes = [
+  'Barbarian',
+  'Druid',
+  'Necromancer',
+  'Rogue',
+  'Sorcerer',
+  'Spiritborn',
+  'Paladin',
+  'Warlock',
+];
+export const norm = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const combinedAffixes = [
+  ...raw.affixes,
+  ...raw.skills.filter((s) => !raw.affixes.some((a) => a.hash === s.hash)),
+]
+  .map((a) => ({
+    scope: 'gear',
+    internal: raw.affixes.find((r) => r.hash === a.hash)?.snoName || '',
+    id: parseInt(a.hash),
+    name: a.displayName.replace(/^[+%]+/, ''),
+    classes: a.classes,
+    keys: [
+      ...(aliases.affixes.find((x) => parseInt(x.hash) === parseInt(a.hash))
+        ?.keys || []),
+      ...(raw.skills.some((s) => s.hash === a.hash)
+        ? [norm('Ranks to ' + a.displayName.replace(/\([^)]*\)/g, ''))]
+        : []),
+    ],
+  }))
+  .concat(
+    [
+      ...talismanAffixes,
+      ...sealBonuses,
+      ...uniqueRollAffixes,
+      ...uniqueItemAffixes,
+      ...supplementalAffixes,
+      ...extendedAffixes,
+    ].map((a) => ({
+      ...a,
+      keys: a.keys.map(norm),
+    })),
+  );
+// One canonical entry per native SNO; enrichment retains all previous aliases.
+export const affixes = [
+  ...combinedAffixes
+    .reduce((map, a) => {
+      const previous = map.get(a.id);
+      map.set(
+        a.id,
+        previous
+          ? {
+              ...a,
+              keys: [
+                ...new Set([...previous.keys, ...a.keys, norm(previous.name)]),
+              ],
+            }
+          : a,
+      );
+      return map;
+    }, new Map<number, (typeof combinedAffixes)[number]>())
+    .values(),
+].map((a) => {
+  const label = (affixLabels as Record<string, string>)[a.id];
+  return label ? { ...a, name: label, keys: [...a.keys, norm(a.name)] } : a;
+});
+export const affixFitsItem = (id: number, itemIds: number[]) => {
+  const restricted = uniqueItemAffixes.find((a) => a.id === id);
+  return !restricted || restricted.itemIds.some((id) => itemIds.includes(id));
+};
+export const affixesForSlot = (
+  slot: string,
+  specificIds?: number[],
+  rarity?: number,
+) =>
+  affixes.filter(
+    (a) =>
+      (specificIds === undefined || affixFitsItem(a.id, specificIds)) &&
+      a.scope ===
+        (/Charm/.test(slot) ? 'charm' : slot === 'Seal' ? 'seal' : 'gear') &&
+      !supplementalAffixes.some(
+        (x) => x.id === a.id && !x.slots.includes(slot),
+      ) &&
+      (rarity === undefined ||
+        !extendedAffixes.some(
+          (x) =>
+            x.id === a.id && x.rarities.length && !x.rarities.includes(rarity),
+        )) &&
+      (rarity !== 2 ||
+        !slot.startsWith('Charm') ||
+        extendedAffixes.some((x) => x.id === a.id && x.rarities.includes(2))) &&
+      (specificIds === undefined ||
+        specificIds.length > 0 ||
+        !uniqueRollAffixes.some((x) => x.id === a.id)),
+  );
+export const itemTypes = raw.itemTypes.map((a) => ({
+  id: parseInt(a.hash),
+  name: a.displayName,
+  internal: a.internalName,
+  category: a.category,
+  classes: a.classes,
+}));
+itemTypes.push(
+  ...itemSubtypes,
+  {
+    id: 1462897,
+    name: 'Glaive',
+    internal: 'Glaive',
+    category: 'Weapons',
+    classes: ['Spiritborn'],
+  },
+  {
+    id: 1495597,
+    name: 'Quarterstaff',
+    internal: 'Quarterstaff',
+    category: 'Weapons',
+    classes: ['Spiritborn'],
+  },
+  {
+    id: 2312856,
+    name: 'Flail',
+    internal: 'Flail',
+    category: 'Weapons',
+    classes: ['Paladin'],
+  },
+);
+const typePrefixes: Record<string, string> = {
+  '1HFlail': 'Flail',
+  '2HGlaive': 'Glaive',
+  '2HQuarterstaff': 'Quarterstaff',
+  Flail: 'Flail',
+  Charm: 'Charm',
+  HoradricSeal: 'Horadric Seal',
+  Helm: 'Helm',
+  Chest: 'Chest Armor',
+  Gloves: 'Gloves',
+  Pants: 'Pants',
+  Boots: 'Boots',
+  Amulet: 'Amulet',
+  Ring: 'Ring',
+  '1HSword': 'Sword',
+  '2HSword': 'Two-Handed Sword',
+  '1HAxe': 'Axe',
+  '2HAxe': 'Two-Handed Axe',
+  '1HMace': 'Mace',
+  '2HMace': 'Two-Handed Mace',
+  Staff: 'Staff',
+  Wand: 'Wand',
+  Dagger: 'Dagger',
+  '1HDagger': 'Dagger',
+  '1HShield': 'Shield',
+  '1HFocus': 'Focus',
+  '1HWand': 'Wand',
+  '1HTotem': 'Totem',
+  '1HScythe': 'Scythe',
+  '2HStaff': 'Staff',
+  '2HBow': 'Bow',
+  '2HCrossbow': 'Crossbow',
+  '2HPolearm': 'Polearm',
+  Glove: 'Gloves',
+  Scythe: 'Scythe',
+  '2HScythe': 'Two-Handed Scythe',
+  Bow: 'Bow',
+  Crossbow: 'Crossbow',
+  Shield: 'Shield',
+  Focus: 'Focus',
+  Totem: 'Totem',
+  Polearm: 'Polearm',
+  Glaive: 'Glaive',
+  Quarterstaff: 'Quarterstaff',
+};
+const grouped = new Map<
+  string,
+  { name: string; ids: number[]; mythic: boolean; typeId: number | undefined }
+>();
+export const uniqueRecords = [
+  ...raw.uniques,
+  ...currentUniques,
+  ...seasonalUniques,
+];
+for (const u of uniqueRecords) {
+  const typeName =
+    typePrefixes[u.internalName.replace(/^(S14|x1|X1|X2)_/, '').split('_')[0]];
+  const typeId =
+    (nativeItems as Record<string, { typeId: number }>)[
+      String(parseInt(u.snoId))
+    ]?.typeId ||
+    itemTypes.find((t) => norm(t.name) === norm(typeName || ''))?.id;
+  const key = u.displayName + '|' + typeId;
+  const g = grouped.get(key) || {
+    name: u.displayName,
+    ids: [],
+    mythic: u.isMythic,
+    typeId,
+  };
+  g.ids.push(parseInt(u.snoId));
+  g.mythic ||= u.isMythic;
+  grouped.set(key, g);
+}
+export const uniques = [...grouped.values(), ...uniqueCharms, ...mythicSeals]
+  .filter((u) => u.typeId)
+  .sort((a, b) => a.name.localeCompare(b.name));
+export const allowedTypes = (cls: string) =>
+  itemTypes.filter(
+    (t) =>
+      (cls === 'Spiritborn' && ['Staff', 'Polearm'].includes(t.name)) ||
+      !t.classes?.length ||
+      t.classes.includes('All') ||
+      t.classes.includes(cls),
+  );
+export const typeByName = (name: string) =>
+  itemTypes.find((t) => norm(t.name) === norm(name));
+export function blankSlot(slot: string, typeIds: number[] = []): Equipment {
+  return {
+    slot,
+    enabled: true,
+    typeIds,
+    rarity: 8,
+    specificIds: [],
+    affixes: [],
+    minimum: 0,
+    greater: 0,
+    ancestral: false,
+    action: 2,
+    unresolved: [],
+  };
+}
+export const isTwoHandedType = (type: { name: string }) =>
+  /Two-Handed|Staff|Polearm|Glaive|Quarterstaff/.test(type.name);
+
+function coreSlotsFor(cls: string, mode = 'one-handed'): Equipment[] {
+  const armor = [
+    'Helm',
+    'Chest Armor',
+    'Gloves',
+    'Pants',
+    'Boots',
+    'Amulet',
+    'Ring',
+    'Ring',
+  ]
+    .map((n, i) =>
+      blankSlot(
+        i === 6 ? 'Ring 1' : i === 7 ? 'Ring 2' : n,
+        n === 'Chest Armor' ? [typeByName(n)?.id!] : [typeByName(n)?.id!],
+      ),
+    )
+    .map((x) => ({ ...x, typeIds: x.typeIds.filter(Boolean) }));
+  const weapons = allowedTypes(cls).filter(
+    (t) => t.category === 'Weapons' || t.name === 'Shield',
+  );
+  const ids = (f: (t: (typeof itemTypes)[number]) => boolean) =>
+    weapons.filter(f).map((t) => t.id);
+  const two = isTwoHandedType;
+  const off = (t: (typeof itemTypes)[number]) =>
+    /Shield|Focus|Totem/.test(t.name);
+  const ranged = (t: (typeof itemTypes)[number]) =>
+    /^(Bow|Crossbow)$/.test(t.name);
+  const one = ids((t) => !two(t) && !off(t) && !ranged(t));
+  if (cls === 'Barbarian')
+    return [
+      ...armor,
+      blankSlot('Melee 1', one),
+      blankSlot('Melee 2', one),
+      blankSlot(
+        'Two-handed bludgeoning',
+        ids((t) => t.name === 'Two-Handed Mace'),
+      ),
+      blankSlot(
+        'Two-handed slashing',
+        ids((t) => two(t) && t.name !== 'Two-Handed Mace'),
+      ),
+    ];
+  if (cls === 'Rogue')
+    return [
+      ...armor,
+      blankSlot('Melee 1', one),
+      blankSlot('Melee 2', one),
+      blankSlot('Ranged weapon', ids(ranged)),
+    ];
+  if (cls === 'Spiritborn' || mode === 'two-handed')
+    return [...armor, blankSlot('Two-handed weapon', ids(two))];
+  return [...armor, blankSlot('Weapon', one), blankSlot('Off-hand', ids(off))];
+}
+export function slotsFor(cls: string, mode = 'one-handed'): Equipment[] {
+  return [
+    ...coreSlotsFor(cls, mode),
+    ...['Charm 1', 'Charm 2', 'Charm 3', 'Charm 4', 'Charm 5', 'Charm 6'].map(
+      (slot) => blankSlot(slot, [typeByName('Charm')!.id]),
+    ),
+    blankSlot('Seal', [typeByName('Horadric Seal')!.id]),
+  ];
+}
+export function newBuild(cls = 'Barbarian'): Build {
+  return preset(
+    {
+      format: 1,
+      dataVersion: version,
+      id: crypto.randomUUID(),
+      name: 'Untitled build',
+      class: cls,
+      season: 'Season 15',
+      weaponMode: 'one-handed',
+      preset: 'Best-in-Slot',
+      unmatched: 'show',
+      equipment: slotsFor(cls),
+      warnings: [],
+    },
+    'Best-in-Slot',
+  );
+}
+export function preset(b: Build, p: string): Build {
+  return {
+    ...b,
+    preset: p,
+    unmatched:
+      p === 'Loose' ? 'show' : p === 'Upgrade Hunting' ? 'dim' : 'hide',
+    categories: {
+      ...b.categories,
+      Charm: p === 'Best-in-Slot' || p === 'Endgame' ? 'hide' : 'show',
+    },
+    protectCodex: true,
+    protectGA: p === 'Loose' || p === 'Upgrade Hunting',
+    hideLowRarity: p !== 'Loose',
+    equipment: b.equipment.map((s) => ({
+      ...s,
+      rarity:
+        s.slot === 'Seal' && !s.specificIds.length
+          ? p === 'Endgame' || p === 'Best-in-Slot'
+            ? 8
+            : 12
+          : !s.specificIds.length && !s.setId && !/Charm|Seal/.test(s.slot)
+            ? p === 'Loose'
+              ? 12
+              : 8
+            : s.rarity,
+      affixes: s.affixes.map((a) => ({
+        ...a,
+        ...(a.mode !== 'ignored'
+          ? {
+              mode:
+                p === 'Best-in-Slot'
+                  ? ('required' as const)
+                  : ('preferred' as const),
+            }
+          : {}),
+      })),
+      minimum:
+        p === 'Loose'
+          ? Math.min(1, s.affixes.filter((a) => a.mode !== 'ignored').length)
+          : p === 'Upgrade Hunting'
+            ? Math.min(2, s.affixes.filter((a) => a.mode !== 'ignored').length)
+            : p === 'Endgame'
+              ? Math.min(
+                  3,
+                  s.affixes.filter((a) => a.mode !== 'ignored').length,
+                )
+              : Math.min(
+                  4,
+                  s.affixes.filter((a) => a.mode !== 'ignored').length,
+                ),
+      ancestral:
+        !/Charm|Seal/.test(s.slot) && (p === 'Endgame' || p === 'Best-in-Slot'),
+      greater: 0,
+      minGreater:
+        p === 'Best-in-Slot'
+          ? Math.min(2, s.affixes.filter((a) => a.mode !== 'ignored').length)
+          : p === 'Endgame'
+            ? Math.min(1, s.affixes.filter((a) => a.mode !== 'ignored').length)
+            : 0,
+    })),
+  };
+}
+
+export const talismanSets = raw.talismanSets.map((s) => ({
+  id: parseInt(s.hash),
+  name: s.displayName,
+  classes: s.classes,
+  aliases: s.items.flatMap((i) => [i.displayName, i.internalName]),
+}));
+export const hasTarget = (s: Equipment) =>
+  !!(
+    s.baseSelected ||
+    s.aspectId ||
+    s.setId ||
+    s.specificIds.length ||
+    s.affixes.length ||
+    s.minPower ||
+    s.unresolved.length
+  );

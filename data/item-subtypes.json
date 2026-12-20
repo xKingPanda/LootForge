@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1041238,
+    "name": "Book Focus",
+    "internal": "FocusBookOffHand",
+    "category": "Weapons",
+    "classes": [
+      "Sorcerer",
+      "Necromancer"
+    ]
+  },
+  {
+    "id": 2676430,
+    "name": "Phase Blade",
+    "internal": "Sword_Phase_Blade",
+    "category": "Weapons",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "id": 2686551,
+    "name": "Berserker Axe",
+    "internal": "Axe_Berserker_Axe",
+    "category": "Weapons",
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  }
+]

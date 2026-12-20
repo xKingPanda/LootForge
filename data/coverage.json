@@ -1,0 +1,77 @@
+[
+  {
+    "requirement": "1. Partial builds and blocking validation",
+    "status": "Covered",
+    "detail": "Empty and partially configured builds export. Native-ID, impossible requirement and layout errors are shown live; Generate focuses the relevant slot. Blank names receive a default."
+  },
+  {
+    "requirement": "2. Equipment-screen editing",
+    "status": "Implemented; visual review pending",
+    "detail": "Armor is on the left, amulet and rings on the right, weapons along the bottom. Clicking a slot opens one focused editor. Class-specific weapon layouts are retained."
+  },
+  {
+    "requirement": "3. Automatic weapon layout",
+    "status": "Covered",
+    "detail": "Item search infers the slot, item type and one-/two-handed layout. No weapon-mode dropdown remains. Armor selections survive weapon changes."
+  },
+  {
+    "requirement": "4. Unique and Mythic details",
+    "status": "Partial",
+    "detail": "Real artwork, rarity, type and source-linked stats/effects are shown where available. 302 reference entries have 238 bundled tooltips. Complete inherent stats, numerical ranges and all item power details are not available for every item. Mapped affixes support GA stars."
+  },
+  {
+    "requirement": "5. Legendary affix workflow",
+    "status": "Partial",
+    "detail": "Search a base item, select searchable affixes, star Greater requirements and set whole-target rule priority. Per-affix minimum rolls and affix weights are not implemented; they have no direct verified native condition."
+  },
+  {
+    "requirement": "6. Diablo-style visuals",
+    "status": "Implemented; visual review pending",
+    "detail": "Dark bronze styling, item artwork, category icons, rarity-colored borders, hover states and keyboard focus treatment are present. Final visual QA is blocked by the browser automation environment."
+  },
+  {
+    "requirement": "7. Strictness presets",
+    "status": "Covered with safety exceptions",
+    "detail": "Loose shows ordinary unmatched equipment. Upgrade Hunting hides Common/Magic junk and dims other unmatched equipment. Endgame hides unmatched equipment with ancestry requirements. Best-in-Slot requires exact selected affixes and a desired GA. Codex and Unique/Mythic safety rules remain explicit exceptions."
+  },
+  {
+    "requirement": "8. Rich affix editing",
+    "status": "Partial",
+    "detail": "Required, Preferred, Ignored, GA requirements, search and category grouping work. Whole-target priority is supported. Per-affix minimum roll percentages and weighted matching are not implemented."
+  },
+  {
+    "requirement": "9. Additional loot categories",
+    "status": "Partial: verified native categories only",
+    "detail": "Charms, seals and Aspect/Codex upgrades have working controls. Tempering manuals, masterworking/boss/crafting materials, runes, keys, quest items, cosmetics, consumables and future seasonal items remain visible because this catalog has no verified native IDs for individual hiding."
+  },
+  {
+    "requirement": "10. Mobalytics import",
+    "status": "Partial",
+    "detail": "Equipment, regular affixes, Uniques/Mythics and available unique stat entries populate the editor. Aspects, tempering and masterworking fields are retained as crafting notes when provided. Unmapped affixes require explicit review. Missing provider data cannot be inferred reliably; masterworking has not been live-tested."
+  },
+  {
+    "requirement": "11. Fuzzy search",
+    "status": "Covered",
+    "detail": "Partial names, subsequence matching, shako/grandfather and common stat abbreviations work. Favorites and recent selections are retained locally."
+  },
+  {
+    "requirement": "12. Live validation",
+    "status": "Covered",
+    "detail": "The selected slot and summary show valid state, review notes, required fixes and clickable error navigation. Optional empty slots remain valid."
+  },
+  {
+    "requirement": "13. Native generation and diagnostics",
+    "status": "Partial",
+    "detail": "Exact round-trip checks, real IDs, duplicate elimination, conservative equivalent-rule merging, 25-rule ceiling, overlap notices, heuristic strictness and rule counts are implemented. Global mathematical minimality and in-game validity have not been proven."
+  },
+  {
+    "requirement": "14. Saved builds",
+    "status": "Covered",
+    "detail": "Autosave, JSON export/import, multiple saves, rename, duplicate, delete, undo and redo exist. Cross-tab overwrite protection and recovery copies are included. Storage is local to this browser and site origin."
+  },
+  {
+    "requirement": "15. Tablet/mobile support",
+    "status": "Implemented; verification pending",
+    "detail": "Responsive styles preserve armor/jewelry/weapon positions and stack the focused editor on narrow screens. Final tablet and mobile interaction/visual checks remain blocked."
+  }
+]

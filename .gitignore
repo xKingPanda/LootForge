@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vinext/
+.wrangler/
+dist/
+.env*
+*.tsbuildinfo
+*.log
+next-env.d.ts
+tests/.*.mjs
+tests/*.json
+tests/generated-native.txt
+.DS_Store

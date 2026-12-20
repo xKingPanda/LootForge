@@ -1,0 +1,2387 @@
+{
+  "1430": {
+    "stats": [
+      "Primary Core Stat",
+      "Movement Speed"
+    ],
+    "effects": [
+      "★Succumb to hatred and earn Mother's Favor, increasing your damage dealt by 15%[x]. Mother's Favor instead steals 15% Critical Strike Chance from other players and always retains its damage bonus.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1431": {
+    "stats": [
+      "All Stats",
+      "All Resistances"
+    ],
+    "effects": [
+      "★When you would be dealt fatal damage, instead you Heal to full Life, gain a Barrier for 100% of your Maximum Life for 3 seconds, and Knock Back Close enemies. This power is disabled once used until you return to town.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1432": {
+    "stats": [
+      "Primary Core Stat",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Spending your Primary Resource reduces the Resource cost of your Skills and increases your damage by 10%[x] for 3 seconds, up to 50%[x].",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1433": {
+    "stats": [
+      "Primary Core Stat",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★Gain +6 Ranks to all Skills.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1434": {
+    "stats": [
+      "Primary Core Stat",
+      "All Resistances %"
+    ],
+    "effects": [
+      "★While at full Life, your Skills unleash a divine barrage dealing 450 damage.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1435": {
+    "stats": [
+      "Weapon Damage",
+      "Critical Strike Chance"
+    ],
+    "effects": [
+      "★Increases your Critical Strike Damage by 120%[x].",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1436": {
+    "stats": [
+      "Primary Core Stat",
+      "Resource Generation"
+    ],
+    "effects": [
+      "★Damage is dealt to your Primary Resource before Life and damage taken this way is drastically reduced.Your Primary Resource is doubled but Maximum Life is reduced by 75%.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1437": {
+    "stats": [
+      "Weapon Damage",
+      "Maximum Life %"
+    ],
+    "effects": [
+      "★Lucky Hit: Up to a 40% chance to deal 1,500 Shadow damage to surrounding enemies and reduce their damage dealt by 25% for 5 seconds.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1438": {
+    "stats": [
+      "Primary Core Stat",
+      "Poison Resistance"
+    ],
+    "effects": [
+      "★Lucky Hit: Up to a 20% chance to trigger a poison nova that deals 40% of the damage dealt over 5 seconds to enemies in the area.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1439": {
+    "stats": [
+      "Weapon Damage",
+      "Damage Over Time Duration"
+    ],
+    "effects": [
+      "★Enemies afflicted by more Damage over Time than remaining Life are Executed.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1440": {
+    "stats": [
+      "Weapon Damage",
+      "Lucky Hit: Resource"
+    ],
+    "effects": [
+      "★Gain a random Shrine effect for 20 seconds after killing an Elite enemy. Can only occur once every 30 seconds.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1441": {
+    "stats": [
+      "Weapon Damage",
+      "Vulnerable Damage Multiplier"
+    ],
+    "effects": [
+      "★Every 2 seconds, you randomly mark a Nearby enemy. Marked enemies are Vulnerable, and your attacks against them are guaranteed to Critically Strike.Hitting a marked enemy 10 times clears the mark from them.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1442": {
+    "stats": [
+      "Weapon Damage",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Defeating an Elite pack reduces your Skill Cooldowns by 10 seconds for 12 seconds.",
+      "Dropped By: Corrupted Reaper, All Uber Bosses"
+    ]
+  },
+  "1443": {
+    "stats": [
+      "Strength",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Holy Light's passive now deals [390 - 450] Fire Damage every second in a small area around you. Each time an enemy dies within this aura, it increases its damage by 15%[+] and burn area by 10%[+] for 20 seconds, up to 10 times.Activating Holy Light Aura refreshes this duration.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1444": {
+    "stats": [
+      "Weapon Damage",
+      "Lucky Hit Chance"
+    ],
+    "effects": [
+      "★Dealing direct damage grants [0.80 - 1.00]%[x] increased Critical Strike Damage for each enemy hit within 10 seconds, up to [40 - 50]%[x].At Maximum you gain:Lucky Hit: Critical Strikes have up to a 50% chance to deal double damage, Heal for [130 - 150] Life, and refresh the duration of the bonus.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1445": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Aura Skills"
+    ],
+    "effects": [
+      "★Casting an Aura Skill triggers a Consecration beneath you. You gain [80 - 100]% Aura Potency while standing in Consecration.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1446": {
+    "stats": [
+      "Weapon Damage",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★For each Defensive Skill not on your Action Bar, you deal [15.0 - 25.0]%[x] increased damage and gain its associated Enchantment effect.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1447": {
+    "stats": [
+      "Primary Core Stat",
+      "Armor"
+    ],
+    "effects": [
+      "★Your Healing Potions grant a Barrier for 100% of your Maximum Life for 1 second.You gain [25 - 30]% Damage Reduction while you have a Barrier and may drink your Healing Potion while at full Life.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1448": {
+    "stats": [
+      "Primary Core Stat",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★You deal [15 - 20]%[x] increased damage and gain 50 Primary Resource Regeneration while Unstoppable and for 5 seconds after.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1449": {
+    "stats": [
+      "Strength",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Arbiter form increases Aura Potency by 30% and Wing Strike damage by [87 - 100]%[x]",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1450": {
+    "stats": [
+      "Primary Core Stat",
+      "Maximum Life"
+    ],
+    "effects": [
+      "Dropped By: Harbinger, General Unique Pool"
+    ]
+  },
+  "1451": {
+    "stats": [
+      "Primary Core Stat",
+      "Armor"
+    ],
+    "effects": [
+      "★When you attempt to Incapacitate an enemy, you mark them and all surrounding enemies, pulling them in and dealing [7.5 - 10]%[x] increased damage to them.",
+      "Dropped By: Andariel, General Unique Pool"
+    ]
+  },
+  "1452": {
+    "stats": [
+      "Intelligence",
+      "Attack Speed"
+    ],
+    "effects": [
+      "Dropped By: Andariel"
+    ]
+  },
+  "1454": {
+    "stats": [
+      "Primary Core Stat",
+      "Critical Strike Damage Multiplier"
+    ],
+    "effects": [
+      "★After you spend 275 of your Primary Resource, gain 4 stacks of Overpower. Your Critical Strikes deal [8 - 10]%[x] increased damage per stack of Overpower.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1455": {
+    "stats": [
+      "Intelligence",
+      "Critical Strike Damage Multiplier"
+    ],
+    "effects": [
+      "★Your Summons have a [7.0 - 10.0]% chance to randomly inflict Decrepify or Iron Maiden when they deal damage. You deal [50 - 60]%[x] increased Critical Strike Damage to enemies affected by your Curses.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1457": {
+    "stats": [
+      "+200 All Stats",
+      "+[450 - 550]% Poison Damage",
+      "[27.0 - 45.0]% Resource Cost Reduction",
+      "+[21.0 - 30.0]% Willpower"
+    ],
+    "effects": [
+      "★Every 10 seconds, Pulverize forms a puddle that deals [200 - 400]%[x] of its damage as Poisoning damage over 6 seconds.Pulverizing the puddle splashes an additional [20 - 40]%[x] of the puddle's total damage within the area and around it."
+    ]
+  },
+  "1458": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Core Skills"
+    ],
+    "effects": [
+      "★Hitting enemies with a Core Skill increases the damage they take from you by [15 - 20]%[x] per Skill, up to [45 - 60]%[x]. Archfiend Demonform Skill Variants are Core Skills and cost Wrath.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1459": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Core Skills"
+    ],
+    "effects": [
+      "★Your Core Skills are now additionally Basic Skills and free to cast.When cast at Maximum Vigor, your Core Skills Consume all Vigor to cast at their largest Size, and become guaranteed Critical Strikes, with [0.85 - 1.05]%[x] increased Critical Strike Damage for each point of Vigor spent this way.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1460": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Basic Skills"
+    ],
+    "effects": [
+      "★Basic Skills deal [70 - 100]%[x] increased damage but additionally cost 25 Primary Resource.",
+      "Dropped By: Varshan, General Unique Pool"
+    ]
+  },
+  "1462": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Core Skills"
+    ],
+    "effects": [
+      "★Arbiter's Evade triggers a random equipped non-Channeled Core Skill for every 2.0 meters traveled. Core Skills deal [5 - 15]%[x] increased damage during Arbiter's Evade and for 4 seconds after.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1463": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Conjuration Skills"
+    ],
+    "effects": [
+      "★Casting a Core Skill has a 25% chance to summon a Conjuration of the same element.Each active Conjuration grants: [2 - 3]%[x] increased damage 1 Mana per second 5%[+] Movement Speed 2.5%[+] Damage Reduction",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1464": {
+    "stats": [
+      "Primary Core Stat",
+      "Resource Cost Reduction"
+    ],
+    "effects": [
+      "★Each time you use a Skill with a Primary Resource Cost, gain [5 - 7.5]%[x] increased damage and Resource Cost is increased by 30%[+] for 6 seconds, stacking up to 6 times.",
+      "Dropped By: Astaroth, General Unique Pool"
+    ]
+  },
+  "1465": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Zeal"
+    ],
+    "effects": [
+      "★Zeal deals [100 - 120]%[x] increased damage and gains the Death or Glory Variant for free.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1466": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Skeleton Mage"
+    ],
+    "effects": [
+      "★Your maximum number of Skeleton Mages is increased by 1 and they are upgraded to Arch-Mages.Arch-Mages teleport to safety when attacked and their attacks occasionally shatter on impact, dealing [80 - 90]%[x] increased damage to the enemy and up to 3 additional targets.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1467": {
+    "stats": [
+      "+[10.0 - 12.5]% Summon Attack Speed",
+      "+[80 - 94] Intelligence",
+      "+[29 - 43]% Damage",
+      "+[69 - 83] Intelligence"
+    ],
+    "effects": [
+      "★Every 6th attack from each Minion is empowered, exploding for [975 - 1,650] Physical damage."
+    ]
+  },
+  "1468": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Shock Skills"
+    ],
+    "effects": [
+      "★Cast Shock Skill damage leaves enemies Magnetized for 4 seconds, causing them to emit Crackling Energy and receive [40.0 - 60.0]%[x] increased Shock damage from you. Crackling Energy's damage Pulls Magnetized enemies together.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1469": {
+    "stats": [
+      "Intelligence",
+      "All Resistances"
+    ],
+    "effects": [
+      "★Casting a Pyromancy, Shock, or Frost Skill increases your damage by [10.0 - 20.0]%[x] for 8 seconds, stacking once per Element. Casting again refreshes all bonuses if the previous skill was a different Element.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1471": {
+    "stats": [
+      "Primary Core Stat",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Damaging enemies with a Non-Basic Skill cast marks them for 3 seconds. When a Basic Skill first hits a marked enemy, the Basic Skill's damage is echoed to all marked enemies, dealing [100 - 125]%[x] increased damage.",
+      "Dropped By: Grigoire, General Unique Pool"
+    ]
+  },
+  "1472": {
+    "stats": [
+      "20.0% Block Chance",
+      "+100% Main Hand Weapon Damage"
+    ],
+    "effects": [
+      "★Blessed Shield deals [77 - 99]%[x] increased damage. Casting another Skill makes your next 3 Blessed Shields double this bonus and cost 7 less Faith to Cast.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1473": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Chain Lightning"
+    ],
+    "effects": [
+      "★Casting Chain Lightning has a 50% chance to activate 1 to [2 - 5] additional times.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1475": {
+    "stats": [
+      "Primary Core Stat",
+      "Lucky Hit Chance"
+    ],
+    "effects": [
+      "★Lucky Hit: Up to a 50% chance to Freeze enemies for 1 second.You deal [40 - 50]%[x] increased damage to Frozen enemies.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1478": {
+    "stats": [
+      "Primary Core Stat",
+      "Attacks Reduce Evade's Cooldown"
+    ],
+    "effects": [
+      "★Each enemy you Evade through reduces your active Ultimate Cooldown by [3.0 - 4.0] seconds, up to 10 seconds.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1479": {
+    "stats": [
+      "Primary Core Stat",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★You are always Berserking but take 200%[x] increased damage as Burning over 8 seconds. While Burning, Berserking grants an additional [80 - 100]%[x] increased damage.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1481": {
+    "stats": [
+      "Weapon Damage",
+      "Physical Damage Multiplier"
+    ],
+    "effects": [
+      "★Your Summons' damage afflict enemies with Vampiric Curse. Consuming a Corpse also contributes 3 souls to Vampiric Curse, which can now stack up to 20 souls.Only Army of the Dead can now unleash the souls from Vampiric Curse, causing both Army of the Dead and the souls to deal [20.0 - 25.0]%[x] increased damage per soul unleashed.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1482": {
+    "stats": [
+      "Primary Core Stat",
+      "Movement Speed"
+    ],
+    "effects": [
+      "★You are permanently Unhindered and leave behind a trail of frost that Chills enemies. Your Chill effects cause enemies to take [10 - 15]%[x] increased damage from you.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1483": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Whirlwind"
+    ],
+    "effects": [
+      "★Whirlwind deals [75 - 90]% increased damage and pulls enemies to you every 2 seconds.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1484": {
+    "stats": [
+      "+[6.0 - 8.0]% Lucky Hit Chance"
+    ],
+    "effects": [
+      "★Your attacks randomly deal 1% to [250 - 300]% of their normal damage.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1485": {
+    "stats": [
+      "Intelligence",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★Teleport pulls Close enemies to you and you gain [40 - 50] Damage Reduction for 8 seconds.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1486": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Corpse Tendrils"
+    ],
+    "effects": [
+      "★Corpse Tendrils gains the effect of every Upgrade and is automatically cast every [8.0 - 6.0] seconds.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1489": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Brandish"
+    ],
+    "effects": [
+      "★Brandish unleashes in all directions dealing [120 - 160]%[x] increased damage.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1490": {
+    "stats": [
+      "Weapon Damage",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★After Freeze expires, enemies explode for [100 - 120]% of the damage you dealt to them while Frozen.",
+      "Dropped By: Bartuc, General Unique Pool"
+    ]
+  },
+  "1491": {
+    "stats": [
+      "Strength",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Judgement deals [80 - 100]%[x] increased damage and has a 33% chance to explode twice when using the Judicator Oath.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1493": {
+    "stats": [
+      "Weapon Damage",
+      "Maximum Resource"
+    ],
+    "effects": [
+      "★Skills deal [0.35 - 0.50]%[x] increased damage per point of Fury you have, but 10 Fury Drains per second.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1495": {
+    "stats": [
+      "Weapon Damage",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Moving grants Ferocity, and Maximum Ferocity is increased by [2 - 4]. Ferocity also increases Movement Speed by [6 - 8]%[+] per stack.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1496": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Darkness Skills"
+    ],
+    "effects": [
+      "★Your Darkness Skills Chill enemies for up to 100% and deal [100 - 125]%[x] increased damage to Frozen enemies and bosses.Every 800 times you damage enemies with Darkness Skills, all Nearby enemies are Feared for 0.25 seconds before Freezing for 3 more seconds.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1497": {
+    "stats": [
+      "20.0% Block Chance",
+      "+100% Main Hand Weapon Damage"
+    ],
+    "effects": [
+      "★Blocking has a 15% chance to retaliate with a Shield Bash. Your Shield Bash damage is increased by [80 - 100]%[x].",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1499": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Bone Prison"
+    ],
+    "effects": [
+      "★Bone Prison traps a larger area and fires [30 - 35] Bone Splinters at enemies trapped within. Your Maximum Essence is increased by 2 for 10 seconds each time these Bone Splinters hit an enemy.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1500": {
+    "stats": [
+      "+[1,811 - 2,491] Thorns",
+      "+[1,811 - 2,491] Thorns",
+      "+[1,811 - 2,491] Thorns",
+      "+[1,811 - 2,491] Thorns"
+    ],
+    "effects": [
+      "★Thorns has a 10% chance to deal [180 - 200]%[x] increased damage.",
+      "Dropped By: Duriel, General Unique Pool"
+    ]
+  },
+  "1501": {
+    "stats": [
+      "Strength",
+      "Fire Damage Multiplier"
+    ],
+    "effects": [
+      "★While Wrath of the Berserker is active, you deal [45 - 60]%[x] increased Fire damage.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1502": {
+    "stats": [
+      "+[541 - 740] Maximum Life",
+      "+[9.8 - 13.4]% Willpower",
+      "+[80 - 94] Willpower",
+      "+[689 - 779] Armor"
+    ],
+    "effects": [
+      "★(PH) I need a new design! (Werebear)"
+    ]
+  },
+  "1504": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Demonology Skills"
+    ],
+    "effects": [
+      "★Your Demonology Skills deal [0.40 - 0.50]%[x] increased damage per Wrath you have and you take [0.13 - 0.17]%[+] reduced damage per Dominance you have.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1505": {
+    "stats": [
+      "+[30.0 - 50.0]% Chance for Corpse Explosion to Deal Double Damage",
+      "+[2 - 3] to Corpse Skills",
+      "+[80 - 94] Intelligence",
+      "+[80 - 94] Intelligence"
+    ],
+    "effects": [
+      "★Corpse Explosion consumes up to 4 additional Corpses around the initial Corpse, gaining [120 - 160]%[x] damage and [42.0 - 50.0]% Size per additional Corpse consumed."
+    ]
+  },
+  "1506": {
+    "stats": [
+      "Dexterity",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Casting a Marksman or Cutthroat Skill has a [45 - 60]% chance to Summon a Shadow Clone that mimics that Skill.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1508": {
+    "stats": [
+      "Strength",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★When you gain Berserking while already Berserk, you become more enraged granting [40 - 50]%[x] increased damage, 6 Fury per second, and 10% Cooldown Reduction.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1510": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Minion Skills"
+    ],
+    "effects": [
+      "★Your maximum number of Skeleton Warriors and Skeleton Mages is increased by [2 - 4]. Commanding Skeleton Warriors also causes Skeleton Mages to focus the same target for 5 seconds.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1511": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Imbuements Skills"
+    ],
+    "effects": [
+      "★Lucky Hit: Imbued Skills have up to a 40% chance to trigger a large explosion, dealing 75% of the damage dealt and applying the Imbuement effect to each enemy it hits with [120 - 150]%[x] Potency.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1512": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Meteor"
+    ],
+    "effects": [
+      "★Meteor Casts consume Overpower when possible, dropping an additional Meteor for every 2 Overpower consumed. Meteor deals [80 - 100]%[x] increased damage.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1513": {
+    "stats": [
+      "Willpower",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★Ae'grom and its summons deal [120 - 150]%[x] increased damage. You additionally summon Ae'grom's other half and gain a second Charge of Command Ae'grom.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1514": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Core Skills"
+    ],
+    "effects": [
+      "★Your Weapon Mastery Skills are now also Core Skills that have 100% Cooldown Reduction but cost Fury, dealing [140 - 160]% of normal damage.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1515": {
+    "stats": [
+      "+[10 - 15] Maximum Resource",
+      "+[9.8 - 13.4]% Willpower",
+      "+[80 - 94] Willpower",
+      "+[367 - 415] Lightning Resistance"
+    ],
+    "effects": [
+      "★(PH) I need a new design! (Werewolf)"
+    ]
+  },
+  "1516": {
+    "stats": [
+      "Weapon Damage",
+      "Critical Strike Damage Multiplier"
+    ],
+    "effects": [
+      "★Petrified enemies have a [80 - 100]%[+] increased chance to be Critically Struck. Additionally, Earth Skills Petrify Healthy enemies for 3 seconds. Petrified enemies take an additional [60 - 90]%[x] damage from you.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1518": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Core Skills"
+    ],
+    "effects": [
+      "★Your Core Skills deal [45 - 60]%[x] increased damage for 0 seconds when Consuming 3 Combo Points. Casting Basic Skills always generates 3 Combo Points.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1519": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Storm Strike"
+    ],
+    "effects": [
+      "★Storm Strike chains to twice as many targets and gains [7 - 10]%[x] bonus damage.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1520": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Blood Surge"
+    ],
+    "effects": [
+      "★Casting Blood Surge picks up 4 Blood Orbs around you to expel smaller blood novas, dealing [80 - 100]% of normal damage.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1522": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Basic Skills"
+    ],
+    "effects": [
+      "★Your Basic Skills deal [140 - 180]% increased damage and always use their 3rd attack. Every 3rd cast of a Basic Skill strikes three times.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1523": {
+    "stats": [
+      "20.0% Block Chance",
+      "+100% Main Hand Weapon Damage"
+    ],
+    "effects": [
+      "★Lucky Hit: Casting Disciple Skills have up to a [8 - 10]% chance to call down Spear of the Heavens on a random enemy. Your Spear of the Heavens damage is increased by [80 - 100]%[x].",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1524": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Claw"
+    ],
+    "effects": [
+      "★Claw gains all Variants and gains [60 - 80]%[x] bonus damage.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1526": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Rapid Fire"
+    ],
+    "effects": [
+      "★Every consecutive Cast of Rapid Fire increases the amount of arrows it fires by 2, up to 6. Rapid Fire deals [40 - 50]%[x] increased damage.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1527": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Wolves"
+    ],
+    "effects": [
+      "★Your Wolf Companions are infused with the power of the storm, dealing [80 - 100]%[x] increased Lightning damage and gaining the Storm Howl ability.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1528": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Smoke Grenade"
+    ],
+    "effects": [
+      "★Smoke Grenade bounces and detonates a second time. Smoke Grenade's damage is increased by [7.5 - 10.0]%[x] and Duration is increased by [7.5 - 10.0]%[x].",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1529": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Basic Skills"
+    ],
+    "effects": [
+      "★Casting a Core Skill triggers a random equipped Basic Skill at a random enemy which deals [300 - 360]%[x] increased damage.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1531": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Penetrating Shot"
+    ],
+    "effects": [
+      "★Penetrating Shot bounces off walls and deals [60 - 75]%[x] more damage.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1532": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Landslide"
+    ],
+    "effects": [
+      "★Casts of Landslide leave behind Tectonic Spikes that deal [375 - 525] Physical damage over 2 seconds.Spawning a Landslide pillar within Tectonic Spikes has a [50 - 60]% chance to spawn two instead.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1533": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Bone Spear"
+    ],
+    "effects": [
+      "★Critical Strikes with Bone Spear form an echo that bursts, dealing [40 - 50]%[x] of its normal damage.Bone Spear deals [60 - 70]%[x] increased Critical Strike Damage.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1534": {
+    "stats": [
+      "Primary Core Stat",
+      "Maximum Life"
+    ],
+    "effects": [
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1537": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Grenade Skills"
+    ],
+    "effects": [
+      "★Your Grenades gain 50%[+] increased Size and deal [75 - 90]%[x] increased damage.Enemies damaged by Grenade Skills become either Vulnerable or Weakened for 4 seconds.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1538": {
+    "stats": [
+      "Dexterity",
+      "Critical Strike Chance"
+    ],
+    "effects": [
+      "★When you Critically Strike, you regain [40 - 50]%[+] of the Vigor you've spent in the last 2 seconds.Gain Counterattack's Passive Effect.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1539": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Frost Skills"
+    ],
+    "effects": [
+      "★Skills that form Ice Spikes deal [40 - 60]%[x] increased damage. Lucky Hit: Up to a 15% chance to form an exploding Ice Spike, dealing 225 Cold damage.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1541": {
+    "stats": [
+      "+[16 - 25]% Movement Speed",
+      "+[30.9 - 44.4]% Chance for Sever to Deal Double Damage",
+      "+[30.9 - 44.4]% Sever Size",
+      "+[69 - 83] Intelligence"
+    ],
+    "effects": [
+      "★Sever leaves behind Desecrated Ground that deals [300 - 1,200] Corrupting damage over 2 seconds."
+    ]
+  },
+  "1542": {
+    "stats": [
+      "+100 All Stats",
+      "+[103.5 - 135.0]% Damage for 4 Seconds After Picking Up a Blood Orb",
+      "+[1,736 - 1,870] Maximum Life",
+      "+[2 - 3] to Bone Spirit"
+    ],
+    "effects": [
+      "★When you pick up [10 - 3] Blood Orbs, a free Bone Spirit is spawned, dealing bonus damage based on your current Life percent."
+    ]
+  },
+  "1544": {
+    "stats": [
+      "Strength",
+      "Maximum Life"
+    ],
+    "effects": [
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1545": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Ground Stomp"
+    ],
+    "effects": [
+      "★Ground Stomp's damage is increased by [20.0 - 25.0]%[x] plus an additional amount based on the distance traveled since the last casted Ground Stomp's, up to [80.0 - 100.0]%[x].",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1546": {
+    "stats": [
+      "Intelligence",
+      "Movement Speed"
+    ],
+    "effects": [
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1547": {
+    "stats": [
+      "Intelligence",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Gain Familiar's Enchantment and Familiar's Potency is increased by [60 - 80]%[x].",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1548": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Death Blow"
+    ],
+    "effects": [
+      "★Death Blow gains all side upgrades and deals [60.0 - 75.0]%[x] increased damage.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1549": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Cyclone Armor"
+    ],
+    "effects": [
+      "★Cyclone Armor is automatically triggered once every [8 - 5] seconds. This effect does not incur the Cooldown.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1550": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Hell Fracture"
+    ],
+    "effects": [
+      "★Hell Fracture deals [100 - 120]%[x] increased damage and every 3rd cast creates a triple fracture.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1551": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Frenzy"
+    ],
+    "effects": [
+      "★Frenzy gains the Barrage Variant for free and can stack 2 additional times. While at maximum stacks, you deal [75 - 100]%[x] increased damage and your other Skills gain [35 - 45]%[+] increased Attack Speed.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1552": {
+    "stats": [
+      "Weapon Damage",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Enemies hit by Steel Grasp take [45 - 60]%[x] increased damage from you for 9 seconds.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1553": {
+    "stats": [
+      "Dexterity",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Casting Evade consumes 1 stack of Resolve to increase your damage dealt by [50 - 60]%[x] for 5 seconds.Gain Armored Hide's Passive Effect.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1554": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Trap Skills"
+    ],
+    "effects": [
+      "★Your Trap Skills can be thrown and deal [45 - 60]%[x] increased damage.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1555": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Blight"
+    ],
+    "effects": [
+      "★Blight also shoots 4 smaller piercing projectiles, each dealing [27 - 33]% of Blight's defiled area damage. When using Blight's Piercing Darkness Variant, Ebonpiercer deals double damage.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1556": {
+    "stats": [
+      "Primary Core Stat",
+      "Maximum Life"
+    ],
+    "effects": [
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1557": {
+    "stats": [
+      "Strength",
+      "Damage Over Time Multiplier"
+    ],
+    "effects": [
+      "★Inflicting Damage Over Time on an enemy has up to a [45 - 60]% chance to reduce the Cooldowns of your Skills by 1 second.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1558": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Boulder"
+    ],
+    "effects": [
+      "★When Boulder would have normally expired, it instead explodes dealing [75 - 90]%[x] of Boulder's damage to surrounding enemies.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1560": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Rupture"
+    ],
+    "effects": [
+      "★Rupture's rip deals [38 - 50]% of the total Bleeding damage on an enemy instantly, removing all Bleeding damage from them.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1561": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Shred"
+    ],
+    "effects": [
+      "★Shred deals [45 - 60]%[x] more damage, and Shred has a 33% chance to land an additional strike, up to 4 times.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1562": {
+    "stats": [
+      "Dexterity",
+      "Maximum Resource"
+    ],
+    "effects": [
+      "★When you Cast a non-Channeled Ultimate Skill, it Consumes all of your Energy and deals [0.60 - 0.75]%[x] increased damage per Energy Consumed.Using a Cooldown restores 25 Energy."
+    ]
+  },
+  "1563": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Basic Skills"
+    ],
+    "effects": [
+      "★Your Basic Skills gain the effect of every Upgrade. Damaging an enemy with a Basic Skill causes them to take [30 - 40]%[x] increased damage from your other Basic Skills for 10 seconds.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1564": {
+    "stats": [
+      "Weapon Damage",
+      "Cooldown Reduction"
+    ],
+    "effects": [
+      "★You gain [3.0 - 4.0]%[x] increased damage for each damaging Skill you have equipped, and an additional [6.0 - 8.0]%[x] for 15 seconds when each of those Skills are used.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1565": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Dance Of Knives"
+    ],
+    "effects": [
+      "★Dance of Knives drops knives from enemies hit. Picking them up grants you 25 Energy and increases your Dance of Knives damage by [25.0 - 30.0]%[x] for 5 seconds, stacking up to 3 times.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1566": {
+    "stats": [
+      "Strength",
+      "Armor"
+    ],
+    "effects": [
+      "★Your non-Ultimate Skills that summon Ancients will now summon an additional one. Skills that summon Ancients deal [30.0 - 40.0]%[x] increased damage.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1568": {
+    "stats": [
+      "Strength",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Lucky Hit: Holy Bolt has up to a 40% chance to trigger Purify. Purify causes enemies to take [45 - 55]%[x] increased damage from you for 4 seconds.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1569": {
+    "stats": [
+      "Strength",
+      "Critical Strike Damage Multiplier"
+    ],
+    "effects": [
+      "★After spending 100 Fury within 5 seconds, your next non-Channeled Core or Weapon Mastery Skill Cast within 5 seconds is a guaranteed Critical Strike and deals [50 - 60]%[x] bonus Critical Strike Damage.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1570": {
+    "stats": [
+      "Primary Core Stat",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★When you cast a Skill with a Cooldown, you explode, dealing [450 - 525] Fire damage.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1571": {
+    "stats": [
+      "Intelligence",
+      "Cooldown Reduction"
+    ],
+    "effects": [
+      "★Soulrift's duration is increased by 0.5 seconds for every 30 Essence you spend while it's active, up to 8 seconds. Soulrift deals [200 - 250]% of its Shadow damage per second to surrounding enemies for every 30 Essence you gain while it's active.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1572": {
+    "stats": [],
+    "effects": [
+      "★While channeling Whirlwind, you now periodically hurl out a Mighty Throw that deals [75.0 - 90.0]%[x] increased damage.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1573": {
+    "stats": [
+      "Weapon Damage",
+      "Critical Strike Damage Multiplier"
+    ],
+    "effects": [
+      "★Your attacks Critically Strike Injured Enemies. Killing Elites Fears and Slows nearby enemies by [85 - 95]% for 2 seconds.",
+      "Dropped By: Butcher, General Unique Pool"
+    ]
+  },
+  "1574": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Barrage"
+    ],
+    "effects": [
+      "★Hits of Barrage have a [25 - 30]% chance to deal triple damage and Knock Down enemies.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1576": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Charged Bolts"
+    ],
+    "effects": [
+      "★Charged Bolts deal [55 - 80]%[x] increased damage, last 300% longer and seek enemies.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1578": {
+    "stats": [
+      "Primary Core Stat",
+      "All Resistances"
+    ],
+    "effects": [
+      "★When you take damage from a Non-Physical damage type, you gain [130.0 - 160.0]%[+] Resistance to that damage type for 6 seconds. This effect can only apply to one damage type at a time.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1579": {
+    "stats": [
+      "Willpower",
+      "Cooldown Reduction"
+    ],
+    "effects": [
+      "★Laalish deals [100 - 120]%[x] increased damage. Command Laalish's Terror Realm is an Ultimate Skill that lasts 100% longer and while active your Abyss Skills Execute enemies.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1581": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Marksman Skills"
+    ],
+    "effects": [
+      "★Basic and Core Skills that use this weapon now Reload.Reload Skills deal [40 - 50]%[x] increased damage and every second Reload Skill increases this bonus by 100%[x] for 2 seconds.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1582": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Incinerate"
+    ],
+    "effects": [
+      "★Incinerate gains one final charge, irradiating the area around you and increasing damage dealt by [200 - 300]%[x] but costing an additional 50 Mana per second.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1584": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Poison Trap"
+    ],
+    "effects": [
+      "★Lucky Hit: Poison or Cold Imbued Skills have up to a 35% chance to deploy a Poison Trap while it is equipped, depending on your equipped Poison Trap's element.Poison Trap gains the Infiltrator Variant for free and deals [75 - 90]%[x] increased damage.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1585": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Doom"
+    ],
+    "effects": [
+      "★Hex dooms enemies below 75% Life, maintaining the Hex and dealing 50% of Doom's damage every second until they die. Doom deals [80 - 100]%[x] increased damage.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1586": {
+    "stats": [
+      "+[69 - 83] Intelligence",
+      "+[2 - 3] to Fireball"
+    ],
+    "effects": [
+      "★Fireball now bounces as it travels, exploding each time it hits the ground, but its explosion deals [70 - 100]% of normal damage."
+    ]
+  },
+  "1587": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Flurry"
+    ],
+    "effects": [
+      "★You can now overexert yourself while Casting Flurry, spending 3% life when you don't have enough Energy. Spending life to Cast Flurry increases its damage by [60 - 75]%[x] and your Attack Speed by 50% for 5 seconds."
+    ]
+  },
+  "1589": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Teleport"
+    ],
+    "effects": [
+      "★Each enemy hit by Teleport increases the damage by [10.0 - 15.0]%[x] and reduces the Cooldown by 0.50 of the next Cast. Becoming Injured will Teleport you to a random location."
+    ]
+  },
+  "1590": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Shadow Imbue"
+    ],
+    "effects": [
+      "★Mobility Skills are always Shadow Imbued with [45 - 60]%[x] increased potency. Lucky Hit: Damaging an Elite or Boss with a Mobility Skill has up to a [45 - 60]% chance to instantly trigger a free Shadow Imbuement explosion.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1591": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Tornado"
+    ],
+    "effects": [
+      "★When Tornadoes expire, they instead seek back toward you. Returning Tornadoes deal [40 - 50]%[x] bonus damage to enemies hit.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1592": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Fireball"
+    ],
+    "effects": [
+      "★Fireball deals [140 - 180]%[x] increased damage and every 3rd Cast launches 2 additional projectiles.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1593": {
+    "stats": [
+      "Weapon Damage",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Deal [90 - 120]%[x] increased damage to isolated enemies.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1594": {
+    "stats": [
+      "+[80 - 94] Intelligence",
+      "+[5.0 - 8.0]% Attack Speed",
+      "+[3 - 5] to Blood Surge",
+      "+1 Essence per Enemy Drained by Blood Surge"
+    ],
+    "effects": [
+      "★Blood Surge casts a mini nova on your Minions, dealing [41 - 85] damage. Damage is increased by 10% per target drained by the initial cast, up to 50%."
+    ]
+  },
+  "1595": {
+    "stats": [
+      "Intelligence",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Casting Fire Bolt through your Firewall causes it to split into 3 bolts, each dealing [80 - 100]%[x] increased damage.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1596": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Command Fallen"
+    ],
+    "effects": [
+      "★Your Evade transforms you into an angry Lunatic for up to 15 seconds that explodes dealing Command Fallen's damage and increasing by 100%[x] for every second you're transformed for.While you are an angry Lunatic, your Movement speed is increased by 60%[x] and you periodically spawn a Mini Lunatic that seeks enemies. Command Fallen deals [300 - 340]%[x] increased damage.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1597": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Imbuements Skills"
+    ],
+    "effects": [
+      "★Your Rain of Arrows is always Imbued with all Imbuements and deals [75 - 90]%[x] increased damage to Distant enemies.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1598": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Lightning Storm"
+    ],
+    "effects": [
+      "★Lightning Storm gains 1 additional strike each time it grows and deals [20 - 25]%[x] bonus damage.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1600": {
+    "stats": [
+      "Willpower",
+      "Movement Speed"
+    ],
+    "effects": [
+      "★Your Evade is now Nether Step and your Evade Cooldown is reduced by [0.60 - 1.00] seconds as you lose or consume Shadowform stacks.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1601": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Skeleton Warrior"
+    ],
+    "effects": [
+      "★Your maximum number of Skeleton Warriors is increased by 1. Skeleton Warriors cleave with their attacks and deal [40 - 50]%[x] increased damage.Commanding them onto a target increases the damage that target takes from your Skeleton Warriors by [40 - 50]%[x].",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1603": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Rend"
+    ],
+    "effects": [
+      "★Rend's duration is increased by [6.0 - 8.0] seconds and deals [60.0 - 80.0]%[x] increased damage. Damaging enemies with your Brawling Skills applies 2 stacks of Rend's Bleed. This can only affect each enemy once every 1 second.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1604": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Macabre Skills"
+    ],
+    "effects": [
+      "★When consuming a Corpse, there is a [40 - 50]% chance to also create a decaying Skeletal Simulacrum that seeks enemies but cannot attack. When it dies, it explodes for 450 Shadow damage. This effect is treated as a Macabre Skill.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1605": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Ball Lightning"
+    ],
+    "effects": [
+      "★Ball Lightning deals [40 - 60]%[x] increased damage and explodes for 40% of its total damage when dissipating.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1607": {
+    "stats": [
+      "Dexterity",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Gain 1 Ferocity every 2 seconds as long as no enemies are Close to you.Your Marksman Skills deal [12.0 - 15.0]%[x] increased damage per stack of Ferocity.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1609": {
+    "stats": [
+      "Weapon Damage",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★You can now equip all Ultimate Skills and gain 15 Ranks in them. Attacking enemies with no active Ultimate Skill builds up your Ultimate Skill damage by [4 - 5]%[x], up to [80 - 100]%[x]. After starting Ultimate Skills the damage bonus is reset once all have ended.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1612": {
+    "stats": [
+      "Weapon Damage",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★Your Subterfuge Skills create an attackable Shade Totem for [6.0 - 8.0] seconds. Any base damage it takes is replicated onto surrounding enemies at 50% effectiveness. This effect is treated as a Trap Skill. You may only have 1 Shade Totem active at a time.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1614": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Rabies"
+    ],
+    "effects": [
+      "★Rabies spreads 100% faster and deals 10%[x] bonus damage (max [120 - 150]%[x]) each time it spreads.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1615": {
+    "stats": [
+      "+[17 - 20]% Chance to Cluck Thrice",
+      "+[138 - 166] Dexterity",
+      "+[1,082 - 1,480] Maximum Life",
+      "Lucky Hit: Up to a +[14.0 - 20.0]% Chance to Daze for 2 Seconds"
+    ],
+    "effects": [
+      "★[25 - 50]% chance to cluck on Cast."
+    ]
+  },
+  "1617": {
+    "stats": [
+      "Weapon Damage",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★Hits with this weapon increase your Attack Speed by [3.5 - 5.0]%[+] and damage by [11.7 - 16.7]%[x] for 4 seconds, up to [10.5 - 15.0]%[+] and [35.0 - 50.0]%[x] respectively.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1618": {
+    "stats": [
+      "Dexterity",
+      "Cooldown Reduction"
+    ],
+    "effects": [
+      "★Death Trap deals [75 - 90]%[x] increased damage and will rearm itself after activating, once every 10 seconds.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1620": {
+    "stats": [
+      "Willpower",
+      "Physical Damage Multiplier"
+    ],
+    "effects": [
+      "★Summoning Fiend of Abaddon sacrifices all other Greater Demon Summons, dealing Fiend of Abaddon's damage around them and increasing his damage by [23 - 33]%[x] per demon killed. Additionally increases Fiend of Abaddon's damage by 80% at all times.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1621": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Firewall"
+    ],
+    "effects": [
+      "★Firewall has [80 - 100]%[x] increased damage and it's size is overcapped by 100%.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1622": {
+    "stats": [
+      "Dexterity",
+      "Fire Damage Multiplier"
+    ],
+    "effects": [
+      "★Picking up a Storm Feather forms a firestorm around you for 8 seconds dealing [900 - 1,050] Fire damage every 0.5 seconds.Every 5 additional Storm Feathers you pick up intensifies the firestorm, increasing its damage by 100%[x] but not refreshing its duration. Storm Feathers are now Jaguar Skills and the firestorm is an Eagle, Jaguar, and Storm Feather Skill.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1623": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Bombardment"
+    ],
+    "effects": [
+      "★Hitting a Lesser Demon with Bombardment explodes it for 400% of a Bombardment impact if the Demon has less than 3 seconds duration left. Bombardment deals [100 - 120]%[x] increased damage.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1624": {
+    "stats": [
+      "Dexterity",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★Casting Dark Shroud makes you Immune for 2 seconds, but your Evade Cooldown is increased by [3.0 - 4.0] seconds.Evading while Dark Shroud is active leaves behind an explosion that deals [450 - 600] Shadow damage and Pulls In enemies.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1625": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Touch of Death"
+    ],
+    "effects": [
+      "★When you would take direct damage, it is instead distributed as Poisoning over the next 10 seconds but increased by [10 - 0]%.Lucky Hit: Direct damage has up to a 25% chance based on your Poisoned Life percentage to infect an enemy with Touch of Death.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1626": {
+    "stats": [
+      "Dexterity",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Casting or Channeling a Cutthroat Skill grants a stack of Momentum, up to 10. Casting a Marksman Skill removes a stack of Momentum.For each stack of Momentum, you gain: [2.50 - 3.00]% Maximum Energy [2.50 - 3.00]%[x] Energy Regeneration [5.00 - 6.00]%[x] Increased Damage",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1629": {
+    "stats": [
+      "Dexterity",
+      "Critical Strike Chance"
+    ],
+    "effects": [
+      "★The first direct damage you deal to an enemy is a guaranteed Critical Strike. When a Marksman Skill first Critically Strikes, it gains [90 - 120]%[x] increased damage, and you gain 1 Overpower. This can stack up to 4 over your Maximum Overpower.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1630": {
+    "stats": [
+      "Willpower",
+      "Armor"
+    ],
+    "effects": [
+      "★Sigil Skills deal [70 - 90]%[x] increased damage. Active Sigils gain 1 kill every second and unused kills are saved when they expire.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1631": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Occult Skills"
+    ],
+    "effects": [
+      "★Bonuses from Command Valloch and Ritualist Fragments have 100%[+] increased Potency. Your Occult Skills deal [20 - 30]%[x] increased damage.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1635": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Brawling Skills"
+    ],
+    "effects": [
+      "★Casting a damaging Brawling Skill disables it afterwards. When all of these Skills that are on your Action Bar are disabled, they become re-enabled with their Cooldowns refreshed. Brawling Skills you Cast deal [80 - 100]%[x] increased damage for each disabled Skill.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1637": {
+    "stats": [
+      "20.0% Block Chance",
+      "+100% Main Hand Weapon Damage",
+      "+[130 - 170]% Damage to Poultry",
+      "+[47 - 56] Strength",
+      "+[7.0 - 14.0]% Barrier Generation",
+      "+[16.0 - 25.0]% Critical Strike Chance Against Feared Enemies"
+    ],
+    "effects": [
+      "★Blocking an attack has a chance to turn the attacker into a Feared chicken for [3.0 - 4.0] seconds."
+    ]
+  },
+  "1638": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Double Swing"
+    ],
+    "effects": [
+      "★Double Swing's initial sweep deals [45.0 - 60.0]%[x] increased damage and applies Vulnerable. Subsequent swings deals [90.0 - 120.0]%[x] increased damage and grants Berserking for 3 seconds.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1639": {
+    "stats": [
+      "20.0% Block Chance",
+      "+100% Main Hand Weapon Damage"
+    ],
+    "effects": [
+      "★Juggernaut Core Skills are empowered, dealing [100 - 120]%[x] increased damage to the first enemy hit and storing the damage dealt to that target, up to 10 times. Fortress unleashes this stored damage to all enemies within its area.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1641": {
+    "stats": [
+      "Strength",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Swapping weapons increases the damage of Iron Maelstrom by [25.0 - 30.0]%[x] for 5 seconds, stacking up to 3 times.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1642": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Soar"
+    ],
+    "effects": [
+      "★Your Evade is now Soar.Soar deals [125 - 150]%[x] increased damage and triggers Vortex at its landing location",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1643": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Stone Burst"
+    ],
+    "effects": [
+      "★Gain 40%[x] to All Resistances while channeling Stone Burst. Stone Burst's final explosion deals [250 - 300]%[x] bonus damage split between all targets caught in the blast.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1645": {
+    "stats": [
+      "Dexterity",
+      "Thorns"
+    ],
+    "effects": [
+      "Dropped By: Varshan"
+    ]
+  },
+  "1646": {
+    "stats": [
+      "Weapon Damage",
+      "Cooldown Reduction"
+    ],
+    "effects": [
+      "★Heaven's Fury gains 3 additional rays and deals [85 - 105]% increased damage.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1649": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Core Skills"
+    ],
+    "effects": [
+      "★Every [6 - 4] meters you move, invoke a base Core Skill from your primary Spirit Hall.While Ravager is active, Casting Core Skills instantly dashes you to your target.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1651": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Molten Bomb"
+    ],
+    "effects": [
+      "★Your Brimstones deal [160 - 200]%[x] increased damage. Molten Bomb explodes all Brimstones instantly if there are at least 4 total but enemy proximity no longer detonates them.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1652": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Arrow Storm Skills"
+    ],
+    "effects": [
+      "★Your Arrow Storms last 2 seconds shorter, deal [60 - 90]%[x] increased damage, and, when created, have a 50% chance to create an additional Arrow Storm on a nearby target.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1653": {
+    "stats": [
+      "Dexterity",
+      "Armor"
+    ],
+    "effects": [
+      "★While moving, you gain [25 - 30]% Dodge Chance and Damage Reduction.After standing still for 2 seconds, you become Unstoppable until you move.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1657": {
+    "stats": [
+      "Willpower",
+      "Cooldown Reduction"
+    ],
+    "effects": [
+      "★Terror Swarm gains the Devouring Swarm Variant for free and deals [20 - 30]%[x] increased damage.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1661": {
+    "stats": [
+      "Weapon Damage",
+      "Critical Strike Chance"
+    ],
+    "effects": [
+      "★Soul Shard Skills and their demons deal [60 - 80]%[x] damage. Casting a Soul Shard Skill increases all your damage by 10%[x] for 15 seconds, up to 50%[x].",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1662": {
+    "stats": [
+      "+[28.0 - 56.0]% Damage for 8 Seconds After Killing an Elite",
+      "+[28 - 56]% Movement Speed for 8 Seconds After Killing an Elite",
+      "+[2 - 4] Essence On Kill",
+      "+[392 - 532] Life on Kill"
+    ],
+    "effects": [
+      "★Slain enemies have a chance to lay an egg."
+    ]
+  },
+  "1663": {
+    "stats": [
+      "Strength",
+      "Damage Over Time Multiplier"
+    ],
+    "effects": [
+      "★When inflicting Damage Over Time, you have a chance equal to your Critical Strike Chance to increase the damage amount by [75.0 - 90.0]%[x].",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1664": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Blood Mist"
+    ],
+    "effects": [
+      "★Blood Mist casts Corpse Explosion on surrounding Corpses. When Blood Mist detonates a Corpse, its Cooldown is reduced by 1 second and you gain [50 - 60]%[+] increased Movement Speed for 3 seconds.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1666": {
+    "stats": [
+      "+[37 - 45] All Stats",
+      "+[37.0 - 39.3]% Core Damage",
+      "+[16.5 - 23.5]% Damage while Healthy",
+      "[5.0 - 12.0]% Resource Generation"
+    ],
+    "effects": [
+      "★If you have at least 2 Blue Pacts, double in size."
+    ]
+  },
+  "1668": {
+    "stats": [
+      "+[57.0 - 75.0]% Non-Physical Damage",
+      "+[9.0 - 11.0]% Critical Strike Chance",
+      "+[5 - 7] to Flurry",
+      "+[80 - 94] Dexterity"
+    ],
+    "effects": [
+      "★This item is worthless as its power has been lost."
+    ]
+  },
+  "1670": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to All Skills"
+    ],
+    "effects": [
+      "★The Base Spirit of a Skill cast grants: Eagle: [17 - 20]%[+] Movement Speed Gorilla: [17 - 20]% Damage Reduction Jaguar: [17 - 20]%[+] Attack Speed Centipede: [1.7 - 2.0]% Life per SecondCasting a Skill of a different Base Spirit: Swaps to the new bonus Increases Core Stats by 100%[+] for 7 seconds.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1671": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Pulverize"
+    ],
+    "effects": [
+      "★Pulverize pulls Distant enemies towards you. In addition, Pulverize deals [50 - 63]%[x] bonus damage. This damage bonus is increased to [100 - 125]%[x] if the target was pulled towards you, is Unstoppable or a Boss.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1672": {
+    "stats": [
+      "Dexterity",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Damaging a Close enemy with Marksman or Cutthroat Skills each grant a 15%[+] Attack Speed bonus for 8 seconds.While both Attack Speed bonuses are active, you deal [45.0 - 60.0]%[x] increased damage to Close enemies.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1673": {
+    "stats": [
+      "Primary Core Stat",
+      "All Damage Multiplier"
+    ],
+    "effects": [
+      "★Your Freeze effects cause enemies to permanently take [15 - 20]%[x] increased damage from you for each second they are Frozen.",
+      "Dropped By: Beast in Ice, General Unique Pool"
+    ]
+  },
+  "1674": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Blizzard"
+    ],
+    "effects": [
+      "★Blizzard's effects linger on enemies for an additional [100 - 120]% of its duration.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1675": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Bone Spirit"
+    ],
+    "effects": [
+      "★Bone Spirit explodes an additional time, dealing [35 - 45]% of normal damage. Bone Spirit deals [30 - 40]%[x] increased damage.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1676": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Blood Skills"
+    ],
+    "effects": [
+      "★While Healthy, gain 2 Maximum Overpower. Blood Orbs grant 2 stacks of Overpower.You deal [5.33 - 6.67]%[x] increased damage per stack of Overpower.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1677": {
+    "stats": [
+      "Intelligence",
+      "Vulnerable Damage Multiplier"
+    ],
+    "effects": [
+      "★Vulnerable, Weakened, Crowd Controlled, or Corrupted enemies are Afflicted, taking 40% increased damage from you.Curse Skills deal [600 - 750] Shadow Damage when applied to Afflicted enemies.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1678": {
+    "stats": [
+      "Dexterity",
+      "Poison Damage Multiplier"
+    ],
+    "effects": [
+      "★A Pestilent Swarm spawns from you every 4 seconds, dealing [188 - 225] Poison damage per hit. Your Pestilent Swarms now orbit around you and reduce an equipped Eagle Skill's cooldown by 0.25 seconds per hit.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1679": {
+    "stats": [
+      "Willpower",
+      "Maximum Life"
+    ],
+    "effects": [
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1680": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Earth Spike"
+    ],
+    "effects": [
+      "★Earth Spike is now a launched as a projectile. Upon impact, the projectile deals [225 - 300] damage to the target and summons 2-4 additional Earth Spikes.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1681": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Frozen Orb"
+    ],
+    "effects": [
+      "★Frozen Orb now returns to you dealing [100 - 120]%[x] increased damage.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1682": {
+    "stats": [
+      "20.0% Block Chance",
+      "+100% Main Hand Weapon Damage"
+    ],
+    "effects": [
+      "★Shadow damage infects enemies with Shadowblight for 2 seconds. Every 8th time an enemy receives Shadow damage from you while they are affected by Shadowblight, they take an additional [500 - 600]%[x] of that damage as Corrupting damage over 4 seconds.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1683": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Blazing Scream"
+    ],
+    "effects": [
+      "★Blazing Scream gains the Skull Splitter Variant for free and deals [20 - 30]%[x] increased damage.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1684": {
+    "stats": [
+      "Lucky Hit: Up to a +[8.8 - 20.0]% Chance to Execute Injured Non-Elites",
+      "+[42.0 - 70.0]% Damage to Injured Enemies",
+      "+[9.0 - 24.0]% Critical Strike Chance Against Injured Enemies",
+      "+[259 - 340]% Damage to Poultry"
+    ],
+    "effects": [
+      "★Lucky Hit: Damage to Injured enemies has up to a [10 - 15]% chance to spawn a flock of explosive chickens."
+    ]
+  },
+  "1686": {
+    "stats": [
+      "Dexterity",
+      "Thorns"
+    ],
+    "effects": [
+      "Dropped By: Varshan"
+    ]
+  },
+  "1687": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Sigil of Summons"
+    ],
+    "effects": [
+      "★Sigil of Summons deals [100 - 140]%[x] increased damage and you can summon up to 2 additional Lesser Demons with 10 kills outside the ritual.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1688": {
+    "stats": [
+      "Intelligence",
+      "Maximum Life"
+    ],
+    "effects": [
+      "★A dark aura surrounds you, inflicting Decrepify and Iron Maiden on enemies who touch it. Curses inflicted this way spread to surrounding targets every [1.3 - 1.0] seconds and last 4 seconds outside of the aura.",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1690": {
+    "stats": [
+      "Dexterity",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★While you have at least 4 stacks of Ferocity, you gain [15 - 20]%[x] increased damage and [60 - 80]%[+] increased Armor.Gaining Ferocity also grants Resolve.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1691": {
+    "stats": [
+      "Dexterity",
+      "Poison Damage Multiplier"
+    ],
+    "effects": [
+      "★Your Maximum Vigor is increased by 50%, and killing an enemy grants you [7 - 10] Vigor. While you have Ferocity, your new Poisoning effects last 33% longer.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1693": {
+    "stats": [
+      "Weapon Damage",
+      "Cooldown Reduction"
+    ],
+    "effects": [
+      "★Inferno constricts the area 2 more times and deals [20 - 25]%[x] increased damage.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1695": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Profane Sentinel"
+    ],
+    "effects": [
+      "★Profane Sentinel deals [230 - 270]%[x] increased damage and summons an additional eye that follows you for 10 seconds.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1696": {
+    "stats": [
+      "Willpower",
+      "Armor"
+    ],
+    "effects": [
+      "★Casting Dark Prison consumes 48% of your Maximum Life to reset its Cooldown. You gain [20 - 30]% Damage Reduction while Dark Prison is active.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1697": {
+    "stats": [
+      "Dexterity",
+      "Vulnerable Damage Multiplier"
+    ],
+    "effects": [
+      "★You deal [53 - 67]%[x] increased damage to Vulnerable enemies.After making an enemy Vulnerable, your next direct damage dealt to them: Heals you for 5% of your Maximum Life Generates 10 Vigor Removes the Vulnerable effect",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1698": {
+    "stats": [
+      "Dexterity",
+      "Poison Damage Multiplier"
+    ],
+    "effects": [
+      "★Your Critical Strikes cause your Poisoning on an enemy to burst, dealing [167 - 200]% of the total Poisoning instantly to them and 10% of the burst to surrounding enemies before removing the Poisoning effect from the primary target.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1699": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Shapeshifting Skills"
+    ],
+    "effects": [
+      "★When you Shapeshift into either Werewolf or Werebear form, you gain Berserking for [6 - 8] seconds. Additionally, Berserking grants 1 stack of Ferocity every 1 second while active.Berserking's damage bonus is increased by 10%[+].",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1701": {
+    "stats": [
+      "Intelligence",
+      "Maximum Resource"
+    ],
+    "effects": [
+      "★Your Essence Generation is increased by [30 - 40]%. Your Bone Skills deal 0.5%[x] increased damage for each point of Essence you have when Cast, up to [60 - 80]%[x].",
+      "Dropped By: Bartuc"
+    ]
+  },
+  "1702": {
+    "stats": [
+      "x[6 - 10]% All Damage Multiplier",
+      "+[541 - 740] Maximum Life",
+      "+[5.0 - 8.0]% Attack Speed"
+    ],
+    "effects": [
+      "★Chance on being hit to unleash Hatred, Fearing and inflicting 5,400 Corrupting damage over 5 seconds to surrounding enemies."
+    ]
+  },
+  "1703": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Basic Skills"
+    ],
+    "effects": [
+      "★Your Basic Skills deal [0.40 - 0.50]%[x] increased damage per Wrath you have but you lose 10% Wrath per second. Every 50 Wrath gained beyond your Maximum generates 1 Dominance.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1704": {
+    "stats": [
+      "-[196 - 214] Intelligence",
+      "+[19.0 - 33.0]% Shrine Buff Duration",
+      "+[8 - 12] Pickup Radius",
+      "+[196 - 266] Life On Hit"
+    ],
+    "effects": [
+      "★Pecking loose stones grant Henlightenment."
+    ]
+  },
+  "1705": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Infernal Breath"
+    ],
+    "effects": [
+      "★Infernal Breath gains the Explosive Death Variant for free and deals [20 - 30]%[x] increased damage.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1709": {
+    "stats": [
+      "Willpower",
+      "Vulnerable Damage Multiplier"
+    ],
+    "effects": [
+      "★Storm Skills that you Cast grant 1 Spirit and deal [25 - 35]%[x] bonus damage. These bonuses are doubled when damaging a Vulnerable, Immobilized or Slowed enemy.",
+      "Dropped By: Astaroth"
+    ]
+  },
+  "1710": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Earth Skills"
+    ],
+    "effects": [
+      "★Your Earth Skills deal [40 - 50]%[x] bonus Critical Strike damage. This bonus is increased to [80 - 100]%[x] with at least 4 stacks of Overpower. You passively gain 2 stacks of Overpower every 10 seconds.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1711": {
+    "stats": [
+      "Strength",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Berserking's damage bonus is increased by [56.7 - 73.3]%[x]. While not Healthy, you are always Berserk.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1712": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Twisting Blades"
+    ],
+    "effects": [
+      "★Twisting Blades impales an extra set of blades into its target, dealing [45 - 60]%[x] increased damage and creating additional blades that return to you.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1714": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Sigil of Subversion"
+    ],
+    "effects": [
+      "★Blazing Scream leaves Sigil of Subversion Shadow or Lava trails behind. Sigil of Subversion deals [160 - 200]%[x] increased damage.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1715": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Wind Shear"
+    ],
+    "effects": [
+      "★Wind Shear now deals [225 - 300] Poisoning damage over 4 seconds.Lucky Hit: Wind Shear has up to a 20.0% chance to restore 100 Spirit.",
+      "Dropped By: Varshan"
+    ]
+  },
+  "1716": {
+    "stats": [
+      "Willpower",
+      "Critical Strike Chance"
+    ],
+    "effects": [
+      "★Debilitating Roar is now a Werewolf Skill. In addition, Debilitating Roar increases your damage by [60 - 80]%[x] while in Werewolf form for the duration.",
+      "Dropped By: Urivar"
+    ]
+  },
+  "1717": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Vine Creeper"
+    ],
+    "effects": [
+      "★Poison Creeper gains the Germinate Variant for free and deals [30 - 40]%[x] bonus damage.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1719": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Human Skills"
+    ],
+    "effects": [
+      "★Casting or Channeling an Human Skill has a 15% chance to trigger an additional equipped non-Ultimate Human Skill. Human Skills deal [40 - 50]%[x] bonus damage.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1720": {
+    "stats": [
+      "Willpower",
+      "Skill Ranks to Companion Skills"
+    ],
+    "effects": [
+      "★Your Companion Skills each gain 1 additional companions and deal [40 - 50]%[x] bonus damage.Gain the Passive Effect of Ravens, Wolves and Poison Creeper for free.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1721": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Imbuements Skills"
+    ],
+    "effects": [
+      "★Dealing 2 different types of Non-Physical damage increases the Potency of your Imbuement Skills by [45 - 60]%[x] and Non-Physical damage by [45 - 60]%[x] for 8 seconds. Basic Skills are now Imbueable.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1722": {
+    "stats": [
+      "Dexterity",
+      "Skill Ranks to Caltrops"
+    ],
+    "effects": [
+      "★Evading leaves behind Caltrops. Caltrops gain 50%[+] increased Size and deal [75 - 90]%[x] increased damage.",
+      "Dropped By: Grigoire"
+    ]
+  },
+  "1723": {
+    "stats": [
+      "Dexterity",
+      "Movement Speed"
+    ],
+    "effects": [
+      "★Whenever you gain Stealth, you also gain Concealment. Gain [25 - 30]% increased Damage Reduction while Stealthed and for 8 seconds after breaking it.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1724": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to Hammer of the Ancients"
+    ],
+    "effects": [
+      "★Hammer of the Ancients deals [22.5 - 30.0]%[x] increased damage on consecutive hits to the same target. This stacks up to 3 times.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1726": {
+    "stats": [
+      "Primary Core Stat",
+      "Lightning Damage Multiplier"
+    ],
+    "effects": [
+      "★Lightning damage against Close enemies has a 25% chance to grant Resolve and deal [250 - 300]%[x] increased damage.",
+      "Dropped By: General Unique Pool"
+    ]
+  },
+  "1727": {
+    "stats": [
+      "Intelligence",
+      "Critical Strike Damage Multiplier"
+    ],
+    "effects": [
+      "★Your Minions gain [30 - 35]%[+] Attack Speed and Critical Strike Chance.When one of your Minions die, your other Minions enrage, dealing [30 - 35]%[x] increased damage for 3 seconds.",
+      "Dropped By: Harbinger"
+    ]
+  },
+  "1729": {
+    "stats": [
+      "Strength",
+      "Skill Ranks to All Skills"
+    ],
+    "effects": [
+      "★Casting a Skill with a Two-Handed Bludgeoning, Two-Handed Slashing, or Dual-Wielded weapon grants [15.0 - 20.0]%[x] increased damage for 15 seconds.While all three bonuses are active, you gain 0%[+] Crowd Control Duration and Attack Speed.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1731": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Pyromancy Skills"
+    ],
+    "effects": [
+      "★Overpower increases your Pyromancy Skill damage by [20 - 25]%[x] and size, Mana cost and Cooldowns by 0%.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1732": {
+    "stats": [
+      "Intelligence",
+      "Skill Ranks to Pyromancy Skills"
+    ],
+    "effects": [
+      "★Casting Pyromancy Skills Burns you for 5% of your Maximum Life over 10 seconds. You inflict [200 - 250]%[x] increased Burning damage based on how much of your Life is Burning.",
+      "Dropped By: Andariel"
+    ]
+  },
+  "1736": {
+    "stats": [
+      "Intelligence",
+      "Cooldown Reduction"
+    ],
+    "effects": [
+      "★Deep Freeze's final blast deals [400 - 500]%[x] increased damage.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1737": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Shock Skills"
+    ],
+    "effects": [
+      "★Unstable Currents increases your Armor and Resistances by 100%[+] and kills increase your damage by [4.0 - 5.0]%[x] for the duration.",
+      "Dropped By: Butcher"
+    ]
+  },
+  "1738": {
+    "stats": [
+      "Intelligence",
+      "Movement Speed"
+    ],
+    "effects": [
+      "★Ice Armor gains the Permafrost Variant for free and [20 - 25]% increased potency.",
+      "Dropped By: Beast in Ice"
+    ]
+  },
+  "1741": {
+    "stats": [
+      "+[10.5 - 17.5]% Damage for 4 Seconds After Picking Up a Blood Orb",
+      "+[10.5 - 17.5]% Blood Orb Healing",
+      "+[290 - 628] Maximum Life",
+      "+[2 - 3] to Bone Spirit"
+    ],
+    "effects": [
+      "★When you pick up [10 - 3] Blood Orbs, a free Bone Spirit is spawned, dealing bonus damage based on your current Life percent."
+    ]
+  },
+  "1743": {
+    "stats": [
+      "Weapon Damage",
+      "Skill Ranks to Umbral Chains"
+    ],
+    "effects": [
+      "★Umbral Chains gains the Epicenter Variant for free and deals [60 - 80]%[x] increased damage.",
+      "Dropped By: Duriel"
+    ]
+  },
+  "1746": {
+    "stats": [
+      "Intelligence",
+      "Attack Speed"
+    ],
+    "effects": [
+      "★Frost Bolt pierces through Crowd Controlled and Unstoppable enemies and deals [80 - 100]%[x] increased damage.",
+      "Dropped By: Lord Zir"
+    ]
+  },
+  "1748": {
+    "stats": [
+      "+[10.5 - 17.5]% Damage for 4 Seconds After Picking Up a Blood Orb",
+      "+[10.5 - 17.5]% Blood Orb Healing",
+      "+[290 - 628] Maximum Life",
+      "+[2 - 3] to Bone Spirit"
+    ],
+    "effects": [
+      "★When you pick up [10 - 3] Blood Orbs, a free Bone Spirit is spawned, dealing bonus damage based on your current Life percent."
+    ]
+  },
+  "1753": {
+    "stats": [
+      "+[10.5 - 17.5]% Damage for 4 Seconds After Picking Up a Blood Orb",
+      "+[10.5 - 17.5]% Blood Orb Healing",
+      "+[290 - 628] Maximum Life",
+      "+[2 - 3] to Bone Spirit"
+    ],
+    "effects": [
+      "★When you pick up [10 - 3] Blood Orbs, a free Bone Spirit is spawned, dealing bonus damage based on your current Life percent."
+    ]
+  }
+}

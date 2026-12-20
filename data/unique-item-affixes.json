@@ -1,0 +1,77 @@
+[
+  {
+    "id": 2667030,
+    "name": "Lucky Hit: Chance to Deal Fire Damage",
+    "scope": "gear",
+    "internal": "LuckyHit_FlatDamage_Fire",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "LuckyHit_FlatDamage_Fire"
+    ],
+    "itemIds": [
+      223465
+    ]
+  },
+  {
+    "id": 2666102,
+    "name": "Gold Find",
+    "scope": "gear",
+    "internal": "Unique_GoldFind",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "Unique_GoldFind"
+    ],
+    "itemIds": [
+      2647150
+    ]
+  },
+  {
+    "id": 2684206,
+    "name": "All Stats (Hellfire Torch)",
+    "scope": "charm",
+    "internal": "HellfireTorch_All_Stats_20pct",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "HellfireTorch_All_Stats_20pct"
+    ],
+    "itemIds": [
+      2684195
+    ]
+  },
+  {
+    "id": 2684209,
+    "name": "All Resistance Bonus (%)",
+    "scope": "charm",
+    "internal": "HellfireTorch_Resistance_All_20pct",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "HellfireTorch_Resistance_All_20pct"
+    ],
+    "itemIds": [
+      2684195
+    ]
+  },
+  {
+    "id": 2684322,
+    "name": "Ranks to All Skills",
+    "scope": "charm",
+    "internal": "HellfireTorch_All_Skills_4",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "HellfireTorch_All_Skills_4"
+    ],
+    "itemIds": [
+      2684195
+    ]
+  }
+]

@@ -1,0 +1,746 @@
+[
+  {
+    "id": 1924589,
+    "name": "Total Armor (%)",
+    "scope": "gear",
+    "internal": "S04_ArmorPercent",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "S04_ArmorPercent",
+      "total-armor-percent"
+    ],
+    "rarities": []
+  },
+  {
+    "id": 2593576,
+    "name": "Crafting Material Find (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_CraftingMaterialFind_MagicOnly",
+      "Crafting Material Find"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_CraftingMaterialFind_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2593580,
+    "name": "Gold Find (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_GoldFind_MagicOnly",
+      "Gold Find"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_GoldFind_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2593585,
+    "name": "Cold Resistance (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Cold_MagicOnly",
+      "Cold Resistance"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Cold_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2593587,
+    "name": "Fire Resistance (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Fire_MagicOnly",
+      "Fire Resistance"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Fire_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2593589,
+    "name": "Lightning Resistance (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Lightning_MagicOnly",
+      "Lightning Resistance"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Lightning_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2593591,
+    "name": "Physical Resistance (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Physical_MagicOnly",
+      "Physical Resistance"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Physical_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2593593,
+    "name": "Poison Resistance (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Poison_MagicOnly",
+      "Poison Resistance"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Poison_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2593595,
+    "name": "Shadow Resistance (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Shadow_MagicOnly",
+      "Shadow Resistance"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Shadow_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "name": "Ranks to Basic Skills (Magic Charm)",
+    "scope": "charm",
+    "classes": [
+      "All"
+    ],
+    "id": 2593597,
+    "internal": "Talisman_Charm_SkillRankBonus_Generic_Category_Basic_MagicOnly",
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Generic_Category_Basic_MagicOnly",
+      "Ranks to Basic Skills"
+    ],
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "name": "Ranks to Core Skills (Magic Charm)",
+    "scope": "charm",
+    "classes": [
+      "All"
+    ],
+    "id": 2593599,
+    "internal": "Talisman_Charm_SkillRankBonus_Generic_Category_Core_MagicOnly",
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Generic_Category_Core_MagicOnly",
+      "Ranks to Core Skills"
+    ],
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619836,
+    "name": "All Stats (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_CoreStats_All_MagicOnly",
+      "All Stats"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_CoreStats_All_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619838,
+    "name": "Movement Speed (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Movement_Speed_MagicOnly",
+      "Movement Speed"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Movement_Speed_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619840,
+    "name": "Maximum Resource (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_MaxResource_Percent_MagicOnly",
+      "Maximum Resource"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_MaxResource_Percent_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619842,
+    "name": "Resistance to All Elements (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_All_Percent_MagicOnly",
+      "Resistance to All Elements"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_All_Percent_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619844,
+    "name": "Potion Healing (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_PotionHealing_MagicOnly",
+      "Potion Healing"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_PotionHealing_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619846,
+    "name": "Maximum Life (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_MaxLife_Percent_MagicOnly",
+      "Maximum Life"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_MaxLife_Percent_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619848,
+    "name": "Armor (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Armor_Percent_MagicOnly",
+      "Armor"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Armor_Percent_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619850,
+    "name": "Control Impaired Duration Reduction (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_CC_Duration_Reduction_MagicOnly",
+      "Control Impaired Duration Reduction"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_CC_Duration_Reduction_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619854,
+    "name": "Lucky Hit: Chance to Daze (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Daze_MagicOnly",
+      "Lucky Hit: Chance to Daze"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Daze_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619858,
+    "name": "Lucky Hit: Chance to Deal Cold Damage (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Cold_MagicOnly",
+      "Lucky Hit: Chance to Deal Cold Damage"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Cold_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619860,
+    "name": "Lucky Hit: Chance to Deal Fire Damage (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Fire_MagicOnly",
+      "Lucky Hit: Chance to Deal Fire Damage"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Fire_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619862,
+    "name": "Lucky Hit: Chance to Deal Holy Damage (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Holy_MagicOnly",
+      "Lucky Hit: Chance to Deal Holy Damage"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Holy_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619864,
+    "name": "Lucky Hit: Chance to Deal Lightning Damage (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Lightning_MagicOnly",
+      "Lucky Hit: Chance to Deal Lightning Damage"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Lightning_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619866,
+    "name": "Lucky Hit: Chance to Deal Physical Damage (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Physical_MagicOnly",
+      "Lucky Hit: Chance to Deal Physical Damage"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Physical_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619868,
+    "name": "Lucky Hit: Chance to Deal Poison Damage (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Poison_MagicOnly",
+      "Lucky Hit: Chance to Deal Poison Damage"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Poison_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619870,
+    "name": "Lucky Hit: Chance to Deal Shadow Damage (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Shadow_MagicOnly",
+      "Lucky Hit: Chance to Deal Shadow Damage"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Shadow_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619872,
+    "name": "Lucky Hit: Chance to Freeze (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Freeze_MagicOnly",
+      "Lucky Hit: Chance to Freeze"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Freeze_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619874,
+    "name": "Lucky Hit: Chance to Immobilize (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Immobilize_MagicOnly",
+      "Lucky Hit: Chance to Immobilize"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Immobilize_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619878,
+    "name": "Lucky Hit: Chance to Stun (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Stun_MagicOnly",
+      "Lucky Hit: Chance to Stun"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Stun_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 2619880,
+    "name": "Lucky Hit: Chance to Slow (Magic Charm)",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Slow_MagicOnly",
+      "Lucky Hit: Chance to Slow"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Slow_MagicOnly",
+    "rarities": [
+      2
+    ]
+  },
+  {
+    "id": 1924609,
+    "name": "Life Regeneration (Lesser)",
+    "scope": "gear",
+    "classes": [
+      "All"
+    ],
+    "internal": "S04_LifeRegen_Lesser",
+    "keys": [
+      "S04_LifeRegen_Lesser"
+    ],
+    "rarities": []
+  },
+  {
+    "id": 2588262,
+    "name": "Vulnerable Damage",
+    "scope": "charm",
+    "classes": [
+      "All"
+    ],
+    "internal": "Talisman_Charm_Affix_Damage_to_Vulnerable",
+    "keys": [
+      "Talisman_Charm_Affix_Damage_to_Vulnerable"
+    ],
+    "rarities": []
+  },
+  {
+    "id": 2589252,
+    "name": "Ranks to Aura Skills (Alternate Charm)",
+    "scope": "charm",
+    "classes": [
+      "Paladin"
+    ],
+    "internal": "Talisman_Charm_Affix_X2_SkillRankBonus_Paladin_Category_Aura",
+    "keys": [
+      "Talisman_Charm_Affix_X2_SkillRankBonus_Paladin_Category_Aura"
+    ],
+    "rarities": []
+  },
+  {
+    "id": 2593578,
+    "name": "Experience Bonus (Magic Charm)",
+    "scope": "charm",
+    "internal": "Talisman_Charm_ExperienceBonus_MagicOnly",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "Talisman_Charm_ExperienceBonus_MagicOnly"
+    ],
+    "rarities": [
+      2
+    ]
+  }
+]

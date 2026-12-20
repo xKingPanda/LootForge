@@ -1,0 +1,83 @@
+export type AffixChoice = {
+  id: number;
+  greater: boolean;
+  mode?: 'required' | 'preferred' | 'ignored';
+  priority?: number;
+};
+export type Equipment = {
+  slot: string;
+  enabled: boolean;
+  typeIds: number[];
+  rarity: number;
+  specificIds: number[];
+  affixes: AffixChoice[];
+  minimum: number;
+  greater: number;
+  minGreater?: number;
+  ancestral: boolean;
+  action: 0 | 2;
+  behavior?: 'highlight' | 'only';
+  unresolved: string[];
+  minPower?: number;
+  priority?: number;
+  notes?: string[];
+  aspectId?: number;
+  baseSelected?: boolean;
+  setId?: number;
+  quality?: 'unique' | 'mythic' | 'either';
+};
+export type Build = {
+  format: 1;
+  dataVersion: string;
+  id: string;
+  name: string;
+  class: string;
+  season: string;
+  weaponMode: string;
+  preset: string;
+  unmatched: 'show' | 'dim' | 'hide';
+  equipment: Equipment[];
+  source?: string;
+  variant?: string;
+  variants?: {
+    activeId: string;
+    entries: { id: string; name: string; build?: Build; error?: string }[];
+  };
+  warnings: string[];
+  categories?: Record<string, 'show' | 'dim' | 'hide'>;
+  protectCodex?: boolean;
+  protectGA?: boolean;
+  hideLowRarity?: boolean;
+  highlighting?: {
+    enabled?: boolean;
+    levels?: number[];
+    colors?: Partial<Record<1 | 2 | 3 | 4, string>>;
+  };
+  colors?: Partial<
+    Record<
+      'mythic' | 'unique' | 'legendary' | 'greater' | 'charm' | 'seal',
+      string
+    >
+  >;
+};
+export type Condition = {
+  type: number;
+  ids: number[];
+  greater: number[];
+  value1?: number;
+  value2?: number;
+  value3?: number;
+};
+export type Rule = {
+  name: string;
+  enabled: boolean;
+  visibility: number;
+  color?: number;
+  conditions: Condition[];
+};
+export type NativeFilter = {
+  name: string;
+  rules: Rule[];
+  unknown1: number;
+  unknown2: number;
+};

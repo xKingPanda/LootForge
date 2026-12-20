@@ -1,0 +1,6352 @@
+{
+  "186283": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "203309": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "208264": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "221017": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "223271": {
+    "typeId": 446799,
+    "classes": [
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "223287": {
+    "typeId": 446801,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "223465": {
+    "typeId": 446788,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "224074": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "241930": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "254721": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "291609": {
+    "typeId": 446799,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "291669": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "300735": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "344413": {
+    "typeId": 446788,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "354700": {
+    "typeId": 446803,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "356745": {
+    "typeId": 446802,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "357812": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "359165": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer",
+      "Druid"
+    ]
+  },
+  "359352": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "359743": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "397700": {
+    "typeId": 446778,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "418017": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "451091": {
+    "typeId": 446809,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "455405": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "469648": {
+    "typeId": 446809,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "470539": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "494989": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "498460": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "498549": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "498557": {
+    "typeId": 446805,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "498567": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "575510": {
+    "typeId": 446823,
+    "classes": []
+  },
+  "577583": {
+    "typeId": 446836,
+    "classes": []
+  },
+  "609820": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "873651": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "880590": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "989678": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1041475": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer",
+      "Druid"
+    ]
+  },
+  "1063172": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1206099": {
+    "typeId": 446825,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1210594": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1211654": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1214792": {
+    "typeId": 446819,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1215065": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1215134": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1217040": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1219220": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1220208": {
+    "typeId": 446805,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1220258": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1222182": {
+    "typeId": 446788,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1222627": {
+    "typeId": 446836,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1224619": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1225300": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1225568": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1227278": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1230485": {
+    "typeId": 446837,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1234671": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1275935": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1304378": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1304456": {
+    "typeId": 446796,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1304469": {
+    "typeId": 446837,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1304490": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1306214": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1306219": {
+    "typeId": 446801,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1306230": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1306236": {
+    "typeId": 446804,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1306251": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1306259": {
+    "typeId": 446837,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1306274": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1306302": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1306311": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1306326": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1306338": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1324951": {
+    "typeId": 446836,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1433955": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1439530": {
+    "typeId": 446819,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1439538": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1439542": {
+    "typeId": 446834,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1477080": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1489566": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1555195": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1559325": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1559419": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1559921": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1560871": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1561308": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1610441": {
+    "typeId": 446837,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1612292": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1704785": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1706602": {
+    "typeId": 446836,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1706651": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1706658": {
+    "typeId": 446836,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1706660": {
+    "typeId": 446836,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1712702": {
+    "typeId": 446836,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1713218": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1719158": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1758459": {
+    "typeId": 446836,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1788901": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1821197": {
+    "typeId": 1462897,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1858740": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1862757": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1881284": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1895711": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1901484": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1901740": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1901746": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1902139": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1902155": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1902313": {
+    "typeId": 446836,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1902469": {
+    "typeId": 446837,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1903128": {
+    "typeId": 446836,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1934408": {
+    "typeId": 446837,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1934437": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1934441": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1934445": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1944386": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1944475": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1944491": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1944504": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1944508": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "1944513": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "1944530": {
+    "typeId": 446796,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "1944544": {
+    "typeId": 446803,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "1944555": {
+    "typeId": 446809,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "1944574": {
+    "typeId": 446809,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "1966407": {
+    "typeId": 446836,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1966411": {
+    "typeId": 446836,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1966414": {
+    "typeId": 446836,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1966457": {
+    "typeId": 446836,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1966459": {
+    "typeId": 446836,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1966461": {
+    "typeId": 446836,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1968318": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1968430": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1969787": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1982241": {
+    "typeId": 1462897,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1987312": {
+    "typeId": 1495597,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1987546": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "1990382": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2012497": {
+    "typeId": 1462897,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2016139": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2020163": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2024115": {
+    "typeId": 1495597,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2043555": {
+    "typeId": 446827,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2044974": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2044976": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2044978": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2044982": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2049847": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2053186": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2059799": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2059803": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2059805": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2059808": {
+    "typeId": 446833,
+    "classes": []
+  },
+  "2059813": {
+    "typeId": 446813,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2081122": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2081129": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2081131": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2081135": {
+    "typeId": 446837,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2081141": {
+    "typeId": 1041238,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2081143": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2081153": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2081159": {
+    "typeId": 446799,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2081162": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2081193": {
+    "typeId": 446837,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2093166": {
+    "typeId": 1495597,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2120650": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2120652": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2120654": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2120656": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2120658": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2123318": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2123356": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2123360": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2123362": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2123366": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2123368": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2134748": {
+    "typeId": 1041238,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2185046": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2242286": {
+    "typeId": 446788,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2242301": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2242304": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2242307": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2246455": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2298295": {
+    "typeId": 446778,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2313190": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2317544": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2363567": {
+    "typeId": 1041238,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2363572": {
+    "typeId": 446796,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2363606": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2363617": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2363629": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2379497": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2379677": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2379729": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2379731": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2380610": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2380612": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2380616": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2380828": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2380887": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2382260": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2382279": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2388221": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388239": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388255": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388259": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388261": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388278": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388335": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388343": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388346": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388358": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388417": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388419": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388421": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388424": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388444": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388447": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2388449": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389123": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389130": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389133": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389135": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389137": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389144": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389186": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389188": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389190": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389192": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389409": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389419": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389421": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389423": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389425": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389430": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389445": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389448": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389450": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389452": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389455": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389464": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389466": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389468": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389470": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389472": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389488": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389490": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389492": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389494": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389497": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389506": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389508": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2389510": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2390301": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2390398": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2390403": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2390408": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2390411": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2390420": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2391611": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2391633": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2391653": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2391662": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2391672": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2391910": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2391912": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2391914": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2391916": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2394306": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394422": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394424": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394427": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394431": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394515": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394543": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394545": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394549": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394674": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394701": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394703": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394706": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394727": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394741": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394743": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394745": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394773": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394803": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394809": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394813": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394856": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394899": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394901": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2394947": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401406": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401417": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401419": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401421": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401423": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401428": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401498": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401500": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401504": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401821": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401905": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401915": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401919": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2401934": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2403652": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403681": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403683": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403685": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403687": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403706": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403757": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403759": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403763": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2403768": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2404129": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2404191": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2404199": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2404203": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2404208": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2404241": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2404294": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2404299": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2404302": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407499": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407521": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407523": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407526": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407528": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407629": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407665": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407670": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407679": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2407784": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2408153": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2408156": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2408159": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2408161": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2409476": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2409522": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2409612": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2409616": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2409622": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2409624": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2409629": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2409632": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2409634": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2409636": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2409893": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2409903": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2409906": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2409908": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2410222": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2410236": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2410238": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2410242": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2410250": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2410351": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2410357": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2410361": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2410366": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411499": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411512": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411515": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411518": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411554": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411565": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411574": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411578": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411652": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411679": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411684": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411688": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411690": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411730": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411762": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411764": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411766": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2411770": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2413620": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413628": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413630": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413632": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413663": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2413740": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413745": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413747": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413749": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413751": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413987": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413991": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413993": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2413996": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414033": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414402": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2414404": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2414406": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2414422": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414424": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414426": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414431": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414443": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414459": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414462": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414467": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414469": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414480": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414496": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414499": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414501": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414552": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414630": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414632": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414634": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414652": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414662": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414664": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414666": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414668": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414708": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414730": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414732": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2414734": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2415697": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2415743": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2415761": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2415763": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2415987": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2415993": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2415997": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2416007": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2416021": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2416563": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2416575": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2416577": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2416579": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2416581": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2417219": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417229": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417231": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417234": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417236": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417261": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2417431": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2417433": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2417436": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2417457": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417469": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417474": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417476": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417479": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417504": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417512": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417514": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417516": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417705": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417732": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417734": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417737": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417739": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417742": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417834": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417838": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417840": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417843": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417906": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417932": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417942": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417944": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417948": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417950": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2417963": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417967": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417969": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2417973": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418015": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418041": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418046": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418049": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418052": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418055": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418082": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418203": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418206": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418210": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418212": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418232": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418234": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418237": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418239": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418640": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418654": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418658": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418660": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418662": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418674": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418691": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418703": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418709": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418713": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418715": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418717": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418719": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418721": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418723": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418742": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418750": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418756": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418758": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418761": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2418773": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418899": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418903": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418906": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418908": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2418923": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2419135": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2419142": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2419144": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2419147": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2419173": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2419179": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2419181": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2420785": {
+    "typeId": 446778,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2420940": {
+    "typeId": 446834,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2424373": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Rogue",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2425277": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425286": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425288": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425290": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425385": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2425432": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2425438": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2425441": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2425443": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2425451": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2425469": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2425476": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2425478": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2425494": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2425643": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2425647": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2425651": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2425658": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2425665": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2425721": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2425727": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2425731": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2425734": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2425750": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425796": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425799": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425801": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425803": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2425807": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2425819": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2425824": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2425826": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2425829": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2429482": {
+    "typeId": 446834,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2429563": {
+    "typeId": 446836,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2430686": {
+    "typeId": 446834,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2439586": {
+    "typeId": 446832,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2439786": {
+    "typeId": 446796,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2445950": {
+    "typeId": 446799,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2446553": {
+    "typeId": 446830,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2451857": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2451877": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2451879": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2451881": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2451883": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2451898": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2451904": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2451906": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2452707": {
+    "typeId": 446831,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2452739": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2452868": {
+    "typeId": 446829,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2452872": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2452880": {
+    "typeId": 446830,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2452882": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2452973": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2453682": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2453684": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2453688": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2453726": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2454092": {
+    "typeId": 446829,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2454097": {
+    "typeId": 446833,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2454101": {
+    "typeId": 446830,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2454107": {
+    "typeId": 446831,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2457842": {
+    "typeId": 446832,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2458104": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2458174": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2458176": {
+    "typeId": 446830,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2458179": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2458236": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458243": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458249": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458251": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458253": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458287": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458289": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458292": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458294": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458296": {
+    "typeId": 446831,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2458322": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2458324": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2458326": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2458328": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2458330": {
+    "typeId": 446831,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2462030": {
+    "typeId": 446832,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2463632": {
+    "typeId": 446778,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2465761": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2469878": {
+    "typeId": 446778,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2470102": {
+    "typeId": 2312856,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2472779": {
+    "typeId": 446834,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2473929": {
+    "typeId": 446834,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2474458": {
+    "typeId": 446833,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2475969": {
+    "typeId": 446837,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2476977": {
+    "typeId": 446796,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2477794": {
+    "typeId": 446832,
+    "classes": []
+  },
+  "2477797": {
+    "typeId": 446829,
+    "classes": []
+  },
+  "2477800": {
+    "typeId": 446833,
+    "classes": []
+  },
+  "2477804": {
+    "typeId": 446830,
+    "classes": []
+  },
+  "2477807": {
+    "typeId": 446831,
+    "classes": []
+  },
+  "2478180": {
+    "typeId": 446802,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2478941": {
+    "typeId": 446831,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2479144": {
+    "typeId": 446829,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2479735": {
+    "typeId": 446836,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2479864": {
+    "typeId": 446831,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2510762": {
+    "typeId": 446837,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2512051": {
+    "typeId": 446836,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2513539": {
+    "typeId": 2312856,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2538578": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2538889": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2538899": {
+    "typeId": 446801,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2547783": {
+    "typeId": 446836,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548620": {
+    "typeId": 446796,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548622": {
+    "typeId": 446799,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548626": {
+    "typeId": 446802,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548631": {
+    "typeId": 446778,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548633": {
+    "typeId": 446788,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548635": {
+    "typeId": 446809,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548638": {
+    "typeId": 446826,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548640": {
+    "typeId": 2312856,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2548918": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer",
+      "Druid"
+    ]
+  },
+  "2548923": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2549136": {
+    "typeId": 446836,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549143": {
+    "typeId": 446836,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549147": {
+    "typeId": 446836,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549149": {
+    "typeId": 446836,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549153": {
+    "typeId": 446836,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549155": {
+    "typeId": 446836,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549159": {
+    "typeId": 446837,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549162": {
+    "typeId": 446830,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549164": {
+    "typeId": 446829,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549166": {
+    "typeId": 446833,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549168": {
+    "typeId": 446831,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549170": {
+    "typeId": 446832,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549200": {
+    "typeId": 446832,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549203": {
+    "typeId": 446829,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549205": {
+    "typeId": 446833,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549208": {
+    "typeId": 446833,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549210": {
+    "typeId": 446833,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549212": {
+    "typeId": 446830,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549214": {
+    "typeId": 446830,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549216": {
+    "typeId": 446830,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549218": {
+    "typeId": 446830,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549220": {
+    "typeId": 446831,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549222": {
+    "typeId": 446831,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549224": {
+    "typeId": 446831,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549226": {
+    "typeId": 446837,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549228": {
+    "typeId": 446837,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549230": {
+    "typeId": 446837,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2549232": {
+    "typeId": 446826,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2559792": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2559813": {
+    "typeId": 446796,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2559856": {
+    "typeId": 446830,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2567888": {
+    "typeId": 446837,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2567890": {
+    "typeId": 446837,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2567931": {
+    "typeId": 446837,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2570630": {
+    "typeId": 446833,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2570935": {
+    "typeId": 446832,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2571318": {
+    "typeId": 446827,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2571332": {
+    "typeId": 446805,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2571351": {
+    "typeId": 446829,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2571869": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2571975": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2572424": {
+    "typeId": 446813,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2572848": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2573042": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2573064": {
+    "typeId": 446834,
+    "classes": [
+      "Necromancer",
+      "Paladin"
+    ]
+  },
+  "2573106": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2574414": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2574426": {
+    "typeId": 446836,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2574434": {
+    "typeId": 446788,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2580668": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2580715": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2580846": {
+    "typeId": 446833,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2580865": {
+    "typeId": 446809,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2580898": {
+    "typeId": 446796,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2581723": {
+    "typeId": 446832,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2581798": {
+    "typeId": 446837,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2581809": {
+    "typeId": 446837,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2581812": {
+    "typeId": 446837,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2581814": {
+    "typeId": 446837,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2582107": {
+    "typeId": 446831,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2582515": {
+    "typeId": 446809,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2583609": {
+    "typeId": 446829,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2583613": {
+    "typeId": 446833,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2584032": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2584799": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2584868": {
+    "typeId": 1041238,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2584899": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Spiritborn"
+    ]
+  },
+  "2584911": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2585929": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2586002": {
+    "typeId": 1041238,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2586233": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2586358": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2586393": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2586422": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2587261": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2587293": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2587676": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2587855": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2587890": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2587965": {
+    "typeId": 446830,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2587992": {
+    "typeId": 446836,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2588103": {
+    "typeId": 446832,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2588765": {
+    "typeId": 446829,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2589327": {
+    "typeId": 446832,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2589351": {
+    "typeId": 446837,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2589377": {
+    "typeId": 446834,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2589387": {
+    "typeId": 446837,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2592146": {
+    "typeId": 446836,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2596127": {
+    "typeId": 446833,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2602283": {
+    "typeId": 446796,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2602285": {
+    "typeId": 446796,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2602287": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2602289": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2602291": {
+    "typeId": 446796,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2602293": {
+    "typeId": 446796,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2602299": {
+    "typeId": 446796,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2602301": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2602303": {
+    "typeId": 446801,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2602305": {
+    "typeId": 446801,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin"
+    ]
+  },
+  "2602307": {
+    "typeId": 446801,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2602309": {
+    "typeId": 446799,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2602311": {
+    "typeId": 446799,
+    "classes": [
+      "Barbarian",
+      "Necromancer",
+      "Paladin"
+    ]
+  },
+  "2602313": {
+    "typeId": 446799,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2602315": {
+    "typeId": 446799,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  "2602317": {
+    "typeId": 446813,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2602319": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Rogue",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2602321": {
+    "typeId": 446809,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2602323": {
+    "typeId": 446809,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2602325": {
+    "typeId": 446809,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2602327": {
+    "typeId": 446809,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2603733": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2623201": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2629581": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646271": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646273": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646275": {
+    "typeId": 446813,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2646277": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer",
+      "Druid"
+    ]
+  },
+  "2646279": {
+    "typeId": 446799,
+    "classes": [
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646281": {
+    "typeId": 446837,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646283": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646285": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646287": {
+    "typeId": 1462897,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2646289": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646291": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2646293": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2647147": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2647150": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2647154": {
+    "typeId": 446833,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2647156": {
+    "typeId": 446802,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2647158": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2647160": {
+    "typeId": 446813,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2647162": {
+    "typeId": 446826,
+    "classes": [
+      "Sorcerer",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2647166": {
+    "typeId": 446836,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2661619": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2661977": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer",
+      "Druid"
+    ]
+  },
+  "2673864": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2673878": {
+    "typeId": 2288901,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2673961": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2673963": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2673965": {
+    "typeId": 2288901,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2673967": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2673969": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2674440": {
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2674666": {
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2674833": {
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2674835": {
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2674837": {
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2674913": {
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2674927": {
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2674929": {
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2674931": {
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  "2674933": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Spiritborn"
+    ]
+  },
+  "2674935": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2674937": {
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2674939": {
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  "2674941": {
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2674943": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2675606": {
+    "typeId": 446834,
+    "classes": [
+      "Necromancer",
+      "Paladin"
+    ]
+  },
+  "2675608": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2675610": {
+    "typeId": 446801,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2675612": {
+    "typeId": 1041238,
+    "classes": [
+      "Sorcerer",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2675615": {
+    "typeId": 446804,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2675617": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Rogue",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2675619": {
+    "typeId": 446778,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2676285": {
+    "typeId": 446827,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2676287": {
+    "typeId": 2312856,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2676290": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2676427": {
+    "typeId": 2676430,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2677232": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer",
+      "Druid"
+    ]
+  },
+  "2677736": {
+    "typeId": 446805,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2678427": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2678590": {
+    "typeId": 446830,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2678605": {
+    "typeId": 446834,
+    "classes": [
+      "Necromancer",
+      "Paladin"
+    ]
+  },
+  "2678632": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2679331": {
+    "typeId": 446778,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2679449": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2679472": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Rogue",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2683361": {
+    "typeId": 446778,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2683369": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2683379": {
+    "typeId": 446778,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2683403": {
+    "typeId": 446801,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2683409": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2683842": {
+    "typeId": 446829,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2684195": {
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2684354": {
+    "typeId": 2326144,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685124": {
+    "typeId": 2312856,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685138": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685140": {
+    "typeId": 2312856,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685174": {
+    "typeId": 2312856,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685176": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685181": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Rogue",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2685183": {
+    "typeId": 446826,
+    "classes": [
+      "Sorcerer",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2685185": {
+    "typeId": 446778,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685187": {
+    "typeId": 446804,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2685189": {
+    "typeId": 446827,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2685191": {
+    "typeId": 446819,
+    "classes": [
+      "Sorcerer",
+      "Necromancer"
+    ]
+  },
+  "2685276": {
+    "typeId": 2312856,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685278": {
+    "typeId": 446796,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685280": {
+    "typeId": 446801,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685282": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Rogue",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2685286": {
+    "typeId": 446826,
+    "classes": [
+      "Sorcerer",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2685292": {
+    "typeId": 446804,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2685299": {
+    "typeId": 446827,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2685301": {
+    "typeId": 446819,
+    "classes": [
+      "Sorcerer",
+      "Necromancer"
+    ]
+  },
+  "2685416": {
+    "typeId": 1041238,
+    "classes": [
+      "Sorcerer",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2685430": {
+    "typeId": 446827,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2685699": {
+    "typeId": 446809,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Rogue",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2685703": {
+    "typeId": 446801,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685705": {
+    "typeId": 1041238,
+    "classes": [
+      "Sorcerer",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  "2685707": {
+    "typeId": 446827,
+    "classes": [
+      "Druid"
+    ]
+  },
+  "2685709": {
+    "typeId": 446834,
+    "classes": [
+      "Necromancer",
+      "Paladin"
+    ]
+  },
+  "2685711": {
+    "typeId": 2312856,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685713": {
+    "typeId": 446778,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685719": {
+    "typeId": 446804,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2685723": {
+    "typeId": 446819,
+    "classes": [
+      "Sorcerer",
+      "Necromancer"
+    ]
+  },
+  "2685831": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer",
+      "Druid"
+    ]
+  },
+  "2685859": {
+    "typeId": 446802,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685861": {
+    "typeId": 446825,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2685863": {
+    "typeId": 446788,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685867": {
+    "typeId": 446799,
+    "classes": [
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2685869": {
+    "typeId": 446813,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2685871": {
+    "typeId": 1462897,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2685873": {
+    "typeId": 1495597,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2685875": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2686137": {
+    "typeId": 446823,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2686141": {
+    "typeId": 446825,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2686143": {
+    "typeId": 446813,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2686145": {
+    "typeId": 1462897,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2686147": {
+    "typeId": 1495597,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2686149": {
+    "typeId": 446805,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2686213": {
+    "typeId": 446803,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  "2686217": {
+    "typeId": 446825,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2686219": {
+    "typeId": 446813,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  "2686221": {
+    "typeId": 1462897,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2686223": {
+    "typeId": 1495597,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  "2686225": {
+    "typeId": 446805,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  "2686237": {
+    "typeId": 446802,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2686239": {
+    "typeId": 446788,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2686242": {
+    "typeId": 446799,
+    "classes": [
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2686458": {
+    "typeId": 446825,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  "2686548": {
+    "typeId": 2686551,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  "2686572": {
+    "typeId": 446819,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Necromancer"
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "name": "Seal of the Severed Finger",
+    "ids": [
+      2622265
+    ],
+    "mythic": true,
+    "typeId": 2326144,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "internal": "Talisman_Seal_MythicUnique_01"
+  },
+  {
+    "name": "Seal of the Golden Epiphany",
+    "ids": [
+      2622267
+    ],
+    "mythic": true,
+    "typeId": 2326144,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "internal": "Talisman_Seal_MythicUnique_02"
+  },
+  {
+    "name": "Seal of the Diamond Mind",
+    "ids": [
+      2622269
+    ],
+    "mythic": true,
+    "typeId": 2326144,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "internal": "Talisman_Seal_MythicUnique_03"
+  }
+]

@@ -1,0 +1,3978 @@
+[
+  {
+    "id": 578779,
+    "name": "Accelerating Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Critical Strikes with Core Skills increase your Attack Speed by 50.0%[+] for 5 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/accelerating-aspect"
+  },
+  {
+    "id": 2547913,
+    "name": "Aggressive Aspect",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "While moving, gain 12.0%[x] increased damage for 2 seconds, up to 60%[x]. Hitting Close enemies r...",
+    "source": "https://d4guides.gg/en/database/aspects/aggressive-aspect"
+  },
+  {
+    "id": 2543915,
+    "name": "Archdruid's Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Gain an additional passive bonus for each Druid form: Human: 55%[x] increased damage to Distant e...",
+    "source": "https://d4guides.gg/en/database/aspects/archdruids-aspect"
+  },
+  {
+    "id": 1338011,
+    "name": "Aspect (REDESIGN) of Metamorphic Stone",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "(REDESIGN)Boulder is now also a Core Skill and costs 40 Spirit to cast dealing 160% of normal dam...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-redesign-of-metamorphic-stone"
+  },
+  {
+    "id": 1225570,
+    "name": "Aspect of Abundant Energy",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Crackling Energy has a 20% chance to chain to an additional enemy and also deals 60%[x] increased...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-abundant-energy"
+  },
+  {
+    "id": 2574581,
+    "name": "Aspect of Alchemical Advantage",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Dealing Non-Physical damage increases your Attack Speed and Lucky Hit Chance by 6.0%[+] for 8 sec...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-alchemical-advantage"
+  },
+  {
+    "id": 1977735,
+    "name": "Aspect of Amplified Damage",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "You deal 60%[x] increased damage to Cursed enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-amplified-damage"
+  },
+  {
+    "id": 1427873,
+    "name": "Aspect of Ancestral Charge",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Casting Charge Summons 4 Ancients to Charge with you, each dealing 40%[x] of normal damage.Your S...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ancestral-charge"
+  },
+  {
+    "id": 578765,
+    "name": "Aspect of Ancestral Echoes",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Lucky Hit: Leap, Upheaval, and Whirlwind have up to a 65% chance to Summon an Ancient to perform ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ancestral-echoes"
+  },
+  {
+    "id": 579653,
+    "name": "Aspect of Ancestral Force",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Hammer of the Ancients quakes outward for 60%[x] increased damage. This bonus is doubled against ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ancestral-force"
+  },
+  {
+    "id": 2577527,
+    "name": "Aspect of Ancient Flame",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Pyromancy Skills with a Cooldown deal 30%[x] increased damage per second of Cooldown they in...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ancient-flame"
+  },
+  {
+    "id": 16711867,
+    "name": "Aspect of Anger Management",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "While above [55 - 40] Fury, you are Berserk, but 2 Fury Drains per second.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-anger-management"
+  },
+  {
+    "id": 2099442,
+    "name": "Aspect of Anticline Burst",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "(WIP)",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-anticline-burst"
+  },
+  {
+    "id": 2164685,
+    "name": "Aspect of Apogeic Furor",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Casting an Ultimate Skill increases your Ultimate damage by 10.0%[x], up to 100%[x]. At 10 stacks...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-apogeic-furor"
+  },
+  {
+    "id": 1040973,
+    "name": "Aspect of Armageddon",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Ultimate Skill grants you [50 - 80]% increased damage of its element type while active.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-armageddon"
+  },
+  {
+    "id": 2574567,
+    "name": "Aspect of Arrogance",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Shock Skills deal 45%[x] increased damage to Close or Stunned enemies. These bonuses can stack.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-arrogance"
+  },
+  {
+    "id": 578874,
+    "name": "Aspect of Arrow Storms",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Every time you create an Arrow Storm, their damage is increased by 30.0%[x], up to 120.0%[x], for...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-arrow-storms"
+  },
+  {
+    "id": 1620630,
+    "name": "Aspect of Artful Initiative",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "The amount of Stun Grenades you release is increased by 50%. Stun Grenades deal 30.0%[x] increase...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-artful-initiative"
+  },
+  {
+    "id": 2448316,
+    "name": "Aspect of Ascension",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Casting a Skill that grants Arbiter form increases your damage by 7.0%[x], stacking up to 10 time...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ascension"
+  },
+  {
+    "id": 16711912,
+    "name": "Aspect of Ascension",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Casting a Skill that grants Abiter form increases your damage by x[8-12%], stacking up to 10 time...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ascension"
+  },
+  {
+    "id": 578706,
+    "name": "Aspect of Berserk Ripping",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "While Berserking, your direct damage inflicts 60% bonus Bleeding damage over 5 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-berserk-ripping"
+  },
+  {
+    "id": 1822341,
+    "name": "Aspect of Binding Morass",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Close enemies or those you deal indirect damage to are Slowed by 70% for 3 seconds. You deal 30% ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-binding-morass"
+  },
+  {
+    "id": 16711806,
+    "name": "Aspect of Bitter Infection",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Enemies infected by Shadow Imbuement take [30 - 70]% of its damage every second. Shadow Imbuement...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-bitter-infection"
+  },
+  {
+    "id": 2152638,
+    "name": "Aspect of Bitter Infection",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Imbuement Skills have up to a 100% chance to deal 120%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-bitter-infection"
+  },
+  {
+    "id": 1858276,
+    "name": "Aspect of Bristling Vengeance",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Payback now echoes forward and additionally deals 150% of your Thorns damage to enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-bristling-vengeance"
+  },
+  {
+    "id": 578738,
+    "name": "Aspect of Burning Rage",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "While Berserking, you deal 124 Fire damage every second to surrounding enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-burning-rage"
+  },
+  {
+    "id": 1221426,
+    "name": "Aspect of Bursting Bones",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Bone Skills gain 0.40%[x] increased damage for every 1 Maximum Essence you have, up to 200.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-bursting-bones"
+  },
+  {
+    "id": 578893,
+    "name": "Aspect of Bursting Venoms",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Poison Imbued Skills have up to a 35% chance to deploy a Poison Trap while you have Po...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-bursting-venoms"
+  },
+  {
+    "id": 16711848,
+    "name": "Aspect of Bursting Venoms",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Poison Imbued Skills have up to a [15 - 35]% chance to deploy a Poison Trap while you ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-bursting-venoms"
+  },
+  {
+    "id": 2547909,
+    "name": "Aspect of Calamity",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Hex increases your Critical Strike Chance against an enemy by 20.0%[+] per stack.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-calamity"
+  },
+  {
+    "id": 2419796,
+    "name": "Aspect of Celestial Strife",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "While in Arbiter, kills grant 1.5%[x] increased Vulnerable damage, up to a maximum of 75%[x].",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-celestial-strife"
+  },
+  {
+    "id": 16711913,
+    "name": "Aspect of Celestial Strife",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "While in Arbiter, kills grant x[1.5-2.5%] increased Vulnerable damage, up to a maximum of x[75-12...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-celestial-strife"
+  },
+  {
+    "id": 2574509,
+    "name": "Aspect of Channeling",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "While channeling a Skill, all damage is increased by 70%[x].",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-channeling"
+  },
+  {
+    "id": 2468693,
+    "name": "Aspect of Chastisement",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Your Juggernaut Skills deal 75%[x] increased damage to Bosses and Crowd Controlled enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-chastisement"
+  },
+  {
+    "id": 16711894,
+    "name": "Aspect of Chastisement",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Your Juggernaut Skills deal 55%[x][55-75%] increased damage to Bosses and Crowd Controlled enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-chastisement"
+  },
+  {
+    "id": 614832,
+    "name": "Aspect of Coalesced Blood",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Blood Skills deal 70.0%[x] increased damage while you are Healthy.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-coalesced-blood"
+  },
+  {
+    "id": 1822332,
+    "name": "Aspect of Combined Strikes",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Each different Basic Skill you use increases all your damage by 35%[x] for 10 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-combined-strikes"
+  },
+  {
+    "id": 2575190,
+    "name": "Aspect of Combustion",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Pyromancy Skills deal 100.0% increased Critical Strike Damage to Burning enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-combustion"
+  },
+  {
+    "id": 2246466,
+    "name": "Aspect of Contamination",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "When your Poison damage Critically Strikes, you deal 60%[x] increased Non-Physical damage for 9 s...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-contamination"
+  },
+  {
+    "id": 1186380,
+    "name": "Aspect of Corruption",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Your Imbuement Skill effects have 60%[x] increased potency.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-corruption"
+  },
+  {
+    "id": 1221534,
+    "name": "Aspect of Decay",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "You deal 85%[x] increased Corrupting and Frostbite damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-decay"
+  },
+  {
+    "id": 16711842,
+    "name": "Aspect of Decaying Humerus",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Your Bone Skills now deal Shadow damage instead of Physical. Enemies take [15 - 25]%[x] increased...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-decaying-humerus"
+  },
+  {
+    "id": 16711821,
+    "name": "Aspect of Delayed Extinction",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Mighty Throw and Steel Grasp now gain multiplicative damage instead of cooldown from Cooldown Red...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-delayed-extinction"
+  },
+  {
+    "id": 2192357,
+    "name": "Aspect of Delayed Extinction",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Mighty Throw and Steel Grasp now gain multiplicative damage instead of cooldown from Cooldown Red...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-delayed-extinction"
+  },
+  {
+    "id": 16711819,
+    "name": "Aspect of Earthquakes",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Ground Stomp creates an Earthquake damaging enemies for [167 - 287] Physical damage over 4 second...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-earthquakes"
+  },
+  {
+    "id": 578764,
+    "name": "Aspect of Earthquakes",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Ground Stomp creates an Earthquake damaging enemies for 287 Physical damage over 4 seconds. While...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-earthquakes"
+  },
+  {
+    "id": 16711802,
+    "name": "Aspect of Electrified Claws",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Shapeshifting into a new animal form causes a Lightning Bolt to strike a Nearby enemy dealing Lig...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-electrified-claws"
+  },
+  {
+    "id": 2574612,
+    "name": "Aspect of Elemental Constellation",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "While you have an equal number of Frost, Pyromancy, and Shock Skills equipped, you deal 120.0% in...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-elemental-constellation"
+  },
+  {
+    "id": 1485369,
+    "name": "Aspect of Elemental Fate",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Gain 60%[x] increased damage to a set of damage types for 7 seconds alternating randomly between ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-elemental-fate"
+  },
+  {
+    "id": 578868,
+    "name": "Aspect of Encircling Blades",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Cutthroat Skills deal 55%[x] increased damage. This bonus increases to 70%[x] against Injured ene...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-encircling-blades"
+  },
+  {
+    "id": 578751,
+    "name": "Aspect of Encroaching Wrath",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "After spending 100 Fury, you deal 60%[x] increased Brawling Skill damage for 4 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-encroaching-wrath"
+  },
+  {
+    "id": 16711808,
+    "name": "Aspect of Endless Talons",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Razor Wings hitting an enemy increases your Eagle Skill damage by 1%[x] for 4 seconds, up to [30 ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-endless-talons"
+  },
+  {
+    "id": 2175683,
+    "name": "Aspect of Endless Talons",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Your Spirit Storms Spark enemies for an additional 100% of the Spirit Storm's total damage over 3...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-endless-talons"
+  },
+  {
+    "id": 2574919,
+    "name": "Aspect of Entrapment",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Enemies damaged by Trap or Grenade Skills take 12.0%[x] increased damage from you, up to 60%[x], ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-entrapment"
+  },
+  {
+    "id": 2468717,
+    "name": "Aspect of Exorcism",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Lucky Hit: Up to a 45% chance to Execute enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-exorcism"
+  },
+  {
+    "id": 2547924,
+    "name": "Aspect of Fathomless Dark",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Your Abyss Skills deal increased damage equal to 80% of your Shadow Resistance Damage Reduction.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-fathomless-dark"
+  },
+  {
+    "id": 1924068,
+    "name": "Aspect of Fierce Winds",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Your Shout Skills create 3 Dust Devils that deal 120 damage to enemies along their path.Your Dust...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-fierce-winds"
+  },
+  {
+    "id": 1972587,
+    "name": "Aspect of Fleet Wings",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Your Eagle Skill damage is increased by 30.0%[x] of your Movement Speed.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-fleet-wings"
+  },
+  {
+    "id": 607856,
+    "name": "Aspect of Frenzied Onslaught",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Your Summons gain 50%[+] Attack Speed.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-frenzied-onslaught"
+  },
+  {
+    "id": 2575379,
+    "name": "Aspect of Frozen Memories",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Cold damage deals 45%[x] increased damage to Chilled enemies, this bonus is tripled against Froze...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-frozen-memories"
+  },
+  {
+    "id": 616063,
+    "name": "Aspect of Gloom",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "When you damage enemies with Darkness Skills, they take 15%[x] increased damage from your Darknes...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-gloom"
+  },
+  {
+    "id": 1439751,
+    "name": "Aspect of Gore Quills",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "NEEDS REDESIGNCasting Blood Lance will consume Blood Orbs to also conjure lances from them. Each ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-gore-quills"
+  },
+  {
+    "id": 2042271,
+    "name": "Aspect of Herculean Spectacle",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Mighty Throw deals 45%[x] increased damage and hurls another 2 weapons.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-herculean-spectacle"
+  },
+  {
+    "id": 2547926,
+    "name": "Aspect of Heresy",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Each different Occult Skill you cast increases all your damage by 14.0%[x] for 15 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-heresy"
+  },
+  {
+    "id": 2470741,
+    "name": "Aspect of Holy Punishment",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Holy and Fire damage are increased by 60.0%[x].",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-holy-punishment"
+  },
+  {
+    "id": 2543598,
+    "name": "Aspect of Human Ingenuity",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Human Skills' first hit Pull Close enemies towards the hit enemy and Immobilize them for 2 second...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-human-ingenuity"
+  },
+  {
+    "id": 2547932,
+    "name": "Aspect of Ignition",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Skills empowered by Volatility deal an additional 40%[x] increased damage and you have a 40.0% ch...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ignition"
+  },
+  {
+    "id": 578880,
+    "name": "Aspect of Imitated Imbuement",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Your Shadow Clones and Shades also mimic the Imbuements applied to your Skills. Casting an Imbuem...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-imitated-imbuement"
+  },
+  {
+    "id": 16711822,
+    "name": "Aspect of Impending Deluge",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Storm Strike's damage is increased by 50%[x] and increases the damage the target takes from your ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-impending-deluge"
+  },
+  {
+    "id": 2241686,
+    "name": "Aspect of Impending Deluge",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "(WIP)",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-impending-deluge"
+  },
+  {
+    "id": 16711800,
+    "name": "Aspect of Incendiary Fissures",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Your Earthquakes deal [35 - 55]%[x] increased damage and their damage is converted into Fire.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-incendiary-fissures"
+  },
+  {
+    "id": 2156287,
+    "name": "Aspect of Incendiary Fissures",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Your Earthquakes deal 60%[x] increased damage and their damage is converted into Fire.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-incendiary-fissures"
+  },
+  {
+    "id": 1822334,
+    "name": "Aspect of Infestation",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Pestilent Swarms now also deal 175% of their normal damage as Poisoning damage over 6 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-infestation"
+  },
+  {
+    "id": 578933,
+    "name": "Aspect of Inner Calm",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "While standing still, deal up to 75%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-inner-calm"
+  },
+  {
+    "id": 1971366,
+    "name": "Aspect of Iron Rain",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Smoke Grenade has a 100% chance to create an Arrow Storm where it explodes, dealing 360 Physical ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-iron-rain"
+  },
+  {
+    "id": 2445856,
+    "name": "Aspect of Jacques' Fervor",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Each stack of Fervor grants you 20.0%[x] bonus Critical Strike Damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-jacques-fervor"
+  },
+  {
+    "id": 16711902,
+    "name": "Aspect of Jacques' Fervor",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Each stack of Fervor grants you x[15-20%] bonus Critical Strike Damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-jacques-fervor"
+  },
+  {
+    "id": 2420884,
+    "name": "Aspect of Lagera's Sovereignty",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Your Disciple Skills deal 60.0%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-lageras-sovereignty"
+  },
+  {
+    "id": 2447225,
+    "name": "Aspect of Lapa's Scripture",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Losing Resolve grants you 875 Thorns for 10 seconds. Stacks up to 20 times.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-lapas-scripture"
+  },
+  {
+    "id": 2547936,
+    "name": "Aspect of Lava",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Brimstones explode into lava pools, dealing 340% of their damage over 5 seconds. Standing in lava...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-lava"
+  },
+  {
+    "id": 578755,
+    "name": "Aspect of Limitless Rage",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Each point of Fury you generate increases your damage by 1.50%[x]. This bonus is lost after 4 sec...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-limitless-rage"
+  },
+  {
+    "id": 2577945,
+    "name": "Aspect of Malice",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "You deal 55%[x] increased damage to Vulnerable enemies, and 20%[x] increased damage to Knocked Do...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-malice"
+  },
+  {
+    "id": 2574575,
+    "name": "Aspect of Merciless Cold",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Cold direct damage causes enemies to take 15.0% increased Cold damage for 4 seconds, stackin...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-merciless-cold"
+  },
+  {
+    "id": 2547930,
+    "name": "Aspect of Mutilation",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "If you fail to Eviscerate an enemy you still apply 25.0% of its Bleeding damage for 3 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-mutilation"
+  },
+  {
+    "id": 578816,
+    "name": "Aspect of Natural Balance",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Casting a Storm Skill grants your Earth Skills 70.0%[x] Critical Strike Damage for 4 seconds.Cast...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-natural-balance"
+  },
+  {
+    "id": 1882773,
+    "name": "Aspect of Natural Selection",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "While you have only 1 active Minion type, that Minion type deals 70%[x] increased damage and gain...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-natural-selection"
+  },
+  {
+    "id": 1302491,
+    "name": "Aspect of Noxious Ice",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Chilled enemies Poisoned by Poison Imbuement will be further Chilled for 20% per second. You deal...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-noxious-ice"
+  },
+  {
+    "id": 2577860,
+    "name": "Aspect of Overwhelming Currents",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Shock Skill Critical Strikes grant 3.00%[x] Shock damage for 4 seconds. Stacks do not refresh the...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-overwhelming-currents"
+  },
+  {
+    "id": 2547934,
+    "name": "Aspect of Peril",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Making an enemy Vulnerable increases the damage you do to them by 3.4%[x], up to 68%[x].",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-peril"
+  },
+  {
+    "id": 1858274,
+    "name": "Aspect of Pestilence",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Pestilent Swarms deal 100%[x] increased damage, last 50% longer, and spiral outwards.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-pestilence"
+  },
+  {
+    "id": 1439746,
+    "name": "Aspect of Pestilent Points",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "(WIP) Need to replace this with a generic benefit for Basic Skills.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-pestilent-points"
+  },
+  {
+    "id": 2574608,
+    "name": "Aspect of Piercing Static",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Crackling Energy charges grant 6.0% increased Critical Strike Damage and 2.5% Attack Speed.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-piercing-static"
+  },
+  {
+    "id": 1978628,
+    "name": "Aspect of Plains Power",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Lucky Hit: Up to a 25%[+] chance to create a Mystic Circle for 10 seconds. Casting a Jaguar Skill...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-plains-power"
+  },
+  {
+    "id": 16711841,
+    "name": "Aspect of Plunging Darkness",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Bone Prison is now a Darkness Skill and spawns Blight for 6 seconds. Your Blights deal [40 - 60]%...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-plunging-darkness"
+  },
+  {
+    "id": 1761328,
+    "name": "Aspect of Poisonous Clouds",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "When entering Stealth, create a cloud that deals 1,170 Poison damage over 6 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-poisonous-clouds"
+  },
+  {
+    "id": 2420653,
+    "name": "Aspect of Proselytizing",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Judicator Skills have a 40% chance to chain to a Close enemy for 150%[x] of their damage. If no e...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-proselytizing"
+  },
+  {
+    "id": 16711906,
+    "name": "Aspect of Proselytizing",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Judicator Skills have a 40% chance to chain to a Close enemy for x[50-150%] of their damage. If n...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-proselytizing"
+  },
+  {
+    "id": 1221702,
+    "name": "Aspect of Rathma's Chosen",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Blood Skills have 60%[+] increased Attack Speed while you are Fortified.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-rathmas-chosen"
+  },
+  {
+    "id": 1223323,
+    "name": "Aspect of Reanimation",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Your Summons gain increased damage while alive, up to 90%[x] after 10 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-reanimation"
+  },
+  {
+    "id": 1858284,
+    "name": "Aspect of Redirected Force",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Gain increased Critical Strike Damage equal to 60%[x] of your Block Chance. Blocking doubles this...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-redirected-force"
+  },
+  {
+    "id": 2547922,
+    "name": "Aspect of Scorching Heat",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Your Hellfire Skills deal increased damage equal to 80% of your Fire Resistance Damage Reduction.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-scorching-heat"
+  },
+  {
+    "id": 2574620,
+    "name": "Aspect of Searing Impact",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Meteorites deal 90.0% bonus damage as Burning over 4 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-searing-impact"
+  },
+  {
+    "id": 616122,
+    "name": "Aspect of Serration",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Your Corpse and Bone Skills gain 5%[+] increased Critical Strike Chance and 60%[x] increased Crit...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-serration"
+  },
+  {
+    "id": 16711823,
+    "name": "Aspect of Service and Sacrifice",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Skeleton Warriors explode on death, dealing [100 - 200]% Physical damage to surrounding enemies. ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-service-and-sacrifice"
+  },
+  {
+    "id": 1791939,
+    "name": "Aspect of Shattering Steel",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Steel Grasp and Iron Maelstrom launch up to 10 metal shards that deal 420 Physical damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-shattering-steel"
+  },
+  {
+    "id": 1981761,
+    "name": "Aspect of Simple Reprisal",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "When you cast the 3rd attack of your Basic Skills you have a 30% chance to unleash Payback.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-simple-reprisal"
+  },
+  {
+    "id": 2574634,
+    "name": "Aspect of Splintering Energy",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Shock Skills deal 180.0%[x] increased damage, but this bonus is reduced by 10% per subsequen...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-splintering-energy"
+  },
+  {
+    "id": 16711852,
+    "name": "Aspect of Splintering Energy",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Critical Hits with Lightning Spear cause the spear to arc to the target and up to 5 other enemies...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-splintering-energy"
+  },
+  {
+    "id": 1768379,
+    "name": "Aspect of Splintering Shards",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Up to a 100% chance when hitting or killing a Frozen enemy to create ice splinters tha...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-splintering-shards"
+  },
+  {
+    "id": 16711869,
+    "name": "Aspect of Star Shards",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Knives from Dance of Knives have a 50% chance to shatter into 6 shards of metal on hit, dealing [...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-star-shards"
+  },
+  {
+    "id": 1186856,
+    "name": "Aspect of Stolen Vigor",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Weakening or Crowd Controlling enemies increases your Cutthroat Skill damage by 60%[x] for 6 seco...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-stolen-vigor"
+  },
+  {
+    "id": 1737620,
+    "name": "Aspect of Sundered Ground",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Every 20 seconds, your next Upheaval cast is guaranteed to Overpower and deals 70%[x] increased d...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-sundered-ground"
+  },
+  {
+    "id": 2567355,
+    "name": "Aspect of Supremacy",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Enemies you kill while an Ultimate Skill is active grants a stack of Supremacy, each increasing y...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-supremacy"
+  },
+  {
+    "id": 578885,
+    "name": "Aspect of Surprise",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "When you Evade or Shadow Step, you drop a cluster of exploding Stun Grenades that deal 270 total ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-surprise"
+  },
+  {
+    "id": 1220474,
+    "name": "Aspect of Terror",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Your Darkness Skills deal 35.0%[x] increased damage to Crowd Controlled enemies and 35.0%[x] incr...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-terror"
+  },
+  {
+    "id": 1201951,
+    "name": "Aspect of the Changeling's Debt",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "You deal 60%[x] increased Werebear Skill damage to Poisoned enemies or Werewolf Skill damage to C...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-changelings-debt"
+  },
+  {
+    "id": 578735,
+    "name": "Aspect of the Dire Whirlwind",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Whirlwind's Critical Strike Chance and Critical Strike Damage are increased by 10%[x] for each se...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-dire-whirlwind"
+  },
+  {
+    "id": 578865,
+    "name": "Aspect of the Expectant",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Basic Skills grant 6.0%[x] increased damage for 4 seconds, stacking up to 10 times.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-expectant"
+  },
+  {
+    "id": 1803887,
+    "name": "Aspect of the Flaming Rampage",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Charge gains an additional Charge. Each target hit by it explodes for 194 Fire damage to surround...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-flaming-rampage"
+  },
+  {
+    "id": 2541048,
+    "name": "Aspect of the Followed Path",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Skills Cast in the base Shapeshift form gain 60%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-followed-path"
+  },
+  {
+    "id": 2574628,
+    "name": "Aspect of the Frozen Wake",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Forming an Ice Spike increases their damage by 3.0%[x] for 2 seconds, stacking up to 30 times.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-frozen-wake"
+  },
+  {
+    "id": 2463911,
+    "name": "Aspect of the Golden Hour",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Judgement detonations can detonate other Judgements early. Judgement deals 100%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-golden-hour"
+  },
+  {
+    "id": 1950503,
+    "name": "Aspect of the Great Feast",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "While you have active Minions, your Summons deal 55%[x] increased damage, but each Minion Drains ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-great-feast"
+  },
+  {
+    "id": 16711868,
+    "name": "Aspect of the Great Feast",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "While you have active Minions, your Summons deal [30 - 45]%[x] increased damage, but each Minion ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-great-feast"
+  },
+  {
+    "id": 16711907,
+    "name": "Aspect of the Judicator",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Increases the damage and size of Judgement's explosion by x[40-60%].",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-judicator"
+  },
+  {
+    "id": 2448361,
+    "name": "Aspect of the Judicator",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Increase the damage and size of Judgement's explosion by 60%[x].",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-judicator"
+  },
+  {
+    "id": 16711895,
+    "name": "Aspect of the Juggernaut's Covenant",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Consuming Resolve stacks with Juggernaut Oath grants an additional x[60-100%] damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-juggernauts-covenant"
+  },
+  {
+    "id": 2445818,
+    "name": "Aspect of the Juggernaut's Covenant",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Consuming Resolve stacks with Juggernaut Oath grants an additional 100%[x] damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-juggernauts-covenant"
+  },
+  {
+    "id": 16711834,
+    "name": "Aspect of the Moonrise",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Damaging an enemy with a Basic Skill grants you 4% Attack Speed for 10 seconds, stacking up to 5 ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-moonrise"
+  },
+  {
+    "id": 1860795,
+    "name": "Aspect of the Moonrise",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Damaging an enemy with a Basic Skill grants you 4% Attack Speed for 10 seconds, stacking up to 5 ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-moonrise"
+  },
+  {
+    "id": 16711837,
+    "name": "Aspect of the Rabid Bear",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "While Grizzly Rage is active, your direct damage is converted into Poison damage, you deal [20 - ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-rabid-bear"
+  },
+  {
+    "id": 1814245,
+    "name": "Aspect of the Rabid Beast",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Deal 80%[x] more Poison damage. While Shapeshifted, your direct damage is converted into Poison d...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-rabid-beast"
+  },
+  {
+    "id": 1222402,
+    "name": "Aspect of the Stampede",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Gain 1 additional Companion. In addition, your Companion Skills deal 35%[x] bonus damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-stampede"
+  },
+  {
+    "id": 2575135,
+    "name": "Aspect of the Untarnished Blaze",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "While Healthy, your Pyromancy Skills deal 70%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-untarnished-blaze"
+  },
+  {
+    "id": 16711838,
+    "name": "Aspect of the Ursine Horror",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Pulverize is now also an Earth Skill. After it Overpowers, your Earth Skill Cooldowns are reduced...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-ursine-horror"
+  },
+  {
+    "id": 2420751,
+    "name": "Aspect of the Valintyr",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Justice Skills deal 80.0%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-valintyr"
+  },
+  {
+    "id": 2553921,
+    "name": "Aspect of the Warpath",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "While you have Overpower charges, your Bludgeoning weapon attacks deal 60%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-warpath"
+  },
+  {
+    "id": 2445850,
+    "name": "Aspect of the Zealot's Covenant",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Additional hits from Zealot Oath deal 120.0%[x] increased damage.Your Maximum Fervor is increased...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-zealots-covenant"
+  },
+  {
+    "id": 16711900,
+    "name": "Aspect of the Zealot's Covenant",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Additional hits from Zealot Oath deal x[100-120%] increased damage.Your Maximum Fervor is increas...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-zealots-covenant"
+  },
+  {
+    "id": 614914,
+    "name": "Aspect of Thickened Blood",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Blood Skills deal up to 90%[x] increased damage based on how Fortified you are.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-thickened-blood"
+  },
+  {
+    "id": 1942672,
+    "name": "Aspect of True Sight",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "You deal 200%[x] increased damage to enemies marked by Inner Sight. While Inner Sight is full, yo...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-true-sight"
+  },
+  {
+    "id": 2447675,
+    "name": "Aspect of Tyrael's Jurisdiction",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Arbiter's Wing Strikes now seek nearby enemies and deal 240%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-tyraels-jurisdiction"
+  },
+  {
+    "id": 16711914,
+    "name": "Aspect of Tyrael's Jurisdiction",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Arbiter's Wing Strikes now seek nearby enemies and deal x[160-240%] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-tyraels-jurisdiction"
+  },
+  {
+    "id": 616076,
+    "name": "Aspect of Ultimate Shadow",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Your Desecrated Ground deals 120%[x] increased damage and Slows enemies by 50%.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ultimate-shadow"
+  },
+  {
+    "id": 578850,
+    "name": "Aspect of Unstable Imbuements",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "When casting an Imbuement Skill you trigger an explosion around yourself, applying the Imbuement ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-unstable-imbuements"
+  },
+  {
+    "id": 1221707,
+    "name": "Aspect of Untimely Death",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Every 10% of your Maximum Life Healed grants you grants you 90%[x] increased Blood Skill damage f...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-untimely-death"
+  },
+  {
+    "id": 1822329,
+    "name": "Aspect of Unyielding Hits",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Casting a Gorilla Skill increases your Weapon Damage by 30% of your Armor for 3 seconds. Maximum ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-unyielding-hits"
+  },
+  {
+    "id": 2467629,
+    "name": "Aspect of Utmost Glory",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "While Healthy your Skills deal 35%[x] increased damage. Double this bonus against Weakened enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-utmost-glory"
+  },
+  {
+    "id": 578854,
+    "name": "Aspect of Volatile Shadows",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Shadow Imbuement deals 10%[x] increased damage per Skill Rank of the Imbued Skill. Every 10 secon...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-volatile-shadows"
+  },
+  {
+    "id": 16711849,
+    "name": "Aspect of Volatile Shadows",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Shadow Imbuement deals 10%[x] increased damage per Skill Rank of the Imbued Skill. Every 10 secon...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-volatile-shadows"
+  },
+  {
+    "id": 579704,
+    "name": "Aspect of the Unsatiated",
+    "category": "Resource",
+    "classes": "Druid",
+    "description": "After Critically Striking an enemy with Shred, you gain 15 Spirit. While at 100 Spirit, your Were...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-unsatiated"
+  },
+  {
+    "id": 2620543,
+    "name": "Aspect of the Wildrage",
+    "category": "Resource",
+    "classes": "Druid",
+    "description": "Your Companion Skill Cooldowns are reduced by 7.5 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-wildrage"
+  },
+  {
+    "id": 1224753,
+    "name": "Aspect of Torment",
+    "category": "Resource",
+    "classes": "Necromancer",
+    "description": "Critical Strikes with Bone Skills increase your Essence Regeneration by 500.0%[x] for 4 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-torment"
+  },
+  {
+    "id": 579652,
+    "name": "Aspect of Vocalized Empowerment",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Your Shout Skills grant you 15.0 Primary Resource Regeneration while active.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-vocalized-empowerment"
+  },
+  {
+    "id": 578762,
+    "name": "Aspect of Voracious Rage",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Killing an enemy with a Core Skill refunds 30.0% of its base cost. Can only happen once per Skill...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-voracious-rage"
+  },
+  {
+    "id": 579680,
+    "name": "Balanced Aspect",
+    "category": "Resource",
+    "classes": "Druid",
+    "description": "Your Maximum Spirit is increased by 50. Casting a Skill with a Cooldown increases Spirit Generati...",
+    "source": "https://d4guides.gg/en/database/aspects/balanced-aspect"
+  },
+  {
+    "id": 1199208,
+    "name": "Bear Clan Berserker's Aspect",
+    "category": "Resource",
+    "classes": "Barbarian",
+    "description": "Kills while Berserking increases the Cooldown Rate of your Brawling Skills by 75% for 2 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/bear-clan-berserkers-aspect"
+  },
+  {
+    "id": 667442,
+    "name": "Bold Chieftain's Aspect",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Your Shout Skill Cooldowns are reduced by 10.0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/bold-chieftains-aspect"
+  },
+  {
+    "id": 16711851,
+    "name": "Energizing Aspect",
+    "category": "Resource",
+    "classes": "Rogue",
+    "description": "Damaging an enemy with a Basic Skill generates 6 Energy. Gain [10.0 - 30.0] Energy after killing ...",
+    "source": "https://d4guides.gg/en/database/aspects/energizing-aspect"
+  },
+  {
+    "id": 1221651,
+    "name": "Fastblood Aspect",
+    "category": "Resource",
+    "classes": "Necromancer",
+    "description": "Blood Orbs reduce your Ultimate Cooldown by 3.00 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/fastblood-aspect"
+  },
+  {
+    "id": 1970962,
+    "name": "Galvanized Slasher's  Aspect",
+    "category": "Resource",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Damaging an enemy with a Mobility Skill has up to a 45% chance to restore 50 Energy. Y...",
+    "source": "https://d4guides.gg/en/database/aspects/galvanized-slashers-aspect"
+  },
+  {
+    "id": 16711840,
+    "name": "Mangled Aspect",
+    "category": "Resource",
+    "classes": "Druid",
+    "description": "While in Werebear form, you gain [4.0 - 12.0]% Maximum Spirit Generation per second.",
+    "source": "https://d4guides.gg/en/database/aspects/mangled-aspect"
+  },
+  {
+    "id": 578807,
+    "name": "Mangled Aspect",
+    "category": "Resource",
+    "classes": "Druid",
+    "description": "While Shapeshifted, you gain 30%[+] increased Spirit Generation.",
+    "source": "https://d4guides.gg/en/database/aspects/mangled-aspect"
+  },
+  {
+    "id": 1214116,
+    "name": "Prodigy's Aspect",
+    "category": "Resource",
+    "classes": "Sorcerer",
+    "description": "Using a Cooldown grants you 30 Mana Regeneration for 4 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/prodigys-aspect"
+  },
+  {
+    "id": 1184469,
+    "name": "Ravenous Aspect",
+    "category": "Resource",
+    "classes": "Rogue",
+    "description": "Killing a Vulnerable or Weakened enemy grants you 115.0%[x] increased Energy Regeneration for 4 s...",
+    "source": "https://d4guides.gg/en/database/aspects/ravenous-aspect"
+  },
+  {
+    "id": 2575383,
+    "name": "Recharging Aspect",
+    "category": "Resource",
+    "classes": "Sorcerer",
+    "description": "Absorbing Crackling Energy grants you 6.0 Mana Regeneration for 2 seconds, stacking up to 5 times.",
+    "source": "https://d4guides.gg/en/database/aspects/recharging-aspect"
+  },
+  {
+    "id": 1223239,
+    "name": "Requiem Aspect",
+    "category": "Resource",
+    "classes": "Necromancer",
+    "description": "You gain 10.0 Maximum Essence per active Minion.",
+    "source": "https://d4guides.gg/en/database/aspects/requiem-aspect"
+  },
+  {
+    "id": 2577234,
+    "name": "Sapping Aspect",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Gain 1.5 Primary Resource per second for each Nearby enemy affected by your Damage Over Time effe...",
+    "source": "https://d4guides.gg/en/database/aspects/sapping-aspect"
+  },
+  {
+    "id": 578840,
+    "name": "Starlight Aspect",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Every 10% of your Life that you Heal grants you 30% Primary Resource Cost Reduction for 2 seconds...",
+    "source": "https://d4guides.gg/en/database/aspects/starlight-aspect"
+  },
+  {
+    "id": 2584046,
+    "name": "Vulpine's Aspect",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Gain 25 Primary Resource per second while you have a Barrier.",
+    "source": "https://d4guides.gg/en/database/aspects/vulpines-aspect"
+  },
+  {
+    "id": 1304554,
+    "name": "Agile Aspect",
+    "category": "Mobility",
+    "classes": "Rogue",
+    "description": "Casting an Agility Skill increases your Movement Speed by 30%[x] and your Dodge Chance by 10% for...",
+    "source": "https://d4guides.gg/en/database/aspects/agile-aspect"
+  },
+  {
+    "id": 1977089,
+    "name": "Aspect of Creeping Cadaver",
+    "category": "Mobility",
+    "classes": "Necromancer",
+    "description": "Every 20 meters traveled triggers a random equipped Corpse Skill. Consuming a Corpse increases yo...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-creeping-cadaver"
+  },
+  {
+    "id": 16711846,
+    "name": "Aspect of Creeping Cadaver",
+    "category": "Mobility",
+    "classes": "Necromancer",
+    "description": "Consuming a Corpse increases your Movement Speed by [20.0 - 40.0]% for 8 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-creeping-cadaver"
+  },
+  {
+    "id": 2580577,
+    "name": "Aspect of Explosive Verve",
+    "category": "Mobility",
+    "classes": "Rogue",
+    "description": "Whenever you arm a Trap or drop Grenades, you gain 35%[+] increased Movement Speed for 6 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-explosive-verve"
+  },
+  {
+    "id": 2019033,
+    "name": "Aspect of Forward Momentum",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "Your Knock Back and Pull effects grant you 35%[x] Movement Speed for 4 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-forward-momentum"
+  },
+  {
+    "id": 1968061,
+    "name": "Aspect of Haste",
+    "category": "Mobility",
+    "classes": "Spiritborn",
+    "description": "Every second while moving gain 30%[+] Bonus Movement Speed for 1.5 seconds, up to 90%[+].",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-haste"
+  },
+  {
+    "id": 2467583,
+    "name": "Aspect of Holy Cadence",
+    "category": "Mobility",
+    "classes": "Paladin",
+    "description": "When Judgement detonates you gain 35.0%[x] increased Movement Speed for 8 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-holy-cadence"
+  },
+  {
+    "id": 2548002,
+    "name": "Aspect of Impetus",
+    "category": "Mobility",
+    "classes": "Warlock",
+    "description": "You gain 50%[+] increased Movement Speed while Close to your Demons.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-impetus"
+  },
+  {
+    "id": 1865132,
+    "name": "Aspect of Metamorphosis",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "Evade transforms you into a cloud of bats, dealing 300 Physical damage and inflicting Vampiric Cu...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-metamorphosis"
+  },
+  {
+    "id": 1983612,
+    "name": "Aspect of Momentum",
+    "category": "Mobility",
+    "classes": "Spiritborn",
+    "description": "After you Evade, your next Core Skill dashes to your target and increases your Movement Speed by ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-momentum"
+  },
+  {
+    "id": 1968381,
+    "name": "Aspect of Nebulous Brews",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "Healing Potions grant 30%[x] Movement Speed for 8 seconds. Every 80 meters you travel refills a H...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-nebulous-brews"
+  },
+  {
+    "id": 578736,
+    "name": "Aspect of Perpetual Stomping",
+    "category": "Mobility",
+    "classes": "Barbarian",
+    "description": "Damaging an enemy with Kick or Ground Stomp resets Leap's Cooldown.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-perpetual-stomping"
+  },
+  {
+    "id": 1978374,
+    "name": "Aspect of Sky Power",
+    "category": "Mobility",
+    "classes": "Spiritborn",
+    "description": "Lucky Hit: Up to a 25%[+] chance to create a Mystic Circle for 10 seconds. Casting a Eagle Skill ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-sky-power"
+  },
+  {
+    "id": 1602954,
+    "name": "Aspect of Slaughter",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "You gain 45.0%[+] increased Movement Speed. Taking damage from Close enemies Slows you by 30% for...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-slaughter"
+  },
+  {
+    "id": 2466053,
+    "name": "Aspect of Swift Spirit",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "Losing Resolve grants 5.0%[x] Movement Speed for 10 seconds, stacking up to 5 times.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-swift-spirit"
+  },
+  {
+    "id": 1956797,
+    "name": "Aspect of Tenuous Agility",
+    "category": "Mobility",
+    "classes": "Sorcerer",
+    "description": "Gain 80.0%[+] Movement Speed. This bonus is removed for 10 seconds after you Cast any Defensive S...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-tenuous-agility"
+  },
+  {
+    "id": 2465855,
+    "name": "Aspect of the Arbiter's Zephyr",
+    "category": "Mobility",
+    "classes": "Paladin",
+    "description": "Arbiter's evade cooldown is reduced by 3.0 Seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-arbiters-zephyr"
+  },
+  {
+    "id": 1972501,
+    "name": "Aspect of the Unholy Confederate",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "You gain 1.5%[+] increased Movement Speed per active Summon. Casting a Summon Skill doubles this ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-unholy-confederate"
+  },
+  {
+    "id": 2462322,
+    "name": "Aspect of Unstoppable Force",
+    "category": "Mobility",
+    "classes": "Paladin",
+    "description": "Gain [5% - 20%] Movement Speed. Double this bonus while Unhindered or Unstoppable.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-unstoppable-force"
+  },
+  {
+    "id": 16711844,
+    "name": "Blood-soaked Aspect",
+    "category": "Mobility",
+    "classes": "Necromancer",
+    "description": "Blood Mist leaves a trail of Desecrated Ground that lasts for 8 seconds and deals [53 - 83] Corru...",
+    "source": "https://d4guides.gg/en/database/aspects/blood-soaked-aspect"
+  },
+  {
+    "id": 578914,
+    "name": "Charged Aspect",
+    "category": "Mobility",
+    "classes": "Sorcerer",
+    "description": "Collecting Crackling Energy increases your Movement Speed by 30%[+] for 8 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/charged-aspect"
+  },
+  {
+    "id": 1437499,
+    "name": "Craven Aspect",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "Each Nearby Hindered enemy grants you 1.5%[+] increased Movement Speed.",
+    "source": "https://d4guides.gg/en/database/aspects/craven-aspect"
+  },
+  {
+    "id": 1225423,
+    "name": "Ghostwalker Aspect",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "While Unstoppable and for 4 seconds after, you gain 20.0%[x] increased Movement Speed and are Unh...",
+    "source": "https://d4guides.gg/en/database/aspects/ghostwalker-aspect"
+  },
+  {
+    "id": 2547997,
+    "name": "Methodical Aspect",
+    "category": "Mobility",
+    "classes": "Warlock",
+    "description": "Standing still reduces the Cooldown of Mobility Skills by 14.0% per second. After 5 seconds, they...",
+    "source": "https://d4guides.gg/en/database/aspects/methodical-aspect"
+  },
+  {
+    "id": 615483,
+    "name": "Shadow-Soaked Aspect",
+    "category": "Mobility",
+    "classes": "Necromancer",
+    "description": "While standing in Desecrated Ground and for 6 seconds after leaving it you gain 40%[+] Movement S...",
+    "source": "https://d4guides.gg/en/database/aspects/shadow-soaked-aspect"
+  },
+  {
+    "id": 2585075,
+    "name": "Sickfoot's Aspect",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "Gain up to 1.5%[+] increased Movement and Damage over Time Speed for each Nearby enemy affected b...",
+    "source": "https://d4guides.gg/en/database/aspects/sickfoots-aspect"
+  },
+  {
+    "id": 578826,
+    "name": "Wind Striker Aspect",
+    "category": "Mobility",
+    "classes": "All",
+    "description": "Critical Strikes grant 50.0%[+] Movement Speed for 1 second, up to 6 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/wind-striker-aspect"
+  },
+  {
+    "id": 2553966,
+    "name": "Aspect of Walloping",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Your Skills using Bludgeoning weapons deal 60%[x] increased damage if the enemy is Incapacitated ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-walloping"
+  },
+  {
+    "id": 16711908,
+    "name": "Aspect of Watkins' Law",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Your Judicator Skills deal x[45-65%] increased damage against enemies affected by Judgement.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-watkins-law"
+  },
+  {
+    "id": 2448369,
+    "name": "Aspect of Watkins' Law",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Your Judicator Skills deal 65.0%[x] increased damage against enemies affected by Judgement.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-watkins-law"
+  },
+  {
+    "id": 1822324,
+    "name": "Aspect of Wild Claws",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Hitting enemies with Jaguar Skills increases the damage they take from you by 0.80%[x], up to 80....",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-wild-claws"
+  },
+  {
+    "id": 2176630,
+    "name": "Aspect of Wolf's Rain",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Casting Hurricane also spawns a smaller hurricane on your Wolves for 8 seconds. These hurricanes ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-wolfs-rain"
+  },
+  {
+    "id": 16711801,
+    "name": "Aspect of Wolf's Rain",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Casting Hurricane also spawns a smaller hurricane on your Wolves for 8 seconds. These hurricanes ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-wolfs-rain"
+  },
+  {
+    "id": 16711854,
+    "name": "Battle Caster's Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Lucky Hit: When your Conjuration Skills hit you have up to a [25 - 45]% chance to gain +1 Rank to...",
+    "source": "https://d4guides.gg/en/database/aspects/battle-casters-aspect"
+  },
+  {
+    "id": 2576352,
+    "name": "Battle Caster's Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Lucky Hit: Conjuration damage has up to a 15% chance to increase its damage by 6.5% and Lucky Hit...",
+    "source": "https://d4guides.gg/en/database/aspects/battle-casters-aspect"
+  },
+  {
+    "id": 578876,
+    "name": "Bladedancer's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Twisting Blades orbit for a short time after they return to you, dealing 140% of Twisting Blades'...",
+    "source": "https://d4guides.gg/en/database/aspects/bladedancers-aspect"
+  },
+  {
+    "id": 1186574,
+    "name": "Blast-Trapper's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Dealing damage to enemies affected by your Trap Skills has a 35% chance to cause an ex...",
+    "source": "https://d4guides.gg/en/database/aspects/blast-trappers-aspect"
+  },
+  {
+    "id": 2574550,
+    "name": "Blasting Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Ice Spikes and Meteorites deal 90%[x] increased damage and have 50%[+] increased size.",
+    "source": "https://d4guides.gg/en/database/aspects/blasting-aspect"
+  },
+  {
+    "id": 16711843,
+    "name": "Blighted Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Consecutive hits with the Shadowblight Key Passive deal [15.0 - 25.0]%[x] increased damage for ea...",
+    "source": "https://d4guides.gg/en/database/aspects/blighted-aspect"
+  },
+  {
+    "id": 609903,
+    "name": "Bone Breaker's Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Bone Skills deal 100%[x] increased damage. This bonus is reduced by 10% per subsequent enemy hit.",
+    "source": "https://d4guides.gg/en/database/aspects/bone-breakers-aspect"
+  },
+  {
+    "id": 16711804,
+    "name": "Bone Duster's Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Bone Spear is guaranteed to Critically Strike enemies within Bone Prison and deals [20 - 40]% inc...",
+    "source": "https://d4guides.gg/en/database/aspects/bone-dusters-aspect"
+  },
+  {
+    "id": 578716,
+    "name": "Brawler's Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Enemies damaged by Kick or Charge will explode if they are killed within the next 2 seconds, deal...",
+    "source": "https://d4guides.gg/en/database/aspects/brawlers-aspect"
+  },
+  {
+    "id": 1969083,
+    "name": "Breakneck Bandit's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Cutthroat Skills have up to a 50% chance to Execute enemies.Cutthroat Skills deal 45%[...",
+    "source": "https://d4guides.gg/en/database/aspects/breakneck-bandits-aspect"
+  },
+  {
+    "id": 1858280,
+    "name": "Bristleback Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "When you Dodge or Block an attack you trigger a 300% Thorns attack against the attacker.",
+    "source": "https://d4guides.gg/en/database/aspects/bristleback-aspect"
+  },
+  {
+    "id": 2547805,
+    "name": "Brutal Aspect",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "You gain 185% of your Attack Speed as increased damage but no longer attack faster.Current Bonus:...",
+    "source": "https://d4guides.gg/en/database/aspects/brutal-aspect"
+  },
+  {
+    "id": 1222415,
+    "name": "Cadaverous Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Consuming a Corpse increases your damage by 13%[x] for 5 seconds, up to 65%[x].",
+    "source": "https://d4guides.gg/en/database/aspects/cadaverous-aspect"
+  },
+  {
+    "id": 578845,
+    "name": "Conceited Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Deal 60%[x] increased damage while you have a Barrier active.",
+    "source": "https://d4guides.gg/en/database/aspects/conceited-aspect"
+  },
+  {
+    "id": 2574498,
+    "name": "Conjuration Master's Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your maximum number of Conjurations is increased by 1 and your Conjuration damage is increased by...",
+    "source": "https://d4guides.gg/en/database/aspects/conjuration-masters-aspect"
+  },
+  {
+    "id": 1206645,
+    "name": "Crashstone Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Earth Skills deal 70%[x] increased damage to Crowd Controlled enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/crashstone-aspect"
+  },
+  {
+    "id": 2575266,
+    "name": "Cremator's Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "While you have 4 or more Overpower, your Fire Skill Casts deal 100%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/cremators-aspect"
+  },
+  {
+    "id": 2542658,
+    "name": "Crushing Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "While Fortified, you deal 65%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/crushing-aspect"
+  },
+  {
+    "id": 2556906,
+    "name": "Cut to the Bone Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Your Damage Over Time effects deal 60.0%[x] increased damage to Vulnerable enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/cut-to-the-bone-aspect"
+  },
+  {
+    "id": 579709,
+    "name": "Deadeye's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Marksman Skills deal 60%[x] increased Critical Strike Damage.",
+    "source": "https://d4guides.gg/en/database/aspects/deadeyes-aspect"
+  },
+  {
+    "id": 2547920,
+    "name": "Demonic Aspect",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Each hit with Demonology Skills increases the damage you deal with Demonology Skills by 3.3%[x] f...",
+    "source": "https://d4guides.gg/en/database/aspects/demonic-aspect"
+  },
+  {
+    "id": 1199626,
+    "name": "Devilish Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "After generating 100 Fury your next direct damage creates 2 Dust Devils that deal 105 damage to e...",
+    "source": "https://d4guides.gg/en/database/aspects/devilish-aspect"
+  },
+  {
+    "id": 2557499,
+    "name": "Duelist's Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "While using a One-Handed weapon, your Attack Speed is increased by 50%[+].",
+    "source": "https://d4guides.gg/en/database/aspects/duelists-aspect"
+  },
+  {
+    "id": 652950,
+    "name": "Dust Devil's Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Whirlwind leaves behind Dust Devils that deal 210 damage to enemies in their path. Enemies hit by...",
+    "source": "https://d4guides.gg/en/database/aspects/dust-devils-aspect"
+  },
+  {
+    "id": 578875,
+    "name": "Edgemaster's Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Skills deal up to 60%[x] increased damage based on your available Primary Resource when cast, rec...",
+    "source": "https://d4guides.gg/en/database/aspects/edgemasters-aspect"
+  },
+  {
+    "id": 1213533,
+    "name": "Elementalist's Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Skill Casts at or above 100 Mana gain a 45.0%[+] increased Critical Strike Chance.",
+    "source": "https://d4guides.gg/en/database/aspects/elementalists-aspect"
+  },
+  {
+    "id": 2541850,
+    "name": "Envenomed Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "You gain 40%[+] bonus Critical Strike Damage against Poisoned enemies. Companions Skills gain dou...",
+    "source": "https://d4guides.gg/en/database/aspects/envenomed-aspect"
+  },
+  {
+    "id": 1929337,
+    "name": "Executioner's Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Your Overpowers will spawn an Earthquake every 4 seconds that deals 702 Physical damage over 4 se...",
+    "source": "https://d4guides.gg/en/database/aspects/executioners-aspect"
+  },
+  {
+    "id": 2617084,
+    "name": "Ferocious Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Your Maximum Ferocity stacks are increased by 6.",
+    "source": "https://d4guides.gg/en/database/aspects/ferocious-aspect"
+  },
+  {
+    "id": 16711853,
+    "name": "Flash Fire Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Increase the Critical Strike Damage of Pyromancy Skills by [25 - 45]%[x]. Double this bonus again...",
+    "source": "https://d4guides.gg/en/database/aspects/flash-fire-aspect"
+  },
+  {
+    "id": 1302634,
+    "name": "Frostbitten Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Enemies hit by your Stun Grenades have a chance equal to your Critical Strike Chance to be Frozen...",
+    "source": "https://d4guides.gg/en/database/aspects/frostbitten-aspect"
+  },
+  {
+    "id": 2574502,
+    "name": "Galvanic Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Lucky Hit: Lightning damage has up to a 15% chance to echo 75% of its damage to up to 2 Close ene...",
+    "source": "https://d4guides.gg/en/database/aspects/galvanic-aspect"
+  },
+  {
+    "id": 2575120,
+    "name": "Grenadier's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Grenade Skills deal 50%[x] increased damage. This bonus increases to 75.0%[x] against Crowd Contr...",
+    "source": "https://d4guides.gg/en/database/aspects/grenadiers-aspect"
+  },
+  {
+    "id": 2557986,
+    "name": "Heavy Hitting Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Your skills that create Iron Shrapnel, Earthquakes, or Dust Devils deal 60.0%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/heavy-hitting-aspect"
+  },
+  {
+    "id": 2239052,
+    "name": "Hellbent Commander Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "You deal 70%[x] increased Summon damage.",
+    "source": "https://d4guides.gg/en/database/aspects/hellbent-commander-aspect"
+  },
+  {
+    "id": 1208172,
+    "name": "High Velocity Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Marksman Skills deal 55%[x] increased damage. This bonus increases to 80%[x] against Healthy enem...",
+    "source": "https://d4guides.gg/en/database/aspects/high-velocity-aspect"
+  },
+  {
+    "id": 1884339,
+    "name": "High Velocity Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Barrage arrows now pierce through 1 enemy.Barrage has 30.0%[+] increased Attack Speed.",
+    "source": "https://d4guides.gg/en/database/aspects/high-velocity-aspect"
+  },
+  {
+    "id": 1858278,
+    "name": "Insatiable Aspect",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Centipede Skills deal 45.0%[x] increased damage, further increased to 90.0%[x] against Crowd Cont...",
+    "source": "https://d4guides.gg/en/database/aspects/insatiable-aspect"
+  },
+  {
+    "id": 2547906,
+    "name": "Insidious Aspect",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Your Abyss Skills deal 80.0%[x] increased damage to enemies who have not hit you in the last 2 se...",
+    "source": "https://d4guides.gg/en/database/aspects/insidious-aspect"
+  },
+  {
+    "id": 2585058,
+    "name": "Joltkeeper's Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Crackling Energy has a 25% chance to preserve its charge and deals 60%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/joltkeepers-aspect"
+  },
+  {
+    "id": 578786,
+    "name": "Lightning Dancer's Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Dancing Bolt deals 145%[x] increased damage and moves 50% faster.",
+    "source": "https://d4guides.gg/en/database/aspects/lightning-dancers-aspect"
+  },
+  {
+    "id": 2575303,
+    "name": "Lingering Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Mastery Skills deal 30.0%[x] increased damage every second they are active.",
+    "source": "https://d4guides.gg/en/database/aspects/lingering-aspect"
+  },
+  {
+    "id": 2547904,
+    "name": "Malicious Aspect",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "While in Demonform, you deal 4.5%[x] increased damage for every Demon or enemy Close to you, up t...",
+    "source": "https://d4guides.gg/en/database/aspects/malicious-aspect"
+  },
+  {
+    "id": 579682,
+    "name": "Mighty Storm's Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "The Earthen Might Key Passive also applies to your Storm Skills.",
+    "source": "https://d4guides.gg/en/database/aspects/mighty-storms-aspect"
+  },
+  {
+    "id": 2537990,
+    "name": "Nature's Reach Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Human Skills deal an additional 60%[x] bonus damage to Distant enemies. This bonus increases by a...",
+    "source": "https://d4guides.gg/en/database/aspects/natures-reach-aspect"
+  },
+  {
+    "id": 1227651,
+    "name": "Needleflare Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Thorns damage dealt has a 60% chance to deal damage to all enemies around you and your Minions.",
+    "source": "https://d4guides.gg/en/database/aspects/needleflare-aspect"
+  },
+  {
+    "id": 2541747,
+    "name": "Neurotoxic Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "You deal 60%[x] increased Non-Physical damage to enemies that are Hindered or Weakened.",
+    "source": "https://d4guides.gg/en/database/aspects/neurotoxic-aspect"
+  },
+  {
+    "id": 2579588,
+    "name": "Nightstalker's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Shade Skills deal 60%[x] increased damage and gain a 50% chance to spawn an additional Shade.",
+    "source": "https://d4guides.gg/en/database/aspects/nightstalkers-aspect"
+  },
+  {
+    "id": 2574563,
+    "name": "of Cold Judgement Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Frost Skills deal 90%[x] increased damage while no enemies are Close to you.",
+    "source": "https://d4guides.gg/en/database/aspects/of-cold-judgement-aspect"
+  },
+  {
+    "id": 1848038,
+    "name": "of Compound Fracture Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "After Critically Striking 10 times with Bone Skills, your Bone Skills deal 70%[x] increased damag...",
+    "source": "https://d4guides.gg/en/database/aspects/of-compound-fracture-aspect"
+  },
+  {
+    "id": 2547915,
+    "name": "Ominous Aspect",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "While standing still, gain 14.0%[x] increased damage against Distant enemies for 2 seconds, up to...",
+    "source": "https://d4guides.gg/en/database/aspects/ominous-aspect"
+  },
+  {
+    "id": 1189297,
+    "name": "Opportunist's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "When you enter or break Stealth, you drop a cluster of exploding Stun Grenades around you that de...",
+    "source": "https://d4guides.gg/en/database/aspects/opportunists-aspect"
+  },
+  {
+    "id": 1220408,
+    "name": "Osseous Gale Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Bone Storm consumes up to 8 Corpses to increase its duration by up to 15.0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/osseous-gale-aspect"
+  },
+  {
+    "id": 2547917,
+    "name": "Overwhelming Aspect",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Each hit against Elite enemies deals 120%[x] increased damage but requires and consumes 4 stacks ...",
+    "source": "https://d4guides.gg/en/database/aspects/overwhelming-aspect"
+  },
+  {
+    "id": 2543092,
+    "name": "Powershifting Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Gain 13.8%[x] bonus damage for 6 seconds whenever you Shapeshift into a different form. Stacks up...",
+    "source": "https://d4guides.gg/en/database/aspects/powershifting-aspect"
+  },
+  {
+    "id": 2618120,
+    "name": "Progenitor's Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Your skills that summon Ancients deal 60.0%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/progenitors-aspect"
+  },
+  {
+    "id": 1206103,
+    "name": "Ranger's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Marksman Skills deal 60%[x] increased damage to Distant enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/rangers-aspect"
+  },
+  {
+    "id": 1822347,
+    "name": "Reaper's Aspect",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Enemies you Poison have 100% Reduced Healing and your Eagle Skills gain 50%[+] increased Critical...",
+    "source": "https://d4guides.gg/en/database/aspects/reapers-aspect"
+  },
+  {
+    "id": 1858272,
+    "name": "Rebounding Aspect",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Gain 60%[+] increased Dodge Chance during Evade.Whenever you Evade or use a Non-Basic Mobility Sk...",
+    "source": "https://d4guides.gg/en/database/aspects/rebounding-aspect"
+  },
+  {
+    "id": 2547911,
+    "name": "Remorseless Aspect",
+    "category": "Offensive",
+    "classes": "Warlock",
+    "description": "Killing at least 30 enemies or Demons within 10 seconds increases your damage by 60%[x] for 10 se...",
+    "source": "https://d4guides.gg/en/database/aspects/remorseless-aspect"
+  },
+  {
+    "id": 2469489,
+    "name": "Revelator's Aspect",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Zealot Skills deal 32.5%[x] increased damage, doubled while at 3 or more stacks of Fervor.",
+    "source": "https://d4guides.gg/en/database/aspects/revelators-aspect"
+  },
+  {
+    "id": 16711901,
+    "name": "Revelator's Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Zealot Skills deal x[12.5-32.5%] increased damage, doubled while at 3 or more stacks of Fervor.",
+    "source": "https://d4guides.gg/en/database/aspects/revelators-aspect"
+  },
+  {
+    "id": 2208083,
+    "name": "Rip and Tear Aspect",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Rushing Claw deals 30%[x] increased damage and is empowered based on how many Charges it has when...",
+    "source": "https://d4guides.gg/en/database/aspects/rip-and-tear-aspect"
+  },
+  {
+    "id": 16711820,
+    "name": "Rip and Tear Aspect",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Rushing Claw deals [10 - 30]%[x] increased damage and is empowered based on how many Charges it h...",
+    "source": "https://d4guides.gg/en/database/aspects/rip-and-tear-aspect"
+  },
+  {
+    "id": 610241,
+    "name": "Rotting Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Decompose can chain and burst up to 4 additional targets. Explosions from Decompose deal 35%[x] i...",
+    "source": "https://d4guides.gg/en/database/aspects/rotting-aspect"
+  },
+  {
+    "id": 16711839,
+    "name": "Runeworker's Conduit Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Critical Strikes with Storm Skills cause Lightning Bolts to periodically strike close enemies for...",
+    "source": "https://d4guides.gg/en/database/aspects/runeworkers-conduit-aspect"
+  },
+  {
+    "id": 1811514,
+    "name": "Ruthless Aspect",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Your Jaguar Skills gain 50%[+] Critical Strike Chance and they deal 30%[x] increased damage to In...",
+    "source": "https://d4guides.gg/en/database/aspects/ruthless-aspect"
+  },
+  {
+    "id": 1222268,
+    "name": "Sacrificial Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Your Sacrifice bonuses are increased by 80%.",
+    "source": "https://d4guides.gg/en/database/aspects/sacrificial-aspect"
+  },
+  {
+    "id": 2574544,
+    "name": "Scornful Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Pyromancy Skills deal 60%[x] increased damage against Distant or Immobilized enemies. These ...",
+    "source": "https://d4guides.gg/en/database/aspects/scornful-aspect"
+  },
+  {
+    "id": 2542234,
+    "name": "Seismic-shift Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Your Earth Skills deal 180%[x] damage to Healthy enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/seismic-shift-aspect"
+  },
+  {
+    "id": 16711855,
+    "name": "Serpentine Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Casting Hydra Consumes all your Mana to increase its damage by [0.5 - 2.5]%[x] per Mana Consumed.",
+    "source": "https://d4guides.gg/en/database/aspects/serpentine-aspect"
+  },
+  {
+    "id": 578878,
+    "name": "Shadowslicer Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Dash Summons a Shadow Clone that also casts Dash, dealing 350% of the Base damage.",
+    "source": "https://d4guides.gg/en/database/aspects/shadowslicer-aspect"
+  },
+  {
+    "id": 1064169,
+    "name": "Shepherd's Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Companion Skills deal an additional 13.0%[x] damage per Companion you have.",
+    "source": "https://d4guides.gg/en/database/aspects/shepherds-aspect"
+  },
+  {
+    "id": 16711825,
+    "name": "Shivering Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Enemies take up to [20 - 40]%[x] increased damage based on how much they are Chilled or Staggered...",
+    "source": "https://d4guides.gg/en/database/aspects/shivering-aspect"
+  },
+  {
+    "id": 2249121,
+    "name": "Shivering Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Enemies take up to 90%[x] increased damage based on how Chilled or Staggered they have built up.",
+    "source": "https://d4guides.gg/en/database/aspects/shivering-aspect"
+  },
+  {
+    "id": 16711856,
+    "name": "Shivering Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Enemies take up to [35 - 55]%[x] increased damage based on how much Chill or Stagger they have bu...",
+    "source": "https://d4guides.gg/en/database/aspects/shivering-aspect"
+  },
+  {
+    "id": 578754,
+    "name": "Skullbreaker's Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Incapacitating a Bleeding enemy deals 60% of their total Bleeding amount as Physical damage.",
+    "source": "https://d4guides.gg/en/database/aspects/skullbreakers-aspect"
+  },
+  {
+    "id": 16711805,
+    "name": "Slice and Dice Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Twisting Blades' initial hit cleaves. Twisting Blades return [25 - 45]% faster.",
+    "source": "https://d4guides.gg/en/database/aspects/slice-and-dice-aspect"
+  },
+  {
+    "id": 608902,
+    "name": "Splintering Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Bone Skills deal 70%[x] increased damage to Vulnerable enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/splintering-aspect"
+  },
+  {
+    "id": 1967627,
+    "name": "Starving Ravager's  Aspect",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Ravager no longer has a duration and instead drains 4 Vigor every second until depleted. Effects ...",
+    "source": "https://d4guides.gg/en/database/aspects/starving-ravagers-aspect"
+  },
+  {
+    "id": 578803,
+    "name": "Stoneworker's Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Tectonic Spikes gain 100%[x] increased damage, and its Size is increased by 50%.",
+    "source": "https://d4guides.gg/en/database/aspects/stoneworkers-aspect"
+  },
+  {
+    "id": 2574571,
+    "name": "Storm Splitter's Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your non-Channeled Shock Skills deal 45%[x] increased damage and have a 15% chance to trigger the...",
+    "source": "https://d4guides.gg/en/database/aspects/storm-splitters-aspect"
+  },
+  {
+    "id": 579702,
+    "name": "Stormchaser's Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Tornado drags non-Elite enemies with it and deals 40.0%[x] increased damage. Each enemy or object...",
+    "source": "https://d4guides.gg/en/database/aspects/stormchasers-aspect"
+  },
+  {
+    "id": 1433953,
+    "name": "Subterranean Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "Poison Creeper's active also casts Landslide in a circle around you. Earth Skills deal 35% increa...",
+    "source": "https://d4guides.gg/en/database/aspects/subterranean-aspect"
+  },
+  {
+    "id": 2575399,
+    "name": "Sunderfrost Aspect",
+    "category": "Offensive",
+    "classes": "Sorcerer",
+    "description": "Your Frost damage is increased by 75% against Vulnerable enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/sunderfrost-aspect"
+  },
+  {
+    "id": 2445870,
+    "name": "The Penitent's Aspect",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Spending Health on a Skill grants you 15.0% Critical Strike Chance and 55%[x] Critical Strike Dam...",
+    "source": "https://d4guides.gg/en/database/aspects/the-penitents-aspect"
+  },
+  {
+    "id": 1221659,
+    "name": "Tides of Blood Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "Blood Skills deal 35%[x] increased damage while you have a stack of Overpower. This bonus is doub...",
+    "source": "https://d4guides.gg/en/database/aspects/tides-of-blood-aspect"
+  },
+  {
+    "id": 1858282,
+    "name": "Tormentor's Aspect",
+    "category": "Offensive",
+    "classes": "Spiritborn",
+    "description": "Your Poisoning effects cause enemies to take 200% of your Thorns damage per second.",
+    "source": "https://d4guides.gg/en/database/aspects/tormentors-aspect"
+  },
+  {
+    "id": 578882,
+    "name": "Toxic Alchemist's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Shadow damage has up to a 75% chance to create a toxic explosion that applies 75 Poiso...",
+    "source": "https://d4guides.gg/en/database/aspects/toxic-alchemists-aspect"
+  },
+  {
+    "id": 2575085,
+    "name": "Trapper's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Trap Skills deal 60%[x] increased damage to Vulnerable enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/trappers-aspect"
+  },
+  {
+    "id": 2574909,
+    "name": "Trickster's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Trap and Grenade Skills deal 60%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/tricksters-aspect"
+  },
+  {
+    "id": 578894,
+    "name": "Trickster's Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Caltrops, Smoke Grenade, and Death Trap receive your Stun Grenade benefits and throw Stun Grenade...",
+    "source": "https://d4guides.gg/en/database/aspects/tricksters-aspect"
+  },
+  {
+    "id": 1858270,
+    "name": "Unrelenting Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Your Knock Downs cause enemies to take 60%[x] damage from you for 6 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/unrelenting-aspect"
+  },
+  {
+    "id": 616486,
+    "name": "Unyielding Commander's Aspect",
+    "category": "Offensive",
+    "classes": "Necromancer",
+    "description": "While Army of the Dead is active, your Minions take 90% reduced damage and you deal 110%[x] incre...",
+    "source": "https://d4guides.gg/en/database/aspects/unyielding-commanders-aspect"
+  },
+  {
+    "id": 2547991,
+    "name": "Nefarious Aspect",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "Becoming Crowd Controlled while you have Shadowform will consume a stack to apply it back to the ...",
+    "source": "https://d4guides.gg/en/database/aspects/nefarious-aspect"
+  },
+  {
+    "id": 2152208,
+    "name": "of Siphoning Strikes Aspect",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Cutthroat Skills have up to a 65% chance to Heal you for 3% of your Maximum Life.",
+    "source": "https://d4guides.gg/en/database/aspects/of-siphoning-strikes-aspect"
+  },
+  {
+    "id": 2620614,
+    "name": "Overcharged Aspect",
+    "category": "Utility",
+    "classes": "Druid",
+    "description": "Your Storm Skill damage makes enemies Vulnerable for 4 seconds. You deal 20.0%[x] increased damag...",
+    "source": "https://d4guides.gg/en/database/aspects/overcharged-aspect"
+  },
+  {
+    "id": 2574616,
+    "name": "Overheating Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Slain Burning enemies have a 10% chance to grant Overpower. Your Fire damage is increased by 20.0...",
+    "source": "https://d4guides.gg/en/database/aspects/overheating-aspect"
+  },
+  {
+    "id": 2574510,
+    "name": "Prepared Assailant's Aspect",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Breaking Stealth grants 4 Resolve. Gain an additional 30%[+] Armor while you have Resolve.",
+    "source": "https://d4guides.gg/en/database/aspects/prepared-assailants-aspect"
+  },
+  {
+    "id": 2547989,
+    "name": "Pyroclastic Aspect",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "Brimstone explosions are 50% larger and deal 15%[x] increased damage. Brimstones instantly detona...",
+    "source": "https://d4guides.gg/en/database/aspects/pyroclastic-aspect"
+  },
+  {
+    "id": 2558525,
+    "name": "Raid Leader's Aspect",
+    "category": "Utility",
+    "classes": "Barbarian",
+    "description": "Your Shouts also Heal allies for 6.0%[x] of their Maximum Life per second.",
+    "source": "https://d4guides.gg/en/database/aspects/raid-leaders-aspect"
+  },
+  {
+    "id": 1822345,
+    "name": "Raider's Aspect",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Heal for 15% Maximum Life when you Poison a Healthy enemy.",
+    "source": "https://d4guides.gg/en/database/aspects/raiders-aspect"
+  },
+  {
+    "id": 2620610,
+    "name": "Raw Might Aspect",
+    "category": "Utility",
+    "classes": "Druid",
+    "description": "Your Werebear Skill damage Stuns enemies for 3.0 seconds. Enemies can be Stunned this way every 5...",
+    "source": "https://d4guides.gg/en/database/aspects/raw-might-aspect"
+  },
+  {
+    "id": 2547987,
+    "name": "Sadistic Aspect",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "When killing your Demons, you have a 50% chance for each to count as two kills.",
+    "source": "https://d4guides.gg/en/database/aspects/sadistic-aspect"
+  },
+  {
+    "id": 2535903,
+    "name": "Shifter's Aspect",
+    "category": "Utility",
+    "classes": "Druid",
+    "description": "Your form bonuses are increased by 80%[x].",
+    "source": "https://d4guides.gg/en/database/aspects/shifters-aspect"
+  },
+  {
+    "id": 2614304,
+    "name": "Steadfast Berserker's Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Gain 6.0% of your Maximum Life as Fortify whenever you deal direct damage while Berserking.",
+    "source": "https://d4guides.gg/en/database/aspects/steadfast-berserkers-aspect"
+  },
+  {
+    "id": 1922389,
+    "name": "Sticker-thought Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Gain 7,246 Thorns while Channeling and for 3 seconds afterwards.",
+    "source": "https://d4guides.gg/en/database/aspects/sticker-thought-aspect"
+  },
+  {
+    "id": 1223790,
+    "name": "Tidal Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Your Maximum Overpower is increased by 4 while you are Fortified.",
+    "source": "https://d4guides.gg/en/database/aspects/tidal-aspect"
+  },
+  {
+    "id": 1859813,
+    "name": "Undying Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Casting a Skill Heals you for 3.0% of your Maximum Life. Double this bonus while Injured.",
+    "source": "https://d4guides.gg/en/database/aspects/undying-aspect"
+  },
+  {
+    "id": 579643,
+    "name": "Weapon Master's Aspect",
+    "category": "Utility",
+    "classes": "Barbarian",
+    "description": "Weapon Mastery Skills Stun enemies for 1.5 seconds. Enemies can be Stunned this way once every 5 ...",
+    "source": "https://d4guides.gg/en/database/aspects/weapon-masters-aspect"
+  },
+  {
+    "id": 1919997,
+    "name": "Wildbolt Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Every 1.5 seconds, Distant enemies are Pulled In to you and take 15%[x] increased damage from you...",
+    "source": "https://d4guides.gg/en/database/aspects/wildbolt-aspect"
+  },
+  {
+    "id": 2574494,
+    "name": "Wyward's Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Lucky Hit: Lightning Damage has up to a 35% chance to Stun enemies for 1.5 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/wywards-aspect"
+  },
+  {
+    "id": 1741829,
+    "name": "Aspect of Adaptability",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Basic Skills generate 25 additional Primary Resource, once per Skill.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-adaptability"
+  },
+  {
+    "id": 16711835,
+    "name": "Aspect of Adaptability",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Basic Skills generate 5 additional Primary Resource, once per Skill. Basic Skills deal [0.40 - 0....",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-adaptability"
+  },
+  {
+    "id": 2580591,
+    "name": "Aspect of Aftermath",
+    "category": "Resource",
+    "classes": "Rogue",
+    "description": "Casting an Ultimate Skill generates 8.0 Energy per Skill Rank it has.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-aftermath"
+  },
+  {
+    "id": 2439343,
+    "name": "Aspect of Akarat's Blessing",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Blocks have a 15% chance to reduce all Cooldowns by 1 second.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-akarats-blessing"
+  },
+  {
+    "id": 1987448,
+    "name": "Aspect of Alacrity",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Your Defensive and Mobility Skills gain 75% Cooldown Rate while moving.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-alacrity"
+  },
+  {
+    "id": 2616416,
+    "name": "Aspect of Apogeic Furor",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Casting an Ultimate Skill reduces the Cooldowns of your other Skills by 10.0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-apogeic-furor"
+  },
+  {
+    "id": 2548006,
+    "name": "Aspect of Authority",
+    "category": "Resource",
+    "classes": "Warlock",
+    "description": "Gain 15[+] Maximum Dominance.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-authority"
+  },
+  {
+    "id": 578707,
+    "name": "Aspect of Berserk Fury",
+    "category": "Resource",
+    "classes": "Barbarian",
+    "description": "You gain 11.0 Fury per second while Berserking.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-berserk-fury"
+  },
+  {
+    "id": 2457471,
+    "name": "Aspect of Contemplation",
+    "category": "Resource",
+    "classes": "Paladin",
+    "description": "Every time you consume Judgement, reduce one of your active Cooldowns by 0.20 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-contemplation"
+  },
+  {
+    "id": 2457976,
+    "name": "Aspect of Dedication",
+    "category": "Resource",
+    "classes": "Paladin",
+    "description": "Gain 25 Faith every 10 times you consume Judgement.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-dedication"
+  },
+  {
+    "id": 2577956,
+    "name": "Aspect of Deluge",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Overpower stacks increase your Primary Maximum Resource by 8 and regeneration by 2.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-deluge"
+  },
+  {
+    "id": 2461692,
+    "name": "Aspect of Dominance",
+    "category": "Resource",
+    "classes": "Paladin",
+    "description": "Crowd Controlling an enemy has a 25% chance to generate 5 Resolve.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-dominance"
+  },
+  {
+    "id": 1212246,
+    "name": "Aspect of Efficiency",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Lucky Hit: Cast Basic Skills have up to a 50.0% chance to make your next Core Skill cost no Prima...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-efficiency"
+  },
+  {
+    "id": 1965000,
+    "name": "Aspect of Elemental Acuity",
+    "category": "Resource",
+    "classes": "Sorcerer",
+    "description": "Casting a Pyromancy, Shock, or Frost Skill grants 9 Mana Regeneration for 4 seconds, once per Ele...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-elemental-acuity"
+  },
+  {
+    "id": 2577075,
+    "name": "Aspect of Elemental Attunement",
+    "category": "Resource",
+    "classes": "Sorcerer",
+    "description": "Lucky Hit: Up to a 20% chance to reduce the Cooldown of one of your Defensive Skills by 10.0 seco...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-elemental-attunement"
+  },
+  {
+    "id": 1976571,
+    "name": "Aspect of Empowered Feathers",
+    "category": "Resource",
+    "classes": "Spiritborn",
+    "description": "Lucky Hit: Eagle Skills have up to a 32% chance to spawn a Storm Feather at your target. Each Sto...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-empowered-feathers"
+  },
+  {
+    "id": 1822322,
+    "name": "Aspect of Exhilaration",
+    "category": "Resource",
+    "classes": "Spiritborn",
+    "description": "Lucky Hit: Hitting an enemy has up to a 35% chance to reduce your Evade Cooldown by 5 seconds. Ea...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-exhilaration"
+  },
+  {
+    "id": 2571959,
+    "name": "Aspect of Furious Impulse",
+    "category": "Resource",
+    "classes": "Barbarian",
+    "description": "Each time you swap weapons, gain 11 Fury.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-furious-impulse"
+  },
+  {
+    "id": 579641,
+    "name": "Aspect of Giant Strides",
+    "category": "Resource",
+    "classes": "Barbarian",
+    "description": "Reduces the Cooldown of Leap by 3.5 seconds per enemy hit, up to a maximum of 7 seconds. Hitting ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-giant-strides"
+  },
+  {
+    "id": 2567333,
+    "name": "Aspect of Intricacy",
+    "category": "Resource",
+    "classes": "Spiritborn",
+    "description": "Upon casting an Ultimate Skill, the last different Potency, Defensive, or Focus Skill you Cast pr...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-intricacy"
+  },
+  {
+    "id": 2448539,
+    "name": "Aspect of Pilgrim's Progress",
+    "category": "Resource",
+    "classes": "Paladin",
+    "description": "Your Disciple Skills with Cooldowns generate up to 60 Faith based on how far your travel with them.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-pilgrims-progress"
+  },
+  {
+    "id": 1221645,
+    "name": "Aspect of Potent Blood",
+    "category": "Resource",
+    "classes": "Necromancer",
+    "description": "Blood Orbs grant 30 Essence.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-potent-blood"
+  },
+  {
+    "id": 1740178,
+    "name": "Aspect of Rapid Ossification",
+    "category": "Resource",
+    "classes": "Necromancer",
+    "description": "Every 100 Essence you spend reduces the cooldowns of your Bone Skills by 4 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-rapid-ossification"
+  },
+  {
+    "id": 2574656,
+    "name": "Aspect of Refutation",
+    "category": "Resource",
+    "classes": "Sorcerer",
+    "description": "Your Defensive Skills gain additional 2 charges.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-refutation"
+  },
+  {
+    "id": 2548008,
+    "name": "Aspect of Ritual Synthesis",
+    "category": "Resource",
+    "classes": "Warlock",
+    "description": "Casting Hellfire Skills grants Occult Skills 50% Cooldown Reduction for 3 seconds. Casting Abyss ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-ritual-synthesis"
+  },
+  {
+    "id": 2620651,
+    "name": "Aspect of Synergy",
+    "category": "Resource",
+    "classes": "Rogue",
+    "description": "Using an Agility Skill reduces the Cooldown of a random Subterfuge Skill by 7.5 seconds, and vice...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-synergy"
+  },
+  {
+    "id": 578814,
+    "name": "Aspect of the Calm Breeze",
+    "category": "Resource",
+    "classes": "Druid",
+    "description": "Wind Shear now deals 345 Poisoning damage over 4 seconds.Lucky Hit: Wind Shear has up to a 14.0% ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-calm-breeze"
+  },
+  {
+    "id": 16711836,
+    "name": "Aspect of the Dark Dance",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Every 5 seconds, your next Core Skill costs [102 - 25] Life instead of Primary Resource. Will onl...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-dark-dance"
+  },
+  {
+    "id": 1622847,
+    "name": "Aspect of the Long Shadow",
+    "category": "Resource",
+    "classes": "Necromancer",
+    "description": "Lucky Hit: Your Corrupting effects have a 80.0% chance to generate 3 Essence.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-long-shadow"
+  },
+  {
+    "id": 2584885,
+    "name": "Aspect of the Orange Herald",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Cast Core Skill damage reduces the Cooldown of one of your Skills by 1.0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-orange-herald"
+  },
+  {
+    "id": 578745,
+    "name": "Aspect of the Relentless Armsmaster",
+    "category": "Resource",
+    "classes": "Barbarian",
+    "description": "Gain 75.0%[x] increased Fury Generation and 15% reduced Fury cost while all damage bonuses from t...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-relentless-armsmaster"
+  },
+  {
+    "id": 578897,
+    "name": "Aspect of the Umbral",
+    "category": "Resource",
+    "classes": "All",
+    "description": "Incapacitating enemies generates 6.0 Primary Resource.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-umbral"
+  },
+  {
+    "id": 1987443,
+    "name": "Aspect of Potent Exchange",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Gain 1 Resolve when you Dodge an attack. Your Potency Skills consume 2 Resolve to deal 30%[x] inc...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-potent-exchange"
+  },
+  {
+    "id": 1187879,
+    "name": "Aspect of Quickening Fog",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "You automatically drop a Smoke Grenade at the end of Dash. Smoke Grenades reduce Dash's Cooldown ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-quickening-fog"
+  },
+  {
+    "id": 1822320,
+    "name": "Aspect of Rallying Reversal",
+    "category": "Utility",
+    "classes": "All",
+    "description": "You have a 80% chance to gain 1 Ferocity when you Crowd Control an enemy or apply any Stagger to ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-rallying-reversal"
+  },
+  {
+    "id": 1983319,
+    "name": "Aspect of Reactive Armor",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Gain 10%[+] Block Chance. Blocking an attack from an enemy has a 70% chance to invoke a free Conc...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-reactive-armor"
+  },
+  {
+    "id": 2621643,
+    "name": "Aspect of Recalling Feathers",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Casting a Focus Skill recalls all Nearby Storm Feathers, dealing 450 Lightning damage and makes e...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-recalling-feathers"
+  },
+  {
+    "id": 2616408,
+    "name": "Aspect of Retribution",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Distant enemies have a 20% chance to be Stunned for 2 seconds when they hit you. You deal 25%[x] ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-retribution"
+  },
+  {
+    "id": 2620551,
+    "name": "Aspect of Shielding Bones",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Casting a Bone Skill grants 2 stacks of Resolve. Gain 30%[+] increased All Resistances while you ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-shielding-bones"
+  },
+  {
+    "id": 2574644,
+    "name": "Aspect of Shredding Blades",
+    "category": "Utility",
+    "classes": "Sorcerer",
+    "description": "Conjuration damage makes enemies Vulnerable for 4 seconds. You deal 20.0%[x] increased damage to ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-shredding-blades"
+  },
+  {
+    "id": 1978616,
+    "name": "Aspect of Soil Power",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Lucky Hit: Up to a 25%[+] chance to create a Mystic Circle for 10 seconds. Casting a Centipede Sk...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-soil-power"
+  },
+  {
+    "id": 1983766,
+    "name": "Aspect of Tenacity",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "You gain Resolve for each 15 Vigor you gain while at Maximum Vigor. This can overfill your Resolv...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-tenacity"
+  },
+  {
+    "id": 1946028,
+    "name": "Aspect of the Cursed Aura",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "A dark aura surrounds you, inflicting Decrepify and Iron Maiden on enemies who touch it. Curses i...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-cursed-aura"
+  },
+  {
+    "id": 1201797,
+    "name": "Aspect of the Dark Howl",
+    "category": "Utility",
+    "classes": "Druid",
+    "description": "Debilitating Roar is now a Werewolf Skill. In addition, Debilitating Roar will Immobilize Poisone...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-dark-howl"
+  },
+  {
+    "id": 2622381,
+    "name": "Aspect of the Disciple",
+    "category": "Utility",
+    "classes": "Paladin",
+    "description": "Your Disciple skills now Weaken enemies for 8 seconds. You take 15% reduced damage from Weakened ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-disciple"
+  },
+  {
+    "id": 2620659,
+    "name": "Aspect of the Embalmer",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Consuming a Corpse has a 25% chance to spawn a Blood Orb. Blood Orb Healing is increased by 45%.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-embalmer"
+  },
+  {
+    "id": 2575290,
+    "name": "Aspect of the Enchanter",
+    "category": "Utility",
+    "classes": "Sorcerer",
+    "description": "You gain 20.0% Enchantment Potency.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-enchanter"
+  },
+  {
+    "id": 2621651,
+    "name": "Aspect of the Light's Mending",
+    "category": "Utility",
+    "classes": "Paladin",
+    "description": "Consuming Judgement Heals 3.5% of your Maximum Life to you and Nearby Allies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-lights-mending"
+  },
+  {
+    "id": 2416740,
+    "name": "Aspect of the Northern Guard",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Blocks have a 45% chance to Freeze the attacker for 3 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-northern-guard"
+  },
+  {
+    "id": 2533703,
+    "name": "Aspect of the Shapeshifter",
+    "category": "Utility",
+    "classes": "Druid",
+    "description": "Your form bonuses are maintained and you deal 18.0% increased damage for 4 seconds when shapeshif...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-shapeshifter"
+  },
+  {
+    "id": 2541132,
+    "name": "Aspect of the Ursine Horror",
+    "category": "Utility",
+    "classes": "Druid",
+    "description": "While in Werebear form, you receive 15% additional Healing from all sources. In addition, every 2...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-ursine-horror"
+  },
+  {
+    "id": 610216,
+    "name": "Aspect of the Void",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Darkness Skills Weaken enemies for 4 seconds. Darkness Skills deal 15%[x] increased damage to Wea...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-void"
+  },
+  {
+    "id": 610047,
+    "name": "Aspect of Transfusion",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Lucky Hit: Blood Skills have up to a 50% chance to create a Blood Orb at the target's location.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-transfusion"
+  },
+  {
+    "id": 1983349,
+    "name": "Aspect of Turbulence",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Soar casts Vortex at its landing location and deals 45%[x] increased damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-turbulence"
+  },
+  {
+    "id": 2455492,
+    "name": "Aspect of Valiance",
+    "category": "Utility",
+    "classes": "Paladin",
+    "description": "Valor Skills generate 6 Resolve when cast.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-valiance"
+  },
+  {
+    "id": 2576074,
+    "name": "Aspect of Warmth",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Each Nearby Burning enemy Heals you for 3.0% of your Maximum Life every second.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-warmth"
+  },
+  {
+    "id": 2547980,
+    "name": "Bane-Link Aspect",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "Hexed enemies are Slowed by 70% for 3 seconds when you make them Vulnerable or become Vulnerable ...",
+    "source": "https://d4guides.gg/en/database/aspects/bane-link-aspect"
+  },
+  {
+    "id": 2569782,
+    "name": "Battle Fervor's Aspect",
+    "category": "Utility",
+    "classes": "Barbarian",
+    "description": "Brawling Skills grant Berserking for 5 seconds on their first hit. Gain 15.0% Damage Reduction wh...",
+    "source": "https://d4guides.gg/en/database/aspects/battle-fervors-aspect"
+  },
+  {
+    "id": 2614308,
+    "name": "Battle-Mad Aspect",
+    "category": "Utility",
+    "classes": "Barbarian",
+    "description": "After swapping weapons 5 times gain Berserking for 4 seconds. Additionally, you deal 20.0%[x] inc...",
+    "source": "https://d4guides.gg/en/database/aspects/battle-mad-aspect"
+  },
+  {
+    "id": 2580585,
+    "name": "Blast-Trapper's Aspect",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Dealing damage to enemies affected by your Trap Skills has a 35% chance to cause an ex...",
+    "source": "https://d4guides.gg/en/database/aspects/blast-trappers-aspect"
+  },
+  {
+    "id": 2571947,
+    "name": "Blood Boiling Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Every 6 seconds, gain 1 stack of Overpower. Gaining Overpower spawns 1 Volatile Blood Drop, and c...",
+    "source": "https://d4guides.gg/en/database/aspects/blood-boiling-aspect"
+  },
+  {
+    "id": 621955,
+    "name": "Blood Getter's Aspect",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Your Skeletal Priests now also empower you at 75% effectiveness.",
+    "source": "https://d4guides.gg/en/database/aspects/blood-getters-aspect"
+  },
+  {
+    "id": 610372,
+    "name": "Coldbringer's Aspect",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Every 4 seconds, your Skeletal Mages cast a blizzard that deals 180 Cold damage and continuously ...",
+    "source": "https://d4guides.gg/en/database/aspects/coldbringers-aspect"
+  },
+  {
+    "id": 16711845,
+    "name": "Coldbringer's Aspect",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Every 4 seconds, your Skeletal Mages cast a blizzard that deals [135 - 180] Cold damage and conti...",
+    "source": "https://d4guides.gg/en/database/aspects/coldbringers-aspect"
+  },
+  {
+    "id": 2582877,
+    "name": "Earthstriker's Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Gain 1 Overpower stack each time you swap weapons. You deal 20.5%[x] increased damage while you h...",
+    "source": "https://d4guides.gg/en/database/aspects/earthstrikers-aspect"
+  },
+  {
+    "id": 1223890,
+    "name": "Eluding Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Becoming Crowd Controlled while Injured grants you Unstoppable for 4 seconds. This effect has a 4...",
+    "source": "https://d4guides.gg/en/database/aspects/eluding-aspect"
+  },
+  {
+    "id": 2542976,
+    "name": "Embattled Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Fortify's Drain Rate is increased by 150%[+].",
+    "source": "https://d4guides.gg/en/database/aspects/embattled-aspect"
+  },
+  {
+    "id": 2547963,
+    "name": "Enfeebling Aspect",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "Making an enemy Vulnerable has a 40% chance to also Weaken them for 3 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/enfeebling-aspect"
+  },
+  {
+    "id": 1225581,
+    "name": "Exploiter's Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "You have 50%[+] increased Crowd Control Duration. While enemies are Unstoppable, you deal 50%[x] ...",
+    "source": "https://d4guides.gg/en/database/aspects/exploiters-aspect"
+  },
+  {
+    "id": 1966074,
+    "name": "Fell Soothsayer's Aspect",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "When you cast an Incarnate Skill enemies around you become Vulnerable for 5 seconds. Killing a Vu...",
+    "source": "https://d4guides.gg/en/database/aspects/fell-soothsayers-aspect"
+  },
+  {
+    "id": 2547953,
+    "name": "Gorefeast Aspect",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "If you have Eviscerated an enemy in the last 10 seconds, you gain 50%[+] increased Fortify and it...",
+    "source": "https://d4guides.gg/en/database/aspects/gorefeast-aspect"
+  },
+  {
+    "id": 2540447,
+    "name": "Great Storm Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Lucky Hit: Lightning damage has up to a 15% chance to grant a stack of Ferocity.You gain 15.0% Da...",
+    "source": "https://d4guides.gg/en/database/aspects/great-storm-aspect"
+  },
+  {
+    "id": 1222123,
+    "name": "Hulking Aspect",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Your Golem has a 18% chance to reduce its active Cooldown by 2 seconds and a 9.0% chance to spawn...",
+    "source": "https://d4guides.gg/en/database/aspects/hulking-aspect"
+  },
+  {
+    "id": 2574589,
+    "name": "Icy Alchemist's Aspect",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Shadow damage has up to a 75% chance to release an explosion that deals 150 Cold damag...",
+    "source": "https://d4guides.gg/en/database/aspects/icy-alchemists-aspect"
+  },
+  {
+    "id": 2574460,
+    "name": "Impairing Aspect",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Lucky Hit: Marksman Skills have up to a 40% chance to deal 30%[x] increased damage and Immobilize...",
+    "source": "https://d4guides.gg/en/database/aspects/impairing-aspect"
+  },
+  {
+    "id": 16711850,
+    "name": "Infiltrator's Aspect",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Poison Trap no longer breaks Stealth and triggers no Cooldown or arm time while you are in Stealt...",
+    "source": "https://d4guides.gg/en/database/aspects/infiltrators-aspect"
+  },
+  {
+    "id": 1304822,
+    "name": "Infiltrator's Aspect",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Poison Trap has no arm time, and no longer breaks Stealth and triggers no Cooldown while you are ...",
+    "source": "https://d4guides.gg/en/database/aspects/infiltrators-aspect"
+  },
+  {
+    "id": 2617223,
+    "name": "Lord of Blood's Aspect",
+    "category": "Utility",
+    "classes": "Paladin",
+    "description": "Lucky Hit: Zealot Skills have up to a 20% chance to heal you for 6.0% of your missing Life.",
+    "source": "https://d4guides.gg/en/database/aspects/lord-of-bloods-aspect"
+  },
+  {
+    "id": 1199206,
+    "name": "Luckbringer Aspect",
+    "category": "Utility",
+    "classes": "Barbarian",
+    "description": "Gain 30%[+] increased Lucky Hit Chance while all damage bonuses from the Walking Arsenal Key Pass...",
+    "source": "https://d4guides.gg/en/database/aspects/luckbringer-aspect"
+  },
+  {
+    "id": 1981977,
+    "name": "Menacing Aspect",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Scourge continuously affects enemies around you for 9.0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/menacing-aspect"
+  },
+  {
+    "id": 1980708,
+    "name": "Mired Sharpshooter's  Aspect",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Caltrops is now also a Marksman Skill that also throws 25 piercing daggers over its duration, eac...",
+    "source": "https://d4guides.gg/en/database/aspects/mired-sharpshooters-aspect"
+  },
+  {
+    "id": 615173,
+    "name": "Necrotic Carapace Aspect",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "When a Corpse is formed from your Skills or your Minions, Fortify for 7% of your Maximum Life.",
+    "source": "https://d4guides.gg/en/database/aspects/necrotic-carapace-aspect"
+  },
+  {
+    "id": 2420868,
+    "name": "Vanguard's Aspect",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Juggernaut Skills deal 140%[x] increased damage to the first 3 enemies hit.",
+    "source": "https://d4guides.gg/en/database/aspects/vanguards-aspect"
+  },
+  {
+    "id": 16711896,
+    "name": "Vanguard's Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Juggernaut Skills deal x[100-140%] increased damage to thje first 3 enemies hit.",
+    "source": "https://d4guides.gg/en/database/aspects/vanguards-aspect"
+  },
+  {
+    "id": 1215769,
+    "name": "Vanquishing Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "You deal 90%[x] more damage to Incapacitated enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/vanquishing-aspect"
+  },
+  {
+    "id": 16711817,
+    "name": "Vehement Brawler's Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Casting an Ultimate Skill increases your damage by [10 - 30]%[x] for 8 seconds. Gain 4 additional...",
+    "source": "https://d4guides.gg/en/database/aspects/vehement-brawlers-aspect"
+  },
+  {
+    "id": 2164939,
+    "name": "Vehement Brawler's Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Casting an Ultimate Skill increases your damage by 55%[x] for 8 seconds. Gain 2 additional Ultima...",
+    "source": "https://d4guides.gg/en/database/aspects/vehement-brawlers-aspect"
+  },
+  {
+    "id": 1184525,
+    "name": "Vengeful Aspect",
+    "category": "Offensive",
+    "classes": "Rogue",
+    "description": "Your Arrow Storms deal 120%[x] increased damage and gain 50%[+] increased Size.",
+    "source": "https://d4guides.gg/en/database/aspects/vengeful-aspect"
+  },
+  {
+    "id": 578741,
+    "name": "Veteran Brawler's Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Each time a Brawling Skill deals direct damage to an enemy, your Charge, Leap, or Kick deals 10.0...",
+    "source": "https://d4guides.gg/en/database/aspects/veteran-brawlers-aspect"
+  },
+  {
+    "id": 2461971,
+    "name": "Virtuous Aspect",
+    "category": "Offensive",
+    "classes": "Paladin",
+    "description": "Using a Valor skill increases your damage by 60.0%[x] for 0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/virtuous-aspect"
+  },
+  {
+    "id": 1738556,
+    "name": "Virulent Aspect",
+    "category": "Offensive",
+    "classes": "Druid",
+    "description": "When Rabies infects an enemy, reduce its Cooldown by 1.00 seconds, tripled when infecting Elite e...",
+    "source": "https://d4guides.gg/en/database/aspects/virulent-aspect"
+  },
+  {
+    "id": 1603698,
+    "name": "Wanton Rupture Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "All Damage Over Time durations and damage is increased by 30%[x].",
+    "source": "https://d4guides.gg/en/database/aspects/wanton-rupture-aspect"
+  },
+  {
+    "id": 578758,
+    "name": "Windlasher Aspect",
+    "category": "Offensive",
+    "classes": "Barbarian",
+    "description": "Casting Double Swing creates a Dust Devil that deals 83 damage to enemies in its path.",
+    "source": "https://d4guides.gg/en/database/aspects/windlasher-aspect"
+  },
+  {
+    "id": 2574579,
+    "name": "Writhing Aspect",
+    "category": "Offensive",
+    "classes": "All",
+    "description": "Enemies take 12.5% increased Damage Over Time for every second they've been affected by a Damage ...",
+    "source": "https://d4guides.gg/en/database/aspects/writhing-aspect"
+  },
+  {
+    "id": 2465656,
+    "name": "Aspect of Angelic Masterwork",
+    "category": "Defensive",
+    "classes": "Paladin",
+    "description": "Your All Resistance is increased by 140.0% while in Arbiter form.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-angelic-masterwork"
+  },
+  {
+    "id": 578702,
+    "name": "Aspect of Bul-Kathos",
+    "category": "Defensive",
+    "classes": "Barbarian",
+    "description": "Leap creates an Earthquake that deals 326 Physical damage over 4 seconds. While standing in Earth...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-bul-kathos"
+  },
+  {
+    "id": 2591186,
+    "name": "Aspect of Coagulation",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Gain 30%[+] increased Fortify generation and 20% Damage Reduction while Fortified.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-coagulation"
+  },
+  {
+    "id": 1215682,
+    "name": "Aspect of Concentration",
+    "category": "Defensive",
+    "classes": "Sorcerer",
+    "description": "Casting a Conjuration Skill grants you 30.0%[x] Damage Reduction for 5 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-concentration"
+  },
+  {
+    "id": 2591172,
+    "name": "Aspect of Death's Defense",
+    "category": "Defensive",
+    "classes": "Necromancer",
+    "description": "You and your Minions gain 30%[x] increased Maximum Life.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-deaths-defense"
+  },
+  {
+    "id": 1184010,
+    "name": "Aspect of Debilitating Toxins",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "You gain 30.0% Damage Reduction, and Poisoned enemies deal 15% less damage to you.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-debilitating-toxins"
+  },
+  {
+    "id": 1981714,
+    "name": "Aspect of Deflection",
+    "category": "Defensive",
+    "classes": "Spiritborn",
+    "description": "While active, Counterattack reflects incoming Razor Wings back out again with 50% increased damag...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-deflection"
+  },
+  {
+    "id": 16711857,
+    "name": "Aspect of Deflection",
+    "category": "Defensive",
+    "classes": "Spiritborn",
+    "description": "While active, Counterattack reflects incoming Razor Wings back out again with [30 - 50]% increase...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-deflection"
+  },
+  {
+    "id": 2547940,
+    "name": "Aspect of Diabolical Armor",
+    "category": "Defensive",
+    "classes": "Warlock",
+    "description": "Demonform grants 20% Damage Reduction plus an additional 1.0% for 5 seconds any time you take Fir...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-diabolical-armor"
+  },
+  {
+    "id": 578792,
+    "name": "Aspect of Disobedience",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Your Damage over Time grants you 1.5% Damage Reduction for 2 seconds, stacking up to 30 times.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-disobedience"
+  },
+  {
+    "id": 1985480,
+    "name": "Aspect of Endurance",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Your Resolve has a 12% chance to not be lost when you are hit for each stack of Ferocity you have...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-endurance"
+  },
+  {
+    "id": 1926238,
+    "name": "Aspect of Fevered Mauling",
+    "category": "Defensive",
+    "classes": "Druid",
+    "description": "When you hit at least 1 enemy with Maul, increase its Attack Speed by 3.0%[+] and you gain 5.0%[x...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-fevered-mauling"
+  },
+  {
+    "id": 2467143,
+    "name": "Aspect of Firm Decree",
+    "category": "Defensive",
+    "classes": "Paladin",
+    "description": "Judging an enemy grants you 30% Damage Reduction for 8 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-firm-decree"
+  },
+  {
+    "id": 1978626,
+    "name": "Aspect of Forest Power",
+    "category": "Defensive",
+    "classes": "Spiritborn",
+    "description": "Lucky Hit: Up to a 25%[+] chance to create a Mystic Circle for 10 seconds. Casting a Gorilla Skil...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-forest-power"
+  },
+  {
+    "id": 2445175,
+    "name": "Aspect of Glynn's Anvil",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Your maximum Resolve is increased by 2 and you gain 4% Damage Reduction per Resolve.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-glynns-anvil"
+  },
+  {
+    "id": 1222592,
+    "name": "Aspect of Hardened Bones",
+    "category": "Defensive",
+    "classes": "Necromancer",
+    "description": "You gain 25% increased Damage Reduction. When you take damage, you have a 15% chance to form a Co...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-hardened-bones"
+  },
+  {
+    "id": 2484503,
+    "name": "Aspect of Heavenly Strength",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "While wielding a Two-Handed Weapon, gain 40% Damage Reduction.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-heavenly-strength"
+  },
+  {
+    "id": 1987425,
+    "name": "Aspect of Layered Wards",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Your Blocked Damage Reduction is increased by 40%[+].",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-layered-wards"
+  },
+  {
+    "id": 1301761,
+    "name": "Aspect of Lethal Dusk",
+    "category": "Defensive",
+    "classes": "Rogue",
+    "description": "(WIP) This will become a benefits for coming out of Stealth Aspect. Part of existing: Breaking St...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-lethal-dusk"
+  },
+  {
+    "id": 2468270,
+    "name": "Aspect of Loyalty",
+    "category": "Defensive",
+    "classes": "Paladin",
+    "description": "Gain 20 Armor and 2 All Resistance every [5 - 25] Faith you spend for 4 seconds, stacking up to 5...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-loyalty"
+  },
+  {
+    "id": 578708,
+    "name": "Aspect of Might",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Basic Skills grant 30% Damage Reduction for 4 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-might"
+  },
+  {
+    "id": 2464389,
+    "name": "Aspect of Militance",
+    "category": "Defensive",
+    "classes": "Paladin",
+    "description": "Lucky Hit: Critically Striking has up to a 25% chance to Fortify for 0.50% of your Maximum Life f...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-militance"
+  },
+  {
+    "id": 2547938,
+    "name": "Aspect of Scorn",
+    "category": "Defensive",
+    "classes": "Warlock",
+    "description": "When you lose at least 10% of your Maximum Life, you kill Lesser Demons that each absorb up to 10...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-scorn"
+  },
+  {
+    "id": 2536648,
+    "name": "Aspect of Shelter",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Casting a Defensive Skill grants you 50%[+] increased All Resistances for 10 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-shelter"
+  },
+  {
+    "id": 2591176,
+    "name": "Aspect of Spiked Armor",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Gain 60%[+] increased Total Armor, 2,415 Thorns, and 15%[+] increased Block Chance.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-spiked-armor"
+  },
+  {
+    "id": 1200856,
+    "name": "Aspect of Tempering Blows",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "After swapping weapons 5 times, gain 30% Damage Reduction for 10 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-tempering-blows"
+  },
+  {
+    "id": 1987452,
+    "name": "Aspect of Temporal Incisions",
+    "category": "Defensive",
+    "classes": "Spiritborn",
+    "description": "Upon casting an Ultimate Skill, the last different Potency, Defensive, or Focus Skill you Cast pr...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-temporal-incisions"
+  },
+  {
+    "id": 1926363,
+    "name": "Aspect of Tenuous Survival",
+    "category": "Defensive",
+    "classes": "Sorcerer",
+    "description": "While you have no Defensive Skills equipped, gain 30% Damage Reduction.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-tenuous-survival"
+  },
+  {
+    "id": 2464860,
+    "name": "Aspect of the Disciple",
+    "category": "Defensive",
+    "classes": "Paladin",
+    "description": "Your Disciple skills now Weaken enemies for 6.0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-disciple"
+  },
+  {
+    "id": 2014186,
+    "name": "Aspect of the Fortress",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Gain up to 60% Damage Reduction based on how Injured you are.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-fortress"
+  },
+  {
+    "id": 2439349,
+    "name": "Aspect of the Indomitable",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Gain up to 45% Damage Reduction and Impairment Resistance, based on your Block chance.Current Bon...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-indomitable"
+  },
+  {
+    "id": 578756,
+    "name": "Aspect of the Iron Warrior",
+    "category": "Defensive",
+    "classes": "Barbarian",
+    "description": "Iron Skin grants Unstoppable, and 40% Damage Reduction.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-iron-warrior"
+  },
+  {
+    "id": 578842,
+    "name": "Aspect of the Protector",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Damaging an Elite enemy grants you a Barrier for 100% of your Maximum Life for 10 seconds. This e...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-the-protector"
+  },
+  {
+    "id": 1822339,
+    "name": "Bruiser's Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Gain 4%[+] increased Armor and 290 Thorns per 1% missing Maximum Life.",
+    "source": "https://d4guides.gg/en/database/aspects/bruisers-aspect"
+  },
+  {
+    "id": 2617264,
+    "name": "Bulwark's Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "You no longer Dodge, but you gain 30% Block Damage Reduction and 15%[+] Block Chance.",
+    "source": "https://d4guides.gg/en/database/aspects/bulwarks-aspect"
+  },
+  {
+    "id": 1186374,
+    "name": "Cheat's Aspect",
+    "category": "Defensive",
+    "classes": "Rogue",
+    "description": "You gain 20.0%[+] Damage Reduction and 10%[+] increased Movement Speed. These bonuses are doubled...",
+    "source": "https://d4guides.gg/en/database/aspects/cheats-aspect"
+  },
+  {
+    "id": 16711847,
+    "name": "Cheat's Aspect",
+    "category": "Defensive",
+    "classes": "Rogue",
+    "description": "You gain [5.0 - 15.0]%[+] Damage Reduction and 10%[+] increased Movement Speed. These bonuses are...",
+    "source": "https://d4guides.gg/en/database/aspects/cheats-aspect"
+  },
+  {
+    "id": 2576122,
+    "name": "Encased Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Freezing enemies grants you 8.0% Damage Reduction for 8 seconds, up to 5 times.",
+    "source": "https://d4guides.gg/en/database/aspects/encased-aspect"
+  },
+  {
+    "id": 578860,
+    "name": "Enshrouding Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Using a Healing Potion increases your Resistance to All Elements by 30%[+] for 8 seconds.You may ...",
+    "source": "https://d4guides.gg/en/database/aspects/enshrouding-aspect"
+  },
+  {
+    "id": 1185976,
+    "name": "Escape Artist's Aspect",
+    "category": "Defensive",
+    "classes": "Rogue",
+    "description": "Upon taking damage from surrounding enemies, you drop a Smoke Grenade and Dodge the next 10 attac...",
+    "source": "https://d4guides.gg/en/database/aspects/escape-artists-aspect"
+  },
+  {
+    "id": 2574530,
+    "name": "Everliving Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Each Crowd Controlled enemy Nearby grants 3.0% Damage Reduction, up to 13 enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/everliving-aspect"
+  },
+  {
+    "id": 578749,
+    "name": "Iron Blood Aspect",
+    "category": "Defensive",
+    "classes": "Barbarian",
+    "description": "Gain 5.9% Damage Reduction for each Nearby Bleeding enemy up to 30% maximum.",
+    "source": "https://d4guides.gg/en/database/aspects/iron-blood-aspect"
+  },
+  {
+    "id": 2558637,
+    "name": "Irrepressible Aspect",
+    "category": "Defensive",
+    "classes": "Barbarian",
+    "description": "Casting a Weapon Mastery Skill Fortifies you for 5% of your Maximum Life. Increase your Maximum L...",
+    "source": "https://d4guides.gg/en/database/aspects/irrepressible-aspect"
+  },
+  {
+    "id": 1746093,
+    "name": "Juggernaut's Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "You gain 150%[+] Total Armor, but your Evade has 100% increased Cooldown.",
+    "source": "https://d4guides.gg/en/database/aspects/juggernauts-aspect"
+  },
+  {
+    "id": 2576064,
+    "name": "Mage-Lord's Aspect",
+    "category": "Defensive",
+    "classes": "Sorcerer",
+    "description": "Dealing Shock damage to Close enemies grants 45% Damage Reduction for 6 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/mage-lords-aspect"
+  },
+  {
+    "id": 2547950,
+    "name": "Misanthropic Aspect",
+    "category": "Defensive",
+    "classes": "Warlock",
+    "description": "Gain 40%[+] increased Maximum Life if you have not had more than 1 active Demon in the last 5 sec...",
+    "source": "https://d4guides.gg/en/database/aspects/misanthropic-aspect"
+  },
+  {
+    "id": 2574604,
+    "name": "of Arcane Ward Aspect",
+    "category": "Defensive",
+    "classes": "Sorcerer",
+    "description": "Your Mastery Skills grant 30% Damage Reduction while their effects are active.",
+    "source": "https://d4guides.gg/en/database/aspects/of-arcane-ward-aspect"
+  },
+  {
+    "id": 578909,
+    "name": "Protecting Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "When hit while not Healthy, you form a protective bubble that grants all Players inside Immune. T...",
+    "source": "https://d4guides.gg/en/database/aspects/protecting-aspect"
+  },
+  {
+    "id": 1219216,
+    "name": "Snap Frozen Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "Lucky Hit: Dealing Cold damage has up to a 20% chance to grant you a Barrier for 10.0% of your Ma...",
+    "source": "https://d4guides.gg/en/database/aspects/snap-frozen-aspect"
+  },
+  {
+    "id": 2575214,
+    "name": "Snowveiled Aspect",
+    "category": "Defensive",
+    "classes": "All",
+    "description": "While you have a Barrier, gain 30% Damage Reduction.",
+    "source": "https://d4guides.gg/en/database/aspects/snowveiled-aspect"
+  },
+  {
+    "id": 1934391,
+    "name": "Spirit Bond Aspect",
+    "category": "Defensive",
+    "classes": "Druid",
+    "description": "20.0% of the damage you would take is redirected across your Companions. Your Companions cannot die.",
+    "source": "https://d4guides.gg/en/database/aspects/spirit-bond-aspect"
+  },
+  {
+    "id": 1206400,
+    "name": "Vigorous Aspect",
+    "category": "Defensive",
+    "classes": "Druid",
+    "description": "Gain 30%[x] Damage Reduction while Shapeshifted into a Werewolf or Human.",
+    "source": "https://d4guides.gg/en/database/aspects/vigorous-aspect"
+  },
+  {
+    "id": 1754892,
+    "name": "Aphotic Aspect",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Shadow damage gains 30%[x] increased Lucky Hit Chance.",
+    "source": "https://d4guides.gg/en/database/aspects/aphotic-aspect"
+  },
+  {
+    "id": 1867840,
+    "name": "Aspect of Accursed Touch",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Lucky Hit: Up to a 40.0% chance for your Skills to inflict Vampiric Curse on enemies. Enemies aff...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-accursed-touch"
+  },
+  {
+    "id": 1201315,
+    "name": "Aspect of Anemia",
+    "category": "Utility",
+    "classes": "Barbarian",
+    "description": "Lucky Hit: Damaging enemies affected by Damage over Time or Vulnerable enemies has up to a 30% ch...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-anemia"
+  },
+  {
+    "id": 2620618,
+    "name": "Aspect of Anger Management",
+    "category": "Utility",
+    "classes": "All",
+    "description": "While above 50 Primary Resource, deal 20.0%[x] increased damage and gain Berserking, but lose 3 P...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-anger-management"
+  },
+  {
+    "id": 1975355,
+    "name": "Aspect of Apprehension",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Once an enemy is Slowed by at least 80%, they also become Feared for 3 seconds. You deal 40%[x] i...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-apprehension"
+  },
+  {
+    "id": 1438479,
+    "name": "Aspect of Audacity",
+    "category": "Utility",
+    "classes": "All",
+    "description": "When there are at least 5 Close enemies, Stun them for 4.5 seconds. Can only occur once every 20 ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-audacity"
+  },
+  {
+    "id": 2575334,
+    "name": "Aspect of Biting Cold",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Cold damage is increased by 20.0% and makes enemies Vulnerable for 4 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-biting-cold"
+  },
+  {
+    "id": 2569780,
+    "name": "Aspect of Booming Voice",
+    "category": "Utility",
+    "classes": "Barbarian",
+    "description": "Your Shout Skill effect durations are increased by 30%[+] and Weaken enemies for 5 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-booming-voice"
+  },
+  {
+    "id": 2547961,
+    "name": "Aspect of Cauterization",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "Taking Direct Damage while you have Volatility has a 75% chance to either strike you for an addit...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-cauterization"
+  },
+  {
+    "id": 2576770,
+    "name": "Aspect of Concussive Blend",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Stun Grenades gain [45%[+] increased Size and 90%[+] increased Crowd Control Duration.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-concussive-blend"
+  },
+  {
+    "id": 1221467,
+    "name": "Aspect of Crippling Darkness",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Lucky Hit: Shadow damage has up to a 15% chance to deal 30%[x] increased damage, Fear and Immobil...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-crippling-darkness"
+  },
+  {
+    "id": 2467527,
+    "name": "Aspect of Dazzling Light",
+    "category": "Utility",
+    "classes": "Paladin",
+    "description": "The first time you apply Judgement to an enemy, you Daze them for 3.0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-dazzling-light"
+  },
+  {
+    "id": 2620638,
+    "name": "Aspect of Debilitating Darkness",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Your Desecrated Ground deals 25%[x] increased damage and makes enemies Vulnerable.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-debilitating-darkness"
+  },
+  {
+    "id": 2547945,
+    "name": "Aspect of Deeper Shadows",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "Maximum Shadowform stacks increased by 6.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-deeper-shadows"
+  },
+  {
+    "id": 2622376,
+    "name": "Aspect of Dominance",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Crowd Controlling an enemy grants 2 Resolve.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-dominance"
+  },
+  {
+    "id": 2620647,
+    "name": "Aspect of Elusive Menace",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Your Dodge Chance increases by 30%[+] whenever you take damage. Successfully Dodging resets this ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-elusive-menace"
+  },
+  {
+    "id": 2622371,
+    "name": "Aspect of Excellence",
+    "category": "Utility",
+    "classes": "Paladin",
+    "description": "Losing 0 Resolve grants 50% increased Retribution chance for 10 seconds.Retribution gains 50%[+] ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-excellence"
+  },
+  {
+    "id": 1218948,
+    "name": "Aspect of Explosive Verve",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Your Grenade Skills count as Trap Skills. Whenever you arm a Trap or drop Grenades, you gain 30%[...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-explosive-verve"
+  },
+  {
+    "id": 2621647,
+    "name": "Aspect of Falling Feathers",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Moving with a Mobility Skill or Evade spawns Storm Feathers behind you.Storm Feathers now drop fr...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-falling-feathers"
+  },
+  {
+    "id": 2547971,
+    "name": "Aspect of Fiendish Oppression",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "Summoning a Greater Demon Knocks Down enemies around it for 5 seconds. Your Lesser Demon Skills d...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-fiendish-oppression"
+  },
+  {
+    "id": 1212462,
+    "name": "Aspect of Fortune",
+    "category": "Utility",
+    "classes": "All",
+    "description": "You gain 20.0%[x] Lucky Hit Chance against Elite enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-fortune"
+  },
+  {
+    "id": 578728,
+    "name": "Aspect of Grasping Whirlwind",
+    "category": "Utility",
+    "classes": "Barbarian",
+    "description": "Whirlwind Pulls enemies to you every 3.0 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-grasping-whirlwind"
+  },
+  {
+    "id": 2620559,
+    "name": "Aspect of Hewed Flesh",
+    "category": "Utility",
+    "classes": "Necromancer",
+    "description": "Lucky Hit: Up to a 25% chance to form a Corpse at the target's location. Your Corpse Skills deal ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-hewed-flesh"
+  },
+  {
+    "id": 2547977,
+    "name": "Aspect of Immolation",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "The duration of any Volatility or Demonform you gain is increased by 200%[+] if you have the other.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-immolation"
+  },
+  {
+    "id": 2620643,
+    "name": "Aspect of Interdiction",
+    "category": "Utility",
+    "classes": "All",
+    "description": "Gain 3.0%[+] Block Chance per Resolve stack.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-interdiction"
+  },
+  {
+    "id": 2576823,
+    "name": "Aspect of Iron Rain",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "Your Arrow Storms deal 25.0%[x] increased damage and continuously apply Vulnerable.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-iron-rain"
+  },
+  {
+    "id": 1983255,
+    "name": "Aspect of Kinetic Suppression",
+    "category": "Utility",
+    "classes": "Spiritborn",
+    "description": "Casting a Non-Basic Mobility Skill grants 3 Resolve.Casting a Defensive Skill with 8 stacks of Re...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-kinetic-suppression"
+  },
+  {
+    "id": 2547968,
+    "name": "Aspect of Malevolence",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "You gain Overpower for each 10 Wrath you gain while at Maximum Wrath.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-malevolence"
+  },
+  {
+    "id": 2580483,
+    "name": "Aspect of Mending Obscurity",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "When entering Stealth and every second while Stealthed, you Heal for 15.0% of your Maximum Life. ...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-mending-obscurity"
+  },
+  {
+    "id": 2542620,
+    "name": "Aspect of Mending Stone",
+    "category": "Utility",
+    "classes": "Druid",
+    "description": "Earth Skills Fortify you for 6.00% of your Maximum Life when first dealing damage.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-mending-stone"
+  },
+  {
+    "id": 16711807,
+    "name": "Aspect of Mind's Awakening",
+    "category": "Utility",
+    "classes": "Sorcerer",
+    "description": "Casting a Pyromancy Skill Immobilizes enemies hit for [0.5 - 1] seconds. Casting a Shock Skill gr...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-minds-awakening"
+  },
+  {
+    "id": 2147318,
+    "name": "Aspect of Mind's Awakening",
+    "category": "Utility",
+    "classes": "Sorcerer",
+    "description": "Cast Skills grant a bonus based on their element:Pyromancy Immobilizes enemies for 2.0 secondShoc...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-minds-awakening"
+  },
+  {
+    "id": 2547995,
+    "name": "Aspect of Misfortune",
+    "category": "Utility",
+    "classes": "Warlock",
+    "description": "Hexed enemies that try to attack you have a 30.0% chance to instead be Knocked Down for 3 seconds.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-misfortune"
+  },
+  {
+    "id": 2540929,
+    "name": "Aspect of Natural Instincts",
+    "category": "Utility",
+    "classes": "Druid",
+    "description": "Each Druid form gains a bonus every 5.0 seconds: Wolf 1 stack of Ferocity. Bear 1 stack of Overpo...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-natural-instincts"
+  },
+  {
+    "id": 2577876,
+    "name": "Aspect of Piercing Cold",
+    "category": "Utility",
+    "classes": "All",
+    "description": "You apply 50.0%[x] more Chill and deal 20%[x] increased damage to Chilled enemies.",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-piercing-cold"
+  },
+  {
+    "id": 2580474,
+    "name": "Aspect of Poisonous Clouds",
+    "category": "Utility",
+    "classes": "Rogue",
+    "description": "When entering Stealth, create a cloud that deals 1,170 Poison damage and Immobilizes enemies over...",
+    "source": "https://d4guides.gg/en/database/aspects/aspect-of-poisonous-clouds"
+  }
+]

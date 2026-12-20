@@ -1,0 +1,846 @@
+{
+  "577278": {
+    "internal": "INHERENT_Block",
+    "secondary": "Inherent stat"
+  },
+  "761325": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_FireCold",
+    "secondary": "Inherent stat"
+  },
+  "761347": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_FireLightning",
+    "secondary": "Inherent stat"
+  },
+  "761353": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_ColdLightning",
+    "secondary": "Inherent stat"
+  },
+  "761374": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_FirePoison",
+    "secondary": "Inherent stat"
+  },
+  "761375": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_FireShadow",
+    "secondary": "Inherent stat"
+  },
+  "761390": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_ColdPoison",
+    "secondary": "Inherent stat"
+  },
+  "761392": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_ColdShadow",
+    "secondary": "Inherent stat"
+  },
+  "761393": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_LightningPoison",
+    "secondary": "Inherent stat"
+  },
+  "761396": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_LightningShadow",
+    "secondary": "Inherent stat"
+  },
+  "761398": {
+    "internal": "INHERENT_Resistance_Jewelry_Dual_PoisonShadow",
+    "secondary": "Inherent stat"
+  },
+  "928841": {
+    "internal": "INHERENT_Resistance_Dual_ColdLightning",
+    "secondary": "Inherent stat"
+  },
+  "928842": {
+    "internal": "INHERENT_Resistance_Dual_ColdPoison",
+    "secondary": "Inherent stat"
+  },
+  "928843": {
+    "internal": "INHERENT_Resistance_Dual_ColdShadow",
+    "secondary": "Inherent stat"
+  },
+  "928844": {
+    "internal": "INHERENT_Resistance_Dual_FireCold",
+    "secondary": "Inherent stat"
+  },
+  "928846": {
+    "internal": "INHERENT_Resistance_Dual_FireLightning",
+    "secondary": "Inherent stat"
+  },
+  "928847": {
+    "internal": "INHERENT_Resistance_Dual_FirePoison",
+    "secondary": "Inherent stat"
+  },
+  "928848": {
+    "internal": "INHERENT_Resistance_Dual_FireShadow",
+    "secondary": "Inherent stat"
+  },
+  "928849": {
+    "internal": "INHERENT_Resistance_Dual_LightningPoison",
+    "secondary": "Inherent stat"
+  },
+  "928850": {
+    "internal": "INHERENT_Resistance_Dual_LightningShadow",
+    "secondary": "Inherent stat"
+  },
+  "928851": {
+    "internal": "INHERENT_Resistance_Dual_PoisonShadow",
+    "secondary": "Inherent stat"
+  },
+  "1014495": {
+    "internal": "INHERENT_Evade_Charges",
+    "secondary": "Inherent stat"
+  },
+  "1014505": {
+    "internal": "INHERENT_Evade_MovementSpeed",
+    "secondary": "Inherent stat"
+  },
+  "1014510": {
+    "internal": "INHERENT_Evade_Attack_Reset",
+    "secondary": "Inherent stat"
+  },
+  "1036913": {
+    "internal": "INHERENT_Shield_Damage_Bonus",
+    "secondary": "Inherent stat"
+  },
+  "1085043": {
+    "internal": "INHERENT_PotionBarrier",
+    "secondary": "Inherent stat"
+  },
+  "1091427": {
+    "internal": "INHERENT_PotionGrantsMoveSpeed",
+    "secondary": "Inherent stat"
+  },
+  "1093285": {
+    "internal": "INHERENT_PotionGrantsResource",
+    "secondary": "Inherent stat"
+  },
+  "1234156": {
+    "internal": "INHERENT_Damage_to_Near",
+    "secondary": "Inherent stat"
+  },
+  "1234158": {
+    "internal": "INHERENT_CritDamage",
+    "secondary": "Inherent stat"
+  },
+  "1234164": {
+    "internal": "INHERENT_Damage_to_HighLife",
+    "secondary": "Inherent stat"
+  },
+  "1234166": {
+    "internal": "INHERENT_OverpowerDamage",
+    "secondary": "Inherent stat"
+  },
+  "1234168": {
+    "internal": "INHERENT_Damage_to_LowLife",
+    "secondary": "Inherent stat"
+  },
+  "1234170": {
+    "internal": "INHERENT_Luck",
+    "secondary": "Inherent stat"
+  },
+  "1234172": {
+    "internal": "INHERENT_Damage_to_CCd",
+    "secondary": "Inherent stat"
+  },
+  "1234177": {
+    "internal": "INHERENT_Damage_to_Far",
+    "secondary": "Inherent stat"
+  },
+  "1234179": {
+    "internal": "INHERENT_Damage_to_Vulnerable",
+    "secondary": "Inherent stat"
+  },
+  "1234181": {
+    "internal": "INHERENT_On_Kill_Health",
+    "secondary": "Inherent stat"
+  },
+  "1234184": {
+    "internal": "INHERENT_Thorns",
+    "secondary": "Inherent stat"
+  },
+  "1234186": {
+    "internal": "INHERENT_Resource_Cost_Reduction_Druid",
+    "secondary": "Inherent stat"
+  },
+  "1234188": {
+    "internal": "INHERENT_CooldownReductionCDR",
+    "secondary": "Inherent stat"
+  },
+  "1534448": {
+    "internal": "INHERENT_DamageHealthy",
+    "secondary": "Inherent stat"
+  },
+  "1534450": {
+    "internal": "INHERENT_Damage_to_Elite",
+    "secondary": "Inherent stat"
+  },
+  "1674602": {
+    "internal": "INHERENT_Resistance_Ring_All",
+    "secondary": "Inherent stat"
+  },
+  "1674604": {
+    "internal": "INHERENT_Resistance_Ring_Fire",
+    "secondary": "Inherent stat"
+  },
+  "1674606": {
+    "internal": "INHERENT_Resistance_Ring_Cold",
+    "secondary": "Inherent stat"
+  },
+  "1674608": {
+    "internal": "INHERENT_Resistance_Ring_Lightning",
+    "secondary": "Inherent stat"
+  },
+  "1674610": {
+    "internal": "INHERENT_Resistance_Ring_Poison",
+    "secondary": "Inherent stat"
+  },
+  "1674612": {
+    "internal": "INHERENT_Resistance_Ring_Shadow",
+    "secondary": "Inherent stat"
+  },
+  "1992390": {
+    "internal": "INHERENT_Damage_Tag_Summoning",
+    "secondary": "Inherent stat"
+  },
+  "2011309": {
+    "internal": "INHERENT_Damage_Over_Time",
+    "secondary": "Inherent stat"
+  },
+  "2163206": {
+    "internal": "INHERENT_Resistance_Single_Fire_1_25x_UNIQUE",
+    "secondary": "Inherent stat"
+  },
+  "2420819": {
+    "internal": "INHERENT_Damage_Basic",
+    "secondary": "Inherent stat"
+  },
+  "2423703": {
+    "internal": "S12_KillStreak_Massacre_MoveSpeed",
+    "secondary": "Seasonal property"
+  },
+  "2437380": {
+    "internal": "Talisman_SealAffix_Ancestral_03",
+    "secondary": "Mythic Seal property"
+  },
+  "2443302": {
+    "internal": "Talisman_SealAffix_Ancestral_01",
+    "secondary": "Mythic Seal property"
+  },
+  "2443335": {
+    "internal": "Talisman_SealAffix_Ancestral_02",
+    "secondary": "Mythic Seal property"
+  },
+  "2449627": {
+    "internal": "S12_KillStreak_Massacre_AttackSpeed",
+    "secondary": "Seasonal property"
+  },
+  "2481589": {
+    "internal": "X2_Transfiguration_CoreStat_DexterityPercent",
+    "secondary": "Transfiguration"
+  },
+  "2481591": {
+    "internal": "X2_Transfiguration_CoreStat_IntelligencePercent",
+    "secondary": "Transfiguration"
+  },
+  "2481593": {
+    "internal": "X2_Transfiguration_CoreStat_StrengthPercent",
+    "secondary": "Transfiguration"
+  },
+  "2481595": {
+    "internal": "X2_Transfiguration_CoreStat_WillpowerPercent",
+    "secondary": "Transfiguration"
+  },
+  "2481661": {
+    "internal": "X2_Transfiguration_SkillRankBonus_AllSkills",
+    "secondary": "Transfiguration"
+  },
+  "2482005": {
+    "internal": "X2_Transfiguration_Unhindered",
+    "secondary": "Transfiguration"
+  },
+  "2482409": {
+    "internal": "X2_Transfiguration_IncreasedGemEffect",
+    "secondary": "Transfiguration"
+  },
+  "2482414": {
+    "internal": "X2_Transfiguration_IncreasedRuneOffering",
+    "secondary": "Transfiguration"
+  },
+  "2483305": {
+    "internal": "X2_Transfiguration_DoubleProjectile_All",
+    "secondary": "Transfiguration"
+  },
+  "2483364": {
+    "internal": "X2_Transfiguration_ArmorPercent",
+    "secondary": "Transfiguration"
+  },
+  "2483366": {
+    "internal": "X2_Transfiguration_ResistancePercent",
+    "secondary": "Transfiguration"
+  },
+  "2483368": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Barb_Category_Brawling",
+    "secondary": "Transfiguration"
+  },
+  "2483370": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Barb_Category_WeaponMastery",
+    "secondary": "Transfiguration"
+  },
+  "2483372": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Druid_Category_Companion",
+    "secondary": "Transfiguration"
+  },
+  "2483374": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Druid_Category_Wrath",
+    "secondary": "Transfiguration"
+  },
+  "2483376": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Generic_Category_Basic",
+    "secondary": "Transfiguration"
+  },
+  "2483378": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Generic_Category_Core",
+    "secondary": "Transfiguration"
+  },
+  "2483380": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Generic_Category_Defensive",
+    "secondary": "Transfiguration"
+  },
+  "2483382": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Spiritborn_Category_Focus",
+    "secondary": "Transfiguration"
+  },
+  "2483384": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Spiritborn_Category_Potency",
+    "secondary": "Transfiguration"
+  },
+  "2483386": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Necro_Category_Corpse",
+    "secondary": "Transfiguration"
+  },
+  "2483388": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Necro_Category_Curse",
+    "secondary": "Transfiguration"
+  },
+  "2483390": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Necro_Category_Macabre",
+    "secondary": "Transfiguration"
+  },
+  "2483392": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Rogue_Category_Agility",
+    "secondary": "Transfiguration"
+  },
+  "2483394": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Rogue_Category_Imbuements",
+    "secondary": "Transfiguration"
+  },
+  "2483396": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Rogue_Category_Subterfuge",
+    "secondary": "Transfiguration"
+  },
+  "2483398": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Sorc_Category_Conjuration",
+    "secondary": "Transfiguration"
+  },
+  "2483400": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Sorc_Category_Mastery",
+    "secondary": "Transfiguration"
+  },
+  "2483427": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Generic_Category_Ultimate",
+    "secondary": "Transfiguration"
+  },
+  "2484686": {
+    "internal": "X2_Transfiguration_CoreStats_All",
+    "secondary": "Transfiguration"
+  },
+  "2484722": {
+    "internal": "X2_Transfiguration_CritChance",
+    "secondary": "Transfiguration"
+  },
+  "2484724": {
+    "internal": "X2_Transfiguration_CooldownReductionCDR",
+    "secondary": "Transfiguration"
+  },
+  "2497295": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Paladin_Category_Aura",
+    "secondary": "Transfiguration"
+  },
+  "2497297": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Paladin_Category_Justice",
+    "secondary": "Transfiguration"
+  },
+  "2497299": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Paladin_Category_Valor",
+    "secondary": "Transfiguration"
+  },
+  "2497302": {
+    "internal": "X2_Transfiguration_AttackSpeed",
+    "secondary": "Transfiguration"
+  },
+  "2497304": {
+    "internal": "X2_Transfiguration_CoreStat_Dexterity",
+    "secondary": "Transfiguration"
+  },
+  "2497306": {
+    "internal": "X2_Transfiguration_CoreStat_Intelligence",
+    "secondary": "Transfiguration"
+  },
+  "2497308": {
+    "internal": "X2_Transfiguration_CoreStat_Strength",
+    "secondary": "Transfiguration"
+  },
+  "2497310": {
+    "internal": "X2_Transfiguration_CoreStat_Willpower",
+    "secondary": "Transfiguration"
+  },
+  "2497312": {
+    "internal": "X2_Transfiguration_DamageTypePercent_Fire",
+    "secondary": "Transfiguration"
+  },
+  "2497314": {
+    "internal": "X2_Transfiguration_Movement_Speed",
+    "secondary": "Transfiguration"
+  },
+  "2497316": {
+    "internal": "X2_Transfiguration_Luck",
+    "secondary": "Transfiguration"
+  },
+  "2497318": {
+    "internal": "X2_Transfiguration_Resource_Cost_Reduction_AllClasses",
+    "secondary": "Transfiguration"
+  },
+  "2497320": {
+    "internal": "X2_Transfiguration_Resource_Max_AllClasses",
+    "secondary": "Transfiguration"
+  },
+  "2497322": {
+    "internal": "X2_Transfiguration_LifePerHit",
+    "secondary": "Transfiguration"
+  },
+  "2497324": {
+    "internal": "X2_Transfiguration_DamageTypePercent_Cold",
+    "secondary": "Transfiguration"
+  },
+  "2497326": {
+    "internal": "X2_Transfiguration_DamageTypePercent_Lightning",
+    "secondary": "Transfiguration"
+  },
+  "2497328": {
+    "internal": "X2_Transfiguration_DamageTypePercent_Poison",
+    "secondary": "Transfiguration"
+  },
+  "2497330": {
+    "internal": "X2_Transfiguration_DamageTypePercent_Shadow",
+    "secondary": "Transfiguration"
+  },
+  "2497332": {
+    "internal": "X2_Transfiguration_DamageTypePercent_Physical",
+    "secondary": "Transfiguration"
+  },
+  "2497348": {
+    "internal": "X2_Transfiguration_LifePercent",
+    "secondary": "Transfiguration"
+  },
+  "2497379": {
+    "internal": "X2_Transfiguration_DamageTypePercent_Holy",
+    "secondary": "Transfiguration"
+  },
+  "2516946": {
+    "internal": "X2_Transfiguration_AddQuality",
+    "secondary": "Transfiguration"
+  },
+  "2524021": {
+    "internal": "X2_Transfiguration_Mythic_Shako",
+    "secondary": "Transfiguration"
+  },
+  "2524037": {
+    "internal": "X2_Transfiguration_Mythic_Nesekem",
+    "secondary": "Transfiguration"
+  },
+  "2524043": {
+    "internal": "X2_Transfiguration_Mythic_Ahavarion",
+    "secondary": "Transfiguration"
+  },
+  "2524047": {
+    "internal": "X2_Transfiguration_Mythic_Doombringer",
+    "secondary": "Transfiguration"
+  },
+  "2524051": {
+    "internal": "X2_Transfiguration_Mythic_Grandfather",
+    "secondary": "Transfiguration"
+  },
+  "2524053": {
+    "internal": "X2_Transfiguration_Mythic_StarlessSkies",
+    "secondary": "Transfiguration"
+  },
+  "2524059": {
+    "internal": "X2_Transfiguration_Mythic_Selig",
+    "secondary": "Transfiguration"
+  },
+  "2524061": {
+    "internal": "X2_Transfiguration_Mythic_ShatteredVow",
+    "secondary": "Transfiguration"
+  },
+  "2524068": {
+    "internal": "X2_Transfiguration_Mythic_TyraelsMight",
+    "secondary": "Transfiguration"
+  },
+  "2524106": {
+    "internal": "X2_Transfiguration_Mythic_Andys",
+    "secondary": "Transfiguration"
+  },
+  "2549308": {
+    "internal": "S12_KillStreak_Massacre_LuckyHitChance",
+    "secondary": "Seasonal property"
+  },
+  "2549315": {
+    "internal": "S12_KillStreak_Massacre_Lifesteal",
+    "secondary": "Seasonal property"
+  },
+  "2549319": {
+    "internal": "S12_KillStreak_Massacre_MaxLife",
+    "secondary": "Seasonal property"
+  },
+  "2549321": {
+    "internal": "S12_KillStreak_Massacre_CooldownReduction",
+    "secondary": "Seasonal property"
+  },
+  "2549330": {
+    "internal": "S12_KillStreak_Massacre_CriticalStrikeChance",
+    "secondary": "Seasonal property"
+  },
+  "2549332": {
+    "internal": "S12_KillStreak_Massacre_ResourceCostReduction",
+    "secondary": "Seasonal property"
+  },
+  "2549338": {
+    "internal": "S12_KillStreak_Hunger_BasicSkill",
+    "secondary": "Seasonal property"
+  },
+  "2549340": {
+    "internal": "S12_KillStreak_Feast_CooldownReset",
+    "secondary": "Seasonal property"
+  },
+  "2550058": {
+    "internal": "S12_KillStreak_Feast_Bloodsplosion",
+    "secondary": "Seasonal property"
+  },
+  "2550077": {
+    "internal": "S12_KillStreak_Feast_Rampage",
+    "secondary": "Seasonal property"
+  },
+  "2550080": {
+    "internal": "S12_KillStreak_Feast_Demons",
+    "secondary": "Seasonal property"
+  },
+  "2550082": {
+    "internal": "S12_KillStreak_Feast_Evade",
+    "secondary": "Seasonal property"
+  },
+  "2550085": {
+    "internal": "S12_KillStreak_Feast_NextCastDamage",
+    "secondary": "Seasonal property"
+  },
+  "2550088": {
+    "internal": "S12_KillStreak_Feast_Bite",
+    "secondary": "Seasonal property"
+  },
+  "2550093": {
+    "internal": "S12_KillStreak_Feast_Chains",
+    "secondary": "Seasonal property"
+  },
+  "2550096": {
+    "internal": "S12_KillStreak_Hunger_LuckyHit",
+    "secondary": "Seasonal property"
+  },
+  "2550099": {
+    "internal": "S12_KillStreak_Hunger_OnKIll",
+    "secondary": "Seasonal property"
+  },
+  "2550102": {
+    "internal": "S12_KillStreak_Hunger_ResourceSpent",
+    "secondary": "Seasonal property"
+  },
+  "2550201": {
+    "internal": "S12_KillStreak_Hunger_CooldownUsed",
+    "secondary": "Seasonal property"
+  },
+  "2568474": {
+    "internal": "S12_KillStreak_Hunger_HungerItems",
+    "secondary": "Seasonal property"
+  },
+  "2568476": {
+    "internal": "S12_KillStreak_Hunger_RampageItems",
+    "secondary": "Seasonal property"
+  },
+  "2568479": {
+    "internal": "S12_KillStreak_Hunger_FeastItems",
+    "secondary": "Seasonal property"
+  },
+  "2568483": {
+    "internal": "S12_KillStreak_Hunger_Runes",
+    "secondary": "Seasonal property"
+  },
+  "2568485": {
+    "internal": "S12_KillStreak_Hunger_Salvage",
+    "secondary": "Seasonal property"
+  },
+  "2568487": {
+    "internal": "S12_KillStreak_Hunger_Gold",
+    "secondary": "Seasonal property"
+  },
+  "2568489": {
+    "internal": "S12_KillStreak_Hunger_KillstreakRep",
+    "secondary": "Seasonal property"
+  },
+  "2568491": {
+    "internal": "S12_KillStreak_Hunger_KillstreakXP",
+    "secondary": "Seasonal property"
+  },
+  "2572531": {
+    "internal": "S12_KillStreak_Feast_Test",
+    "secondary": "Seasonal property"
+  },
+  "2573015": {
+    "internal": "S12_KillStreak_Feast_RestoreResource",
+    "secondary": "Seasonal property"
+  },
+  "2573055": {
+    "internal": "X2_Transfiguration_AddQuality_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573080": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Warlock_Category_Archfiend",
+    "secondary": "Transfiguration"
+  },
+  "2573082": {
+    "internal": "X2_Transfiguration_SkillRankBonus_Warlock_Category_Sigil",
+    "secondary": "Transfiguration"
+  },
+  "2573084": {
+    "internal": "X2_Transfiguration_CoreStat_Dexterity_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573086": {
+    "internal": "X2_Transfiguration_CoreStat_Intelligence_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573088": {
+    "internal": "X2_Transfiguration_CoreStat_Strength_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573090": {
+    "internal": "X2_Transfiguration_CoreStat_Willpower_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573092": {
+    "internal": "X2_Transfiguration_CoreStats_All_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573094": {
+    "internal": "X2_Transfiguration_ResistancePercent_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573096": {
+    "internal": "X2_Transfiguration_LifePerHit_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573098": {
+    "internal": "X2_Transfiguration_Movement_Speed_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573100": {
+    "internal": "X2_Transfiguration_ArmorPercent_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2573102": {
+    "internal": "X2_Transfiguration_LifePercent_Lesser",
+    "secondary": "Transfiguration"
+  },
+  "2609344": {
+    "internal": "S12_KillStreak_Massacre_WillpowerPercent",
+    "secondary": "Seasonal property"
+  },
+  "2609346": {
+    "internal": "S12_KillStreak_Massacre_DexterityPercent",
+    "secondary": "Seasonal property"
+  },
+  "2609348": {
+    "internal": "S12_KillStreak_Massacre_IntelligencePercent",
+    "secondary": "Seasonal property"
+  },
+  "2609350": {
+    "internal": "S12_KillStreak_Massacre_StrengthPercent",
+    "secondary": "Seasonal property"
+  },
+  "2655049": {
+    "internal": "X2_Transfiguration_IncreasedGemEffect2H",
+    "secondary": "Transfiguration"
+  },
+  "2668757": {
+    "internal": "INHERENT_Henri_Thorns",
+    "secondary": "Inherent stat"
+  },
+  "2684220": {
+    "internal": "HellfireTorch_Barb_01",
+    "secondary": "Set contribution"
+  },
+  "2684225": {
+    "internal": "HellfireTorch_Barb_02",
+    "secondary": "Set contribution"
+  },
+  "2684227": {
+    "internal": "HellfireTorch_Barb_03",
+    "secondary": "Set contribution"
+  },
+  "2684229": {
+    "internal": "HellfireTorch_Barb_04",
+    "secondary": "Set contribution"
+  },
+  "2684231": {
+    "internal": "HellfireTorch_Barb_05",
+    "secondary": "Set contribution"
+  },
+  "2684233": {
+    "internal": "HellfireTorch_Druid_01",
+    "secondary": "Set contribution"
+  },
+  "2684235": {
+    "internal": "HellfireTorch_Druid_02",
+    "secondary": "Set contribution"
+  },
+  "2684237": {
+    "internal": "HellfireTorch_Druid_03",
+    "secondary": "Set contribution"
+  },
+  "2684239": {
+    "internal": "HellfireTorch_Druid_04",
+    "secondary": "Set contribution"
+  },
+  "2684241": {
+    "internal": "HellfireTorch_Druid_05",
+    "secondary": "Set contribution"
+  },
+  "2684245": {
+    "internal": "HellfireTorch_Rogue_01",
+    "secondary": "Set contribution"
+  },
+  "2684247": {
+    "internal": "HellfireTorch_Rogue_02",
+    "secondary": "Set contribution"
+  },
+  "2684249": {
+    "internal": "HellfireTorch_Rogue_03",
+    "secondary": "Set contribution"
+  },
+  "2684251": {
+    "internal": "HellfireTorch_Rogue_04",
+    "secondary": "Set contribution"
+  },
+  "2684253": {
+    "internal": "HellfireTorch_Rogue_05",
+    "secondary": "Set contribution"
+  },
+  "2684255": {
+    "internal": "HellfireTorch_Sorc_01",
+    "secondary": "Set contribution"
+  },
+  "2684257": {
+    "internal": "HellfireTorch_Sorc_02",
+    "secondary": "Set contribution"
+  },
+  "2684259": {
+    "internal": "HellfireTorch_Sorc_03",
+    "secondary": "Set contribution"
+  },
+  "2684261": {
+    "internal": "HellfireTorch_Sorc_04",
+    "secondary": "Set contribution"
+  },
+  "2684263": {
+    "internal": "HellfireTorch_Sorc_05",
+    "secondary": "Set contribution"
+  },
+  "2684265": {
+    "internal": "HellfireTorch_Spirit_01",
+    "secondary": "Set contribution"
+  },
+  "2684267": {
+    "internal": "HellfireTorch_Spirit_02",
+    "secondary": "Set contribution"
+  },
+  "2684269": {
+    "internal": "HellfireTorch_Spirit_03",
+    "secondary": "Set contribution"
+  },
+  "2684271": {
+    "internal": "HellfireTorch_Spirit_04",
+    "secondary": "Set contribution"
+  },
+  "2684275": {
+    "internal": "HellfireTorch_Spirit_05",
+    "secondary": "Set contribution"
+  },
+  "2684279": {
+    "internal": "HellfireTorch_Necro_01",
+    "secondary": "Set contribution"
+  },
+  "2684281": {
+    "internal": "HellfireTorch_Necro_02",
+    "secondary": "Set contribution"
+  },
+  "2684283": {
+    "internal": "HellfireTorch_Necro_03",
+    "secondary": "Set contribution"
+  },
+  "2684285": {
+    "internal": "HellfireTorch_Necro_04",
+    "secondary": "Set contribution"
+  },
+  "2684287": {
+    "internal": "HellfireTorch_Necro_05",
+    "secondary": "Set contribution"
+  },
+  "2684289": {
+    "internal": "HellfireTorch_Warlock_01",
+    "secondary": "Set contribution"
+  },
+  "2684291": {
+    "internal": "HellfireTorch_Warlock_02",
+    "secondary": "Set contribution"
+  },
+  "2684293": {
+    "internal": "HellfireTorch_Warlock_03",
+    "secondary": "Set contribution"
+  },
+  "2684295": {
+    "internal": "HellfireTorch_Warlock_04",
+    "secondary": "Set contribution"
+  },
+  "2684297": {
+    "internal": "HellfireTorch_Warlock_05",
+    "secondary": "Set contribution"
+  },
+  "2684299": {
+    "internal": "HellfireTorch_Paladin_01",
+    "secondary": "Set contribution"
+  },
+  "2684301": {
+    "internal": "HellfireTorch_Paladin_02",
+    "secondary": "Set contribution"
+  },
+  "2684303": {
+    "internal": "HellfireTorch_Paladin_03",
+    "secondary": "Set contribution"
+  },
+  "2684305": {
+    "internal": "HellfireTorch_Paladin_04",
+    "secondary": "Set contribution"
+  },
+  "2684307": {
+    "internal": "HellfireTorch_Paladin_05",
+    "secondary": "Set contribution"
+  },
+  "2684336": {
+    "internal": "HellfireTorch_ExtraUnique",
+    "secondary": "Unique Charm property"
+  }
+}

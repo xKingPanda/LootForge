@@ -1,0 +1,85 @@
+[
+  {
+    "id": 1829668,
+    "name": "Thorns (Shield)",
+    "scope": "gear",
+    "internal": "S04_Thorns_Shields",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "S04_Thorns_Shields"
+    ],
+    "slots": [
+      "Off-hand"
+    ]
+  },
+  {
+    "id": 1829584,
+    "name": "Critical Strike Chance (Rings)",
+    "scope": "gear",
+    "internal": "S04_CritChanceJewelry",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "S04_CritChanceJewelry"
+    ],
+    "slots": [
+      "Ring 1",
+      "Ring 2"
+    ]
+  },
+  {
+    "id": 2604528,
+    "name": "All Stats",
+    "scope": "gear",
+    "internal": "X2_CoreStats_All",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "X2_CoreStats_All",
+      "All Stats"
+    ],
+    "slots": [
+      "Helm",
+      "Chest Armor",
+      "Gloves",
+      "Pants",
+      "Boots",
+      "Amulet",
+      "Ring 1",
+      "Ring 2",
+      "Weapon",
+      "Off-hand",
+      "Two-handed weapon",
+      "Melee 1",
+      "Melee 2",
+      "Ranged weapon",
+      "Two-handed bludgeoning",
+      "Two-handed slashing"
+    ]
+  },
+  {
+    "id": 2404654,
+    "name": "Haste",
+    "scope": "charm",
+    "internal": "Talisman_Charm_Virtue_Haste",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "Talisman_Charm_Virtue_Haste",
+      "Haste"
+    ],
+    "slots": [
+      "Charm 1",
+      "Charm 2",
+      "Charm 3",
+      "Charm 4",
+      "Charm 5",
+      "Charm 6"
+    ]
+  }
+]

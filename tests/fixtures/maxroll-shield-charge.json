@@ -1,0 +1,3569 @@
+{
+  "name": "Shield Charge",
+  "class": "Paladin",
+  "data": {
+    "items": {
+      "1": {
+        "id": "Chest_Unique_Paladin_001",
+        "power": 900,
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2624415,
+            "values": [
+              3
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2479170,
+            "values": [
+              0.06
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              5
+            ],
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_OnStutterStep",
+          "Rune_Effect_Druid_Petrify"
+        ]
+      },
+      "2": {
+        "id": "1HShield_Unique_Paladin_004",
+        "power": 900,
+        "upgrade": 25,
+        "implicits": [
+          {
+            "nid": 2472894,
+            "values": [
+              0.4
+            ]
+          },
+          {
+            "nid": 1036913,
+            "values": [
+              1
+            ]
+          },
+          {
+            "nid": 609811,
+            "values": [
+              1
+            ]
+          }
+        ],
+        "explicits": [
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1928803,
+            "values": [
+              0.1875
+            ],
+            "upgrade": 0,
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1829668,
+            "values": [
+              1907.9006249999998
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2472782,
+            "values": [
+              0.5
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611712,
+            "values": [
+              0.08750000000000001
+            ],
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_06"
+        ]
+      },
+      "3": {
+        "id": "Amulet_Legendary_Generic_001",
+        "power": 900,
+        "name": "Heroic Strike",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ]
+          },
+          {
+            "nid": 2602164,
+            "values": [
+              0.875
+            ],
+            "upgrade": 1
+          },
+          {
+            "nid": 2602170,
+            "values": [
+              0.35000000000000003
+            ]
+          },
+          {
+            "nid": 2602182,
+            "values": [
+              0.3
+            ]
+          },
+          {
+            "nid": 2602166,
+            "values": [
+              0.25
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.075
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2447225,
+            "values": [
+              1188.834075
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_Lilith_03"
+        ]
+      },
+      "4": {
+        "id": "Pants_Unique_Generic_102",
+        "power": 900,
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 2615143,
+            "values": [
+              3062
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1834296,
+            "values": [
+              490
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 1559366,
+            "values": [
+              20
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              5
+            ],
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_Bomb",
+          "Rune_Effect_Spiritborn_Vortex"
+        ]
+      },
+      "5": {
+        "id": "Helm_Legendary_Generic_053",
+        "power": 900,
+        "name": "Havoc Star",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ]
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ]
+          },
+          {
+            "nid": 1829560,
+            "values": [
+              0.1
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              5
+            ],
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2445175,
+            "values": [
+              4
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_06",
+          "Gem_Ruby_06"
+        ]
+      },
+      "6": {
+        "id": "Gloves_Legendary_Generic_053",
+        "power": 900,
+        "name": "Carrion Arbiter",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ]
+          },
+          {
+            "nid": 2602164,
+            "values": [
+              0.875
+            ],
+            "upgrade": 1
+          },
+          {
+            "nid": 2602182,
+            "values": [
+              0.3
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602170,
+            "values": [
+              0.35000000000000003
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602166,
+            "values": [
+              0.25
+            ],
+            "upgrade": 0
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 1862359,
+            "values": [
+              0.5
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2574509,
+            "values": [
+              70
+            ]
+          }
+        ]
+      },
+      "7": {
+        "id": "X2_1HFlail_Legendary_Generic_uniq07",
+        "power": 900,
+        "name": "Ravage Force",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 2620583,
+            "values": [
+              179
+            ]
+          },
+          {
+            "nid": 2605602,
+            "values": [
+              2750
+            ]
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ]
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611712,
+            "values": [
+              0.08750000000000001
+            ],
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2542658,
+            "values": [
+              0.65
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Skull_06"
+        ]
+      },
+      "8": {
+        "id": "Boots_Legendary_Generic_053",
+        "power": 900,
+        "name": "Hearthless Symbol",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ]
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ]
+          },
+          {
+            "nid": 1829554,
+            "values": [
+              1531
+            ]
+          },
+          {
+            "nid": 1834296,
+            "values": [
+              490
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2492440,
+            "values": [
+              0.17500000000000002
+            ],
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1922389,
+            "values": [
+              6100.162499999999
+            ]
+          }
+        ]
+      },
+      "9": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 900,
+        "name": "Entropy Gambit",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829584,
+            "values": [
+              0.0625
+            ]
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1834112,
+            "values": [
+              0.24500000000000002
+            ],
+            "upgrade": 1
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.075
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1858284,
+            "values": [
+              0.6000000000000001
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_06"
+        ]
+      },
+      "10": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 900,
+        "name": "Soul Rival",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829584,
+            "values": [
+              0.0625
+            ]
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1834112,
+            "values": [
+              0.24500000000000002
+            ],
+            "upgrade": 1
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.075
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2445818,
+            "values": [
+              1
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Topaz_06"
+        ]
+      },
+      "11": {
+        "id": "Talisman_Seal_Legendary",
+        "power": 900,
+        "name": "Cruel Favor",
+        "explicits": [
+          {
+            "nid": 2609197,
+            "values": [
+              1
+            ]
+          },
+          {
+            "nid": 2546422,
+            "values": [
+              0.25
+            ]
+          },
+          {
+            "nid": 2605358,
+            "values": [
+              0.1
+            ]
+          }
+        ]
+      },
+      "12": {
+        "id": "Talisman_Charm_Set_Pala_01_05",
+        "power": 900,
+        "name": "Chaos Clash",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          },
+          {
+            "nid": 2546087,
+            "values": [
+              3000
+            ]
+          }
+        ]
+      },
+      "18": {
+        "id": "Helm_Legendary_Generic_053",
+        "power": 900,
+        "name": "Havoc Star",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ]
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ]
+          },
+          {
+            "nid": 1829560,
+            "values": [
+              0.1
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              6
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2445175,
+            "values": [
+              4
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_09",
+          "Gem_Ruby_09"
+        ]
+      },
+      "19": {
+        "id": "Chest_Unique_Paladin_001",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2624415,
+            "values": [
+              3
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2479170,
+            "values": [
+              0.078
+            ],
+            "uniquePriority": 4
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              6
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_OnStutterStep",
+          "Rune_Effect_Druid_Petrify"
+        ]
+      },
+      "20": {
+        "id": "1HShield_Unique_Paladin_004",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "implicits": [
+          {
+            "nid": 2472894,
+            "values": [
+              0.4
+            ]
+          },
+          {
+            "nid": 1036913,
+            "values": [
+              1
+            ]
+          },
+          {
+            "nid": 609811,
+            "values": [
+              1
+            ]
+          }
+        ],
+        "explicits": [
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1928803,
+            "values": [
+              0.1875
+            ],
+            "upgrade": 0,
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1829668,
+            "values": [
+              1907.9006249999998
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2472782,
+            "values": [
+              0.65
+            ],
+            "uniquePriority": 4
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ],
+            "upgrade": 0
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611712,
+            "values": [
+              0.1
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_09"
+        ]
+      },
+      "21": {
+        "id": "X2_1HFlail_Legendary_Generic_uniq07",
+        "power": 900,
+        "name": "Ravage Force",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 2620583,
+            "values": [
+              179
+            ]
+          },
+          {
+            "nid": 2605602,
+            "values": [
+              2750
+            ]
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ]
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611712,
+            "values": [
+              0.1
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2542658,
+            "values": [
+              0.65
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Skull_09"
+        ]
+      },
+      "22": {
+        "id": "Gloves_Legendary_Generic_053",
+        "power": 900,
+        "name": "Carrion Arbiter",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ]
+          },
+          {
+            "nid": 2602164,
+            "values": [
+              1
+            ],
+            "greater": true,
+            "upgrade": 1
+          },
+          {
+            "nid": 2602182,
+            "values": [
+              0.3
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602170,
+            "values": [
+              0.35000000000000003
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602166,
+            "values": [
+              0.25
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 1959112,
+            "values": [
+              0.625
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2574509,
+            "values": [
+              70
+            ]
+          }
+        ]
+      },
+      "23": {
+        "id": "Pants_Unique_Generic_102",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 2615143,
+            "values": [
+              3062
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1834296,
+            "values": [
+              490
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 1559366,
+            "values": [
+              26
+            ],
+            "uniquePriority": 4
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              6
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_Bomb",
+          "Rune_Effect_Spiritborn_Vortex"
+        ]
+      },
+      "24": {
+        "id": "Boots_Legendary_Generic_053",
+        "power": 900,
+        "name": "Hearthless Symbol",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ]
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ]
+          },
+          {
+            "nid": 1829554,
+            "values": [
+              1531
+            ]
+          },
+          {
+            "nid": 1834296,
+            "values": [
+              490
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2492440,
+            "values": [
+              0.2
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1225581,
+            "values": [
+              50
+            ]
+          }
+        ]
+      },
+      "25": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 900,
+        "name": "Soul Rival",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829584,
+            "values": [
+              0.0625
+            ]
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1834112,
+            "values": [
+              0.28
+            ],
+            "greater": true,
+            "upgrade": 1
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.125
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.075
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2447225,
+            "values": [
+              792.55605
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Topaz_09"
+        ]
+      },
+      "26": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 900,
+        "name": "Entropy Gambit",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829584,
+            "values": [
+              0.0625
+            ]
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1834112,
+            "values": [
+              0.28
+            ],
+            "greater": true,
+            "upgrade": 1
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.125
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.075
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1858284,
+            "values": [
+              0.6000000000000001
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_09"
+        ]
+      },
+      "27": {
+        "id": "Amulet_Unique_Generic_102",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 2602164,
+            "values": [
+              1
+            ],
+            "greater": true,
+            "upgrade": 1,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 2602170,
+            "values": [
+              0.35000000000000003
+            ],
+            "upgrade": 0,
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1829556,
+            "values": [
+              0.125
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 1719182,
+            "values": [
+              195.00000000000003
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 1959112,
+            "values": [
+              0.625
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1922389,
+            "values": [
+              9150.24375
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Diamond_09"
+        ]
+      },
+      "28": {
+        "id": "Talisman_Seal_MythicUnique_03",
+        "power": 900,
+        "explicits": [
+          {
+            "nid": 2546431,
+            "values": [
+              0.2
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 2605373,
+            "values": [
+              0.1
+            ]
+          },
+          {
+            "nid": 2437380,
+            "values": [
+              1
+            ],
+            "uniquePriority": 3
+          }
+        ]
+      },
+      "29": {
+        "id": "Talisman_Charm_Set_Pala_01_01",
+        "power": 900,
+        "name": "Storm Attrition",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          }
+        ]
+      },
+      "30": {
+        "id": "Talisman_Charm_Set_Pala_05_05",
+        "power": 900,
+        "name": "Stellar Form",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          }
+        ]
+      },
+      "31": {
+        "id": "Talisman_Charm_Set_Pala_01_03",
+        "power": 900,
+        "name": "Storm Guide",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          }
+        ]
+      },
+      "32": {
+        "id": "Talisman_Charm_Set_Pala_01_01",
+        "power": 900,
+        "name": "Ghoul Gambit",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          }
+        ]
+      },
+      "33": {
+        "id": "Talisman_Charm_Set_Pala_01_04",
+        "power": 900,
+        "name": "Defiant Impact",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          }
+        ]
+      },
+      "34": {
+        "id": "Talisman_Charm_Set_Pala_05_02",
+        "power": 900,
+        "name": "Beast Passage",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          }
+        ]
+      },
+      "35": {
+        "id": "Helm_Legendary_Generic_053",
+        "power": 900,
+        "name": "Havoc Star",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ]
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ]
+          },
+          {
+            "nid": 1829560,
+            "values": [
+              0.1
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              6
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2445175,
+            "values": [
+              4
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_07",
+          "Gem_Ruby_07"
+        ]
+      },
+      "36": {
+        "id": "Chest_Unique_Paladin_001",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 1829666,
+            "values": [
+              2289.4807499999997
+            ],
+            "greater": true,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              5
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2479170,
+            "values": [
+              0.078
+            ],
+            "uniquePriority": 4
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ],
+            "uniquePriority": 5
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              6
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_Bomb",
+          "Rune_Effect_Druid_Petrify"
+        ]
+      },
+      "37": {
+        "id": "1HShield_Unique_Paladin_004",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "implicits": [
+          {
+            "nid": 2472894,
+            "values": [
+              0.4
+            ]
+          },
+          {
+            "nid": 1036913,
+            "values": [
+              1
+            ]
+          },
+          {
+            "nid": 609811,
+            "values": [
+              1
+            ]
+          }
+        ],
+        "explicits": [
+          {
+            "nid": 1829668,
+            "values": [
+              3052.6409999999996
+            ],
+            "greater": true,
+            "upgrade": 1,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ],
+            "upgrade": 0,
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1928803,
+            "values": [
+              0.1875
+            ],
+            "upgrade": 0,
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2472782,
+            "values": [
+              0.65
+            ],
+            "uniquePriority": 4
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ],
+            "upgrade": 0,
+            "uniquePriority": 5
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 1959112,
+            "values": [
+              0.75
+            ],
+            "greater": true
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_07"
+        ]
+      },
+      "38": {
+        "id": "X2_1HFlail_Legendary_Generic_uniq07",
+        "power": 900,
+        "name": "Ravage Force",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 2620583,
+            "values": [
+              179
+            ]
+          },
+          {
+            "nid": 2605602,
+            "values": [
+              2750
+            ]
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ]
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611712,
+            "values": [
+              0.1
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2542658,
+            "values": [
+              0.65
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Skull_07"
+        ]
+      },
+      "39": {
+        "id": "Gloves_Legendary_Generic_053",
+        "power": 900,
+        "name": "Carrion Arbiter",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 2602170,
+            "values": [
+              0.56
+            ],
+            "greater": true,
+            "upgrade": 1
+          },
+          {
+            "nid": 2602164,
+            "values": [
+              0.625
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602182,
+            "values": [
+              0.3
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2492440,
+            "values": [
+              0.15000000000000002
+            ],
+            "greater": true
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2574509,
+            "values": [
+              70
+            ]
+          }
+        ]
+      },
+      "40": {
+        "id": "Pants_Unique_Generic_102",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 1829666,
+            "values": [
+              2289.4807499999997
+            ],
+            "greater": true,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              5
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 1559366,
+            "values": [
+              26
+            ],
+            "uniquePriority": 4
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ],
+            "uniquePriority": 5
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              6
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_OnMove",
+          "Rune_Effect_CritBuff"
+        ]
+      },
+      "41": {
+        "id": "Boots_Legendary_Generic_053",
+        "power": 900,
+        "name": "Hearthless Symbol",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              181.5
+            ],
+            "greater": true
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ]
+          },
+          {
+            "nid": 1829554,
+            "values": [
+              1531
+            ]
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              5
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2492440,
+            "values": [
+              0.2
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1922389,
+            "values": [
+              6100.162499999999
+            ]
+          }
+        ]
+      },
+      "42": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 900,
+        "name": "Soul Rival",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1834112,
+            "values": [
+              0.28
+            ],
+            "greater": true,
+            "upgrade": 1
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.125
+            ]
+          },
+          {
+            "nid": 1829584,
+            "values": [
+              0.0625
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.09
+            ],
+            "greater": true
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2447225,
+            "values": [
+              792.55605
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_BlackSoulStone_04"
+        ]
+      },
+      "43": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 900,
+        "name": "Entropy Gambit",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1834112,
+            "values": [
+              0.28
+            ],
+            "greater": true,
+            "upgrade": 1
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.125
+            ]
+          },
+          {
+            "nid": 1829584,
+            "values": [
+              0.0625
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.09
+            ],
+            "greater": true
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1858284,
+            "values": [
+              0.6000000000000001
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_Belial_04"
+        ]
+      },
+      "44": {
+        "id": "Amulet_Legendary_Generic_001",
+        "power": 900,
+        "name": "Heroic Strike",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ]
+          },
+          {
+            "nid": 2602164,
+            "values": [
+              1
+            ],
+            "greater": true,
+            "upgrade": 1
+          },
+          {
+            "nid": 2602170,
+            "values": [
+              0.35000000000000003
+            ]
+          },
+          {
+            "nid": 2602182,
+            "values": [
+              0.3
+            ]
+          },
+          {
+            "nid": 2602166,
+            "values": [
+              0.25
+            ]
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.075
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2447225,
+            "values": [
+              1188.834075
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_Duriel_04"
+        ]
+      },
+      "45": {
+        "id": "Talisman_Seal_MythicUnique_03",
+        "power": 900,
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 2437380,
+            "values": [
+              1
+            ]
+          },
+          {
+            "nid": 2605350,
+            "values": [
+              0.1
+            ]
+          },
+          {
+            "nid": 2546422,
+            "values": [
+              0.25
+            ]
+          },
+          {
+            "nid": 2605358,
+            "values": [
+              0.1
+            ]
+          }
+        ]
+      },
+      "46": {
+        "id": "Talisman_Charm_Set_Pala_01_02",
+        "power": 900,
+        "name": "Storm Attrition",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          },
+          {
+            "nid": 2546085,
+            "values": [
+              3000
+            ]
+          }
+        ]
+      },
+      "47": {
+        "id": "Talisman_Charm_Set_Pala_01_01",
+        "power": 900,
+        "name": "Chaos Impact",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          }
+        ]
+      },
+      "48": {
+        "id": "Talisman_Charm_Set_Pala_01_03",
+        "power": 900,
+        "name": "Storm Guide",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          },
+          {
+            "nid": 2546085,
+            "values": [
+              3000
+            ]
+          }
+        ]
+      },
+      "49": {
+        "id": "Talisman_Charm_Set_Pala_01_01",
+        "power": 900,
+        "name": "Ghoul Gambit",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          },
+          {
+            "nid": 2546085,
+            "values": [
+              3000
+            ]
+          }
+        ]
+      },
+      "50": {
+        "id": "Talisman_Charm_Set_Pala_01_04",
+        "power": 900,
+        "name": "Defiant Impact",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          },
+          {
+            "nid": 2546085,
+            "values": [
+              3000
+            ]
+          }
+        ]
+      },
+      "51": {
+        "id": "Talisman_Charm_Unique_1HSword_Unique_Paladin_002",
+        "power": 900,
+        "explicits": [
+          {
+            "nid": 2476979,
+            "values": [
+              1,
+              150
+            ]
+          },
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          },
+          {
+            "nid": 2546085,
+            "values": [
+              3000
+            ]
+          }
+        ]
+      },
+      "52": {
+        "id": "Helm_Legendary_Generic_053",
+        "power": 850,
+        "name": "Havoc Star",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              99
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1225
+            ]
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              915.7922999999998
+            ]
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              4
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              3
+            ],
+            "upgrade": 0
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2445175,
+            "values": [
+              4
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_05",
+          "Gem_Ruby_05"
+        ]
+      },
+      "53": {
+        "id": "Chest_Legendary_Generic_053",
+        "power": 850,
+        "name": "Bloody Form",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              99
+            ]
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1225
+            ]
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              915.7922999999998
+            ]
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              4
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              3
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2622371,
+            "values": [
+              50
+            ]
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_OnCCEnemy",
+          "Rune_Effect_Spiritborn_Vortex"
+        ]
+      },
+      "54": {
+        "id": "Pants_Legendary_Generic_053",
+        "power": 850,
+        "name": "Raven Favor",
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              99
+            ]
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1225
+            ]
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              915.7922999999998
+            ]
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              4
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              3
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2591176,
+            "values": [
+              60,
+              15,
+              1526.3204999999998
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_05",
+          "Gem_Ruby_05"
+        ]
+      },
+      "55": {
+        "id": "X2_1HFlail_Legendary_Generic_uniq07",
+        "power": 850,
+        "name": "Ravage Force",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 2602159,
+            "values": [
+              149
+            ]
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.1
+            ]
+          },
+          {
+            "nid": 2605602,
+            "values": [
+              1830
+            ]
+          },
+          {
+            "nid": 2625638,
+            "values": [
+              526
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 1862359,
+            "values": [
+              0.4
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2468693,
+            "values": [
+              75
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Skull_05"
+        ]
+      },
+      "56": {
+        "id": "Gloves_Legendary_Generic_053",
+        "power": 850,
+        "name": "Carrion Arbiter",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 2602182,
+            "values": [
+              0.24
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602166,
+            "values": [
+              0.2
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602170,
+            "values": [
+              0.28
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              149
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 1862359,
+            "values": [
+              0.4
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2574509,
+            "values": [
+              70
+            ]
+          }
+        ]
+      },
+      "57": {
+        "id": "Talisman_Charm_Set_Pala_05_05",
+        "power": 900,
+        "name": "Carrion Impact"
+      },
+      "58": {
+        "id": "Boots_Legendary_Generic_053",
+        "power": 850,
+        "name": "Hearthless Symbol",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 1829570,
+            "values": [
+              99
+            ]
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1225
+            ]
+          },
+          {
+            "nid": 1829554,
+            "values": [
+              980
+            ]
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              4
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2492440,
+            "values": [
+              0.1
+            ],
+            "upgrade": 0
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1922389,
+            "values": [
+              4578.961499999999
+            ]
+          }
+        ]
+      },
+      "59": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 850,
+        "name": "Soul Rival",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 2558672,
+            "values": [
+              0.1
+            ]
+          },
+          {
+            "nid": 1834112,
+            "values": [
+              0.14
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              99
+            ]
+          },
+          {
+            "nid": 1829560,
+            "values": [
+              0.08
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.06
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2445818,
+            "values": [
+              1
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_Duriel_02"
+        ]
+      },
+      "60": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 850,
+        "name": "Entropy Gambit",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 2558672,
+            "values": [
+              0.1
+            ]
+          },
+          {
+            "nid": 1834112,
+            "values": [
+              0.14
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              99
+            ]
+          },
+          {
+            "nid": 1829560,
+            "values": [
+              0.08
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.06
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1858284,
+            "values": [
+              0.6000000000000001
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_NaKrul_02"
+        ]
+      },
+      "61": {
+        "id": "Amulet_Legendary_Generic_001",
+        "power": 850,
+        "name": "Heroic Strike",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 2602182,
+            "values": [
+              0.24
+            ]
+          },
+          {
+            "nid": 2602166,
+            "values": [
+              0.2
+            ]
+          },
+          {
+            "nid": 2602170,
+            "values": [
+              0.28
+            ]
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              149
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.06
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2447225,
+            "values": [
+              975.731625
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_Lilith_02"
+        ]
+      },
+      "62": {
+        "id": "Talisman_Seal_Legendary",
+        "power": 900,
+        "name": "Order Cage",
+        "upgrade": 0,
+        "explicits": [
+          {
+            "nid": 2546431,
+            "values": [
+              0.2
+            ]
+          }
+        ]
+      },
+      "63": {
+        "id": "Talisman_Charm_Set_Pala_01_01",
+        "power": 900,
+        "name": "Storm Attrition"
+      },
+      "64": {
+        "id": "Talisman_Charm_Set_Pala_05_02",
+        "power": 900,
+        "name": "Dread Ward"
+      },
+      "65": {
+        "id": "Talisman_Charm_Set_Pala_01_03",
+        "power": 900,
+        "name": "Storm Guide"
+      },
+      "66": {
+        "id": "Talisman_Charm_Set_Pala_01_01",
+        "power": 900,
+        "name": "Ghoul Gambit"
+      },
+      "67": {
+        "id": "1HShield_Legendary_Generic_001",
+        "power": 850,
+        "name": "Terrible Talent",
+        "implicits": [
+          {
+            "nid": 577278,
+            "values": [
+              0.2
+            ]
+          },
+          {
+            "nid": 1036913,
+            "values": [
+              1
+            ]
+          }
+        ],
+        "explicits": [
+          {
+            "nid": 1829668,
+            "values": [
+              915.7922999999998
+            ]
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              149
+            ]
+          },
+          {
+            "nid": 1928803,
+            "values": [
+              0.11
+            ]
+          },
+          {
+            "nid": 1829560,
+            "values": [
+              0.08
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 1862359,
+            "values": [
+              0.4
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2461971,
+            "values": [
+              0.6000000000000001
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_05"
+        ]
+      },
+      "68": {
+        "id": "Talisman_Charm_Unique_1HSword_Unique_Paladin_002",
+        "power": 900,
+        "explicits": [
+          {
+            "nid": 2476979,
+            "values": [
+              1,
+              150
+            ]
+          }
+        ]
+      },
+      "69": {
+        "id": "Helm_Unique_Generic_005",
+        "power": 900,
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829560,
+            "values": [
+              0.1
+            ],
+            "upgrade": 0,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1829556,
+            "values": [
+              0.125
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2662414,
+            "values": [
+              100,
+              1
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              5
+            ],
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          null,
+          null
+        ]
+      },
+      "70": {
+        "id": "Helm_Unique_Generic_005",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 1829560,
+            "values": [
+              0.12
+            ],
+            "greater": true,
+            "upgrade": 0,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ],
+            "upgrade": 0,
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1829614,
+            "values": [
+              3500
+            ]
+          },
+          {
+            "nid": 2662414,
+            "values": [
+              65,
+              0.65
+            ],
+            "uniquePriority": 4
+          },
+          {
+            "nid": 2497332,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              6
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_Andariel_04",
+          "S15_SoulSplinter_Duriel_04"
+        ]
+      },
+      "71": {
+        "id": "Talisman_Charm_Set_Pala_05_01",
+        "power": 900,
+        "name": "Awful Orders",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          },
+          {
+            "nid": 2546087,
+            "values": [
+              3000
+            ]
+          }
+        ]
+      },
+      "72": {
+        "id": "Talisman_Charm_Set_Pala_05_02",
+        "power": 900,
+        "name": "Bloody Orders",
+        "explicits": [
+          {
+            "nid": 2619728,
+            "values": [
+              100
+            ]
+          },
+          {
+            "nid": 2546087,
+            "values": [
+              3000
+            ]
+          }
+        ]
+      },
+      "73": {
+        "id": "1HSword_Legendary_Generic_001",
+        "power": 900,
+        "name": "Defiant Spine",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829586,
+            "values": [
+              0.5
+            ],
+            "greater": true,
+            "upgrade": 1
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ]
+          },
+          {
+            "nid": 2625638,
+            "values": [
+              790
+            ]
+          },
+          {
+            "nid": 1829588,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 1959112,
+            "values": [
+              0.75
+            ],
+            "greater": true
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2468693,
+            "values": [
+              75
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_07"
+        ]
+      },
+      "74": {
+        "id": "S14_Ring_Unique_Generic_104",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 1834112,
+            "values": [
+              0.28
+            ],
+            "greater": true,
+            "upgrade": 1,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829584,
+            "values": [
+              0.0625
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2630062,
+            "values": [
+              10.01
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "sockets": [
+          null
+        ]
+      },
+      "75": {
+        "id": "Amulet_Unique_Generic_102",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 2602170,
+            "values": [
+              0.56
+            ],
+            "greater": true,
+            "upgrade": 1,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 2602164,
+            "values": [
+              0.625
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 2602182,
+            "values": [
+              0.3
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 1719182,
+            "values": [
+              195.00000000000003
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.09
+            ],
+            "greater": true
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1922389,
+            "values": [
+              9150.24375
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_07"
+        ]
+      },
+      "76": {
+        "id": "Boots_Unique_Generic_001",
+        "power": 900,
+        "upgrade": 25,
+        "mythic": true,
+        "explicits": [
+          {
+            "nid": 578824,
+            "values": [
+              19.5
+            ]
+          },
+          {
+            "nid": 1829598,
+            "values": [
+              0.3
+            ]
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ]
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ]
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              5
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2492440,
+            "values": [
+              0.2
+            ],
+            "greater": true,
+            "upgrade": 1
+          }
+        ]
+      },
+      "77": {
+        "id": "Chest_Unique_Paladin_001",
+        "power": 900,
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              5
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2479170,
+            "values": [
+              0.06
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              5
+            ],
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_Bomb",
+          "Rune_Effect_Druid_Petrify"
+        ]
+      },
+      "78": {
+        "id": "Helm_Unique_Generic_005",
+        "power": 900,
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829560,
+            "values": [
+              0.1
+            ],
+            "upgrade": 0,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ],
+            "upgrade": 0,
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 1829614,
+            "values": [
+              3500
+            ]
+          },
+          {
+            "nid": 2662414,
+            "values": [
+              50,
+              0.5
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              5
+            ],
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_Andariel_03",
+          "S15_SoulSplinter_Duriel_04"
+        ]
+      },
+      "79": {
+        "id": "Pants_Unique_Generic_102",
+        "power": 900,
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829666,
+            "values": [
+              1907.9006249999998
+            ],
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ],
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1829592,
+            "values": [
+              1812.5
+            ],
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2520249,
+            "values": [
+              5
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 1559366,
+            "values": [
+              20
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611719,
+            "values": [
+              5
+            ],
+            "upgrade": 1
+          }
+        ],
+        "sockets": [
+          "Rune_Condition_OnMove",
+          "Rune_Effect_CritBuff"
+        ]
+      },
+      "80": {
+        "id": "1HSword_Legendary_Generic_001",
+        "power": 900,
+        "name": "Defiant Spine",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1829586,
+            "values": [
+              0.4375
+            ],
+            "upgrade": 1
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ]
+          },
+          {
+            "nid": 2625638,
+            "values": [
+              790
+            ]
+          },
+          {
+            "nid": 1829588,
+            "values": [
+              0.125
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611712,
+            "values": [
+              0.0625
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2468693,
+            "values": [
+              75
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_07"
+        ]
+      },
+      "81": {
+        "id": "1HShield_Unique_Paladin_004",
+        "power": 900,
+        "upgrade": 25,
+        "implicits": [
+          {
+            "nid": 2472894,
+            "values": [
+              0.4
+            ]
+          },
+          {
+            "nid": 1036913,
+            "values": [
+              1
+            ]
+          },
+          {
+            "nid": 609811,
+            "values": [
+              1
+            ]
+          }
+        ],
+        "explicits": [
+          {
+            "nid": 1829668,
+            "values": [
+              1907.9006249999998
+            ],
+            "upgrade": 0,
+            "uniquePriority": 0
+          },
+          {
+            "nid": 1829582,
+            "values": [
+              0.10625000000000001
+            ],
+            "upgrade": 0,
+            "uniquePriority": 1
+          },
+          {
+            "nid": 1928803,
+            "values": [
+              0.2625
+            ],
+            "upgrade": 1,
+            "uniquePriority": 2
+          },
+          {
+            "nid": 2602159,
+            "values": [
+              225
+            ],
+            "uniquePriority": 3
+          },
+          {
+            "nid": 2472782,
+            "values": [
+              0.5
+            ],
+            "uniquePriority": 4
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611712,
+            "values": [
+              0.0625
+            ]
+          }
+        ],
+        "sockets": [
+          "Gem_Ruby_07"
+        ]
+      },
+      "82": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 900,
+        "name": "Soul Rival",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1834112,
+            "values": [
+              0.24500000000000002
+            ],
+            "upgrade": 1
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.125
+            ]
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.075
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 2445818,
+            "values": [
+              1
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_BlackSoulStone_03"
+        ]
+      },
+      "83": {
+        "id": "Ring_Legendary_Generic_027",
+        "power": 900,
+        "name": "Entropy Gambit",
+        "upgrade": 25,
+        "explicits": [
+          {
+            "nid": 1834112,
+            "values": [
+              0.24500000000000002
+            ],
+            "upgrade": 1
+          },
+          {
+            "nid": 1829586,
+            "values": [
+              0.3125
+            ],
+            "upgrade": 0
+          },
+          {
+            "nid": 2558672,
+            "values": [
+              0.125
+            ]
+          },
+          {
+            "nid": 1829570,
+            "values": [
+              151.25
+            ]
+          }
+        ],
+        "tempered": [
+          {
+            "nid": 2611706,
+            "values": [
+              0.075
+            ]
+          }
+        ],
+        "aspects": [
+          {
+            "nid": 1858284,
+            "values": [
+              0.6000000000000001
+            ]
+          }
+        ],
+        "sockets": [
+          "S15_SoulSplinter_Belial_03"
+        ]
+      }
+    },
+    "profiles": [
+      {
+        "name": "Starter",
+        "class": 6,
+        "items": {
+          "4": 52,
+          "5": 53,
+          "6": 67,
+          "7": 55,
+          "13": 56,
+          "14": 54,
+          "15": 58,
+          "16": 59,
+          "17": 60,
+          "18": 61,
+          "20": 62,
+          "21": 63,
+          "22": 64,
+          "23": 65,
+          "24": 66,
+          "25": 57,
+          "26": 68
+        }
+      },
+      {
+        "name": "Midgame",
+        "class": 6,
+        "items": {
+          "4": 78,
+          "5": 77,
+          "6": 81,
+          "7": 80,
+          "13": 6,
+          "14": 79,
+          "15": 8,
+          "16": 82,
+          "17": 83,
+          "18": 3,
+          "20": 11,
+          "21": 46,
+          "22": 12,
+          "23": 48,
+          "24": 49,
+          "25": 50,
+          "26": 51
+        }
+      },
+      {
+        "name": "Endgame",
+        "class": 6,
+        "items": {
+          "4": 70,
+          "5": 36,
+          "6": 37,
+          "7": 73,
+          "13": 39,
+          "14": 40,
+          "15": 76,
+          "16": 42,
+          "17": 43,
+          "18": 75,
+          "20": 45,
+          "21": 46,
+          "22": 71,
+          "23": 48,
+          "24": 49,
+          "25": 50,
+          "26": 72
+        }
+      }
+    ],
+    "activeProfile": 2
+  }
+}

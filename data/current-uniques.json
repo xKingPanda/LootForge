@@ -1,0 +1,56 @@
+[
+  {
+    "displayName": "The Furnace",
+    "snoId": "0x368e9",
+    "internalName": "2HMace_Unique_Generic_001",
+    "isMythic": false
+  },
+  {
+    "displayName": "Leoric's Crown",
+    "snoId": "0x28646b",
+    "internalName": "Helm_Unique_Generic_005",
+    "isMythic": false
+  },
+  {
+    "displayName": "Squirt's Blouse",
+    "snoId": "0x28646e",
+    "internalName": "Chest_Unique_Generic_104",
+    "isMythic": false
+  },
+  {
+    "displayName": "Nemesis Bracers",
+    "snoId": "0x286472",
+    "internalName": "Gloves_Unique_Generic_006",
+    "isMythic": false
+  },
+  {
+    "displayName": "Messerschmidt's Reaver",
+    "snoId": "0x286474",
+    "internalName": "2HAxe_Unique_Generic_001",
+    "isMythic": false
+  },
+  {
+    "displayName": "In-Geom",
+    "snoId": "0x286476",
+    "internalName": "1HSword_Unique_Generic_103",
+    "isMythic": false
+  },
+  {
+    "displayName": "Arioc's Needle",
+    "snoId": "0x286478",
+    "internalName": "2HPolearm_Unique_Generic_002",
+    "isMythic": false
+  },
+  {
+    "displayName": "Henri's Perquisition",
+    "snoId": "0x28647a",
+    "internalName": "1HFocus_Unique_Generic_001",
+    "isMythic": false
+  },
+  {
+    "displayName": "Stone of Jordan",
+    "snoId": "0x28647e",
+    "internalName": "Ring_Unique_Generic_108",
+    "isMythic": false
+  }
+]

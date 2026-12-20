@@ -1,0 +1,1903 @@
+[
+  {
+    "name": "Dirge of Airidah",
+    "ids": [
+      2583871
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  {
+    "name": "Greenwalker's Signet",
+    "ids": [
+      2583959
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  {
+    "name": "Fractured Runestone",
+    "ids": [
+      2583963
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  {
+    "name": "Accord of the Wilds",
+    "ids": [
+      2583966
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  {
+    "name": "Mark of the Old Wolf",
+    "ids": [
+      2583968
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  {
+    "name": "Fury of the Wilds",
+    "ids": [
+      2583970
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  {
+    "name": "Might of the Ursine",
+    "ids": [
+      2583972
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  {
+    "name": "The Butcher's Cleaver",
+    "ids": [
+      2583981
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Thousand-Eye Reaver",
+    "ids": [
+      2583983
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Rustbitten Dirk",
+    "ids": [
+      2583985
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Rogue",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Azurewrath",
+    "ids": [
+      2583987
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Banished Lord's Talisman",
+    "ids": [
+      2583990
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Blood-Mad Idol",
+    "ids": [
+      2583992
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Penitent Greaves",
+    "ids": [
+      2583994
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Flickerstep",
+    "ids": [
+      2583997
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Yen's Blessing",
+    "ids": [
+      2584000
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Razorplate",
+    "ids": [
+      2584003
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Soulbrand",
+    "ids": [
+      2584005
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Fists of Fate",
+    "ids": [
+      2584007
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Frostburn",
+    "ids": [
+      2584009
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Paingorger's Gauntlets",
+    "ids": [
+      2584011
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Wyrdskin",
+    "ids": [
+      2584013
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Godslayer Crown",
+    "ids": [
+      2584015
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Temerity",
+    "ids": [
+      2584017
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Tassets of the Dawning Sky",
+    "ids": [
+      2584021
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Tibault's Will",
+    "ids": [
+      2584023
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Mother's Embrace",
+    "ids": [
+      2584025
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "X'Fal's Corroded Signet",
+    "ids": [
+      2584027
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Wendigo Brand",
+    "ids": [
+      2584030
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Locran's Talisman",
+    "ids": [
+      2584034
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Rakanoth's Wake",
+    "ids": [
+      2584036
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Endurant Faith",
+    "ids": [
+      2584038
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Crown of Lucion",
+    "ids": [
+      2584040
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Mantle of the Grey",
+    "ids": [
+      2588951
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Herald of Zakarum",
+    "ids": [
+      2589144
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Griswold's Opus",
+    "ids": [
+      2589167
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Argent Veil",
+    "ids": [
+      2589198
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Seal of the Second Trumpet",
+    "ids": [
+      2589213
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Judicant's Glaivehelm",
+    "ids": [
+      2589221
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Sanctis of Kethamar",
+    "ids": [
+      2589239
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Sundered Night",
+    "ids": [
+      2589247
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Cathedral's Song",
+    "ids": [
+      2589255
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Arcadia",
+    "ids": [
+      2589261
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Paladin"
+    ]
+  },
+  {
+    "name": "Gladiator's Triumph",
+    "ids": [
+      2589678
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Scoundrel's Kiss",
+    "ids": [
+      2589680
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Fist of the Iron Rose",
+    "ids": [
+      2589682
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Sea Lord's Fine Gloves",
+    "ids": [
+      2589684
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Condemnation",
+    "ids": [
+      2589686
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Cowl of the Nameless",
+    "ids": [
+      2589688
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Assassin's Stride",
+    "ids": [
+      2589690
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Etna's Lost Dagger",
+    "ids": [
+      2589692
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Scoundrel's Leathers",
+    "ids": [
+      2589694
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Saboteur's Signet",
+    "ids": [
+      2589696
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Misericorde",
+    "ids": [
+      2589698
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Beastfall Boots",
+    "ids": [
+      2589700
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Writhing Band of Trickery",
+    "ids": [
+      2589702
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "The Umbracrux",
+    "ids": [
+      2589704
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Sunbird's Gorget",
+    "ids": [
+      2591837
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Jacinth Shell",
+    "ids": [
+      2591853
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Wushe Nak Pa",
+    "ids": [
+      2591861
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Harmony of Ebewaka",
+    "ids": [
+      2591865
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Loyalty's Mantle",
+    "ids": [
+      2591872
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Protection of the Prime",
+    "ids": [
+      2591877
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Balazan's Maxtlatl",
+    "ids": [
+      2591879
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Sunstained War-Crozier",
+    "ids": [
+      2591882
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Sepazontec",
+    "ids": [
+      2591884
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Rod of Kepeleke",
+    "ids": [
+      2591887
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Wound Drinker",
+    "ids": [
+      2591889
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Ring of Writhing Moon",
+    "ids": [
+      2591891
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Ring of the Midnight Sun",
+    "ids": [
+      2591893
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Echo of Kwatli",
+    "ids": [
+      2591896
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Protean Heart",
+    "ids": [
+      2591898
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Widow's Web",
+    "ids": [
+      2591900
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Band of First Breath",
+    "ids": [
+      2591902
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Peacemonger's Signet",
+    "ids": [
+      2591904
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Ring of the Midday Hunt",
+    "ids": [
+      2591906
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Tuskhelm of Joritz the Mighty",
+    "ids": [
+      2592852
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Rage of Harrogath",
+    "ids": [
+      2592854
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Ramaladni's Magnum Opus",
+    "ids": [
+      2592856
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Sabre of Tsasgal",
+    "ids": [
+      2592858
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Arreat's Bearing",
+    "ids": [
+      2592860
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Chainscourged Mail",
+    "ids": [
+      2592862
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Hooves of the Mountain God",
+    "ids": [
+      2592864
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Ring of Red Furor",
+    "ids": [
+      2592866
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Emblem of Staalbreak",
+    "ids": [
+      2592868
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Dark Stalker's Medallion",
+    "ids": [
+      2592870
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Nomad's Longing Heart",
+    "ids": [
+      2592872
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "The Open Eye of Gorgorra",
+    "ids": [
+      2592874
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "Anathema of the Primes",
+    "ids": [
+      2592967
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Scepter of the Three",
+    "ids": [
+      2592971
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Dirge of Odium",
+    "ids": [
+      2592973
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Seed of Horazon",
+    "ids": [
+      2592975
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Moloch's Beating Flame",
+    "ids": [
+      2592977
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Night Terror",
+    "ids": [
+      2592979
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Morlu Fleshward",
+    "ids": [
+      2592983
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Fleshwrit Carapace",
+    "ids": [
+      2592985
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "The Gloom Ward",
+    "ids": [
+      2594388
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Bloodless Scream",
+    "ids": [
+      2594390
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Red Blessing",
+    "ids": [
+      2594392
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Will of Rathma",
+    "ids": [
+      2594394
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Blood Moon Breeches",
+    "ids": [
+      2594396
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Pact of Bone",
+    "ids": [
+      2594398
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Omen of Pain",
+    "ids": [
+      2594400
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Gravewalker's Hand",
+    "ids": [
+      2596492
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Orsivane",
+    "ids": [
+      2596543
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  {
+    "name": "Emberfury",
+    "ids": [
+      2596545
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  {
+    "name": "Molten Band",
+    "ids": [
+      2596547
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  {
+    "name": "Drognan's Anguish",
+    "ids": [
+      2596549
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  {
+    "name": "Tal Rasha's Iridescent Loop",
+    "ids": [
+      2596551
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  {
+    "name": "Esu's Heirloom",
+    "ids": [
+      2596553
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  {
+    "name": "Doombringer",
+    "ids": [
+      2611624
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Shattered Vow",
+    "ids": [
+      2611664
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "The Grandfather",
+    "ids": [
+      2611677
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Melted Heart of Selig",
+    "ids": [
+      2611693
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Shroud of False Death",
+    "ids": [
+      2611812
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Tyrael's Might",
+    "ids": [
+      2611819
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Nesekem, the Herald",
+    "ids": [
+      2611826
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Andariel's Visage",
+    "ids": [
+      2611842
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Harlequin Crest",
+    "ids": [
+      2611848
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Heir of Perdition",
+    "ids": [
+      2611857
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Ring of Starless Skies",
+    "ids": [
+      2611870
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "El'Druin, Sword of Justice",
+    "ids": [
+      2611872
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Shard of Verathiel",
+    "ids": [
+      2584032
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Squirt's Blouse",
+    "ids": [
+      2673864
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "The Furnace",
+    "ids": [
+      2673878
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Henri's Perquisition",
+    "ids": [
+      2673961
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Necromancer",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "In-Geom",
+    "ids": [
+      2673963
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Arioc's Needle",
+    "ids": [
+      2673965
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid",
+      "Barbarian",
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Nemesis Bracers",
+    "ids": [
+      2673967
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Stone of Jordan",
+    "ids": [
+      2673969
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Gospel of the Devotee",
+    "ids": [
+      2674440
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "Infernal Homunculus",
+    "ids": [
+      2674666
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Eye of Baal",
+    "ids": [
+      2674833
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "The Hemat Stone",
+    "ids": [
+      2674835
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Hellhound's Sabatons",
+    "ids": [
+      2674837
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Ae'grom's Schism",
+    "ids": [
+      2674913
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Grasp of Shadow",
+    "ids": [
+      2674927
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Rogue"
+    ]
+  },
+  {
+    "name": "Hand of Apotheosis",
+    "ids": [
+      2674929
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Rictus of Terror",
+    "ids": [
+      2674931
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Warlock"
+    ]
+  },
+  {
+    "name": "Thundergod's Blessing",
+    "ids": [
+      2674933
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Spiritborn"
+    ]
+  },
+  {
+    "name": "Signet of Pelghain",
+    "ids": [
+      2674935
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  },
+  {
+    "name": "The Mortacrux",
+    "ids": [
+      2674937
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Necromancer"
+    ]
+  },
+  {
+    "name": "The Third Blade",
+    "ids": [
+      2674939
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Barbarian"
+    ]
+  },
+  {
+    "name": "The Basilisk",
+    "ids": [
+      2674941
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Druid"
+    ]
+  },
+  {
+    "name": "Vox Omnium",
+    "ids": [
+      2674943
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer"
+    ]
+  },
+  {
+    "name": "Hellfire Torch",
+    "ids": [
+      2684195
+    ],
+    "mythic": false,
+    "typeId": 2288901,
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ]
+  }
+]

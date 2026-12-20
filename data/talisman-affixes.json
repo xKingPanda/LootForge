@@ -1,0 +1,1429 @@
+[
+  {
+    "id": 2545574,
+    "name": "Maximum Life",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_LifePercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_LifePercent"
+  },
+  {
+    "id": 2545597,
+    "name": "Ranks to Brawling Skills",
+    "classes": [
+      "Barbarian"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Barb_Category_Brawling"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Barb_Category_Brawling"
+  },
+  {
+    "id": 2545599,
+    "name": "Ranks to Weapon Mastery Skills",
+    "classes": [
+      "Barbarian"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Barb_Category_WeaponMastery"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Barb_Category_WeaponMastery"
+  },
+  {
+    "id": 2545646,
+    "name": "Ranks to Companion Skills",
+    "classes": [
+      "Druid"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Druid_Category_Companion"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Druid_Category_Companion"
+  },
+  {
+    "id": 2545648,
+    "name": "Ranks to Wrath Skills",
+    "classes": [
+      "Druid"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Druid_Category_Wrath"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Druid_Category_Wrath"
+  },
+  {
+    "id": 2545700,
+    "name": "Ranks to Corpse Skills",
+    "classes": [
+      "Necromancer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Necro_Category_Corpse"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Necro_Category_Corpse"
+  },
+  {
+    "id": 2545702,
+    "name": "Ranks to Curse Skills",
+    "classes": [
+      "Necromancer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Necro_Category_Curse"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Necro_Category_Curse"
+  },
+  {
+    "id": 2545704,
+    "name": "Ranks to Macabre Skills",
+    "classes": [
+      "Necromancer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Necro_Category_Macabre"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Necro_Category_Macabre"
+  },
+  {
+    "id": 2545750,
+    "name": "Ranks to Agility Skills",
+    "classes": [
+      "Rogue"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Rogue_Category_Agility"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Rogue_Category_Agility"
+  },
+  {
+    "id": 2545754,
+    "name": "Ranks to Imbuements Skills",
+    "classes": [
+      "Rogue"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Rogue_Category_Imbuements"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Rogue_Category_Imbuements"
+  },
+  {
+    "id": 2545756,
+    "name": "Ranks to Subterfuge Skills",
+    "classes": [
+      "Rogue"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Rogue_Category_Subterfuge"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Rogue_Category_Subterfuge"
+  },
+  {
+    "id": 2545807,
+    "name": "Ranks to Conjuration Skills",
+    "classes": [
+      "Sorcerer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Sorc_Category_Conjuration"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Sorc_Category_Conjuration"
+  },
+  {
+    "id": 2545810,
+    "name": "Ranks to Mastery Skills",
+    "classes": [
+      "Sorcerer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Sorc_Category_Mastery"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Sorc_Category_Mastery"
+  },
+  {
+    "id": 2545865,
+    "name": "Ranks to Aura Skills",
+    "classes": [
+      "Paladin"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Paladin_Category_Aura"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Paladin_Category_Aura"
+  },
+  {
+    "id": 2545867,
+    "name": "Ranks to Justice Skills",
+    "classes": [
+      "Paladin"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Paladin_Category_Justice"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Paladin_Category_Justice"
+  },
+  {
+    "id": 2545869,
+    "name": "Ranks to Valor Skills",
+    "classes": [
+      "Paladin"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Paladin_Category_Valor"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Paladin_Category_Valor"
+  },
+  {
+    "id": 2545920,
+    "name": "Ranks to Focus Skills",
+    "classes": [
+      "Spiritborn"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Focus"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Focus"
+  },
+  {
+    "id": 2545923,
+    "name": "Ranks to Potency Skills",
+    "classes": [
+      "Spiritborn"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Potency"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Potency"
+  },
+  {
+    "id": 2545968,
+    "name": "Ranks to Abyss Skills",
+    "classes": [
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Warlock_Category_Abyss"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Warlock_Category_Abyss"
+  },
+  {
+    "id": 2545970,
+    "name": "Ranks to Demonology Skills",
+    "classes": [
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Warlock_Category_Demonology"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Warlock_Category_Demonology"
+  },
+  {
+    "id": 2545972,
+    "name": "Ranks to Hellfire Skills",
+    "classes": [
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Warlock_Category_Hellfire"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Warlock_Category_Hellfire"
+  },
+  {
+    "id": 2545974,
+    "name": "Ranks to Occult Skills",
+    "classes": [
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Warlock_Category_Occult"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Warlock_Category_Occult"
+  },
+  {
+    "id": 2546083,
+    "name": "Cold Resistance",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Cold"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Cold"
+  },
+  {
+    "id": 2546085,
+    "name": "Fire Resistance",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Fire"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Fire"
+  },
+  {
+    "id": 2546087,
+    "name": "Lightning Resistance",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Lightning"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Lightning"
+  },
+  {
+    "id": 2546089,
+    "name": "Physical Resistance",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Physical"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Physical"
+  },
+  {
+    "id": 2546091,
+    "name": "Poison Resistance",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Poison"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Poison"
+  },
+  {
+    "id": 2546093,
+    "name": "Shadow Resistance",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_Single_Shadow"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_Single_Shadow"
+  },
+  {
+    "id": 2546416,
+    "name": "Attack Speed",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_AttackSpeed"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_AttackSpeed"
+  },
+  {
+    "id": 2546422,
+    "name": "Critical Strike Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CritDamage"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CritDamage"
+  },
+  {
+    "id": 2546424,
+    "name": "Critical Strike Chance",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CritChance"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CritChance"
+  },
+  {
+    "id": 2546431,
+    "name": "Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_Damage_All"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_Damage_All"
+  },
+  {
+    "id": 2546433,
+    "name": "Armor",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_ArmorPercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_ArmorPercent"
+  },
+  {
+    "id": 2546435,
+    "name": "Barrier Generation",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_BarrierGeneration"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_BarrierGeneration"
+  },
+  {
+    "id": 2546438,
+    "name": "Healing Received",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_HealingPercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_HealingPercent"
+  },
+  {
+    "id": 2546442,
+    "name": "Control Impaired Duration Reduction",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CC_Duration_Reduction"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CC_Duration_Reduction"
+  },
+  {
+    "id": 2546444,
+    "name": "Resistance to All Elements",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_ResistancePercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_ResistancePercent"
+  },
+  {
+    "id": 2546446,
+    "name": "Resource Cost Reduction",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_Resource_Cost_Reduction_AllClasses"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_Resource_Cost_Reduction_AllClasses"
+  },
+  {
+    "id": 2546451,
+    "name": "Dexterity",
+    "classes": [
+      "Rogue",
+      "Spiritborn"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CoreStat_DexterityPercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CoreStat_DexterityPercent"
+  },
+  {
+    "id": 2546453,
+    "name": "Intelligence",
+    "classes": [
+      "Sorcerer",
+      "Necromancer"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CoreStat_IntelligencePercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CoreStat_IntelligencePercent"
+  },
+  {
+    "id": 2546455,
+    "name": "Strength",
+    "classes": [
+      "Barbarian",
+      "Paladin"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CoreStat_StrengthPercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CoreStat_StrengthPercent"
+  },
+  {
+    "id": 2546458,
+    "name": "Willpower",
+    "classes": [
+      "Druid",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CoreStat_WillpowerPercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CoreStat_WillpowerPercent"
+  },
+  {
+    "id": 2546460,
+    "name": "All Stats",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CoreStat_AllPercent"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CoreStat_AllPercent"
+  },
+  {
+    "id": 2547947,
+    "name": "Gold Find",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_GoldFind"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_GoldFind"
+  },
+  {
+    "id": 2547957,
+    "name": "Experience Bonus",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_ExperienceBonus"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_ExperienceBonus"
+  },
+  {
+    "id": 2547993,
+    "name": "Crafting Material Find",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_CraftingMaterialFind"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_CraftingMaterialFind"
+  },
+  {
+    "id": 2619728,
+    "name": "All Stats",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_CoreStats_All"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_CoreStats_All"
+  },
+  {
+    "id": 2619731,
+    "name": "Movement Speed",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Movement_Speed"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Movement_Speed"
+  },
+  {
+    "id": 2619733,
+    "name": "Maximum Resource",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_MaxResource_Percent"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_MaxResource_Percent"
+  },
+  {
+    "id": 2619735,
+    "name": "Resistance to All Elements",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Resistance_All_Percent"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Resistance_All_Percent"
+  },
+  {
+    "id": 2619737,
+    "name": "Armor",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_Armor_Percent"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_Armor_Percent"
+  },
+  {
+    "id": 2619742,
+    "name": "Maximum Life",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_MaxLife_Percent"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_MaxLife_Percent"
+  },
+  {
+    "id": 2619744,
+    "name": "Lucky Hit: Chance to Deal Cold Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Cold"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Cold"
+  },
+  {
+    "id": 2619746,
+    "name": "Lucky Hit: Chance to Deal Fire Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Fire"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Fire"
+  },
+  {
+    "id": 2619748,
+    "name": "Lucky Hit: Chance to Deal Holy Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Holy"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Holy"
+  },
+  {
+    "id": 2619750,
+    "name": "Lucky Hit: Chance to Deal Lightning Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Lightning"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Lightning"
+  },
+  {
+    "id": 2619752,
+    "name": "Lucky Hit: Chance to Deal Physical Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Physical"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Physical"
+  },
+  {
+    "id": 2619754,
+    "name": "Lucky Hit: Chance to Deal Poison Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Poison"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Poison"
+  },
+  {
+    "id": 2619756,
+    "name": "Lucky Hit: Chance to Deal Shadow Damage",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Shadow"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_FlatDamage_ElementalSurge_Shadow"
+  },
+  {
+    "id": 2619758,
+    "name": "Potion Healing",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_PotionHealing"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_PotionHealing"
+  },
+  {
+    "id": 2619760,
+    "name": "Control Impaired Duration Reduction",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_CC_Duration_Reduction"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_CC_Duration_Reduction"
+  },
+  {
+    "id": 2619762,
+    "name": "Lucky Hit: Chance to Daze",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Daze"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Daze"
+  },
+  {
+    "id": 2619766,
+    "name": "Lucky Hit: Chance to Immobilize",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Immobilize"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Immobilize"
+  },
+  {
+    "id": 2619768,
+    "name": "Lucky Hit: Chance to Slow",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Slow"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Slow"
+  },
+  {
+    "id": 2619770,
+    "name": "Lucky Hit: Chance to Stun",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Stun"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Stun"
+  },
+  {
+    "id": 2619772,
+    "name": "Ranks to Bludgeoning Skills",
+    "classes": [
+      "Barbarian"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Barb_Category_Bludgeoning"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Barb_Category_Bludgeoning"
+  },
+  {
+    "id": 2619776,
+    "name": "Ranks to Dual Wield Skills",
+    "classes": [
+      "Barbarian"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Barb_Category_DualWield"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Barb_Category_DualWield"
+  },
+  {
+    "id": 2619778,
+    "name": "Ranks to Earth Skills",
+    "classes": [
+      "Druid"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Druid_Category_Earth"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Druid_Category_Earth"
+  },
+  {
+    "id": 2619780,
+    "name": "Ranks to Nature Magic Skills",
+    "classes": [
+      "Druid"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Druid_Category_NatureMagic"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Druid_Category_NatureMagic"
+  },
+  {
+    "id": 2619782,
+    "name": "Ranks to Shapeshifting Skills",
+    "classes": [
+      "Druid"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Druid_Category_Shapeshifting"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Druid_Category_Shapeshifting"
+  },
+  {
+    "id": 2619784,
+    "name": "Ranks to Storm Skills",
+    "classes": [
+      "Druid"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Druid_Category_Storm"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Druid_Category_Storm"
+  },
+  {
+    "id": 2619786,
+    "name": "Ranks to Werebear Skills",
+    "classes": [
+      "Druid"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Druid_Category_Werebear"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Druid_Category_Werebear"
+  },
+  {
+    "id": 2619788,
+    "name": "Ranks to Werewolf Skills",
+    "classes": [
+      "Druid"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Druid_Category_Werewolf"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Druid_Category_Werewolf"
+  },
+  {
+    "id": 2619790,
+    "name": "Ranks to Bone Skills",
+    "classes": [
+      "Necromancer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Necro_Category_Bone"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Necro_Category_Bone"
+  },
+  {
+    "id": 2619792,
+    "name": "Ranks to Blood Skills",
+    "classes": [
+      "Necromancer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Necro_Category_Blood"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Necro_Category_Blood"
+  },
+  {
+    "id": 2619794,
+    "name": "Ranks to Darkness Skills",
+    "classes": [
+      "Necromancer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Necro_Category_Darkness",
+      "Ranks to Shadow Skills"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Necro_Category_Darkness"
+  },
+  {
+    "id": 2619796,
+    "name": "Ranks to Minion Skills",
+    "classes": [
+      "Necromancer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Necro_Category_Minion"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Necro_Category_Minion"
+  },
+  {
+    "id": 2619798,
+    "name": "Ranks to Disciple Skills",
+    "classes": [
+      "Paladin"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Paladin_Category_Disciple"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Paladin_Category_Disciple"
+  },
+  {
+    "id": 2619800,
+    "name": "Ranks to Judicator Skills",
+    "classes": [
+      "Paladin"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Paladin_Category_Judicator"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Paladin_Category_Judicator"
+  },
+  {
+    "id": 2619802,
+    "name": "Ranks to Juggernaut Skills",
+    "classes": [
+      "Paladin"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Paladin_Category_Juggernaut"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Paladin_Category_Juggernaut"
+  },
+  {
+    "id": 2619804,
+    "name": "Ranks to Zealot Skills",
+    "classes": [
+      "Paladin"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Paladin_Category_Zealot"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Paladin_Category_Zealot"
+  },
+  {
+    "id": 2619806,
+    "name": "Ranks to Cutthroat Skills",
+    "classes": [
+      "Rogue"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Rogue_Category_Cutthroat"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Rogue_Category_Cutthroat"
+  },
+  {
+    "id": 2619808,
+    "name": "Ranks to Grenade Skills",
+    "classes": [
+      "Rogue"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Rogue_Category_Grenade"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Rogue_Category_Grenade"
+  },
+  {
+    "id": 2619810,
+    "name": "Ranks to Marksman Skills",
+    "classes": [
+      "Rogue"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Rogue_Category_Marksman"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Rogue_Category_Marksman"
+  },
+  {
+    "id": 2619812,
+    "name": "Ranks to Trap Skills",
+    "classes": [
+      "Rogue"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Rogue_Category_Trap"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Rogue_Category_Trap"
+  },
+  {
+    "id": 2619814,
+    "name": "Ranks to Frost Skills",
+    "classes": [
+      "Sorcerer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Sorc_Category_Frost"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Sorc_Category_Frost"
+  },
+  {
+    "id": 2619816,
+    "name": "Ranks to Pyromancy Skills",
+    "classes": [
+      "Sorcerer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Sorc_Category_Pyromancy"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Sorc_Category_Pyromancy"
+  },
+  {
+    "id": 2619818,
+    "name": "Ranks to Shock Skills",
+    "classes": [
+      "Sorcerer"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Sorc_Category_Shock"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Sorc_Category_Shock"
+  },
+  {
+    "id": 2619820,
+    "name": "Ranks to Centipede Skills",
+    "classes": [
+      "Spiritborn"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Centipede"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Centipede"
+  },
+  {
+    "id": 2619822,
+    "name": "Ranks to Eagle Skills",
+    "classes": [
+      "Spiritborn"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Eagle"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Eagle"
+  },
+  {
+    "id": 2619824,
+    "name": "Ranks to Gorilla Skills",
+    "classes": [
+      "Spiritborn"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Gorilla"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Gorilla"
+  },
+  {
+    "id": 2619826,
+    "name": "Ranks to Jaguar Skills",
+    "classes": [
+      "Spiritborn"
+    ],
+    "keys": [
+      "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Jaguar"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_SkillRankBonus_Spiritborn_Category_Jaguar"
+  },
+  {
+    "id": 2619832,
+    "name": "Lucky Hit: Chance to Freeze",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_Charm_LuckyHit_Freeze"
+    ],
+    "scope": "charm",
+    "internal": "Talisman_Charm_LuckyHit_Freeze"
+  },
+  {
+    "id": 2625649,
+    "name": "Cooldown Reduction",
+    "classes": [
+      "Sorcerer",
+      "Druid",
+      "Barbarian",
+      "Rogue",
+      "Necromancer",
+      "Spiritborn",
+      "Paladin",
+      "Warlock"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Normal_CooldownCDR"
+    ],
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Normal_CooldownCDR"
+  }
+]

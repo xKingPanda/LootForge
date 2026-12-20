@@ -1,0 +1,597 @@
+[
+  {
+    "displayName": "Ancient's Pledge",
+    "snoId": "0x28df4d",
+    "internalName": "Runeword_Ancients_Pledge_Shield",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Ancient's Pledge",
+    "snoId": "0x28f9e8",
+    "internalName": "Runeword_Ancients_Pledge_FocusBookOffHand",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Ancient's Pledge",
+    "snoId": "0x28f9f6",
+    "internalName": "Runeword_Ancients_Pledge_OffHandTotem",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f20b",
+    "internalName": "Runeword_CalltoArms",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f8f6",
+    "internalName": "Runeword_CalltoArms_Flail",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f8f8",
+    "internalName": "Runeword_CalltoArms_Sword",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f8fd",
+    "internalName": "Runeword_CalltoArms_Dagger",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f8ff",
+    "internalName": "Runeword_CalltoArms_Focus",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f901",
+    "internalName": "Runeword_CalltoArms_Mace",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f903",
+    "internalName": "Runeword_CalltoArms_Scythe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f905",
+    "internalName": "Runeword_CalltoArms_OffHandTotem",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Call to Arms",
+    "snoId": "0x28f907",
+    "internalName": "Runeword_CalltoArms_Wand",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28de9b",
+    "internalName": "Runeword_Edge_2HBow",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd05",
+    "internalName": "Runeword_Edge_Staff",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd09",
+    "internalName": "Runeword_Edge_Crossbow2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd0b",
+    "internalName": "Runeword_Edge_Polearm",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd0d",
+    "internalName": "Runeword_Edge_Glaive",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd0f",
+    "internalName": "Runeword_Edge_Quarterstaff",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd11",
+    "internalName": "Runeword_Edge_Scythe2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd1d",
+    "internalName": "Runeword_Edge_Axe2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd1f",
+    "internalName": "Runeword_Edge_Mace2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Edge",
+    "snoId": "0x28fd22",
+    "internalName": "Runeword_Edge_Sword2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Enigma",
+    "snoId": "0x28d642",
+    "internalName": "Runeword_Enigma",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Godly Plate of the Whale",
+    "snoId": "0x28f3c2",
+    "internalName": "S15_GodlyPlateOfTheWhale",
+    "isMythic": false,
+    "sourceKind": "seasonal"
+  },
+  {
+    "displayName": "Grief",
+    "snoId": "0x28d6cb",
+    "internalName": "Runeword_Grief_1HSword",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Grief",
+    "snoId": "0x28fe54",
+    "internalName": "Runeword_Grief_Axe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Holy Thunder",
+    "snoId": "0x28f1e1",
+    "internalName": "Runeword_HolyThunder",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Holy Thunder",
+    "snoId": "0x28f8c4",
+    "internalName": "Runeword_HolyThunder_Flail",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28dbe8",
+    "internalName": "Runeword_Infinity_2HScythe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fb87",
+    "internalName": "Runeword_Infinity_Staff",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fba3",
+    "internalName": "Runeword_Infinity_Axe2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fba5",
+    "internalName": "Runeword_Infinity_Crossbow2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fba7",
+    "internalName": "Runeword_Infinity_Mace2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fbab",
+    "internalName": "Runeword_Infinity_Sword2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fbad",
+    "internalName": "Runeword_Infinity_Polearm",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fbaf",
+    "internalName": "Runeword_Infinity_Glaive",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fbb1",
+    "internalName": "Runeword_Infinity_Quarterstaff",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Infinity",
+    "snoId": "0x28fbb3",
+    "internalName": "Runeword_Infinity_Bow",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Insight",
+    "snoId": "0x289e59",
+    "internalName": "Runeword_Insight_2HStaff",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Insight",
+    "snoId": "0x28fcb9",
+    "internalName": "Runeword_Insight_Bow",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Insight",
+    "snoId": "0x28fcbd",
+    "internalName": "Runeword_Insight_Crossbow2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Insight",
+    "snoId": "0x28fcbf",
+    "internalName": "Runeword_Insight_Polearm",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Insight",
+    "snoId": "0x28fcc1",
+    "internalName": "Runeword_Insight_Glaive",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Insight",
+    "snoId": "0x28fcc3",
+    "internalName": "Runeword_Insight_Quarterstaff",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Insight",
+    "snoId": "0x28fcc5",
+    "internalName": "Runeword_Insight_Scythe2H",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "King's Grace",
+    "snoId": "0x28f1f3",
+    "internalName": "Runeword_KingsGrace",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "King's Grace",
+    "snoId": "0x28f8d2",
+    "internalName": "Runeword_KingsGrace_Sword",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "King's Grace",
+    "snoId": "0x28f8d4",
+    "internalName": "Runeword_KingsGrace_Flail",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Leaf",
+    "snoId": "0x28d9f0",
+    "internalName": "Runeword_Leaf",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Lore",
+    "snoId": "0x28df3e",
+    "internalName": "Runeword_Lore",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Pattern",
+    "snoId": "0x28e2b0",
+    "internalName": "Runeword_Pattern",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d396",
+    "internalName": "Runeword_Phoenix_1HShield",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d398",
+    "internalName": "Runeword_Phoenix_1HSword",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d39a",
+    "internalName": "Runeword_Phoenix_1HAxe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d39c",
+    "internalName": "Runeword_Phoenix_1HFocus",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d39f",
+    "internalName": "Runeword_Phoenix_1HScythe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d3a1",
+    "internalName": "Runeword_Phoenix_1HDagger",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d3a3",
+    "internalName": "Runeword_Phoenix_1HMace",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d63d",
+    "internalName": "Runeword_Phoenix_1HTotem",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28d63f",
+    "internalName": "Runeword_Phoenix_1HFlail",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Phoenix",
+    "snoId": "0x28fe6c",
+    "internalName": "Runeword_Phoenix_Wand",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Prudence",
+    "snoId": "0x28f1e9",
+    "internalName": "Runeword_Prudence",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Rain",
+    "snoId": "0x28f211",
+    "internalName": "Runeword_Rain",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28df68",
+    "internalName": "Runeword_Spirit_1HSword",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb03",
+    "internalName": "Runeword_Spirit_Dagger",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb07",
+    "internalName": "Runeword_Spirit_Axe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb09",
+    "internalName": "Runeword_Spirit_FocusBookOffHand",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb0b",
+    "internalName": "Runeword_Spirit_OffHandTotem",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb0d",
+    "internalName": "Runeword_Spirit_Shield",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb0f",
+    "internalName": "Runeword_Spirit_Flail",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb11",
+    "internalName": "Runeword_Spirit_Mace",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb17",
+    "internalName": "Runeword_Spirit_Scythe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Spirit",
+    "snoId": "0x28fb1b",
+    "internalName": "Runeword_Spirit_Wand",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Stealth",
+    "snoId": "0x289cf3",
+    "internalName": "Runeword_Stealth",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28e223",
+    "internalName": "Runeword_Strength_1HMace",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28f95c",
+    "internalName": "Runeword_Strength_Flail",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28f95e",
+    "internalName": "Runeword_Strength_Sword",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28f960",
+    "internalName": "Runeword_Strength_Axe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28f962",
+    "internalName": "Runeword_Strength_Dagger",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28f966",
+    "internalName": "Runeword_Strength_Focus",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28f96c",
+    "internalName": "Runeword_Strength_Scythe",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28f973",
+    "internalName": "Runeword_Strength_OffHandTotem",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Strength",
+    "snoId": "0x28f975",
+    "internalName": "Runeword_Strength_Wand",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Zephyr",
+    "snoId": "0x28e299",
+    "internalName": "Runeword_Zephyr_2HBow",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  },
+  {
+    "displayName": "Zephyr",
+    "snoId": "0x28fdfa",
+    "internalName": "Runeword_Zephyr_Crossbow",
+    "isMythic": false,
+    "sourceKind": "runeword"
+  }
+]
