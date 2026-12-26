@@ -1,6 +1,12 @@
 import type { Build, AffixChoice, Equipment } from '../types/index';
 import { validProgression } from '../filter/progression';
-import { version, classes, slotsFor, stages } from '../data/index';
+import {
+  legacyVersion,
+  version,
+  classes,
+  slotsFor,
+  stages,
+} from '../data/index';
 export function parseConfig(raw: string): Build {
   if (raw.length > 1000000) throw Error('Build configuration is too large.');
   const b = JSON.parse(raw);
@@ -106,6 +112,7 @@ export function parseConfig(raw: string): Build {
       !s.typeIds.every(Number.isInteger) ||
       !Array.isArray(s.specificIds) ||
       !s.specificIds.every(Number.isInteger) ||
+      (s.alternatives !== undefined && typeof s.alternatives !== 'boolean') ||
       !Array.isArray(s.affixes) ||
       s.affixes.length > 15 ||
       !s.affixes.every(
@@ -113,6 +120,7 @@ export function parseConfig(raw: string): Build {
           a &&
           Number.isInteger(a.id) &&
           typeof a.greater === 'boolean' &&
+          (a.equivalent === undefined || typeof a.equivalent === 'boolean') &&
           (a.mode === undefined ||
             ['required', 'preferred', 'ignored'].includes(a.mode)),
       ) ||
@@ -139,6 +147,37 @@ export function parseConfig(raw: string): Build {
           !s.notes.every((n: unknown) => typeof n === 'string')))
     )
       throw Error('The build contains an invalid equipment card.');
+  }
+  if (b.dataVersion === legacyVersion) {
+    const oldBonuses = new Map([
+      [2581776, 'Rush of the Red Wolf Moon set bonus'],
+      [2581780, 'Ranks to Ravens'],
+      [2581784, 'Ranks to Poison Creeper'],
+    ]);
+    for (const slot of b.equipment as Equipment[]) {
+      const before = slot.affixes.length;
+      slot.affixes = slot.affixes.filter((a) => {
+        const old = oldBonuses.get(a.id);
+        if (!old) return true;
+        const note =
+          old +
+          ' (former Seal ID ' +
+          a.id +
+          ', ' +
+          (a.greater ? 'Greater, ' : '') +
+          (a.mode ?? 'preferred') +
+          ')';
+        if (a.mode === 'ignored') (slot.notes ??= []).push(note);
+        else
+          slot.unresolved.push('Season 16 changed this bonus. Review ' + note);
+        return false;
+      });
+      if (slot.affixes.length !== before) {
+        slot.minimum = Math.min(slot.minimum, slot.affixes.length);
+        slot.greater = Math.min(slot.greater, slot.affixes.length);
+      }
+    }
+    b.dataVersion = version;
   }
   if (b.dataVersion !== version)
     throw Error(

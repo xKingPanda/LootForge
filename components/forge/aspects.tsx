@@ -28,6 +28,8 @@ function AspectArt({ aspect }: { aspect: (typeof catalog)[number] }) {
       />
     </span>
   ) : (
+    // The portable server has no Next image service. Load fixed-size icons lazily with a local fallback.
+    // oxlint-disable-next-line next/no-img-element
     <img
       className="aspect-art"
       src={url}

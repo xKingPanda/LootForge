@@ -18,6 +18,8 @@ function ItemIcon({ name, size }: { name: string; size: number }) {
   const icon = itemReference(name)?.icon;
   const [failed, setFailed] = useState(false);
   return icon && !failed ? (
+    // The portable server has no Next image service. Load fixed-size icons lazily with a local fallback.
+    // oxlint-disable-next-line next/no-img-element
     <img
       className="item-art"
       src={icon}

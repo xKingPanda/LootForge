@@ -5,6 +5,8 @@ import { importWithVariants, switchVariant } from '@/importers/variants';
 import { DropColors } from '@/components/forge/colors';
 import { reviewBehavior } from '@/filter/review';
 import { DropPreview } from '@/components/forge/drop-preview';
+import { archivedGuide, examples } from '@/data/examples';
+import { manualRules } from '@/filter/manual';
 import { explain } from '@/filter/explain';
 import { Armory } from '@/components/forge/equipment';
 import { LootPolicy } from '@/components/forge/loot-policy';
@@ -63,7 +65,7 @@ import type { Build, Rule } from '@/types/index';
 async function copyCode(code: string) {
   try {
     await navigator.clipboard.writeText(code);
-    toast.success('Filter copied');
+    toast.success('Filter copied', { id: 'copy', duration: 1450 });
   } catch {
     toast.error('Clipboard unavailable. Select and copy the code manually.');
   }
@@ -474,8 +476,27 @@ export default function Home() {
     setBusy(false);
     setError('');
   };
-  const applyImport = (data: unknown, variant?: string, sourceUrl = url) => {
+  const applyImport = (
+    data: unknown,
+    variant?: string,
+    sourceUrl = url,
+    archive = false,
+  ) => {
     const r = importWithVariants(data, sourceUrl, variant);
+    if (archive) {
+      for (const item of [
+        r.build,
+        ...(r.build.variants?.entries.map((e) => e.build) || []),
+      ])
+        if (item) {
+          item.source = undefined;
+          item.season =
+            'Archived example' +
+            (item.season && item.season !== 'Season unknown'
+              ? ' · ' + item.season
+              : '');
+        }
+    }
     const imported = applyStage(r.build, 'starter');
     edit(imported);
     setBaseline(imported);
@@ -490,24 +511,31 @@ export default function Home() {
     setDragging(false);
     setView('editor');
   };
-  const importBuild = async () => {
+  const importBuild = async (example?: (typeof examples)[number]) => {
     const request = ++importRequest.current;
     setError('');
     try {
-      provider(url);
+      if (!example) provider(url);
       setBusy(true);
-      const r = await fetch('/api/import', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url }),
-        signal: AbortSignal.timeout(25000),
-      });
+      const r = example
+        ? await fetch('/api/examples?id=' + encodeURIComponent(example.id))
+        : await fetch('/api/import', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url }),
+            signal: AbortSignal.timeout(25000),
+          });
       const d: { payload?: unknown; variant?: string; error?: string } =
         await r.json();
       if (request !== importRequest.current) return;
       if (!r.ok) throw Error(d.error || 'Import failed.');
       setLoadedFile('');
-      applyImport(d.payload, d.variant);
+      applyImport(
+        d.payload,
+        d.variant,
+        example ? 'https://' + example.provider.toLowerCase() + '.gg/' : url,
+        !!example,
+      );
     } catch (e) {
       if (request !== importRequest.current) return;
       setError(
@@ -555,6 +583,7 @@ export default function Home() {
       setError((e as Error).message);
     }
   };
+  const archive = error && mode === 'import' ? archivedGuide(url) : undefined;
   const hideCount = compiled.filter.rules.filter(
     (r) => r.visibility === 3,
   ).length;
@@ -627,114 +656,160 @@ export default function Home() {
         {view === 'editor' && (
           <>
             {mode === 'import' && (
-              <section
-                className={'import-panel ' + (dragging ? 'drag-active' : '')}
-                onDragOver={(e) => {
-                  if (Array.from(e.dataTransfer.types).includes('Files')) {
-                    e.preventDefault();
-                    e.dataTransfer.dropEffect = busy ? 'none' : 'copy';
-                    setDragging(!busy);
-                  }
-                }}
-                onDragLeave={(e) => {
-                  if (!e.currentTarget.contains(e.relatedTarget as Node))
-                    setDragging(false);
-                }}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragging(false);
-                  if (!busy) {
-                    if (e.dataTransfer.files.length !== 1)
-                      setError('Drop one HTML planner page.');
-                    else void fileImport(e.dataTransfer.files[0]);
-                  }
-                }}
-              >
-                {dragging && (
-                  <output className="drop-overlay">Drop HTML file here</output>
-                )}
-                <Insignia />
-                <div className="kicker">
-                  Diablo IV &nbsp; / &nbsp; Loot filter
-                </div>
-                <h1>Forge your filter</h1>
-                <label htmlFor="build-url">
-                  Paste a build link to highlight the gear you need.
-                </label>
-                <div className="url-row">
-                  <Link2 size={18} />
-                  <input
-                    id="build-url"
-                    disabled={busy}
-                    type="url"
-                    autoComplete="off"
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !busy) void importBuild();
-                    }}
-                    value={url}
-                    onChange={(e) => setUrl(e.target.value.trim())}
-                    placeholder="https://maxroll.gg/d4/planner/…"
-                  />
-                  <button
-                    className="gold"
-                    disabled={busy}
-                    onClick={importBuild}
-                  >
-                    {busy ? 'Reading build…' : 'Import build'}{' '}
-                    <ArrowUpRight size={16} />
-                  </button>
-                </div>
-                <p className="providers">
-                  Maxroll · D4Builds · Mobalytics · Icy Veins · InfinityBuilds
-                </p>
-                <div className="alternate">
-                  <button
-                    disabled={busy}
-                    onClick={() =>
-                      document.getElementById('html-file')?.click()
+              <div className="import-layout">
+                {' '}
+                <section
+                  className={'import-panel ' + (dragging ? 'drag-active' : '')}
+                  onDragOver={(e) => {
+                    if (Array.from(e.dataTransfer.types).includes('Files')) {
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = busy ? 'none' : 'copy';
+                      setDragging(!busy);
                     }
-                  >
-                    Open saved HTML
-                  </button>
-                  <button
-                    onClick={() => {
-                      resetImportContext();
-                      setTimeout(() =>
-                        document
-                          .querySelector<HTMLElement>(
-                            '.stage-picker input:checked',
-                          )
-                          ?.focus(),
-                      );
-                    }}
-                  >
-                    {configured || build.source
-                      ? 'Close import'
-                      : 'Build manually'}
-                  </button>
-                </div>
-                <input
-                  hidden
-                  id="html-file"
-                  type="file"
-                  aria-label="Upload build HTML"
-                  accept=".html,.htm"
-                  disabled={busy}
-                  onChange={(e) => {
-                    void fileImport(e.target.files?.[0]);
-                    e.target.value = '';
                   }}
-                />
-
-                {busy && (
-                  <div
-                    className="import-skeleton"
-                    aria-label="Importing equipment"
+                  onDragLeave={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node))
+                      setDragging(false);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragging(false);
+                    if (!busy) {
+                      if (e.dataTransfer.files.length !== 1)
+                        setError('Drop one HTML planner page.');
+                      else void fileImport(e.dataTransfer.files[0]);
+                    }
+                  }}
+                >
+                  {dragging && (
+                    <output className="drop-overlay">
+                      Drop HTML file here
+                    </output>
+                  )}
+                  <Insignia />
+                  <div className="season-line">Season 16 · Tyrael’s Gambit</div>
+                  <h1>Diablo IV loot filter</h1>
+                  <label htmlFor="build-url">
+                    Paste a build link to highlight upgrades for your gear.
+                  </label>
+                  <div className="url-row">
+                    <Link2 size={18} />
+                    <input
+                      id="build-url"
+                      disabled={busy}
+                      type="url"
+                      autoComplete="off"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !busy) void importBuild();
+                      }}
+                      value={url}
+                      onChange={(e) => {
+                        setError('');
+                        setUrl(e.target.value.trim());
+                      }}
+                      placeholder="https://maxroll.gg/d4/planner/…"
+                    />
+                    <button
+                      className="gold"
+                      disabled={busy}
+                      onClick={() => void importBuild()}
+                    >
+                      {busy ? 'Reading build…' : 'Import build'}{' '}
+                      <ArrowUpRight size={16} />
+                    </button>
+                  </div>
+                  {error && (
+                    <p
+                      className="error"
+                      id="validation-summary"
+                      tabIndex={-1}
+                      role="alert"
+                    >
+                      {error}
+                      {archive && (
+                        <button
+                          className="archive-link"
+                          disabled={busy}
+                          onClick={() => void importBuild(archive)}
+                        >
+                          Open archived {archive.name} · {archive.variants}{' '}
+                          variants
+                        </button>
+                      )}
+                    </p>
+                  )}
+                  <p className="providers">
+                    Maxroll · D4Builds · Mobalytics · Icy Veins · InfinityBuilds
+                  </p>
+                  <div className="alternate">
+                    <button
+                      disabled={busy}
+                      onClick={() =>
+                        document.getElementById('html-file')?.click()
+                      }
+                    >
+                      Open saved HTML
+                    </button>
+                    <button
+                      onClick={() => {
+                        resetImportContext();
+                        setTimeout(() =>
+                          document
+                            .querySelector<HTMLElement>(
+                              '.stage-picker input:checked',
+                            )
+                            ?.focus(),
+                        );
+                      }}
+                    >
+                      {configured || build.source
+                        ? 'Close import'
+                        : 'Build manually'}
+                    </button>
+                  </div>
+                  <input
+                    hidden
+                    id="html-file"
+                    type="file"
+                    aria-label="Upload build HTML"
+                    accept=".html,.htm"
+                    disabled={busy}
+                    onChange={(e) => {
+                      void fileImport(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
                   />
-                )}
-              </section>
+
+                  {busy && (
+                    <div
+                      className="import-skeleton"
+                      aria-label="Importing equipment"
+                    />
+                  )}
+                </section>
+                <section className="library" aria-label="Example builds">
+                  <h2>Example builds</h2>
+                  <p>33 archived variants · Available offline</p>
+                  {examples.map((e) => (
+                    <button
+                      key={e.id}
+                      disabled={busy}
+                      onClick={() => void importBuild(e)}
+                    >
+                      <span>
+                        <strong>{e.name}</strong>
+                        <small>
+                          {e.hero} · {e.provider}
+                        </small>
+                      </span>
+                      <span>{e.variants} variants</span>
+                      <ArrowUpRight size={16} />
+                    </button>
+                  ))}
+                </section>
+              </div>
             )}
-            {error && (
+            {mode !== 'import' && error && (
               <div
                 id="validation-summary"
                 tabIndex={-1}
@@ -746,11 +821,15 @@ export default function Home() {
             )}
             {mode !== 'import' && (
               <>
-                {(build.source || loadedFile) && (
+                {(build.source ||
+                  loadedFile ||
+                  build.variants ||
+                  build.warnings.length > 0) && (
                   <details className="import-details">
                     <summary>
-                      Import details · {build.season || 'Season unknown'} ·{' '}
-                      {build.warnings.length} warnings
+                      Source · {build.season || 'Season unknown'} ·{' '}
+                      {build.warnings.length}{' '}
+                      {build.warnings.length === 1 ? 'note' : 'notes'}
                     </summary>
                     {loadedFile && (
                       <p className="fine">
@@ -780,11 +859,7 @@ export default function Home() {
                     </p>
                   </details>
                 )}
-                {(build.source || loadedFile) && (
-                  <p className="catalog">
-                    Season 14 catalog · Check newer gear before hiding drops.
-                  </p>
-                )}
+
                 <div className="editor-layout">
                   <section>
                     <div className="section-heading">
@@ -821,7 +896,7 @@ export default function Home() {
                         className="variant-controls"
                         aria-label="Build variants"
                       >
-                        {build.variants.entries.length <= 4 ? (
+                        {build.variants.entries.length <= 6 ? (
                           <fieldset aria-label="Build variant">
                             {build.variants.entries.map((v) => (
                               <button
@@ -880,7 +955,7 @@ export default function Home() {
                     <fieldset className="stage-picker">
                       <legend>Gear progression</legend>
                       <div className="stage-row">
-                        {stages.map((stage, i) => (
+                        {stages.map((stage) => (
                           <label key={stage.id}>
                             <input
                               type="radio"
@@ -897,7 +972,7 @@ export default function Home() {
                                 )
                               }
                             />
-                            <span>{String(i + 1).padStart(2, '0')}</span>
+
                             {stage.label}
                           </label>
                         ))}
@@ -907,8 +982,11 @@ export default function Home() {
                           ?.description || 'Legacy preset · ' + build.preset}
                       </p>
                       <small>
-                        Stages reset slot rules and cap matches at available
-                        stats.
+                        Changing stages resets slot rules.{' '}
+                        {build.equipment.some(
+                          (s) => s.enabled && s.alternatives,
+                        ) &&
+                          'Long stat lists are alternatives. Match up to four stats per item. Charm limits vary by rarity.'}
                       </small>
                     </fieldset>
                     {build.stage && (
@@ -1139,14 +1217,25 @@ export default function Home() {
               <button
                 onClick={() => download(build.name + '.txt', result.code)}
               >
-                <Download size={17} /> Export text
+                <Download size={17} /> Save code
+              </button>
+              <button
+                onClick={() =>
+                  download(
+                    build.name + '-rules.txt',
+                    manualRules(build.name, result.rules, !!result.partial),
+                  )
+                }
+              >
+                Save rule list
               </button>
               <button onClick={() => setView('editor')}>Back to build</button>
               <button onClick={save}>Save build</button>
             </div>
             <p className="fine">
-              In Diablo IV: open Loot Filter → New Filter → Import. Review the
-              rules in game, especially after a patch.
+              In Diablo IV, choose Loot Filter → New Filter → Import. If Season
+              16 rejects the code, save the rule list and enter each rule in
+              order. Check the result in game before hiding gear.
             </p>
             <DropPreview
               build={result.partial?.preview || build}
@@ -1388,7 +1477,7 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
               >
-                D4Guides · Season 14 item references and artwork ↗
+                D4Guides · Archived Season 14 item references and artwork ↗
               </a>
             </p>
             <p>

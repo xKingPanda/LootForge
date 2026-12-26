@@ -1,0 +1,1067 @@
+{
+  "build": "3.3.1.74542",
+  "revision": "889e094f956f30355951c9250c7e079a336f62f2",
+  "coverage": {
+    "itemTypes": {
+      "total": 27,
+      "missing": [],
+      "renamed": []
+    },
+    "items": {
+      "total": 890,
+      "missing": [],
+      "renamed": []
+    },
+    "uniques": {
+      "total": 865,
+      "missing": [],
+      "renamed": []
+    },
+    "charms": {
+      "total": 146,
+      "missing": [],
+      "renamed": []
+    },
+    "sets": {
+      "total": 45,
+      "missing": [],
+      "renamed": []
+    },
+    "setItems": {
+      "total": 214,
+      "missing": [],
+      "renamed": []
+    },
+    "affixes": {
+      "total": 1706,
+      "missing": [],
+      "renamed": [
+        {
+          "id": 2581780,
+          "name": "Talisman_SealAffix_Set_Druid_05_SkillRankBonus_Ravens",
+          "actual": "Talisman_SealAffix_Set_Druid_05_Bonus_Ravens"
+        },
+        {
+          "id": 2581784,
+          "name": "Talisman_SealAffix_Set_Druid_05_SkillRankBonus_PoisonCreeper",
+          "actual": "Talisman_SealAffix_Set_Druid_05_DR_Per_Companion"
+        }
+      ]
+    }
+  },
+  "additionsAudit": {
+    "previousRevision": "33e0bfbb5f717d3e560d14a7fb27d5a7f17fd2c0",
+    "namedUniqueItems": [],
+    "unnamedItems": 17,
+    "itemTypes": [
+      [
+        "2703280",
+        "Random_Item"
+      ]
+    ],
+    "sets": [],
+    "affixes": [
+      {
+        "id": 2700740,
+        "internal": "X2_Transfiguration_DamageTypePercent_All",
+        "attributes": [
+          [
+            "Bucketed_Multiplicative_Damage",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          14,
+          18,
+          0,
+          15
+        ]
+      },
+      {
+        "id": 2701036,
+        "internal": "HellfireTorch_Warlock_03_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340374
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701038,
+        "internal": "HellfireTorch_Warlock_04_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340376
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701040,
+        "internal": "HellfireTorch_Warlock_02_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340371
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701042,
+        "internal": "HellfireTorch_Warlock_01_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340368
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701044,
+        "internal": "HellfireTorch_Spirit_05_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2299111
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701046,
+        "internal": "HellfireTorch_Spirit_04_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2299107
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701048,
+        "internal": "HellfireTorch_Spirit_03_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2299104
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701050,
+        "internal": "HellfireTorch_Spirit_02_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2299102
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701052,
+        "internal": "HellfireTorch_Spirit_01_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2298770
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701054,
+        "internal": "HellfireTorch_Sorc_05_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2249013
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701056,
+        "internal": "HellfireTorch_Sorc_04_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2248932
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701058,
+        "internal": "HellfireTorch_Sorc_03_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2248805
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701060,
+        "internal": "HellfireTorch_Sorc_02_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2245344
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701062,
+        "internal": "HellfireTorch_Sorc_01_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2245567
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701064,
+        "internal": "HellfireTorch_Rogue_05_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2296524
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701066,
+        "internal": "HellfireTorch_Rogue_04_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2296522
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701068,
+        "internal": "HellfireTorch_Rogue_03_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2296520
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701070,
+        "internal": "HellfireTorch_Rogue_02_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2296482
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701072,
+        "internal": "HellfireTorch_Rogue_01_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2296426
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701074,
+        "internal": "HellfireTorch_Paladin_05_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340208
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701076,
+        "internal": "HellfireTorch_Paladin_04_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340206
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701078,
+        "internal": "HellfireTorch_Paladin_03_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340204
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701080,
+        "internal": "HellfireTorch_Paladin_02_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340202
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701082,
+        "internal": "HellfireTorch_Paladin_01_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340043
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701084,
+        "internal": "HellfireTorch_Necro_05_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2297198
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701086,
+        "internal": "HellfireTorch_Necro_04_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2297196
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701088,
+        "internal": "HellfireTorch_Necro_03_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2297194
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701090,
+        "internal": "HellfireTorch_Necro_02_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2297192
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701092,
+        "internal": "HellfireTorch_Necro_01_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2296936
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701094,
+        "internal": "HellfireTorch_Druid_05_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2294665
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701096,
+        "internal": "HellfireTorch_Druid_04_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2294662
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701098,
+        "internal": "HellfireTorch_Druid_03_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2294659
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701100,
+        "internal": "HellfireTorch_Druid_01_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2294566
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701102,
+        "internal": "HellfireTorch_Druid_02_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2294656
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701104,
+        "internal": "HellfireTorch_Barb_05_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2292974
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701106,
+        "internal": "HellfireTorch_Barb_04_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2292971
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701108,
+        "internal": "HellfireTorch_Barb_03_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2292969
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701110,
+        "internal": "HellfireTorch_Barb_01_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2292501
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701112,
+        "internal": "HellfireTorch_Barb_02_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2292545
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701114,
+        "internal": "HellfireTorch_Warlock_05_IQM",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2340378
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701263,
+        "internal": "HellfireTorch_Generic_02",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2306534
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701265,
+        "internal": "HellfireTorch_Generic_01",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2305930
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701267,
+        "internal": "HellfireTorch_Generic_03",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2309267
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701269,
+        "internal": "HellfireTorch_Generic_06",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2314528
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701271,
+        "internal": "HellfireTorch_Generic_09",
+        "attributes": [
+          [
+            "Set_Item_Count",
+            2316610
+          ]
+        ],
+        "family": "Talisman_Seal_Legendary",
+        "labels": [
+          26,
+          19
+        ]
+      },
+      {
+        "id": 2701328,
+        "internal": "S16_IQM_Armor",
+        "attributes": [
+          [
+            "Armor_Bonus",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          29,
+          28,
+          16,
+          19
+        ]
+      },
+      {
+        "id": 2701330,
+        "internal": "S16_IQM_Life",
+        "attributes": [
+          [
+            "Flat_Hitpoints_Max_Bonus_Unscaled_By_Player_Health",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          29,
+          17,
+          16,
+          30,
+          19
+        ]
+      },
+      {
+        "id": 2701332,
+        "internal": "S16_IQM_LifeRegen_Lesser",
+        "attributes": [
+          [
+            "No_Damage_Taken_Flat_Hitpoints_Regen_Per_Second_Unscaled_By_Player_Health",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          29,
+          17,
+          16,
+          30
+        ]
+      },
+      {
+        "id": 2701336,
+        "internal": "S16_IQM_Resistance_All",
+        "attributes": [
+          [
+            "Resistance_All_Bonus",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          29,
+          17,
+          28,
+          16,
+          30,
+          19,
+          15
+        ]
+      },
+      {
+        "id": 2701338,
+        "internal": "S16_IQM_Resistance_Single_Cold",
+        "attributes": [
+          [
+            "Resistance",
+            3
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          29,
+          17,
+          28,
+          16,
+          30,
+          19,
+          15
+        ]
+      },
+      {
+        "id": 2701340,
+        "internal": "S16_IQM_Resistance_Single_Fire",
+        "attributes": [
+          [
+            "Resistance",
+            1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          29,
+          17,
+          28,
+          16,
+          30,
+          19,
+          15
+        ]
+      },
+      {
+        "id": 2701342,
+        "internal": "S16_IQM_Resistance_Single_Lightning",
+        "attributes": [
+          [
+            "Resistance",
+            2
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          29,
+          17,
+          28,
+          16,
+          30,
+          19,
+          15
+        ]
+      },
+      {
+        "id": 2701344,
+        "internal": "S16_IQM_Resistance_Single_Physical",
+        "attributes": [
+          [
+            "Resistance",
+            0
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          29,
+          17,
+          28,
+          16,
+          30,
+          19,
+          15
+        ]
+      },
+      {
+        "id": 2701346,
+        "internal": "S16_IQM_Resistance_Single_Poison",
+        "attributes": [
+          [
+            "Resistance",
+            4
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          29,
+          17,
+          28,
+          16,
+          30,
+          19,
+          15
+        ]
+      },
+      {
+        "id": 2701349,
+        "internal": "S16_IQM_Resistance_Single_Shadow",
+        "attributes": [
+          [
+            "Resistance",
+            5
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          29,
+          17,
+          28,
+          16,
+          30,
+          19,
+          15
+        ]
+      },
+      {
+        "id": 2701351,
+        "internal": "S16_IQM_LifeOnKill",
+        "attributes": [
+          [
+            "Flat_Hitpoints_On_Kill_Unscaled_By_Player_Health",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          29,
+          17,
+          30,
+          19
+        ]
+      },
+      {
+        "id": 2701355,
+        "internal": "S16_IQM_LifeOnKill_Warlock",
+        "attributes": [
+          [
+            "Flat_Hitpoints_On_Kill_Unscaled_By_Player_Health",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          29,
+          17,
+          30,
+          19
+        ]
+      },
+      {
+        "id": 2701359,
+        "internal": "S16_IQM_LifePerHit",
+        "attributes": [
+          [
+            "Flat_Hitpoints_On_Hit_Unscaled_By_Player_Health",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          19,
+          28
+        ]
+      },
+      {
+        "id": 2701361,
+        "internal": "S16_IQM_LifeRegen",
+        "attributes": [
+          [
+            "No_Damage_Taken_Flat_Hitpoints_Regen_Per_Second_Unscaled_By_Player_Health",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          26,
+          19,
+          28,
+          15
+        ]
+      },
+      {
+        "id": 2701367,
+        "internal": "S16_IQM_Dodge",
+        "attributes": [
+          [
+            "Dodge_Chance_Bonus",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          29,
+          30
+        ]
+      },
+      {
+        "id": 2701373,
+        "internal": "S16_IQM_DamageReduction",
+        "attributes": [
+          [
+            "Damage_Reduction",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          15
+        ]
+      },
+      {
+        "id": 2701379,
+        "internal": "S16_IQM_LifePerHit_2H",
+        "attributes": [
+          [
+            "Flat_Hitpoints_On_Hit_Unscaled_By_Player_Health",
+            -1
+          ]
+        ],
+        "family": null,
+        "labels": [
+          9
+        ]
+      }
+    ]
+  }
+}

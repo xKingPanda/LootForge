@@ -1,5 +1,8 @@
 import './stages.test';
 import './import.test';
+import './maxroll-season.test';
+import './mobalytics-season.test';
+import { rollLimit } from '../filter/roll-limit';
 import {
   classifyReviewedStat,
   moveToCrafted,
@@ -2186,7 +2189,7 @@ void test('supplied Mobalytics build retains Mythics, charm slots and canonical 
   );
   assert.ok(r.build.warnings.some((w) => w.includes('season-10')));
 });
-void test('Maxroll isolates its active profile, preserves Mythics and flags ambiguous excess stats', () => {
+void test('Maxroll isolates its active profile and preserves Mythics and all stat alternatives', () => {
   const r = parseImport(
     maxrollFixture,
     'https://maxroll.gg/d4/planner/ydgfxw0h',
@@ -2198,10 +2201,21 @@ void test('Maxroll isolates its active profile, preserves Mythics and flags ambi
       .length,
     6,
   );
-  assert.ok(r.build.equipment.every((s) => s.affixes.length <= 4));
+  assert.deepEqual(
+    r.build.equipment.flatMap((s) => s.unresolved),
+    [],
+  );
+  assert.deepEqual(
+    r.build.equipment
+      .filter((s) => s.affixes.length > 4)
+      .map((s) => s.affixes.length),
+    [6, 6, 6, 6, 6, 6, 6, 6, 5],
+  );
   assert.ok(
-    r.build.equipment.some((s) =>
-      s.unresolved.some((x) => x.includes('more than four')),
+    r.build.equipment.every(
+      (s) =>
+        s.minimum <= rollLimit(s) &&
+        (s.affixes.length <= rollLimit(s) || s.alternatives),
     ),
   );
   assert.ok(
@@ -2878,17 +2892,14 @@ void test('Retribution variants retain source requirements, powers and Mythic qu
     assert.ok(entry.build);
     assert.equal(entry.build.equipment.filter((s) => s.enabled).length, 17);
     const unresolved = entry.build.equipment.flatMap((s) => s.unresolved);
-    assert.ok(unresolved.length > 0);
-    assert.ok(
-      unresolved.every((s) =>
-        s.startsWith('Source lists more than four base affixes'),
-      ),
-    );
+    assert.deepEqual(unresolved, []);
     assert.ok(
       entry.build.equipment.some((s) => s.affixes.some((a) => a.greater)),
     );
     assert.ok(entry.build.equipment.some((s) => s.aspectId));
-    assert.ok(entry.build.equipment.every((s) => s.affixes.length <= 4));
+    assert.ok(
+      entry.build.equipment.some((s) => s.alternatives && s.affixes.length > 4),
+    );
     for (const name of [
       'Loose',
       'Upgrade Hunting',
@@ -2896,12 +2907,24 @@ void test('Retribution variants retain source requirements, powers and Mythic qu
       'Best-in-Slot',
     ]) {
       const compiled = compile(preset(entry.build, name));
-      assert.ok(
-        compiled.errors.some((e) =>
-          e.includes('review unresolved imported requirements'),
-        ),
-      );
-      assert.equal(compiled.filter.rules.length, 0);
+      if (entry.name === 'Starter' && name === 'Best-in-Slot') {
+        assert.deepEqual(
+          compiled.errors,
+          [3, 4, 6].map(
+            (n) =>
+              'Charm ' +
+              n +
+              ': choose a specific Unique, or a charm set with desired affixes, for Best-in-Slot.',
+          ),
+        );
+        assert.equal(compiled.filter.rules.length, 0);
+      } else {
+        assert.deepEqual(compiled.errors, []);
+        assert.deepEqual(
+          decode(validatedCode(compiled.filter)),
+          compiled.filter,
+        );
+      }
     }
   }
   const starter = switchVariant(result.build, '0');
@@ -3001,7 +3024,7 @@ void test('Export rejects the impossible shield requirement from the reported fi
   assert.throws(() => validatedCode(old), /impossible affix requirements/);
 });
 
-void test('Live Maxroll regression snapshots isolate all source profiles and retain unresolved source data', () => {
+void test('Maxroll snapshots isolate all profiles and retain complete candidate pools', () => {
   for (const name of [
     'shield-charge-paladin-guide',
     'shield-of-retribution-paladin-guide',
@@ -3023,15 +3046,22 @@ void test('Live Maxroll regression snapshots isolate all source profiles and ret
     for (const entry of build.variants!.entries) {
       assert.ok(entry.build, entry.name);
       assert.ok(entry.build.equipment.filter((s) => s.enabled).length >= 16);
-      assert.ok(
-        entry.build.equipment
-          .flatMap((s) => s.unresolved)
-          .every((s) => s.startsWith('Source lists more than four')),
+      assert.deepEqual(
+        entry.build.equipment.flatMap((s) => s.unresolved),
+        [],
         entry.name,
       );
       for (const p of ['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot']) {
         const c = compile(preset(entry.build, p));
-        if (!c.errors.length) {
+        if (c.errors.length) {
+          assert.equal(p, 'Best-in-Slot');
+          assert.ok(
+            c.errors.every((e) =>
+              /^Charm \d: choose a specific Unique/.test(e),
+            ),
+          );
+          assert.equal(c.filter.rules.length, 0);
+        } else {
           validatedCode(c.filter);
           for (const r of c.filter.rules)
             for (const a of r.conditions)
@@ -3272,7 +3302,12 @@ void test('Nine requested build snapshots preserve class, named variants, mythic
       assert.ok(e.build, e.name);
       switched = switchVariant(switched, e.id);
       assert.deepEqual(switched.equipment, e.build!.equipment);
-      assert.ok(switched.equipment.every((s) => s.affixes.length <= 4));
+      for (const s of switched.equipment) {
+        assert.deepEqual(s.unresolved, [], e.name + ' ' + s.slot);
+        assert.ok(s.affixes.length <= 15);
+        assert.ok(s.minimum <= rollLimit(s));
+        if (s.affixes.length > rollLimit(s)) assert.equal(s.alternatives, true);
+      }
       const source = parseImport(payload, sourceUrl, e.id).parsed;
       for (const row of source.rows.filter((r) => r.mythic && r.unique)) {
         const unique = findUnique(row.unique!, /charm|seal/i.test(row.slot));

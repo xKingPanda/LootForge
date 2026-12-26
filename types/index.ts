@@ -1,6 +1,7 @@
 export type AffixChoice = {
   id: number;
   greater: boolean;
+  equivalent?: boolean;
   mode?: 'required' | 'preferred' | 'ignored';
   priority?: number;
 };
@@ -11,6 +12,7 @@ export type Equipment = {
   rarity: number;
   specificIds: number[];
   affixes: AffixChoice[];
+  alternatives?: boolean;
   minimum: number;
   greater: number;
   minGreater?: number;

@@ -1,5 +1,7 @@
+import { rollLimit } from '../filter/roll-limit';
 import charmIdentifiers from '../data/charm-identifiers.json';
 import mythicSeals from '../data/mythic-seals.json';
+import { mobaSeasonSeals } from '../data/moba-season';
 import nativeAffixes from '../data/native-affixes.json';
 import { nativeAffix } from '../data/native-affix-lookup';
 import affixVariants from '../data/affix-variants.json';
@@ -30,10 +32,16 @@ export type ImportedRow = {
   mythic?: boolean;
   aspectId?: number;
   type?: number;
-  stats: { name: string; greater: boolean; kind?: string }[];
+  stats: {
+    name: string;
+    greater: boolean;
+    kind?: string;
+    equivalent?: boolean;
+  }[];
   notes?: string[];
 };
 export type Parsed = {
+  candidatePool?: boolean;
   activeVariantId?: string;
   name: string;
   className?: string;
@@ -192,7 +200,7 @@ export function findUnique(name: string, talisman = false) {
     .replace(/^item-/, '')
     .replace(/-itm$/, '');
   if (talisman) {
-    const seal = mythicSeals.find(
+    const seal = [...mythicSeals, ...mobaSeasonSeals].find(
       (s) => norm(s.internal) === n || norm(s.name) === n,
     );
     if (seal) return uniques.find((u) => u.ids.includes(seal.ids[0]));
@@ -286,7 +294,7 @@ export function normalize(p: Parsed, url: string): Build {
     .join('');
   b.source = url;
   b.variant = p.variant;
-  b.season = p.season || 'Could not confidently determine this field.';
+  b.season = p.season || 'Season unknown';
   b.warnings = [...p.warnings];
   if (!cls) {
     b.class = '';
@@ -324,9 +332,24 @@ export function normalize(p: Parsed, url: string): Build {
       );
     if (!s && u)
       s = b.equipment.find((s) => s.typeIds.includes(u.typeId!) && !s.enabled);
-    if (!s) {
+    if (
+      !s &&
+      /^season-(?:\d+-power-slot-|10-(?:unique-)?chaos-perk(?:-[123])?$)/.test(
+        r.slot,
+      ) &&
+      !r.stats.length
+    ) {
       b.warnings.push(
-        'Import mapping failed — ' +
+        'Seasonal power outside drop rules · ' +
+          r.slot +
+          ' · ' +
+          (r.itemName || 'Unspecified'),
+      );
+      continue;
+    }
+    if (!s) {
+      throw Error(
+        'Unrecognized equipment slot · ' +
           r.slot +
           ': ' +
           [
@@ -337,7 +360,6 @@ export function normalize(p: Parsed, url: string): Build {
             .filter(Boolean)
             .join('; '),
       );
-      continue;
     }
     if (s.enabled)
       throw Error(
@@ -370,8 +392,12 @@ export function normalize(p: Parsed, url: string): Build {
       if (set) {
         s.setId = set.id;
         s.rarity = 64;
-      } else if (/^magic charm$|^(?:S\d+_)?Talisman_Charm_Magic_/i.test(name))
+      } else if (
+        /^magic charm$|^(?:S\d+_)?Talisman_Charm_Magic(?:_|$)/i.test(name)
+      )
         s.rarity = 2;
+      else if (/^rare charm$|^(?:S\d+_)?Talisman_Charm_Rare(?:_|$)/i.test(name))
+        s.rarity = 4;
     }
     if (r.unique && !s.setId) {
       if (u) {
@@ -430,9 +456,14 @@ export function normalize(p: Parsed, url: string): Build {
           !!(affixVariants as Record<string, number>)[
             String(native?.id ?? a.name)
           ];
-        if (s.affixes.length >= 4 && !s.affixes.some((x) => x.id === m.id)) {
+        if (
+          s.affixes.length >= (p.candidatePool ? 15 : 4) &&
+          !s.affixes.some((x) => x.id === m.id)
+        ) {
           s.unresolved.push(
-            'Source lists more than four base affixes — review: ' +
+            (p.candidatePool
+              ? 'Exceeds the 15-stat filter limit: '
+              : 'Source lists more than four base affixes — review: ') +
               m.name +
               (greater ? ' (Greater Affix)' : ''),
           );
@@ -444,10 +475,13 @@ export function normalize(p: Parsed, url: string): Build {
           s.affixes.push({
             id: m.id,
             greater,
+            ...(a.equivalent ? { equivalent: true } : {}),
           });
       } else s.unresolved.push(a.name);
     }
-    s.minimum = Math.min(3, s.affixes.length);
+    if (p.candidatePool && s.affixes.length > rollLimit(s))
+      s.alternatives = true;
+    s.minimum = Math.min(3, s.affixes.length, rollLimit(s));
     if (!r.stats.length && !r.unique)
       b.warnings.push(
         s.slot + ': Missing from source — no desired affixes supplied.',

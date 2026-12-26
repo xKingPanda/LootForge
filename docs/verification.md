@@ -1,31 +1,29 @@
-# Windows preview checks
+# Season 16 Windows preview checks
 
-## 0.4.0
+## 0.5.0
 
-The local check used Node.js 24.22.3 and Edge on Windows x64. The TypeScript check, 142 tests, production build and portable smoke test passed. The portable editor uses native lazy-loaded item and aspect images with fallback icons. The Next.js image lint rule flags both elements. The production build also reports a large bundle that includes the local catalog.
+The progression suite imports nine archived planner snapshots and switches through 33 variants. All 594 combinations of six stages and three visibility settings produced complete filters within 25 rules, with no partial exports. Tests decode the generated code before evaluating drops.
 
-- Imported the public [Shield Charge planner](https://maxroll.gg/d4/planner/i339l008#3). Confirmed the Endgame variant, 17 target slots, six stage selections, saved stage on reload, Hide cancellation, copy and code selection after clipboard denial. Checked 1350 × 860 and 375 × 780 layouts.
-- Tested a failed URL followed by a valid import. [Cataclysm Starter](https://maxroll.gg/d4/planner/ydgfxw0h#1) blocked export on unresolved stats. Review focused the first issue. Keyboard activation of Crafted removed one unresolved entry.
-- Tested six stages with Show, Dim and Hide using encoded and decoded rules. Checked stat thresholds, near misses, protected drops, stale safety settings and the rule budget.
-- The packaged server test covers assets, item data, version, cross-origin rejection, request limits and shutdown.
+| Simulated checks | Passed |
+| --- | ---: |
+| Expected target highlights | 9,378 |
+| Visible Seals without a highlight requirement | 324 |
+| Unique, Mythic, Greater Affix and Codex protections | 38,808 |
 
-## Coverage of saved planner builds
+These are synthetic samples. They cannot establish that every combination can roll or that the game accepts every code. Unknown stats, incompatible equipment and excess requirements still block full export. Missing stat preferences leave a broader target. Crafted and seasonal properties may be notes only. See [metadata scope](../data/current-season.md).
 
-The progression suite checks 33 variants across six stages and three visibility settings. Of 594 combinations, 90 produced full filters, 486 required an explicit partial filter and 18 stayed blocked. These fixtures include difficult imports and do not estimate success rates across planner sites.
+## Live links and offline use
 
-Full export remains unavailable while a target has unresolved requirements. Partial filters omit those slots and force Show. Each exported code was decoded and tested against synthetic Unique, Mythic, Greater Affix and Codex drops. The Blazing Scream Warlock Starter fixture has an incompatible off-hand and stays blocked.
+The four public Maxroll guides for Blazing Scream, Blood Wave, Shield of Retribution and Trampleslide returned 15 Season 16 profiles in total. Each profile passed generation and round-trip validation at all six stages. The current guides differ from the 17 archived Maxroll profiles.
 
-## Import benchmark
+All five Mobalytics requests returned HTTP 403. The 16 archived variants worked offline. When a known guide fails, the editor offers its archived example explicitly. To use current data, save an HTML page containing the planner state and open it in the editor. Coverage for arbitrary links, D4Builds, Icy Veins and InfinityBuilds remains unconfirmed.
 
-Run `node tests/import-benchmark.mjs ../baseline` from this checkout with revision `f0a8b6b` checked out at `../baseline`. The script compares normalized builds before timing. It ignores generated UUIDs. It parses the same nine saved builds in memory, warms each version once and alternates run order over seven trials.
+Edge checks on Windows x64 covered all 33 examples, variant switching, code comparison with a simulated clipboard, clipboard rejection, rule list download, Hide cancellation, reload, saving and loading, a live Maxroll guide and layouts at 1350 × 860 and 375 × 780. The portable smoke test checks local assets, examples, item data, version, cross-origin rejection, request limits and shutdown.
 
-| Revision | Median for nine builds | Range |
-| --- | ---: | ---: |
-| f0a8b6b | 959.0 ms | 934.0–1162.3 ms |
-| 0.4.0 preview | 60.8 ms | 54.4–72.3 ms |
+## Performance
 
-The ratio of medians was 15.8× on this machine. Timings exclude network requests, browser rendering, compilation and clipboard access.
+On Node 24.22.3 the median import time for the nine saved builds was 58.4 ms over seven warm trials, ranging from 52.3 to 62.7 ms. Run `node tests/import-benchmark.mjs` from the repository. Earlier measurements were 60.8 ms in 0.4.0 and 959.0 ms at f0a8b6b. The Season 16 importer produces different results, so use these as historical context. These timings exclude network, rendering, compilation and clipboard operations.
 
-## Open checks
+## In-game validation
 
-The live Mobalytics and Icy Veins examples blocked automatic retrieval. The D4Builds example returned a page without embedded gear. InfinityBuilds still needs live verification. The Season 14 catalog has partial coverage of later content. Compare representative drops in Diablo IV before relying on Hide. Track results in [issue 1](https://github.com/xKingPanda/LootForge/issues/1).
+[Season 16 import failures have been reported](https://d4guides.gg/en/tools/loot-filter). Keep Show enabled and use a separate filter. If needed, choose **Save rule list**. Compare real drops in Diablo IV before relying on Hide. Track results in [issue 1](https://github.com/xKingPanda/LootForge/issues/1).

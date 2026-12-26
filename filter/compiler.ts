@@ -1,4 +1,6 @@
+import { rollLimit } from '../filter/roll-limit';
 import { colorFor } from './colors';
+import { mobaEquivalents } from '../data/moba-season';
 import { requiresStarredGA } from './target-policy';
 import {
   expandHighlights,
@@ -9,6 +11,7 @@ import { optimize } from './optimizer';
 import type { Build, Condition, Rule, NativeFilter } from '../types/index';
 import {
   validTargetAffix,
+  itemTypeException,
   stages,
   itemTypes,
   uniques,
@@ -100,9 +103,17 @@ export function validateBuild(b: Build) {
     if (!valid) errors.push(s.slot + ': incompatible equipment layout.');
     if (!s.typeIds.length)
       errors.push(s.slot + ': select a compatible item type.');
-    if (s.affixes.filter((a) => a.greater).length > 4)
+    if (
+      !s.alternatives &&
+      s.affixes.filter((a) => a.greater && a.mode !== 'ignored').length > 4
+    )
       errors.push(s.slot + ': at most 4 Greater affixes can be required.');
-    if (s.typeIds.some((id) => !valid?.typeIds.includes(id)))
+    if (
+      s.typeIds.some(
+        (id) =>
+          !valid?.typeIds.includes(id) && !itemTypeException(s, b.class, id),
+      )
+    )
       errors.push(s.slot + ': incompatible item type.');
     if (
       b.preset === 'Best-in-Slot' &&
@@ -130,18 +141,33 @@ export function validateBuild(b: Build) {
       errors.push(
         s.slot + ': an affix cannot be mapped to this item category or class.',
       );
+    for (const a of s.affixes.filter((a) => a.equivalent)) {
+      const alternatives = mobaEquivalents[a.id];
+      if (
+        s.slot !== 'Seal' ||
+        !alternatives?.length ||
+        alternatives.some(
+          (id) =>
+            !validTargetAffix(id, s, b.class) ||
+            s.affixes.some((other) => other.id === id),
+        )
+      )
+        errors.push(
+          s.slot + ': invalid or overlapping Seal stat alternatives.',
+        );
+    }
     if (new Set(s.affixes.map((a) => a.id)).size !== s.affixes.length)
       errors.push(s.slot + ': duplicate affixes.');
     if (
       !Number.isInteger(s.minimum) ||
       s.minimum < 0 ||
       s.minimum > s.affixes.filter((a) => a.mode !== 'ignored').length ||
-      s.minimum > 4
+      s.minimum > rollLimit(s)
     )
       errors.push(
         s.slot +
           ': minimum matches must be between 0 and ' +
-          Math.min(4, s.affixes.length) +
+          Math.min(rollLimit(s), s.affixes.length) +
           '.',
       );
     if (
@@ -178,6 +204,41 @@ function combinations(a: number[], n: number): number[][] {
   return a.flatMap((x, i) =>
     combinations(a.slice(i + 1), n - 1).map((c) => [x, ...c]),
   );
+}
+function equivalentTargets(
+  target: Parameters<typeof expandHighlights>[1][number],
+) {
+  let choices = [target];
+  for (const a of target.slot.affixes.filter(
+    (a) => a.equivalent && a.mode !== 'ignored',
+  )) {
+    choices = choices.flatMap((t) => [
+      t,
+      ...mobaEquivalents[a.id].map((id) => {
+        const replace = (n: number) => (n === a.id ? id : n);
+        return {
+          ...t,
+          slot: {
+            ...t.slot,
+            affixes: t.slot.affixes.map((x) => ({ ...x, id: replace(x.id) })),
+          },
+          rule: {
+            ...t.rule,
+            conditions: t.rule.conditions.map((c) =>
+              c.type === 6 || c.type === 7
+                ? {
+                    ...c,
+                    ids: c.ids.map(replace),
+                    greater: c.greater.map(replace),
+                  }
+                : c,
+            ),
+          },
+        };
+      }),
+    ]);
+  }
+  return choices;
 }
 function compileRules(
   b: Build,
@@ -254,7 +315,22 @@ function compileRules(
     s.behavior !== 'only'
       ? [true, false]
       : [false]) {
-      const marked = requireStarred || prefer ? starred : [];
+      const alternativeGA =
+        s.alternatives &&
+        starred.length > rollLimit(s) &&
+        (requireStarred || prefer);
+      if (
+        alternativeGA &&
+        (s.greater || active.some((a) => a.mode === 'required'))
+      ) {
+        errors.push(
+          s.slot +
+            ': use a match count for starred alternatives or reduce the starred list.',
+        );
+        continue;
+      }
+      const marked =
+        !alternativeGA && (requireStarred || prefer) ? starred : [];
       const mandatory = active
         .filter((a) => a.mode === 'required' || marked.includes(a.id))
         .map((a) => a.id);
@@ -272,10 +348,12 @@ function compileRules(
       for (const ga of variants) {
         const greater = [...marked, ...ga];
         const required = [...new Set([...mandatory, ...ga])];
-        if (required.length > 4) {
+        if (required.length > rollLimit(s)) {
           errors.push(
             s.slot +
-              ': these requirements need more than four affixes on one item.',
+              (rollLimit(s) === 4
+                ? ': these requirements need more than four affixes on one item.'
+                : ': too many requirements for this Charm rarity.'),
           );
           continue;
         }
@@ -301,6 +379,13 @@ function compileRules(
           );
           continue;
         }
+        if (alternativeGA && required.length) {
+          errors.push(
+            s.slot +
+              ': Choose up to four starred stats before requiring individual matches.',
+          );
+          continue;
+        }
         if (required.length) {
           base.push(condition(6, required, required.length, greater));
           const extra = minimum - required.length;
@@ -318,6 +403,7 @@ function compileRules(
               6,
               active.map((a) => a.id),
               minimum,
+              alternativeGA ? starred : [],
             ),
           );
         add(
@@ -362,7 +448,11 @@ function compileRules(
   rules.splice(
     1,
     targets.length,
-    ...expandHighlights(b, targets, options?.levels || [1, 2, 3, 4]),
+    ...expandHighlights(
+      b,
+      targets.flatMap(equivalentTargets),
+      options?.levels || [1, 2, 3, 4],
+    ),
   );
   // Targets always win before the shared item-type fallback. Rings, weapons and
   // Charms cannot be distinguished by inventory position in native filters.

@@ -1,5 +1,9 @@
 # Credits and attribution
 
+## Season 16
+
+See [catalog checks](current-season.md) for the pinned DiabloTools metadata, source coverage and limitations. The example library uses the archived Maxroll and Mobalytics planner data described below.
+
 ## Razorplate charm
 
 The [Razorplate charm](https://github.com/DiabloTools/d4data/blob/33e0bfbb5f717d3e560d14a7fb27d5a7f17fd2c0/json/base/meta/Item/Talisman_Charm_Unique_Chest_Unique_Generic_100.itm.json) has a forced affix with ID 1215063. Its [native definition](https://github.com/DiabloTools/d4data/blob/33e0bfbb5f717d3e560d14a7fb27d5a7f17fd2c0/json/base/meta/Affix/Chest_Unique_Generic_100.aff.json) specifies eMagicType 2, Affix_Value_1 with parameter -1 and passive power 1215067. Imports retain it as an item power in notes and exclude it from the count of required base stats.

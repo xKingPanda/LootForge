@@ -1,5 +1,9 @@
+import { manualRules } from '../filter/manual';
+import { archivedGuide } from '../data/examples';
 import { readdirSync, readFileSync } from 'node:fs';
 import { importWithVariants, switchVariant } from '../importers/variants';
+import { hasSealRequirements } from '../filter/progression';
+import { rollLimit } from '../filter/roll-limit';
 import { partialHighlights } from '../filter/partial';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,6 +11,8 @@ import {
   affixes,
   applyStage,
   newBuild,
+  legacyVersion,
+  version,
   preset,
   stages,
   typeByName,
@@ -202,7 +208,12 @@ void test('partial highlights preserve unresolved slots and never inherit Hide',
 
 void test('saved planner variants keep valuable drops visible at every stage and visibility setting', () => {
   const folder = 'tests/fixtures/requested-builds/';
-  const counts = { full: 0, partial: 0, blocked: 0 };
+  let completed = 0,
+    highlights = 0,
+    protectedDrops = 0;
+  const extraRolls = ['Maximum Life', 'Armor', 'Movement Speed'].map(
+    (name) => affixes.find((a) => a.name === name)!.id,
+  );
   for (const file of readdirSync(folder).filter((name) =>
     name.endsWith('.json'),
   )) {
@@ -217,38 +228,44 @@ void test('saved planner variants keep valuable drops visible at every stage and
       for (const stage of stages)
         for (const visibility of ['show', 'dim', 'hide'] as const) {
           const current = applyStage(variant, stage.id, visibility);
+          const context = [file, entry.name, stage.id, visibility].join(' / ');
           const full = compile(current);
-          const partial = partialHighlights(current);
-          if (full.errors.length) {
+          assert.deepEqual(full.errors, [], context);
+          assert.equal(partialHighlights(current), null, context);
+          const rules = decode(validatedCode(full.filter)).rules;
+          assert.ok(rules.length > 0 && rules.length <= 25, context);
+          if (visibility !== 'hide')
             assert.ok(
-              current.equipment.some((s) => s.enabled && s.unresolved.length),
+              rules.every((r) => r.visibility !== 3),
+              context,
             );
-            if (!partial) {
-              assert.equal(file, 'maxroll-blazing-scream-warlock-guide.json');
-              assert.equal(entry.name, 'Starter');
-              assert.ok(
-                full.errors.includes('Off-hand: incompatible item type.'),
-              );
-              counts.blocked++;
-              continue;
+          completed++;
+          for (const s of current.equipment.filter((s) => s.enabled)) {
+            const where = context + ' / ' + s.slot;
+            assert.ok(s.typeIds.length, where);
+            const drop = targetSample(s);
+            // The minimum GA count includes rolls outside the planner's short stat list.
+            for (const id of extraRolls) {
+              if (drop.greater.length >= (s.minGreater || 0)) break;
+              if (!drop.affixes.includes(id)) {
+                drop.affixes.push(id);
+                drop.greater.push(id);
+              }
             }
-            assert.ok(
-              partial.preview.equipment.every((s) => !s.unresolved.length),
-            );
-            counts.partial++;
-          } else {
-            assert.equal(partial, null);
-            counts.full++;
-          }
-          const rules = decode(validatedCode((partial || full).filter)).rules;
-          assert.ok(rules.length <= 25);
-          if (partial || visibility !== 'hide')
-            assert.ok(rules.every((r) => r.visibility !== 3));
-          for (const s of current.equipment.filter(
-            (s) => s.enabled && s.typeIds.length,
-          )) {
+            assert.ok(drop.affixes.length <= rollLimit(s), where);
+            const hit = previewDrop(rules, drop).rule;
+            if (
+              s.slot === 'Seal' &&
+              (s.rarity === 32 || !hasSealRequirements(s))
+            ) {
+              assert.equal(hit?.visibility ?? 0, 0, where);
+            } else {
+              assert.equal(hit?.visibility, 2, where);
+              assert.notEqual(hit?.color, 0xff777777, where);
+              highlights++;
+            }
             const sample = {
-              ...targetSample(s),
+              ...drop,
               affixes: [],
               greater: [],
               uniqueId: undefined,
@@ -264,11 +281,71 @@ void test('saved planner variants keep valuable drops visible at every stage and
               assert.notEqual(
                 previewDrop(rules, { ...sample, ...valuable }).rule?.visibility,
                 3,
+                where,
               );
+              protectedDrops++;
             }
           }
         }
     }
   }
-  assert.deepEqual(counts, { full: 90, partial: 486, blocked: 18 });
+  assert.equal(completed, 594);
+  assert.equal(highlights, 9378);
+  assert.equal(protectedDrops, 38808);
+});
+
+void test('archive recovery requires a matching public guide and leaves other builds alone', () => {
+  const link = 'https://mobalytics.gg/diablo-4/builds/zealspin-paladin-aoelena';
+  assert.equal(archivedGuide(link + '/?variant=1')?.name, 'Zealspin');
+  assert.equal(archivedGuide(link + '-other'), undefined);
+  assert.equal(archivedGuide(link.replace('.gg', '.gg.invalid')), undefined);
+  assert.equal(archivedGuide('bad'), undefined);
+});
+void test('manual setup preserves order, highlight colors, Greater stats and Hide', () => {
+  const list = manualRules(
+    'Build',
+    [
+      {
+        name: 'Helmet',
+        enabled: true,
+        visibility: 2,
+        color: 0xff001234,
+        conditions: [
+          {
+            type: 6,
+            ids: [affixes[0].id],
+            greater: [affixes[0].id],
+            value1: 1,
+          },
+        ],
+      },
+      { name: 'Other', enabled: true, visibility: 3, conditions: [] },
+    ],
+    false,
+  );
+  assert.ok(list.includes('1. Helmet | Highlight #001234'));
+  assert.ok(list.includes('★ Greater ' + affixes[0].name));
+  assert.ok(list.indexOf('2. Other | Hide') > list.indexOf('1. Helmet'));
+});
+
+void test('old Seal selections never silently adopt replacement effects', () => {
+  const b = newBuild('Druid');
+  b.dataVersion = legacyVersion;
+  const slot = b.equipment.find((s) => s.slot === 'Seal')!;
+  slot.enabled = true;
+  slot.affixes = [2581780, 2581784, 2581776].map((id) => ({
+    id,
+    greater: true,
+  }));
+  const restored = parseConfig(JSON.stringify(b));
+  assert.equal(restored.dataVersion, version);
+  const seal = restored.equipment.find((s) => s.slot === 'Seal')!;
+  assert.equal(seal.affixes.length, 0);
+  assert.equal(seal.unresolved.length, 3);
+  assert.ok(
+    compile(applyStage(restored, 'starter')).errors.some((e) =>
+      e.includes('unresolved'),
+    ),
+  );
+  assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
 });

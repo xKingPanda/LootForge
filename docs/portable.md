@@ -3,7 +3,7 @@
 1. Extract the entire ZIP to a folder. Leave the runtime folder beside Start Loot Forge.cmd.
 2. Double-click Start Loot Forge.cmd. If the browser stays closed, open http://127.0.0.1:41739 in your browser.
 3. Paste a public planner link, check the build variant and choose your gear stage. Fix any flagged slots before copying the code.
-4. In Diablo IV, import into a new loot filter. Keep your old filter until you have compared real drops against the preview. The included data targets Season 14.
+4. In Diablo IV, import into a new loot filter. Keep your old filter until you have compared real drops against the preview. Season 16 rules use patch 3.3.1 metadata. The offline examples come from older guides. If import fails, use **Save rule list** to set up the rules manually.
 5. To exit, return to the Loot Forge terminal and press Enter. Closing the tab alone leaves the local server running.
 
 The server accepts connections only on this PC. No administrator rights, separate Node installation or account are required. Planner imports and remote artwork need internet access. If a planner blocks requests, try importing a saved page.

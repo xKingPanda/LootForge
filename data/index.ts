@@ -1,4 +1,6 @@
+import { rollLimit } from '../filter/roll-limit';
 import uniqueRollAffixes from './unique-roll-affixes.json';
+import { mobaSeasonAffixes, mobaSeasonSeals } from './moba-season';
 import uniqueItemAffixes from './unique-item-affixes.json';
 import affixLabels from './affix-labels.json';
 import extendedAffixes from './extended-affixes.json';
@@ -9,12 +11,30 @@ import supplementalAffixes from './supplemental-affixes.json';
 import nativeItems from './native-items.json';
 import sealBonuses from './seal-bonuses.json';
 import raw from './game.json';
+import season from './current-season.json';
 import talismanAffixes from './talisman-affixes.json';
 import uniqueCharms from './unique-charms.json';
 import mythicSeals from './mythic-seals.json';
 import aliases from './affixes.json';
 import type { Build, Equipment } from '../types/index';
-export const version = raw.source;
+export const legacyVersion = raw.source;
+export const currentSeason = 'Season 16';
+export const version = currentSeason + ' · ' + season.build;
+export function itemTypeException(
+  slot: Equipment,
+  cls: string,
+  typeId: number,
+) {
+  return (
+    slot.slot === 'Off-hand' &&
+    slot.specificIds.length > 0 &&
+    slot.specificIds.every((id) =>
+      season.runewords.some(
+        (r) => r.id === id && r.typeId === typeId && r.classes.includes(cls),
+      ),
+    )
+  );
+}
 export const classes = [
   'Barbarian',
   'Druid',
@@ -54,7 +74,11 @@ const combinedAffixes = [
   .concat(
     [
       ...talismanAffixes,
-      ...sealBonuses,
+      ...sealBonuses.filter(
+        (a) => !season.affixes.some((entry) => entry.id === a.id),
+      ),
+      ...season.affixes,
+      ...mobaSeasonAffixes,
       ...uniqueRollAffixes,
       ...uniqueItemAffixes,
       ...supplementalAffixes,
@@ -88,7 +112,10 @@ export const affixes = [
   return label ? { ...a, name: label, keys: [...a.keys, norm(a.name)] } : a;
 });
 export const affixFitsItem = (id: number, itemIds: number[]) => {
-  const restricted = uniqueItemAffixes.find((a) => a.id === id);
+  if (itemIds.includes(2684354) && [2684206, 2684209].includes(id)) return true;
+  const restricted =
+    mobaSeasonAffixes.find((a) => a.id === id) ||
+    uniqueItemAffixes.find((a) => a.id === id);
   return !restricted || restricted.itemIds.some((id) => itemIds.includes(id));
 };
 const affixById = new Map(affixes.map((a) => [a.id, a]));
@@ -99,8 +126,11 @@ const affixFitsSlot = (
   rarity?: number,
 ) =>
   (specificIds === undefined || affixFitsItem(a.id, specificIds)) &&
-  a.scope ===
-    (/Charm/.test(slot) ? 'charm' : slot === 'Seal' ? 'seal' : 'gear') &&
+  (a.scope ===
+    (/Charm/.test(slot) ? 'charm' : slot === 'Seal' ? 'seal' : 'gear') ||
+    (slot === 'Seal' &&
+      [2684206, 2684209].includes(a.id) &&
+      (specificIds === undefined || specificIds.includes(2684354)))) &&
   !supplementalAffixes.some((x) => x.id === a.id && !x.slots.includes(slot)) &&
   (rarity === undefined ||
     !extendedAffixes.some(
@@ -108,7 +138,14 @@ const affixFitsSlot = (
     )) &&
   (rarity !== 2 ||
     !slot.startsWith('Charm') ||
-    extendedAffixes.some((x) => x.id === a.id && x.rarities.includes(2))) &&
+    extendedAffixes.some((x) => x.id === a.id && x.rarities.includes(2)) ||
+    season.charmEligibility.some(
+      (x) =>
+        x.id === a.id &&
+        x.labels.includes(71) &&
+        (x.qualityMask & 2) !== 0 &&
+        x.weight > 0,
+    )) &&
   (specificIds === undefined ||
     specificIds.length > 0 ||
     !uniqueRollAffixes.some((x) => x.id === a.id));
@@ -124,6 +161,10 @@ export function validTargetAffix(id: number, slot: Equipment, cls: string) {
     (!a.classes.length ||
       a.classes.includes('All') ||
       a.classes.includes(cls)) &&
+    (![2684206, 2684209].includes(id) ||
+      (slot.slot === 'Seal'
+        ? slot.specificIds.includes(2684354)
+        : slot.specificIds.includes(2684195))) &&
     affixFitsItem(id, slot.specificIds) &&
     affixFitsSlot(a, slot.slot, undefined, slot.rarity)
   );
@@ -133,7 +174,9 @@ export const itemTypes = raw.itemTypes.map((a) => ({
   name: a.displayName,
   internal: a.internalName,
   category: a.category,
-  classes: a.classes,
+  classes:
+    season.itemTypes.find((t) => t.id === parseInt(a.hash))?.classes ??
+    a.classes,
 }));
 itemTypes.push(
   ...itemSubtypes,
@@ -232,7 +275,12 @@ for (const u of uniqueRecords) {
   g.mythic ||= u.isMythic;
   grouped.set(key, g);
 }
-export const uniques = [...grouped.values(), ...uniqueCharms, ...mythicSeals]
+export const uniques = [
+  ...grouped.values(),
+  ...uniqueCharms,
+  ...mythicSeals,
+  ...mobaSeasonSeals,
+]
   .filter((u) => u.typeId)
   .sort((a, b) => a.name.localeCompare(b.name));
 export const allowedTypes = (cls: string) =>
@@ -337,7 +385,7 @@ export function newBuild(cls = 'Barbarian'): Build {
       id: crypto.randomUUID(),
       name: 'Untitled build',
       class: cls,
-      season: 'Season 15',
+      season: currentSeason,
       weaponMode: 'one-handed',
       preset: 'Best-in-Slot',
       unmatched: 'show',
@@ -417,7 +465,7 @@ export function stageTarget(s: Equipment, id: string): Equipment {
           ? 12
           : 8,
     affixes,
-    minimum: Math.min(stage.stats, count),
+    minimum: Math.min(stage.stats, count, rollLimit(s)),
     ancestral: !special && stage.ancestral,
     greater: 0,
     minGreater: special ? 0 : stage.ga,
@@ -476,26 +524,23 @@ export function preset(b: Build, p: string): Build {
         ...(a.mode !== 'ignored'
           ? {
               mode:
-                p === 'Best-in-Slot'
+                p === 'Best-in-Slot' && !s.alternatives
                   ? ('required' as const)
                   : ('preferred' as const),
             }
           : {}),
       })),
-      minimum:
+      minimum: Math.min(
+        rollLimit(s),
         p === 'Loose'
-          ? Math.min(1, s.affixes.filter((a) => a.mode !== 'ignored').length)
+          ? 1
           : p === 'Upgrade Hunting'
-            ? Math.min(2, s.affixes.filter((a) => a.mode !== 'ignored').length)
+            ? 2
             : p === 'Endgame'
-              ? Math.min(
-                  3,
-                  s.affixes.filter((a) => a.mode !== 'ignored').length,
-                )
-              : Math.min(
-                  4,
-                  s.affixes.filter((a) => a.mode !== 'ignored').length,
-                ),
+              ? 3
+              : 4,
+        s.affixes.filter((a) => a.mode !== 'ignored').length,
+      ),
       ancestral:
         !/Charm|Seal/.test(s.slot) && (p === 'Endgame' || p === 'Best-in-Slot'),
       greater: 0,
@@ -513,7 +558,12 @@ export const talismanSets = raw.talismanSets.map((s) => ({
   id: parseInt(s.hash),
   name: s.displayName,
   classes: s.classes,
-  aliases: s.items.flatMap((i) => [i.displayName, i.internalName]),
+  aliases: [
+    ...s.items.flatMap((i) => [i.displayName, i.internalName]),
+    ...season.setItems
+      .filter((i) => i.setId === parseInt(s.hash))
+      .map((i) => i.internal),
+  ],
 }));
 export const hasTarget = (s: Equipment) =>
   !!(

@@ -6,20 +6,20 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 ![The link importer with options for saved HTML and manual builds](docs/import.png)
 
-## Windows preview · 0.4.0
+## Windows preview · 0.5.0
 
 Download **LootForge-Windows-x64** from the artifacts of a successful [Checks run](https://github.com/xKingPanda/LootForge/actions/workflows/checks.yml). Sign in to GitHub to download artifacts. Extract the whole ZIP and double-click **Start Loot Forge.cmd**. Keep the terminal open while you play. Press Enter there to stop the app.
 
-The editor runs in your browser on this PC. Links and artwork require internet access. The item catalog uses Season 14 references. Newer builds can contain missing or changed items. [In-game verification is open](https://github.com/xKingPanda/LootForge/issues/1).
+The editor runs in your browser on this PC. Links and artwork require internet access. The [Season 16 update](data/current-season.md) uses patch 3.3.1 metadata. Older tooltips and artwork remain for reference. [In-game verification is open](https://github.com/xKingPanda/LootForge/issues/1).
 
 ## Create your first filter
 
 <img align="right" width="242" src="docs/stages.png" alt="A Paladin build with six stages and separate visibility controls">
 
-1. Paste a link and press Enter. Try the [Shield Charge planner](https://maxroll.gg/d4/planner/i339l008#3) or choose **Build manually**.
+1. Paste a link and press Enter. Try [Shield of Retribution](https://maxroll.gg/d4/build-guides/shield-of-retribution-paladin-guide) or open an offline example. The nine archived guides have 33 variants. Live guides can change.
 2. Check the variant. The variant chooses the gear. Your stage sets how closely a drop should match it.
 3. Start with **Show**. A highlight flags a possible upgrade. Check **Review issues** for missing stats.
-4. Choose **Copy filter**. Import the code into a separate Diablo IV filter. Keep your previous filter until you compare real drops with the preview.
+4. Choose **Copy filter**. Import the code into a separate Diablo IV filter. Keep your previous filter until you compare real drops with the preview. If the game rejects the code, choose **Save rule list** and enter the rules in order.
 
 | Stage | Ordinary gear to highlight |
 | --- | --- |
@@ -37,6 +37,10 @@ Short lists use the available stat count. Charms and Seals skip the stage's Ance
 Still missing a ring? Pick the ring and choose **Highlight & keep others** under Loot behavior. This keeps other rings visible because the game uses the same item type for both ring slots. Adjust individual slots after choosing a stage. Changing stage resets slot rules.
 
 **Show** leaves other drops visible. **Dim** uses a gray label. **Hide** requires confirmation. All six stages keep Uniques, Mythics, Greater Affixes and Codex upgrades visible. Older saved presets retain their original behavior until you select a stage.
+
+## Reading a planner
+
+Long stat lists are alternatives. Magic and Rare Charms match one stat, Set Charms up to two and other items up to four. When a planner stars more stats than an item can hold, Final rolls counts a starred gear stat only if it rolls Greater. An overall Greater Affix threshold can also apply. Review crafted equipment, seasonal powers and Horadric notes separately. A listed crafted item may never drop in its finished form.
 
 ## Import and save builds
 

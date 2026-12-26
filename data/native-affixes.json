@@ -13628,12 +13628,12 @@
     "internal": "Talisman_SealAffix_Set_Druid_04_SetPowerBonus",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_PetrifyDuration",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
       70

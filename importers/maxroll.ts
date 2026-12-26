@@ -2,12 +2,31 @@ import { type Adapter, isRecord, jsonSlice } from './shared';
 import nativeItems from '../data/native-items.json';
 import nativeAffixes from '../data/native-affixes.json';
 import aspects from '../data/aspects.json';
-import { norm, itemTypes, uniqueRecords, isTwoHandedType } from '../data/index';
+import sealBonuses from '../data/seal-bonuses.json';
+import { charmVariants } from '../data/current-season.json';
+import {
+  norm,
+  itemTypes,
+  uniqueRecords,
+  isTwoHandedType,
+  talismanSets,
+} from '../data/index';
 
 const typeKeys = itemTypes.map((t) => ({
   internal: norm(t.internal),
   name: norm(t.name),
 }));
+const setCharmNames = new Set(
+  talismanSets.flatMap((set) =>
+    set.aliases.map((alias) => alias.replace(/^Item_/, '')),
+  ),
+);
+const regularCharmAffixes = new Map(
+  charmVariants.map((pair) => [pair.magic, pair.regular]),
+);
+const magicCharmAffixes = new Map(
+  charmVariants.map((pair) => [pair.regular, pair.magic]),
+);
 
 type Modifier = {
   nid?: number | string;
@@ -25,6 +44,7 @@ type PlannerItem = {
   tempered?: Modifier[];
   implicits?: Modifier[];
   transfigured?: Modifier[];
+  horadric?: Modifier;
 };
 type PlannerData = {
   profiles: {
@@ -129,6 +149,7 @@ export const maxroll: Adapter = {
     let ring = 0,
       weapon = 0,
       charm = 0;
+    const warnings = new Set<string>();
     const rows = Object.entries(profile.items || {}).map(([position, id]) => {
       const it = data.items?.[String(id)];
       if (!it)
@@ -196,6 +217,18 @@ export const maxroll: Adapter = {
               ? 'Melee ' + ++weapon
               : 'Weapon';
       const notes: string[] = [];
+      if (it.horadric) {
+        const id = it.horadric.nid ?? it.horadric.id;
+        const name = sealBonuses.find((bonus) => bonus.id === Number(id))?.name;
+        notes.push(
+          'Horadric property: ' +
+            (name ? name + ' ' : '') +
+            (id ?? it.horadric.name ?? 'Unknown'),
+        );
+        warnings.add(
+          'The filter skips Horadric properties. See item notes for those targets.',
+        );
+      }
       for (const a of it.aspects || []) {
         const aspect = aspects.find((x) => x.id === Number(a.nid));
         notes.push(
@@ -214,6 +247,29 @@ export const maxroll: Adapter = {
                 String(a.nid)
               ]?.internal || a.nid),
           );
+      const charmAffixes =
+        it.id === 'Talisman_Charm_Magic'
+          ? magicCharmAffixes
+          : it.id === 'Talisman_Charm_Rare' || setCharmNames.has(it.id)
+            ? regularCharmAffixes
+            : undefined;
+      const stats = (it.explicits || []).map((a) => {
+        const raw = a.nid ?? a.id ?? a.name ?? 'Unrecognized source affix';
+        const match = charmAffixes?.get(Number(raw));
+        if (match) {
+          notes.push(
+            'Maxroll listed affix ' +
+              raw +
+              '. Matching ' +
+              match +
+              ' for this charm rarity.',
+          );
+          warnings.add(
+            'Some stats use different IDs on Magic Charms. The filter matches each charm’s rarity. Item notes show both IDs.',
+          );
+        }
+        return { name: String(match ?? raw), greater: a.greater === true };
+      });
       return {
         slot,
         type: type?.id,
@@ -225,14 +281,12 @@ export const maxroll: Adapter = {
           unique?.internalName || (/unique/i.test(it.id) ? it.id : undefined),
         mythic: it.mythic === true || it.rarity === 'Mythic',
         notes,
-        stats: (it.explicits || []).map((a) => ({
-          name: String(a.nid ?? a.id ?? a.name ?? 'Unrecognized source affix'),
-          greater: a.greater === true,
-        })),
+        stats,
       };
     });
     const season = payload.season ?? data.season;
     return {
+      candidatePool: true,
       name:
         (typeof payload.name === 'string' && payload.name) || 'Maxroll build',
       season:
@@ -248,7 +302,7 @@ export const maxroll: Adapter = {
         name: p.name || 'Profile ' + i,
       })),
       rows,
-      warnings: [],
+      warnings: Array.from(warnings),
     };
   },
 };

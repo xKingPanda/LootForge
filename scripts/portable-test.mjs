@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
@@ -43,6 +43,32 @@ test(
     }
     const release = await (await fetch(origin + '/api/version')).json();
     assert.equal(release.channel, 'Portable');
+    const folder = new URL(
+      '../tests/fixtures/requested-builds/',
+      import.meta.url,
+    );
+    const fixtures = readdirSync(folder).filter((name) =>
+      name.endsWith('.json'),
+    );
+    assert.equal(fixtures.length, 9);
+    for (const file of fixtures) {
+      const response = await fetch(
+        origin + '/api/examples?id=' + encodeURIComponent(file.slice(0, -5)),
+      );
+      assert.equal(response.status, 200);
+      assert.deepEqual(
+        (await response.json()).payload,
+        JSON.parse(readFileSync(new URL(file, folder), 'utf8')),
+      );
+    }
+    for (const query of [
+      '',
+      '?id=constructor',
+      '?id=__proto__',
+      '?id=../package',
+      '?id=unknown',
+    ])
+      assert.equal((await fetch(origin + '/api/examples' + query)).status, 404);
     const item = catalog.find((x) => tooltips[x.id]);
     const detail = await (
       await fetch(origin + '/api/item?name=' + encodeURIComponent(item.name))

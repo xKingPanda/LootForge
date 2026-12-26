@@ -1414,8 +1414,7 @@ textarea:focus-visible,
 }
 .landing {
   min-height: 100svh;
-  background:
-    radial-gradient(ellipse at 50% 32%, #392a1d80, transparent 55%), #101112;
+  background: #121314;
 }
 .landing .workspace {
   display: flex;
@@ -1436,19 +1435,16 @@ textarea:focus-visible,
   outline: 2px dashed #c7a36b;
 }
 .insignia {
-  width: min(100%, 560px);
-  margin: 0 auto 24px;
+  width: min(74%, 355px);
+  margin: 0 auto 14px;
 }
-.kicker {
-  font-size: 11px;
-  text-transform: uppercase;
+.season-line {
+  font-size: 15px;
   color: #d6b37c;
-  letter-spacing: 4px;
-  font-weight: 600;
 }
 .import-panel h1 {
   font:
-    normal clamp(40px, 6vw, 74px)/1.1 Georgia,
+    normal clamp(32px, 4vw, 56px)/1.1 Georgia,
     serif;
   letter-spacing: -0.045em;
   color: #f7efdd;
@@ -1461,12 +1457,11 @@ textarea:focus-visible,
   font-weight: 400;
 }
 .landing .url-row {
-  margin: 34px auto 18px;
+  margin: 24px auto 12px;
   background: #191a1b;
   border: 1px solid #7b6548;
   padding: 8px 8px 8px 20px;
   border-radius: 9px;
-  box-shadow: 0 12px 38px #0004;
 }
 .landing .url-row:focus-within {
   border-color: #e2bd80;
@@ -1538,24 +1533,25 @@ textarea:focus-visible,
   clear: both;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
+  gap: 1px;
+  background: #46413a;
+  border: 1px solid #46413a;
 }
 .stage-row label {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: 5px;
-  padding: 12px 9px;
+  place-items: center;
+  text-align: center;
   cursor: pointer;
-  color: #ddd6cc;
+  padding: 10px 5px;
+  min-height: 46px;
+  color: #e1d9ce;
   background: #1b1c1e;
-  border: 1px solid #393939;
-  border-radius: 6px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 550;
 }
 .stage-row label:hover {
-  border-color: #978061;
+  background: #292623;
 }
 .stage-row input {
   position: absolute;
@@ -1564,13 +1560,7 @@ textarea:focus-visible,
   height: 100%;
   cursor: pointer;
 }
-.stage-row span {
-  font:
-    12px Georgia,
-    serif;
-  color: #bcaa8d;
-  letter-spacing: 0.1em;
-}
+
 .stage-row label:has(:checked) {
   background: #352b1f;
   border-color: #d6ae73;
@@ -1704,8 +1694,7 @@ textarea:focus-visible,
   }
   .stage-row label {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    justify-content: center;
     padding: 12px 7px;
     font-size: 13px;
     min-height: 46px;
@@ -1844,4 +1833,98 @@ header {
 .partial button {
   font-weight: 600;
   border-color: #917755;
+}
+
+.import-layout {
+  margin: auto;
+  width: min(100%, 1100px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(332px, 36%);
+  gap: clamp(34px, 5vw, 80px);
+  align-items: center;
+  padding-block: 30px;
+}
+.library {
+  border-left: 1px solid #403933;
+  padding-left: clamp(22px, 3vw, 44px);
+}
+.library h2 {
+  font:
+    normal 28px Georgia,
+    serif;
+  margin: 0;
+  color: #f7efdd;
+}
+.library p {
+  margin: 6px 0 16px;
+  font-size: 14px;
+  color: #c9c2b7;
+}
+.library button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+  width: 100%;
+  border: none;
+  border-top: 1px solid #373533;
+  background: transparent;
+  border-radius: 0;
+  padding: 9px 4px;
+  color: #eee5d9;
+}
+.library button:hover,
+.library button:focus-visible {
+  background: #272521;
+  color: #ffdc9d;
+}
+.library button span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.library strong {
+  font-size: 15px;
+  font-weight: 550;
+}
+.library small {
+  letter-spacing: normal;
+  font-size: 13px;
+  display: block;
+  color: #bcb6ad;
+  margin-top: 2px;
+}
+.library button span + span,
+.library svg {
+  color: #d8b982;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.landing .import-panel .error {
+  margin: 12px auto;
+}
+@media (max-width: 990px) {
+  .import-layout {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 670px;
+    gap: 30px;
+  }
+  .library {
+    border-left: 0;
+    padding: 0;
+  }
+  .landing .workspace {
+    justify-content: start;
+  }
+  .landing .import-panel {
+    padding: 0;
+  }
+  .import-layout {
+    padding-top: 16px;
+  }
+}
+
+.archive-link {
+  display: block;
+  margin: 10px auto 0;
+  min-height: 40px;
 }

@@ -1,4 +1,6 @@
-import { isRecord, jsonSlice, type Adapter } from './shared';
+import { mobalyticsStat } from './mobalytics-mapping';
+import seasonalUniques from '../data/seasonal-uniques.json';
+import { isRecord, jsonSlice, type ImportedRow, type Adapter } from './shared';
 
 type Stat = {
   id?: string | number;
@@ -38,6 +40,90 @@ type Variant = {
     modifiers?: Stat[];
   }[];
 };
+const runewords = new Set(
+  seasonalUniques
+    .filter((u) => u.sourceKind === 'runeword')
+    .map((u) => u.displayName),
+);
+function readRow(
+  { gameEntity: item, gameSlotSlug: slot }: Slot & { gameEntity: Entity },
+  variant: Variant,
+  cls: string | undefined,
+): ImportedRow {
+  const modifiers = item.modifiers || {};
+  const kind = /charm/i.test(slot)
+    ? 'charm'
+    : /seal/i.test(slot)
+      ? 'seal'
+      : 'gear';
+  const primary = (modifiers[`${kind}Stats`] || []).filter(Boolean);
+  const fallback =
+    kind === 'gear'
+      ? []
+      : (variant.talismansPriorityList || [])
+          .filter((p) =>
+            p.type ? p.type === slot : !!item.slug && p.slug === item.slug,
+          )
+          .flatMap((p) => p.modifiers || [])
+          .filter((a) => a?.type === kind);
+  const itemName = item.title || item.slug;
+  const notes = [
+    ...(item.type === 'aspects' ? ['Aspect: ' + itemName] : []),
+    ...noteFields.flatMap(([key, label, fallbackLabel]) =>
+      (modifiers[key] || [])
+        .filter(Boolean)
+        .map(
+          (a) => label + ': ' + (a.title || a.id || a.slug || fallbackLabel),
+        ),
+    ),
+  ];
+  const stats = new Map<string, ImportedRow['stats'][number]>();
+  for (const a of [...primary, ...fallback]) {
+    const slug = String(
+      a.id || a.slug || a.title || a.name || 'Unrecognized source affix',
+    );
+    const weaponRoll =
+      (slot === 'weapon' || slot === 'offhand') && slug === 'weapon-damage-min';
+    const mapped = mobalyticsStat(
+      weaponRoll ? 'weapon-damage' : slug,
+      kind,
+      cls,
+      item.slug,
+    );
+    const existing = stats.get(slug);
+    const greater =
+      a.isGreater === true ||
+      a.isGreaterAffix === true ||
+      existing?.greater === true;
+    if (
+      !existing &&
+      slug.includes('-sealaffix-set-warlock-') &&
+      mapped.name === '2590218'
+    ) {
+      notes.push(
+        'The planner uses a Warlock label for Fire Damage. The Sorcerer seal uses the same Fire multiplier.',
+      );
+    }
+    stats.set(slug, { ...mapped, greater });
+  }
+  const mythic =
+    modifiers.isMythic === true ||
+    item.entity?.mythic === true ||
+    item.entity?.rarity === 'Mythic';
+  return {
+    slot,
+    itemName,
+    mythic,
+    unique:
+      item.type === 'uniqueItems' ||
+      item.entity?.rarity === 'Unique' ||
+      item.entity?.rarity === 'Mythic'
+        ? itemName
+        : undefined,
+    notes,
+    stats: [...stats.values()],
+  };
+}
 function hasEquipment(value: unknown): value is Variant {
   return (
     isRecord(value) &&
@@ -119,61 +205,21 @@ export const mobalytics: Adapter = {
       );
     const rows = chosen.genericBuilder.slots
       .filter((s): s is Slot & { gameEntity: Entity } => !!s.gameEntity)
-      .map((s) => ({
-        slot: s.gameSlotSlug,
-        itemName: s.gameEntity.title || s.gameEntity.slug,
-        mythic:
-          s.gameEntity.modifiers?.isMythic === true ||
-          s.gameEntity.entity?.mythic === true,
-        unique:
-          s.gameEntity.type === 'uniqueItems' ||
-          s.gameEntity.entity?.rarity === 'Unique'
-            ? s.gameEntity.title || s.gameEntity.slug
-            : undefined,
-        notes: [
-          ...(s.gameEntity.type === 'aspects'
-            ? ['Aspect: ' + (s.gameEntity.title || s.gameEntity.slug)]
-            : []),
-          ...noteFields.flatMap(([key, label, fallback]) =>
-            (s.gameEntity.modifiers?.[key] || [])
-              .filter(Boolean)
-              .map(
-                (a) => label + ': ' + (a.title || a.id || a.slug || fallback),
-              ),
-          ),
-        ],
-        stats: (() => {
-          const kind = /charm/i.test(s.gameSlotSlug)
-            ? 'charm'
-            : /seal/i.test(s.gameSlotSlug)
-              ? 'seal'
-              : 'gear';
-          const modifiers = s.gameEntity.modifiers || {};
-          const primary = (modifiers[`${kind}Stats`] || []).filter(Boolean);
-          const fallback =
-            kind === 'gear'
-              ? []
-              : (chosen.talismansPriorityList || [])
-                  .filter(
-                    (p) =>
-                      p.type === s.gameSlotSlug || p.slug === s.gameEntity.slug,
-                  )
-                  .flatMap((p) => p.modifiers || [])
-                  .filter((a) => a?.type === kind);
-          return [...primary, ...fallback]
-            .map((a) => ({
-              name: String(
-                a.id ||
-                  a.slug ||
-                  a.title ||
-                  a.name ||
-                  'Unrecognized source affix',
-              ),
-              greater: a.isGreater === true || a.isGreaterAffix === true,
-            }))
-            .filter((a) => a.name.length);
-        })(),
-      }));
+      .map((s) => readRow(s, chosen, cl));
+    const extended = rows.filter((r) => r.stats.length > 4);
+    const candidatePool =
+      extended.length > 0 &&
+      extended.every(
+        (r) =>
+          r.unique && runewords.has(r.unique.replace(/\s*\([^()]+\)$/, '')),
+      );
+    if (candidatePool) {
+      warnings.push(
+        'More than four stats listed for ' +
+          extended.map((r) => r.unique).join(', ') +
+          '. The filter uses them as alternatives. Check which rolls are possible in your game version.',
+      );
+    }
     if (
       chosen.genericBuilder.slots.some((s) => /charm|seal/.test(s.gameSlotSlug))
     )
@@ -181,6 +227,7 @@ export const mobalytics: Adapter = {
         'Talisman affixes are imported where mapped. Review charm and seal set identities against your planner.',
       );
     return {
+      candidatePool,
       name: root.name,
       className: cl,
       season: (() => {

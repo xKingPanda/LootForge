@@ -6,6 +6,7 @@ import { createInterface } from 'node:readline';
 import { POST as importBuild } from '../app/api/import/route.ts';
 import { GET as item } from '../app/api/item/route.ts';
 import { GET as version } from '../app/api/version/route.ts';
+import { GET as example } from '../app/api/examples/route.ts';
 
 const port = 41739;
 const host = '127.0.0.1';
@@ -35,6 +36,7 @@ async function route(req) {
   const url = new URL(origin + req.url);
   if (req.method === 'GET') {
     if (url.pathname === '/api/version') return version();
+    if (url.pathname === '/api/examples') return example(new Request(url));
     if (url.pathname === '/api/item') return item(new Request(url));
     const asset = files.get(url.pathname);
     if (asset)

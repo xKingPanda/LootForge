@@ -1,4 +1,5 @@
 'use client';
+import { rollLimit } from '@/filter/roll-limit';
 import { requiresStarredGA } from '@/filter/target-policy';
 import { TargetBehavior } from './target-behavior';
 import { clearTarget } from './equipment-model';
@@ -650,7 +651,7 @@ export function Armory({
                       aria-label="Minimum matching affixes"
                       type="number"
                       min={active.length ? 1 : 0}
-                      max={Math.min(4, active.length)}
+                      max={Math.min(rollLimit(s), active.length)}
                       value={s.minimum}
                       onChange={(e) =>
                         edit({
@@ -707,9 +708,15 @@ export function Armory({
                   </label>
                 </div>
                 <p className="fine">
-                  ★ marks a preferred Greater Affix. Final rolls requires
-                  starred stats on ordinary gear. Check slot eligibility in
-                  game.
+                  ★ marks a preferred Greater Affix.{' '}
+                  {s.alternatives && (
+                    <>Choose up to {rollLimit(s)} matches from this list. </>
+                  )}
+                  {!/Charm|Seal/.test(s.slot) &&
+                    (s.alternatives &&
+                    active.filter((a) => a.greater).length > rollLimit(s)
+                      ? 'In Final rolls, starred alternatives count only as Greater Affixes.'
+                      : 'Final rolls requires every starred stat on this item.')}
                 </p>
               </details>
               {named(s) && !/Charm|Seal/.test(s.slot) && (
