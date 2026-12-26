@@ -23,7 +23,6 @@ export function buildInfo(root, command, edition) {
     'components',
     'data',
     'filter',
-    'hooks',
     'importers',
     'lib',
     'storage',
