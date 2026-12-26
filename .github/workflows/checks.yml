@@ -26,3 +26,34 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Verify and stage the Windows runtime
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP node-win.zip
+          Invoke-WebRequest https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip -OutFile $archive
+          if ((Get-FileHash $archive).Hash -ne 'E612AF99F626AB415EA225AF6BCE5C971FEB448CB5CAE250BB1C3FA50C5F7D9F') {
+            throw 'Unexpected runtime archive'
+          }
+          Expand-Archive -LiteralPath $archive -DestinationPath ..
+      - run: node scripts/portable.mjs
+      - run: node scripts/portable-test.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: LootForge-Windows-x64
+          path: ../Portable/
+          if-no-files-found: error
+          retention-days: 14

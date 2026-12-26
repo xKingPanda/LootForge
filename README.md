@@ -1,62 +1,58 @@
-<h1 align="center">
-  <img src="public/favicon.svg" width="68" alt=""><br>
-  Sanctum Loot Forge
-</h1>
+# Sanctum Loot Forge
 
-<p align="center">
-  Turn a Diablo IV build into a loot filter.<br>
-  Choose the gear you want, test sample drops, and copy the filter code into the game.
-</p>
+Turn a public Diablo IV build link into a loot filter. Choose how far your gear has progressed, preview drops and copy the code into the game.
 
-<p align="center">
-  <a href="#run-locally">Quick start</a> ·
-  <a href="#create-your-first-filter">First filter</a> ·
-  <a href="docs/development.md">Development</a> ·
-  <a href="https://github.com/xKingPanda/LootForge/issues">Issues</a>
-</p>
+[Windows setup](docs/portable.md) · [Development](docs/development.md) · [Test results](docs/verification.md) · [Report a problem](https://github.com/xKingPanda/LootForge/issues)
 
-> **Preview · v0.3.8**  
-> The bundled catalog targets Season 14. The encoder passes automated round-trip tests. In-game compatibility still needs verification. Review the imported rules before enabling a filter.
+![The link importer with options for saved HTML and manual builds](docs/import.png)
 
-## Run locally
+## Windows preview · 0.4.0
 
-Install Node.js 22.13 or newer and pnpm 10. From a terminal, run
+Download **LootForge-Windows-x64** from the artifacts of a successful [Checks run](https://github.com/xKingPanda/LootForge/actions/workflows/checks.yml). Sign in to GitHub to download artifacts. Extract the whole ZIP and double-click **Start Loot Forge.cmd**. Keep the terminal open while you play. Press Enter there to stop the app.
+
+The editor runs in your browser on this PC. Links and artwork require internet access. The item catalog uses Season 14 references. Newer builds can contain missing or changed items. [In-game verification is open](https://github.com/xKingPanda/LootForge/issues/1).
+
+## Create your first filter
+
+<img align="right" width="242" src="docs/stages.png" alt="A Paladin build with six stages and separate visibility controls">
+
+1. Paste a link and press Enter. Try the [Shield Charge planner](https://maxroll.gg/d4/planner/i339l008#3) or choose **Build manually**.
+2. Check the variant. The variant chooses the gear. Your stage sets how closely a drop should match it.
+3. Start with **Show**. A highlight flags a possible upgrade. Check **Review issues** for missing stats.
+4. Choose **Copy filter**. Import the code into a separate Diablo IV filter. Keep your previous filter until you compare real drops with the preview.
+
+| Stage | Ordinary gear to highlight |
+| --- | --- |
+| Leveling | Rare or Legendary with one matching stat |
+| Season start | Legendary with one match |
+| Fill gaps | Legendary with two matches |
+| Ancestral | Ancestral Legendary with two matches |
+| Greater affixes | Ancestral with three matches and at least one Greater Affix |
+| Final rolls | Ancestral with four matches and at least two Greater Affixes, including starred stats |
+
+<br clear="right">
+
+Short lists use the available stat count. Charms and Seals skip the stage's Ancestral and Greater Affix requirements. Stages cannot inspect your inventory or check individual roll values.
+
+Still missing a ring? Pick the ring and choose **Highlight & keep others** under Loot behavior. This keeps other rings visible because the game uses the same item type for both ring slots. Adjust individual slots after choosing a stage. Changing stage resets slot rules.
+
+**Show** leaves other drops visible. **Dim** uses a gray label. **Hide** requires confirmation. All six stages keep Uniques, Mythics, Greater Affixes and Codex upgrades visible. Older saved presets retain their original behavior until you select a stage.
+
+## Import and save builds
+
+Maxroll guides and planner links can select specific profiles. Mobalytics, D4Builds, Icy Veins and InfinityBuilds also have import adapters. Some sites block requests or load gear only after the page opens. Try **Open saved HTML** if the saved page contains equipment data.
+
+Use **Crafted** to keep a stat as a note. **Use on drops** adds it to the match list. **Discard** removes the unresolved entry. Review each decision before copying.
+
+**Saved builds → Export build configuration** creates an editable backup. Browser profiles and local addresses have separate storage. A game code contains only the compiled rules.
+
+## Run from source
+
+Use Node.js 24 and pnpm 10 in the repository folder.
 
 ```sh
-git clone https://github.com/xKingPanda/LootForge.git
-cd LootForge
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open the local address printed by the server. Saved builds stay in that browser at that address.
-
-## Create your first filter
-
-1. In **Build editor**, pick a class and an equipment slot. Choose an item or add the affixes you want. You can also start from a planner link.
-2. Resolve any unrecognized stats, then select **Generate filter**. Compare a matching drop with an unrelated one in the simulator. It shows which rule matched first.
-3. Select **Copy import code**. In Diablo IV, open **Loot Filter → New Filter → Import** and review the rules.
-
-### What should the filter keep?
-
-| Question | Try this in the editor |
-| --- | --- |
-| Would these gloves be an upgrade? | Set the required affixes and minimum item power, then preview a matching pair. |
-| What happens to a Greater Affix on another item? | Preview **Unrelated Greater Affix** and inspect the first matching rule. |
-| Could I miss an Aspect upgrade? | Check the Codex setting and preview **Codex upgrade**. |
-
-## Import and save builds
-
-The editor includes importers for Maxroll, Mobalytics, D4Builds, Icy Veins and InfinityBuilds. Planner layouts and access restrictions can change. If a link fails, try importing saved HTML that contains the build data.
-
-Use **Saved builds → Export build configuration** to keep an editable backup or move to another browser. The game import code contains the compiled rules. Keep the configuration if you plan to change your targets later.
-
-## Roadmap
-
-- Verify exported codes against actual drops in the game client.
-- Expand coverage for planner variants and new item identifiers.
-- Make unresolved stats easier to review before export.
-
-See [development and testing](docs/development.md) for the compiler pipeline and [data credits](data/NOTICE.md) for catalog sources.
-
-Unofficial community project. Diablo IV is a trademark of Blizzard Entertainment. Loot Forge is independent of Blizzard Entertainment.
+See the [catalog credits](data/NOTICE.md). Diablo IV is a trademark of Blizzard Entertainment. This community project is independent of Blizzard Entertainment.

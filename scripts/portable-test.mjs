@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { test } from 'node:test';
+
+const runtime = resolve(import.meta.dirname, '../../Portable/runtime');
+const origin = 'http://127.0.0.1:41739';
+const catalog = JSON.parse(
+  readFileSync(new URL('../data/item-details.json', import.meta.url)),
+);
+const tooltips = JSON.parse(
+  readFileSync(new URL('../data/item-tooltips.json', import.meta.url)),
+);
+
+test(
+  'the portable package serves the editor and local routes, then stops on Enter',
+  { timeout: 15000 },
+  async (t) => {
+    const child = spawn(
+      resolve(runtime, 'node.exe'),
+      [resolve(runtime, 'server.mjs'), '--no-open', '--stop-on-input'],
+      { windowsHide: true, stdio: ['pipe', 'pipe', 'inherit'] },
+    );
+    t.after(() => {
+      if (child.exitCode === null) child.kill();
+    });
+    const done = once(child, 'exit');
+    let output = '';
+    for await (const chunk of child.stdout) {
+      output += chunk;
+      if (output.includes('Press Enter')) break;
+    }
+    assert.ok(
+      output.includes('Press Enter'),
+      'Stop any other copy before the test.',
+    );
+    for (const path of ['/', '/app.js', '/app.css', '/favicon.svg']) {
+      const response = await fetch(origin + path);
+      assert.equal(response.status, 200);
+      assert.ok((await response.text()).length > 0);
+    }
+    const release = await (await fetch(origin + '/api/version')).json();
+    assert.equal(release.channel, 'Portable');
+    const item = catalog.find((x) => tooltips[x.id]);
+    const detail = await (
+      await fetch(origin + '/api/item?name=' + encodeURIComponent(item.name))
+    ).json();
+    assert.deepEqual(detail.stats, tooltips[item.id].stats);
+    assert.equal((await fetch(origin + '/api/item?name=Unknown')).status, 404);
+    const post = (source, body) =>
+      fetch(origin + '/api/import', {
+        method: 'POST',
+        headers: { origin: source, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: body }),
+      });
+    assert.equal((await post('https://example.org', 'invalid')).status, 403);
+    assert.equal((await post(origin, 'invalid')).status, 422);
+    assert.equal((await post(origin, 'x'.repeat(3000))).status, 413);
+    assert.equal((await fetch(origin + '/runtime/node.exe')).status, 404);
+    child.stdin.end('\r\n');
+    assert.deepEqual(await done, [0, null]);
+  },
+);
