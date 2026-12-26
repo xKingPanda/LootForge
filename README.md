@@ -44,6 +44,8 @@ Maxroll guides and planner links can select specific profiles. Mobalytics, D4Bui
 
 Use **Crafted** to keep a stat as a note. **Use on drops** adds it to the match list. **Discard** removes the unresolved entry. Review each decision before copying.
 
+If some slots need review, **Use ready slots only** lists the skipped slots before you copy. This partial filter leaves every drop visible. It keeps the full build and all unresolved stats in the editor. Incompatible gear can still block the partial filter.
+
 **Saved builds → Export build configuration** creates an editable backup. Browser profiles and local addresses have separate storage. A game code contains only the compiled rules.
 
 ## Run from source

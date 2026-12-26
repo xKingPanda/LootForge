@@ -53,6 +53,7 @@ import {
 } from '@/data/index';
 import { targetSample } from '@/filter/sample';
 import { previewDrop } from '@/filter/preview';
+import { partialHighlights } from '@/filter/partial';
 import { compile } from '@/filter/compiler';
 import { validatedCode } from '@/filter/codec';
 import { parseConfig, download, saveCurrent } from '@/storage/index';
@@ -161,9 +162,11 @@ export default function Home() {
       body: string;
       action: () => void;
     } | null>(null),
-    [result, setResult] = useState<{ code: string; rules: Rule[] } | null>(
-      null,
-    ),
+    [result, setResult] = useState<{
+      code: string;
+      rules: Rule[];
+      partial?: NonNullable<ReturnType<typeof partialHighlights>>;
+    } | null>(null),
     [saving, setSaving] = useState('Saved on this device'),
     [storageConflict, setStorageConflict] = useState(false);
   const importRequest = useRef(0);
@@ -321,6 +324,10 @@ export default function Home() {
     [build],
   );
   const compiled = useMemo(() => (build ? compile(build) : null), [build]);
+  const partial = useMemo(
+    () => (build && compiled?.errors.length ? partialHighlights(build) : null),
+    [build, compiled],
+  );
   const reviewIssue = (message: string) => {
     const slot = build?.equipment.find((s) => message.startsWith(s.slot + ':'));
     if (slot)
@@ -918,6 +925,43 @@ export default function Home() {
                         ))}
                       </div>
                     )}
+                    {partial && (
+                      <div className="partial">
+                        <p>
+                          <strong>
+                            {partial.preview.equipment.length} targets ready
+                          </strong>{' '}
+                          · {partial.skipped.length} slots need review
+                        </p>
+                        <button
+                          onClick={() =>
+                            setConfirm({
+                              title: 'Copy partial highlights?',
+                              body:
+                                'No drops hidden or dimmed. Skipped slots · ' +
+                                partial.skipped.join(', ') +
+                                '. Your full build stays editable.',
+                              action: () => {
+                                try {
+                                  const code = validatedCode(partial.filter);
+                                  setResult({
+                                    code,
+                                    rules: partial.filter.rules,
+                                    partial,
+                                  });
+                                  setView('result');
+                                  void copyCode(code);
+                                } catch (e) {
+                                  setError((e as Error).message);
+                                }
+                              },
+                            })
+                          }
+                        >
+                          Use ready slots only
+                        </button>
+                      </div>
+                    )}
                     <Armory
                       key={`${build.id}:${build.variants?.activeId || ''}`}
                       build={build}
@@ -1060,12 +1104,18 @@ export default function Home() {
         {view === 'result' && result && (
           <section className="result">
             <small>NATIVE DIABLO IV FILTER</small>
-            <h1>Filter ready</h1>
+            <h1>{result.partial ? 'Partial highlights' : 'Filter ready'}</h1>
+            {result.partial && (
+              <p className="warning">
+                No hide rules. Skipped slots ·{' '}
+                {result.partial.skipped.join(', ')}
+              </p>
+            )}
             <p>
               {build.name} · {build.class} · {build.preset} ·{' '}
               {result.rules.length} / 25 rules
             </p>
-            {build.name.length > 30 && (
+            {!result.partial && build.name.length > 30 && (
               <p className="fine">
                 In-game filter name:{' '}
                 {Array.from(build.name).slice(0, 30).join('')}. Your full build
@@ -1098,13 +1148,16 @@ export default function Home() {
               In Diablo IV: open Loot Filter → New Filter → Import. Review the
               rules in game, especially after a patch.
             </p>
-            <DropPreview build={build} rules={result.rules} />
+            <DropPreview
+              build={result.partial?.preview || build}
+              rules={result.rules}
+            />
             <h2>Rule order</h2>
             <p className="muted">
               Evaluated in order. The first matching rule determines the
               appearance.
             </p>
-            {compiled.warnings.map((w) => (
+            {(result.partial?.warnings || compiled.warnings).map((w) => (
               <p className="fine" key={w}>
                 {w}
               </p>

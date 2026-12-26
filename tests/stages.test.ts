@@ -1,3 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { importWithVariants, switchVariant } from '../importers/variants';
+import { partialHighlights } from '../filter/partial';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -172,4 +175,100 @@ void test('stale or empty configurations cannot produce an unsafe stage filter',
   }
   b.equipment[0].behavior = 'only';
   assert.ok(compile(b).errors.length);
+});
+
+void test('partial highlights preserve unresolved slots and never inherit Hide', () => {
+  const build = applyStage(helm(), 'gaps', 'hide');
+  const chest = build.equipment[1];
+  chest.enabled = true;
+  chest.unresolved = ['Unknown planner stat'];
+  const original = structuredClone(build);
+  assert.ok(compile(build).errors.length);
+  const partial = partialHighlights(build);
+  assert.ok(partial);
+  assert.deepEqual(partial.skipped, [chest.slot]);
+  const rules = decode(validatedCode(partial.filter)).rules;
+  assert.ok(rules.every((r) => r.visibility !== 3));
+  assert.equal(
+    previewDrop(rules, targetSample(build.equipment[0])).rule?.visibility,
+    2,
+  );
+  assert.equal(previewDrop(rules, targetSample(chest)).rule, undefined);
+  assert.deepEqual(build, original);
+  assert.equal(partialHighlights({ ...build, protectGA: false }), null);
+  build.equipment[0].unresolved = ['Unknown'];
+  assert.equal(partialHighlights(build), null);
+});
+
+void test('saved planner variants keep valuable drops visible at every stage and visibility setting', () => {
+  const folder = 'tests/fixtures/requested-builds/';
+  const counts = { full: 0, partial: 0, blocked: 0 };
+  for (const file of readdirSync(folder).filter((name) =>
+    name.endsWith('.json'),
+  )) {
+    const source = JSON.parse(readFileSync(folder + file, 'utf8'));
+    const { build } = importWithVariants(
+      source,
+      'https://' + file.split('-')[0] + '.gg/diablo-4/builds/test',
+    );
+    assert.ok(build.variants);
+    for (const entry of build.variants.entries) {
+      const variant = switchVariant(build, entry.id);
+      for (const stage of stages)
+        for (const visibility of ['show', 'dim', 'hide'] as const) {
+          const current = applyStage(variant, stage.id, visibility);
+          const full = compile(current);
+          const partial = partialHighlights(current);
+          if (full.errors.length) {
+            assert.ok(
+              current.equipment.some((s) => s.enabled && s.unresolved.length),
+            );
+            if (!partial) {
+              assert.equal(file, 'maxroll-blazing-scream-warlock-guide.json');
+              assert.equal(entry.name, 'Starter');
+              assert.ok(
+                full.errors.includes('Off-hand: incompatible item type.'),
+              );
+              counts.blocked++;
+              continue;
+            }
+            assert.ok(
+              partial.preview.equipment.every((s) => !s.unresolved.length),
+            );
+            counts.partial++;
+          } else {
+            assert.equal(partial, null);
+            counts.full++;
+          }
+          const rules = decode(validatedCode((partial || full).filter)).rules;
+          assert.ok(rules.length <= 25);
+          if (partial || visibility !== 'hide')
+            assert.ok(rules.every((r) => r.visibility !== 3));
+          for (const s of current.equipment.filter(
+            (s) => s.enabled && s.typeIds.length,
+          )) {
+            const sample = {
+              ...targetSample(s),
+              affixes: [],
+              greater: [],
+              uniqueId: undefined,
+              setId: undefined,
+              rarity: 8,
+            };
+            for (const valuable of [
+              { rarity: 16 },
+              { rarity: 32 },
+              { codex: true },
+              { greater: [1], affixes: [1] },
+            ]) {
+              assert.notEqual(
+                previewDrop(rules, { ...sample, ...valuable }).rule?.visibility,
+                3,
+              );
+            }
+          }
+        }
+    }
+  }
+  assert.deepEqual(counts, { full: 90, partial: 486, blocked: 18 });
 });
