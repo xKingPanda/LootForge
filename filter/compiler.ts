@@ -8,8 +8,8 @@ import {
 import { optimize } from './optimizer';
 import type { Build, Condition, Rule, NativeFilter } from '../types/index';
 import {
-  affixesForSlot,
-  affixFitsItem,
+  validTargetAffix,
+  stages,
   itemTypes,
   uniques,
   classes,
@@ -31,6 +31,24 @@ export const condition = (
 });
 export function validateBuild(b: Build) {
   const errors: string[] = [];
+  if (b.stage !== undefined) {
+    if (
+      !stages.some((s) => s.id === b.stage && s.label === b.preset) ||
+      !b.protectGA ||
+      !b.protectCodex ||
+      b.hideLowRarity ||
+      Object.values(b.categories || {}).includes('hide') ||
+      b.equipment.some((s) => s.behavior === 'only')
+    )
+      errors.push('Reapply a progression stage to restore its safety rules.');
+    if (
+      b.unmatched === 'hide' &&
+      !b.equipment.some(
+        (s) => s.enabled && hasTarget(s) && !/Charm|Seal/.test(s.slot),
+      )
+    )
+      errors.push('Add an equipment target before hiding unmatched gear.');
+  }
   if (!validProgression(b.highlighting))
     errors.push('Choose valid match highlight levels and colors.');
   if (b.format !== 1 || b.dataVersion !== version)
@@ -38,7 +56,7 @@ export function validateBuild(b: Build) {
       'This build uses a different data version. Review it against the bundled game data.',
     );
   if (!classes.includes(b.class)) errors.push('Choose a supported class.');
-  if ([...b.name].length > 200)
+  if (Array.from(b.name).length > 200)
     errors.push('Use a build name up to 200 characters.');
   if (
     b.colors &&
@@ -107,17 +125,7 @@ export function validateBuild(b: Build) {
     if (
       s.affixes
         .filter((a) => a.mode !== 'ignored')
-        .some(
-          (a) =>
-            !affixFitsItem(a.id, s.specificIds) ||
-            !affixesForSlot(s.slot, undefined, s.rarity).some(
-              (x) =>
-                x.id === a.id &&
-                (!x.classes.length ||
-                  x.classes.includes('All') ||
-                  x.classes.includes(b.class)),
-            ),
-        )
+        .some((a) => !validTargetAffix(a.id, s, b.class))
     )
       errors.push(
         s.slot + ': an affix cannot be mapped to this item category or class.',
@@ -173,6 +181,7 @@ function combinations(a: number[], n: number): number[][] {
 }
 function compileRules(
   b: Build,
+  validation: string[],
   options?: {
     optimize?: boolean;
     levels?: number[];
@@ -188,13 +197,16 @@ function compileRules(
     ...b.categories,
     ...(b.preset === 'Best-in-Slot' ? { Charm: 'hide' as const } : {}),
   };
-  const errors = validateBuild(b),
+  const filterName = Array.from(b.name.trim() || 'Sanctum filter')
+    .slice(0, 30)
+    .join('');
+  const errors = [...validation],
     rules: Rule[] = [],
     warnings: string[] = [];
   if (errors.length)
     return {
       filter: {
-        name: [...(b.name.trim() || 'Sanctum filter')].slice(0, 30).join(''),
+        name: filterName,
         rules: [],
         unknown1: 3,
         unknown2: 3,
@@ -210,7 +222,7 @@ function compileRules(
     color = 0xff78c4ed,
   ) =>
     rules.push({
-      name: [...name].slice(0, 24).join(''),
+      name: Array.from(name).slice(0, 24).join(''),
       enabled: true,
       visibility,
       color,
@@ -570,7 +582,7 @@ function compileRules(
     );
   return {
     filter: {
-      name: [...(b.name.trim() || 'Sanctum filter')].slice(0, 30).join(''),
+      name: filterName,
       rules: uniqueRules,
       unknown1: 3,
       unknown2: 3,
@@ -582,13 +594,14 @@ function compileRules(
 }
 
 export function compile(b: Build, options?: { optimize?: boolean }) {
+  const validation = validateBuild(b);
   const automatic =
     b.highlighting?.enabled !== false && !b.highlighting?.levels;
   const choices = automatic
     ? [[1, 2, 3, 4], [1, 2, 4], [1, 4], [1]]
     : [b.highlighting?.levels || [1, 2, 3, 4]];
   let levels = choices[0],
-    result = compileRules(b, { levels });
+    result = compileRules(b, validation, { levels });
   for (const candidate of choices.slice(1)) {
     if (
       result.filter.rules.length <= 25 ||
@@ -596,7 +609,7 @@ export function compile(b: Build, options?: { optimize?: boolean }) {
     )
       break;
     levels = candidate;
-    result = compileRules(b, { levels });
+    result = compileRules(b, validation, { levels });
   }
   let preferredHighlights = true;
   if (
@@ -607,11 +620,15 @@ export function compile(b: Build, options?: { optimize?: boolean }) {
     // Optional GA colors must not prevent exporting a valid upgrade filter.
     // The ordinary target rule has identical eligibility without this bonus tier.
     preferredHighlights = false;
-    result = compileRules(b, { levels, preferredHighlights });
+    result = compileRules(b, validation, { levels, preferredHighlights });
   }
   const fits = result.filter.rules.length <= 25;
   if (options?.optimize === false)
-    result = compileRules(b, { levels, optimize: false, preferredHighlights });
+    result = compileRules(b, validation, {
+      levels,
+      optimize: false,
+      preferredHighlights,
+    });
   if (!preferredHighlights)
     result.warnings.push(
       'Bonus Greater Affix colors are omitted to fit the 25-rule limit. Target highlights and visibility requirements are unchanged.',

@@ -1,4 +1,50 @@
-import { jsonSlice, type Adapter } from './shared';
+import { isRecord, jsonSlice, type Adapter } from './shared';
+
+type Stat = {
+  id?: string | number;
+  title?: string;
+  slug?: string;
+  name?: string;
+  type?: string;
+  isGreater?: boolean;
+  isGreaterAffix?: boolean;
+};
+const noteFields = [
+  ['implicitStats', 'Intrinsic stat', 'Unresolved source property'],
+  ['socketStats', 'Socket', 'Unresolved source property'],
+  ['temperingStats', 'Tempering', 'Unresolved target'],
+  ['transfiguredStats', 'Transfiguration', 'Unresolved source property'],
+  ['kulleanTransfiguredStats', 'Transfiguration', 'Unresolved source property'],
+  ['masterworkingStats', 'Masterworking', 'Unresolved target'],
+] as const;
+type NoteField = (typeof noteFields)[number][0];
+type Entity = {
+  title?: string;
+  slug?: string;
+  type?: string;
+  entity?: { mythic?: boolean; rarity?: string };
+  modifiers?: { isMythic?: boolean } & Partial<
+    Record<NoteField | 'gearStats' | 'charmStats' | 'sealStats', Stat[]>
+  >;
+};
+type Slot = { gameSlotSlug: string; gameEntity?: Entity | null };
+type Variant = {
+  id: string | number;
+  name?: string;
+  genericBuilder: { slots: Slot[] };
+  talismansPriorityList?: {
+    type?: string;
+    slug?: string;
+    modifiers?: Stat[];
+  }[];
+};
+function hasEquipment(value: unknown): value is Variant {
+  return (
+    isRecord(value) &&
+    isRecord(value.genericBuilder) &&
+    Array.isArray(value.genericBuilder.slots)
+  );
+}
 export const mobalytics: Adapter = {
   parse(payload, url, variant) {
     let state = payload;
@@ -12,30 +58,37 @@ export const mobalytics: Adapter = {
         jsonSlice(payload, payload.indexOf('{', m.index + m[0].length)),
       );
     }
-    const found: any[] = [];
+    const found: { name: string; variants: Variant[]; count: number }[] = [];
     const variantNames = new Map<string, string>();
-    function walk(o: any) {
-      if (!o || typeof o !== 'object') return;
-      for (const v of o.childrenVariants || [])
+    function walk(o: unknown) {
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (!isRecord(o)) return;
+      for (const v of Array.isArray(o.childrenVariants)
+        ? o.childrenVariants
+        : [])
         if (
-          v?.id !== undefined &&
+          isRecord(v) &&
+          (typeof v.id === 'string' || typeof v.id === 'number') &&
           typeof v.title === 'string' &&
           v.title.trim()
         )
           variantNames.set(String(v.id), v.title.trim());
-      if (o.buildVariants?.values?.some((v: any) => v.genericBuilder?.slots))
-        found.push(o);
+      if (isRecord(o.buildVariants) && Array.isArray(o.buildVariants.values)) {
+        const variants = o.buildVariants.values.filter(hasEquipment);
+        if (variants.length)
+          found.push({
+            name: typeof o.name === 'string' ? o.name : '',
+            variants,
+            count: o.buildVariants.values.length,
+          });
+      }
       for (const v of Object.values(o)) walk(v);
     }
     walk(state);
     if (!found.length)
       throw Error('No Mobalytics equipment variants were found.');
-    const root = found.sort(
-      (a, b) => b.buildVariants.values.length - a.buildVariants.values.length,
-    )[0];
-    const variants = root.buildVariants.values.filter((v: any) =>
-      Array.isArray(v.genericBuilder?.slots),
-    );
+    const root = found.sort((a, b) => b.count - a.count)[0];
+    const { variants } = root;
     const u = new URL(url);
     let requested = variant;
     if (!variant)
@@ -43,7 +96,7 @@ export const mobalytics: Adapter = {
         if (k.startsWith('ws-') && v.includes('activeVariantId'))
           requested = v.split(',').at(-1);
     const chosen = requested
-      ? variants.find((v: any) => String(v.id) === requested)
+      ? variants.find((v) => String(v.id) === requested)
       : variants[0];
     if (!chosen)
       throw Error(
@@ -65,8 +118,8 @@ export const mobalytics: Adapter = {
         'The URL fragment points to an equipment section, not a variant. The page’s available build variant is shown.',
       );
     const rows = chosen.genericBuilder.slots
-      .filter((s: any) => s.gameEntity)
-      .map((s: any) => ({
+      .filter((s): s is Slot & { gameEntity: Entity } => !!s.gameEntity)
+      .map((s) => ({
         slot: s.gameSlotSlug,
         itemName: s.gameEntity.title || s.gameEntity.slug,
         mythic:
@@ -81,43 +134,13 @@ export const mobalytics: Adapter = {
           ...(s.gameEntity.type === 'aspects'
             ? ['Aspect: ' + (s.gameEntity.title || s.gameEntity.slug)]
             : []),
-          ...(['implicitStats', 'socketStats'] as const).flatMap((key) =>
+          ...noteFields.flatMap(([key, label, fallback]) =>
             (s.gameEntity.modifiers?.[key] || [])
               .filter(Boolean)
               .map(
-                (a: any) =>
-                  (key === 'socketStats' ? 'Socket: ' : 'Intrinsic stat: ') +
-                  (a.title || a.id || a.slug || 'Unresolved source property'),
+                (a) => label + ': ' + (a.title || a.id || a.slug || fallback),
               ),
           ),
-          ...(s.gameEntity.modifiers?.temperingStats || [])
-            .filter(Boolean)
-            .map(
-              (a: any) =>
-                'Tempering: ' +
-                (a.title || a.id || a.slug || 'Unresolved target'),
-            ),
-          ...(s.gameEntity.modifiers?.transfiguredStats || [])
-            .filter(Boolean)
-            .map(
-              (a: any) =>
-                'Transfiguration: ' +
-                (a.title || a.id || a.slug || 'Unresolved source property'),
-            ),
-          ...(s.gameEntity.modifiers?.kulleanTransfiguredStats || [])
-            .filter(Boolean)
-            .map(
-              (a: any) =>
-                'Transfiguration: ' +
-                (a.title || a.id || a.slug || 'Unresolved source property'),
-            ),
-          ...(s.gameEntity.modifiers?.masterworkingStats || [])
-            .filter(Boolean)
-            .map(
-              (a: any) =>
-                'Masterworking: ' +
-                (a.title || a.id || a.slug || 'Unresolved target'),
-            ),
         ],
         stats: (() => {
           const kind = /charm/i.test(s.gameSlotSlug)
@@ -126,19 +149,19 @@ export const mobalytics: Adapter = {
               ? 'seal'
               : 'gear';
           const modifiers = s.gameEntity.modifiers || {};
-          const primary = (modifiers[kind + 'Stats'] || []).filter(Boolean);
+          const primary = (modifiers[`${kind}Stats`] || []).filter(Boolean);
           const fallback =
             kind === 'gear'
               ? []
               : (chosen.talismansPriorityList || [])
                   .filter(
-                    (p: any) =>
+                    (p) =>
                       p.type === s.gameSlotSlug || p.slug === s.gameEntity.slug,
                   )
-                  .flatMap((p: any) => p.modifiers || [])
-                  .filter((a: any) => a?.type === kind);
+                  .flatMap((p) => p.modifiers || [])
+                  .filter((a) => a?.type === kind);
           return [...primary, ...fallback]
-            .map((a: any) => ({
+            .map((a) => ({
               name: String(
                 a.id ||
                   a.slug ||
@@ -148,13 +171,11 @@ export const mobalytics: Adapter = {
               ),
               greater: a.isGreater === true || a.isGreaterAffix === true,
             }))
-            .filter((a: any) => typeof a.name === 'string' && a.name.length);
+            .filter((a) => a.name.length);
         })(),
       }));
     if (
-      chosen.genericBuilder.slots.some((s: any) =>
-        /charm|seal/.test(s.gameSlotSlug),
-      )
+      chosen.genericBuilder.slots.some((s) => /charm|seal/.test(s.gameSlotSlug))
     )
       warnings.push(
         'Talisman affixes are imported where mapped. Review charm and seal set identities against your planner.',
@@ -173,7 +194,7 @@ export const mobalytics: Adapter = {
         'Variant ' + chosen.id,
       rows,
       warnings,
-      variants: variants.map((v: any) => ({
+      variants: variants.map((v) => ({
         id: String(v.id),
         name: v.name || variantNames.get(String(v.id)) || 'Variant ' + v.id,
       })),

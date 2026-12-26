@@ -1,6 +1,6 @@
-import type { Build } from '../types/index';
+import type { Build, AffixChoice, Equipment } from '../types/index';
 import { validProgression } from '../filter/progression';
-import { version, classes, slotsFor } from '../data/index';
+import { version, classes, slotsFor, stages } from '../data/index';
 export function parseConfig(raw: string): Build {
   if (raw.length > 1000000) throw Error('Build configuration is too large.');
   const b = JSON.parse(raw);
@@ -23,7 +23,7 @@ export function parseConfig(raw: string): Build {
     b.equipment.length > 22 ||
     b.equipment.length === 0 ||
     !Array.isArray(b.warnings) ||
-    !b.warnings.every((w: any) => typeof w === 'string') ||
+    !b.warnings.every((w: unknown) => typeof w === 'string') ||
     (b.protectGA !== undefined && typeof b.protectGA !== 'boolean') ||
     (b.hideLowRarity !== undefined && typeof b.hideLowRarity !== 'boolean') ||
     (b.protectCodex !== undefined && typeof b.protectCodex !== 'boolean') ||
@@ -59,18 +59,18 @@ export function parseConfig(raw: string): Build {
   )
     throw Error('Invalid drop label colors.');
   if (b.variants !== undefined) {
-    const variants = b.variants;
+    const variants: NonNullable<Build['variants']> = b.variants;
     if (
       !variants ||
       !Array.isArray(variants.entries) ||
       variants.entries.length < 2 ||
       variants.entries.length > 20 ||
       typeof variants.activeId !== 'string' ||
-      !variants.entries.some((v: any) => v.id === variants.activeId && v.build)
+      !variants.entries.some((v) => v?.id === variants.activeId && v.build)
     )
       throw Error('Invalid build variants.');
     const ids = new Set();
-    variants.entries = variants.entries.map((v: any) => {
+    variants.entries = variants.entries.map((v) => {
       if (
         !v ||
         typeof v.id !== 'string' ||
@@ -109,7 +109,7 @@ export function parseConfig(raw: string): Build {
       !Array.isArray(s.affixes) ||
       s.affixes.length > 15 ||
       !s.affixes.every(
-        (a: any) =>
+        (a: AffixChoice) =>
           a &&
           Number.isInteger(a.id) &&
           typeof a.greater === 'boolean' &&
@@ -117,7 +117,7 @@ export function parseConfig(raw: string): Build {
             ['required', 'preferred', 'ignored'].includes(a.mode)),
       ) ||
       !Array.isArray(s.unresolved) ||
-      !s.unresolved.every((x: any) => typeof x === 'string') ||
+      !s.unresolved.every((x: unknown) => typeof x === 'string') ||
       !Number.isInteger(s.minimum) ||
       !Number.isInteger(s.greater) ||
       (s.minGreater !== undefined &&
@@ -136,7 +136,7 @@ export function parseConfig(raw: string): Build {
           s.priority > 100)) ||
       (s.notes !== undefined &&
         (!Array.isArray(s.notes) ||
-          !s.notes.every((n: any) => typeof n === 'string')))
+          !s.notes.every((n: unknown) => typeof n === 'string')))
     )
       throw Error('The build contains an invalid equipment card.');
   }
@@ -147,10 +147,16 @@ export function parseConfig(raw: string): Build {
   for (const slot of slotsFor(b.class, b.weaponMode).filter((s) =>
     /Charm|Seal/.test(s.slot),
   )) {
-    if (!b.equipment.some((s: any) => s.slot === slot.slot))
+    if (!b.equipment.some((s: Equipment) => s.slot === slot.slot))
       b.equipment.push(slot);
   }
-  if (
+  if (b.stage !== undefined) {
+    const stage = stages.find((s) => s.id === b.stage);
+    if (!stage) throw Error('Unknown progression stage.');
+    b.preset = stage.label;
+  } else if (stages.some((s) => s.label === b.preset)) {
+    throw Error('Missing progression stage.');
+  } else if (
     !['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot'].includes(b.preset)
   )
     b.preset = 'Best-in-Slot';

@@ -472,6 +472,19 @@
     "tempered": false,
     "labels": []
   },
+  "1215063": {
+    "internal": "Chest_Unique_Generic_100",
+    "attributes": [
+      [
+        "Affix_Value_1",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": true,
+    "tempered": false,
+    "labels": []
+  },
   "1215923": {
     "internal": "Boots_Unique_Sorc_100",
     "attributes": [

@@ -1,13 +1,54 @@
-import { type Adapter, jsonSlice } from './shared';
+import { type Adapter, isRecord, jsonSlice } from './shared';
 import nativeItems from '../data/native-items.json';
 import nativeAffixes from '../data/native-affixes.json';
 import aspects from '../data/aspects.json';
 import { norm, itemTypes, uniqueRecords, isTwoHandedType } from '../data/index';
 
-function plannerPayload(payload: any): any {
-  if (typeof payload !== 'string') return payload;
+const typeKeys = itemTypes.map((t) => ({
+  internal: norm(t.internal),
+  name: norm(t.name),
+}));
+
+type Modifier = {
+  nid?: number | string;
+  id?: number | string;
+  name?: string;
+  greater?: boolean;
+};
+type PlannerItem = {
+  id: string;
+  mythic?: boolean;
+  rarity?: string;
+  sockets?: (string | null)[];
+  aspects?: Modifier[];
+  explicits?: Modifier[];
+  tempered?: Modifier[];
+  implicits?: Modifier[];
+  transfigured?: Modifier[];
+};
+type PlannerData = {
+  profiles: {
+    name?: string;
+    class: number;
+    items?: Record<string, string | number>;
+  }[];
+  items?: Record<string, PlannerItem>;
+  activeProfile?: number;
+  season?: number | string;
+};
+
+function isPlanner(value: unknown): value is PlannerData {
+  return (
+    isRecord(value) &&
+    Array.isArray(value.profiles) &&
+    value.profiles.every(isRecord)
+  );
+}
+
+function plannerPayload(payload: unknown): Record<string, unknown> {
+  if (typeof payload !== 'string') return isRecord(payload) ? payload : {};
   // Saved pages can embed a planner object in JSON or an assignment.
-  const candidates: any[] = [];
+  const candidates: unknown[] = [];
   for (const match of payload.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) {
     const text = match[1].trim();
     try {
@@ -20,34 +61,26 @@ function plannerPayload(payload: any): any {
         } catch {}
     }
   }
-  const found: any[] = [];
-  function walk(o: any) {
-    if (!o || typeof o !== 'object') return;
+  const found: Record<string, unknown>[] = [];
+  function walk(o: unknown) {
+    if (Array.isArray(o)) return o.forEach(walk);
+    if (!isRecord(o)) return;
     if (o.profiles && o.items) {
       found.push({ data: o });
       return;
     }
-    if (
-      o.data &&
-      typeof o.data === 'object' &&
-      o.data.profiles &&
-      o.data.items
-    ) {
-      found.push(o);
+    let data: unknown = o.data;
+    if (typeof data === 'string') {
+      try {
+        data = JSON.parse(data);
+      } catch {}
+    }
+    if (isPlanner(data) && data.items) {
+      found.push({ ...o, data });
       for (const [key, value] of Object.entries(o))
         if (key !== 'data') walk(value);
       return;
     }
-    if (typeof o.data === 'string')
-      try {
-        const data = JSON.parse(o.data);
-        if (data.profiles && data.items) {
-          found.push({ ...o, data });
-          for (const [key, value] of Object.entries(o))
-            if (key !== 'data') walk(value);
-          return;
-        }
-      } catch {}
     for (const v of Object.values(o)) walk(v);
   }
   candidates.forEach(walk);
@@ -61,24 +94,28 @@ function plannerPayload(payload: any): any {
 export const maxroll: Adapter = {
   parse(input, url, requested) {
     const payload = plannerPayload(input);
-    const data =
+    const data: unknown =
       typeof payload.data === 'string'
         ? JSON.parse(payload.data)
         : payload.data;
-    const profiles = data?.profiles;
-    if (!Array.isArray(profiles) || !profiles.length)
+    if (!isPlanner(data) || !data.profiles.length)
       throw Error('No Maxroll planner profiles were found.');
+    const { profiles } = data;
+    const linkedProfile =
+      /\/d4\/planner\/[a-z0-9]+\/?(?:\?[^#]*)?#(\d+)$/i.exec(url)?.[1];
     const index =
       requested !== undefined
         ? /^(0|[1-9]\d*)$/.test(requested)
           ? Number(requested)
-          : profiles.findIndex((p: any) => p.name === requested)
-        : (data.activeProfile ?? 0);
+          : profiles.findIndex((p) => p.name === requested)
+        : linkedProfile
+          ? Number(linkedProfile) - 1
+          : (data.activeProfile ?? 0);
     const profile = profiles[index];
     if (!profile)
       throw Error('The requested Maxroll variant could not be found.');
     const className =
-      payload.class ||
+      (typeof payload.class === 'string' && payload.class) ||
       [
         'Sorcerer',
         'Druid',
@@ -105,22 +142,26 @@ export const maxroll: Adapter = {
             String(parseInt(unique.snoId))
           ]
         : undefined;
+      if (typeof it.id !== 'string')
+        throw Error('Invalid Maxroll item at ' + position);
       const prefix = it.id
         .replace(/^(?:S\d+_|BSK_|x\d+_)+/gi, '')
         .split('_')[0];
       const weaponBase = prefix.replace(/^[12]H/, '');
       const weaponName =
-        /^2H/.test(prefix) &&
+        prefix.startsWith('2H') &&
         itemTypes.some((t) => t.name === 'Two-Handed ' + weaponBase)
           ? 'Two-Handed ' + weaponBase
           : weaponBase;
+      const prefixKey = norm(prefix);
+      const weaponKey = norm(weaponName);
       const type =
         itemTypes.find((t) => t.id === native?.typeId) ||
         itemTypes.find(
-          (t) =>
-            norm(t.internal) === norm(prefix) ||
-            norm(t.name) === norm(prefix) ||
-            norm(t.name) === norm(weaponName),
+          (_, i) =>
+            typeKeys[i].internal === prefixKey ||
+            typeKeys[i].name === prefixKey ||
+            typeKeys[i].name === weaponKey,
         ) ||
         itemTypes.find(
           (t) =>
@@ -164,7 +205,7 @@ export const maxroll: Adapter = {
         );
       }
       for (const socket of it.sockets || []) notes.push('Socket: ' + socket);
-      for (const key of ['tempered', 'implicits', 'transfigured'])
+      for (const key of ['tempered', 'implicits', 'transfigured'] as const)
         for (const a of it[key] || [])
           notes.push(
             key +
@@ -178,24 +219,31 @@ export const maxroll: Adapter = {
         type: type?.id,
         itemName: it.id,
         aspectId: (it.aspects || [])
-          .map((a: any) => Number(a.nid))
+          .map((a) => Number(a.nid))
           .find((id: number) => aspects.some((a) => a.id === id)),
         unique:
           unique?.internalName || (/unique/i.test(it.id) ? it.id : undefined),
         mythic: it.mythic === true || it.rarity === 'Mythic',
         notes,
-        stats: (it.explicits || []).map((a: any) => ({
+        stats: (it.explicits || []).map((a) => ({
           name: String(a.nid ?? a.id ?? a.name ?? 'Unrecognized source affix'),
           greater: a.greater === true,
         })),
       };
     });
+    const season = payload.season ?? data.season;
     return {
-      name: payload.name || 'Maxroll build',
+      name:
+        (typeof payload.name === 'string' && payload.name) || 'Maxroll build',
+      season:
+        (typeof season === 'string' || typeof season === 'number') &&
+        /^[1-9]\d{0,2}$/.test(String(season))
+          ? 'Season ' + season
+          : undefined,
       className,
       activeVariantId: String(index),
       variant: profile.name || 'Profile ' + index,
-      variants: profiles.map((p: any, i: number) => ({
+      variants: profiles.map((p, i) => ({
         id: String(i),
         name: p.name || 'Profile ' + i,
       })),

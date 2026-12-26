@@ -91,31 +91,43 @@ export const affixFitsItem = (id: number, itemIds: number[]) => {
   const restricted = uniqueItemAffixes.find((a) => a.id === id);
   return !restricted || restricted.itemIds.some((id) => itemIds.includes(id));
 };
-export const affixesForSlot = (
+const affixById = new Map(affixes.map((a) => [a.id, a]));
+const affixFitsSlot = (
+  a: (typeof affixes)[number],
   slot: string,
   specificIds?: number[],
   rarity?: number,
 ) =>
-  affixes.filter(
-    (a) =>
-      (specificIds === undefined || affixFitsItem(a.id, specificIds)) &&
-      a.scope ===
-        (/Charm/.test(slot) ? 'charm' : slot === 'Seal' ? 'seal' : 'gear') &&
-      !supplementalAffixes.some(
-        (x) => x.id === a.id && !x.slots.includes(slot),
-      ) &&
-      (rarity === undefined ||
-        !extendedAffixes.some(
-          (x) =>
-            x.id === a.id && x.rarities.length && !x.rarities.includes(rarity),
-        )) &&
-      (rarity !== 2 ||
-        !slot.startsWith('Charm') ||
-        extendedAffixes.some((x) => x.id === a.id && x.rarities.includes(2))) &&
-      (specificIds === undefined ||
-        specificIds.length > 0 ||
-        !uniqueRollAffixes.some((x) => x.id === a.id)),
+  (specificIds === undefined || affixFitsItem(a.id, specificIds)) &&
+  a.scope ===
+    (/Charm/.test(slot) ? 'charm' : slot === 'Seal' ? 'seal' : 'gear') &&
+  !supplementalAffixes.some((x) => x.id === a.id && !x.slots.includes(slot)) &&
+  (rarity === undefined ||
+    !extendedAffixes.some(
+      (x) => x.id === a.id && x.rarities.length && !x.rarities.includes(rarity),
+    )) &&
+  (rarity !== 2 ||
+    !slot.startsWith('Charm') ||
+    extendedAffixes.some((x) => x.id === a.id && x.rarities.includes(2))) &&
+  (specificIds === undefined ||
+    specificIds.length > 0 ||
+    !uniqueRollAffixes.some((x) => x.id === a.id));
+export const affixesForSlot = (
+  slot: string,
+  specificIds?: number[],
+  rarity?: number,
+) => affixes.filter((a) => affixFitsSlot(a, slot, specificIds, rarity));
+export function validTargetAffix(id: number, slot: Equipment, cls: string) {
+  const a = affixById.get(id);
+  return (
+    !!a &&
+    (!a.classes.length ||
+      a.classes.includes('All') ||
+      a.classes.includes(cls)) &&
+    affixFitsItem(id, slot.specificIds) &&
+    affixFitsSlot(a, slot.slot, undefined, slot.rarity)
   );
+}
 export const itemTypes = raw.itemTypes.map((a) => ({
   id: parseInt(a.hash),
   name: a.displayName,
@@ -231,8 +243,12 @@ export const allowedTypes = (cls: string) =>
       t.classes.includes('All') ||
       t.classes.includes(cls),
   );
-export const typeByName = (name: string) =>
-  itemTypes.find((t) => norm(t.name) === norm(name));
+const typesByName = new Map<string, (typeof itemTypes)[number]>();
+for (const type of itemTypes) {
+  const key = norm(type.name);
+  if (!typesByName.has(key)) typesByName.set(key, type);
+}
+export const typeByName = (name: string) => typesByName.get(norm(name));
 export function blankSlot(slot: string, typeIds: number[] = []): Equipment {
   return {
     slot,
@@ -261,14 +277,13 @@ function coreSlotsFor(cls: string, mode = 'one-handed'): Equipment[] {
     'Amulet',
     'Ring',
     'Ring',
-  ]
-    .map((n, i) =>
-      blankSlot(
-        i === 6 ? 'Ring 1' : i === 7 ? 'Ring 2' : n,
-        n === 'Chest Armor' ? [typeByName(n)?.id!] : [typeByName(n)?.id!],
-      ),
-    )
-    .map((x) => ({ ...x, typeIds: x.typeIds.filter(Boolean) }));
+  ].map((name, i) => {
+    const type = typeByName(name);
+    return blankSlot(
+      i === 6 ? 'Ring 1' : i === 7 ? 'Ring 2' : name,
+      type ? [type.id] : [],
+    );
+  });
   const weapons = allowedTypes(cls).filter(
     (t) => t.category === 'Weapons' || t.name === 'Shield',
   );
@@ -332,9 +347,108 @@ export function newBuild(cls = 'Barbarian'): Build {
     'Best-in-Slot',
   );
 }
-export function preset(b: Build, p: string): Build {
+export const stages = [
+  {
+    id: 'leveling',
+    label: 'Leveling',
+    description: 'Rare or Legendary · 1 matching stat',
+    stats: 1,
+    ancestral: false,
+    ga: 0,
+  },
+  {
+    id: 'starter',
+    label: 'Season start',
+    description: 'Legendary · 1 matching stat',
+    stats: 1,
+    ancestral: false,
+    ga: 0,
+  },
+  {
+    id: 'gaps',
+    label: 'Fill gaps',
+    description: 'Legendary · 2 matching stats',
+    stats: 2,
+    ancestral: false,
+    ga: 0,
+  },
+  {
+    id: 'ancestral',
+    label: 'Ancestral',
+    description: 'Ancestral · 2 matching stats',
+    stats: 2,
+    ancestral: true,
+    ga: 0,
+  },
+  {
+    id: 'greater',
+    label: 'Greater affixes',
+    description: 'Ancestral · 3 matching stats · 1 GA anywhere',
+    stats: 3,
+    ancestral: true,
+    ga: 1,
+  },
+  {
+    id: 'final',
+    label: 'Final rolls',
+    description: 'Ancestral · 4 matching stats · 2 GAs including starred stats',
+    stats: 4,
+    ancestral: true,
+    ga: 2,
+  },
+];
+
+export function stageTarget(s: Equipment, id: string): Equipment {
+  const stage = stages.find((x) => x.id === id);
+  if (!stage) throw Error('Choose a valid progression stage.');
+  const special = /Charm|Seal/.test(s.slot);
+  const { behavior: _behavior, ...slot } = s;
+  const affixes = slot.affixes.map((a) =>
+    a.mode === 'ignored' ? a : { ...a, mode: 'preferred' as const },
+  );
+  const count = affixes.filter((a) => a.mode !== 'ignored').length;
+  return {
+    ...slot,
+    action: 2,
+    rarity:
+      special || s.specificIds.length || s.setId
+        ? s.rarity
+        : id === 'leveling'
+          ? 12
+          : 8,
+    affixes,
+    minimum: Math.min(stage.stats, count),
+    ancestral: !special && stage.ancestral,
+    greater: 0,
+    minGreater: special ? 0 : stage.ga,
+  };
+}
+
+export function applyStage(
+  b: Build,
+  id: string,
+  visibility: Build['unmatched'] = 'show',
+): Build {
+  const stage = stages.find((x) => x.id === id);
+  if (!stage) throw Error('Choose a valid progression stage.');
   return {
     ...b,
+    stage: id,
+    preset: stage.label,
+    unmatched: visibility,
+    protectGA: true,
+    protectCodex: true,
+    hideLowRarity: false,
+    categories: {},
+    equipment: b.equipment.map((s) => stageTarget(s, id)),
+  };
+}
+
+export function preset(b: Build, p: string): Build {
+  if (b.stage && p === b.preset) return applyStage(b, b.stage, b.unmatched);
+  const { stage: _stage, ...legacy } = b;
+  return {
+    ...legacy,
     preset: p,
     unmatched:
       p === 'Loose' ? 'show' : p === 'Upgrade Hunting' ? 'dim' : 'hide',

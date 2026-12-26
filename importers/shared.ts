@@ -74,6 +74,31 @@ const rankKey = (name: string) =>
     .replace(/darkness/g, 'shadow')
     .replace(/(^|-)bear(?=-|$)/g, '$1werebear')
     .replace(/(^|-)wolf(?=-|$)/g, '$1werewolf');
+const affixKeys = new Map(
+  affixes.map((a) => [
+    a,
+    {
+      name: norm(a.name),
+      internal: norm(a.internal),
+      multiplier: [a.name, ...a.keys].map(norm),
+      ranks: /SkillRank|ranks to/i.test(a.internal + ' ' + a.name)
+        ? [a.name, ...a.keys].map(rankKey)
+        : [],
+    },
+  ]),
+);
+const slotPools = new Map<string, typeof affixes>();
+function affixPool(slot?: string, rarity?: number) {
+  const key = JSON.stringify([slot, rarity]);
+  const cached = slotPools.get(key);
+  if (cached) return cached;
+  const pool = slot
+    ? affixesForSlot(slot, undefined, rarity)
+    : affixes.filter((a) => a.scope === 'gear');
+  if (slotPools.size >= 128) slotPools.clear();
+  slotPools.set(key, pool);
+  return pool;
+}
 export function findAffix(
   name: string,
   slot?: string,
@@ -81,20 +106,17 @@ export function findAffix(
   rarity?: number,
 ) {
   name = affixWording(name);
-  const pool = (
-    slot
-      ? affixesForSlot(slot, undefined, rarity)
-      : affixes.filter((a) => a.scope === 'gear')
-  ).filter(
+  const pool = affixPool(slot, rarity).filter(
     (a) =>
       !characterClass ||
       !a.classes.length ||
       a.classes.includes('All') ||
       a.classes.includes(characterClass),
   );
-  const literal = pool.filter((a) => norm(a.name) === norm(name));
+  const literalKey = norm(name);
+  const literal = pool.filter((a) => affixKeys.get(a)!.name === literalKey);
   if (literal.length === 1) return literal[0];
-  if (norm(name) === 'talisman-charm-slot-count' && slot === 'Seal')
+  if (literalKey === 'talisman-charm-slot-count' && slot === 'Seal')
     return pool.find(
       (a) => a.internal === 'Talisman_SealAffix_AdditionalCharmSlot',
     );
@@ -140,27 +162,31 @@ export function findAffix(
       (a) =>
         (nativeAffixes as Record<string, { multiplier: boolean }>)[String(a.id)]
           ?.multiplier &&
-        [a.name, ...a.keys].some((k) => norm(k) === base || norm(k) === key),
+        affixKeys.get(a)!.multiplier.some((k) => k === base || k === key),
     );
     return candidates.length === 1 ? candidates[0] : undefined;
   }
-  const named = pool.filter((a) => norm(a.name) === key);
+  const named = pool.filter((a) => affixKeys.get(a)!.name === key);
   if (named.length === 1) return named[0];
+  const internalKey = key.replace(/^affix-/, '').replace(/-aff$/, '');
   const exact = pool.filter(
     (a) =>
-      norm(a.name) === key ||
+      affixKeys.get(a)!.name === key ||
       a.keys.includes(key) ||
-      norm(a.internal) === key.replace(/^affix-/, '').replace(/-aff$/, ''),
+      affixKeys.get(a)!.internal === internalKey,
   );
   if (exact.length === 1) return exact[0];
   if (exact.length > 1) return undefined;
-  const ranks = pool.filter(
-    (a) =>
-      /SkillRank|ranks to/i.test(a.internal + ' ' + a.name) &&
-      [a.name, ...a.keys].some((k) => rankKey(k) === rankKey(name)),
-  );
+  const rank = rankKey(name);
+  const ranks = pool.filter((a) => affixKeys.get(a)!.ranks.includes(rank));
   return ranks.length === 1 ? ranks[0] : undefined;
 }
+const recordNames = uniqueRecords.map((entry) => norm(entry.internalName));
+const displayNames = uniqueRecords.map((entry) => norm(entry.displayName));
+const uniqueNames = uniques.map((entry) => norm(entry.name));
+const charmNames = Object.entries(charmIdentifiers).map(
+  ([key, id]) => [norm(key), id] as const,
+);
 export function findUnique(name: string, talisman = false) {
   const n = norm(name)
     .replace(/^item-/, '')
@@ -171,11 +197,9 @@ export function findUnique(name: string, talisman = false) {
     );
     if (seal) return uniques.find((u) => u.ids.includes(seal.ids[0]));
   }
-  const charmId = Object.entries(charmIdentifiers).find(
-    ([key]) => norm(key) === n,
-  )?.[1];
+  const charmId = talisman && charmNames.find(([key]) => key === n)?.[1];
   if (talisman && charmId) return uniques.find((u) => u.ids.includes(charmId));
-  const entry = uniqueRecords.find((x) => norm(x.internalName) === n);
+  const entry = uniqueRecords[recordNames.indexOf(n)];
   if (entry && !talisman)
     return uniques.find((u) => u.ids.includes(parseInt(entry.snoId)));
   // Providers distinguish crafted weapon variants with a parenthesized base type.
@@ -183,9 +207,10 @@ export function findUnique(name: string, talisman = false) {
   const typed = name.match(/^(.+?)\s*\(([^)]+)\)$/);
   if (typed && !talisman) {
     const typeKey = (value: string) => norm(value).replace(/^(?:1h|2h)-?/, '');
+    const requestedName = norm(typed[1]);
     const candidates = uniqueRecords.filter(
-      (record) =>
-        norm(record.displayName) === norm(typed[1]) &&
+      (record, i) =>
+        displayNames[i] === requestedName &&
         record.internalName.startsWith('Runeword_') &&
         typeKey(record.internalName.split('_').slice(2).join('_')) ===
           typeKey(typed[2]),
@@ -193,32 +218,35 @@ export function findUnique(name: string, talisman = false) {
     if (candidates.length === 1)
       return uniques.find((u) => u.ids.includes(parseInt(candidates[0].snoId)));
   }
+  const displayName = norm(entry?.displayName || name).replace(
+    /^locrans-amulet$/,
+    'locrans-talisman',
+  );
   return uniques.find(
-    (u) =>
-      norm(u.name) ===
-        norm(entry?.displayName || name).replace(
-          /^locrans-amulet$/,
-          'locrans-talisman',
-        ) &&
+    (u, i) =>
+      uniqueNames[i] === displayName &&
       /Charm|Seal/.test(
         itemTypes.find((t) => t.id === u.typeId)?.name || '',
       ) === talisman,
   );
 }
+const aspectNames = new Map(aspects.map((a) => [a, norm(a.name)]));
 export function findAspect(name: string, characterClass: string, id?: number) {
   const eligible = aspects.filter(
     (a) =>
       !a.name.includes('REDESIGN') &&
       (a.classes === 'All' || a.classes.includes(characterClass)),
   );
-  if (id !== undefined)
-    return eligible.find((a) => a.id === canonicalAspectId(id));
+  if (id !== undefined) {
+    const canonical = canonicalAspectId(id);
+    return eligible.find((a) => a.id === canonical);
+  }
   const key = norm(name).replace(
     new RegExp('-' + norm(characterClass) + '$'),
     '',
   );
   const matches = eligible.filter(
-    (a) => norm(a.name) === key || a.source.endsWith('/' + key),
+    (a) => aspectNames.get(a) === key || a.source.endsWith('/' + key),
   );
   const native = matches.filter((a) => nativeAspectIds.includes(a.id));
   if (native.length === 1) return native[0];
@@ -241,10 +269,21 @@ const slotAliases: Record<string, string> = {
   'two-handed-bludgeoning-weapon': 'Two-handed bludgeoning',
   'two-handed-slashing-weapon': 'Two-handed slashing',
 };
+const aliasKey = (name: string) =>
+  norm(name)
+    .replace(/^item-/, '')
+    .replace(/-itm$/, '');
+const setNames = talismanSets.map((set) => ({
+  id: set.id,
+  name: norm(set.name),
+  aliases: set.aliases.map(aliasKey),
+}));
 export function normalize(p: Parsed, url: string): Build {
   const cls = classes.find((c) => norm(c) === norm(p.className || ''));
   const b = newBuild(cls || 'Necromancer');
-  b.name = [...(p.name || 'Imported build')].slice(0, 200).join('');
+  b.name = Array.from(p.name || 'Imported build')
+    .slice(0, 200)
+    .join('');
   b.source = url;
   b.variant = p.variant;
   b.season = p.season || 'Could not confidently determine this field.';
@@ -267,6 +306,7 @@ export function normalize(p: Parsed, url: string): Build {
     ...s,
     enabled: false,
   }));
+  const slots = new Map(b.equipment.map((s) => [norm(s.slot), s]));
   for (const r of p.rows) {
     const u = r.unique
       ? findUnique(r.unique, /charm|seal/i.test(r.slot))
@@ -277,7 +317,7 @@ export function normalize(p: Parsed, url: string): Build {
       : /seal/i.test(r.slot)
         ? 'Seal'
         : slotAliases[norm(r.slot)] || r.slot;
-    let s = b.equipment.find((s) => norm(s.slot) === norm(target));
+    let s = slots.get(norm(target));
     if (!s && /weapon|mainhand/.test(norm(r.slot)))
       s = b.equipment.find(
         (s) => s.slot === 'Two-handed weapon' || s.slot === 'Weapon',
@@ -322,18 +362,10 @@ export function normalize(p: Parsed, url: string): Build {
         r.unique ||
         r.notes?.find((n) => n.startsWith('Aspect: '))?.slice(8) ||
         '';
-      const set = talismanSets.find(
-        (t) =>
-          norm(t.name) === norm(name) ||
-          t.aliases.some(
-            (a) =>
-              norm(a)
-                .replace(/^item-/, '')
-                .replace(/-itm$/, '') ===
-              norm(name)
-                .replace(/^item-/, '')
-                .replace(/-itm$/, ''),
-          ),
+      const setName = norm(name);
+      const alias = aliasKey(name);
+      const set = setNames.find(
+        (t) => t.name === setName || t.aliases.includes(alias),
       );
       if (set) {
         s.setId = set.id;
@@ -428,29 +460,9 @@ export function normalize(p: Parsed, url: string): Build {
   return preset(b, 'Best-in-Slot');
 }
 export interface Adapter {
-  parse(payload: any, url: string, variant?: string): Parsed;
+  parse(payload: unknown, url: string, variant?: string): Parsed;
 }
-export function provider(url: string) {
-  let u: URL;
-  try {
-    u = new URL(url);
-  } catch {
-    throw Error('Enter a valid build URL.');
-  }
-  if (u.protocol !== 'https:' || u.username || u.password || u.port)
-    throw Error('Use a public HTTPS build link.');
-  const h = u.hostname.replace(/^www\./, '');
-  if (
-    ![
-      'mobalytics.gg',
-      'maxroll.gg',
-      'd4builds.gg',
-      'infinitybuilds.gg',
-      'icy-veins.com',
-    ].includes(h)
-  )
-    throw Error(
-      'Unsupported build provider. Use Mobalytics, Maxroll, D4Builds, Icy Veins, or InfinityBuilds.',
-    );
-  return h.split('.')[0];
+export function isRecord(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
 }
+export { provider } from './provider';

@@ -35,6 +35,7 @@ export type Build = {
   season: string;
   weaponMode: string;
   preset: string;
+  stage?: string;
   unmatched: 'show' | 'dim' | 'hide';
   equipment: Equipment[];
   source?: string;

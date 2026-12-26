@@ -2,6 +2,7 @@ import nativeItems from '@/data/native-items.json';
 import { equipItem } from './equipment-model';
 import {
   allowedTypes,
+  stageTarget,
   itemTypes,
   uniques,
   slotsFor,
@@ -220,18 +221,18 @@ export function applyTarget(
     ...result,
     build: {
       ...result.build,
-      equipment: result.build.equipment.map((s) =>
-        s.slot === result.slot
-          ? {
-              ...s,
-              rarity: row.rarity,
-              aspectId: row.aspectId,
-              setId: row.setId,
-              ...(row.kind === 'aspect' && typeIds?.length ? { typeIds } : {}),
-              ancestral: row.rarity === 32 || s.ancestral,
-            }
-          : s,
-      ),
+      equipment: result.build.equipment.map((s) => {
+        if (s.slot !== result.slot) return s;
+        const target = {
+          ...s,
+          rarity: row.rarity,
+          aspectId: row.aspectId,
+          setId: row.setId,
+          ...(row.kind === 'aspect' && typeIds?.length ? { typeIds } : {}),
+          ancestral: row.rarity === 32 || s.ancestral,
+        };
+        return build.stage ? stageTarget(target, build.stage) : target;
+      }),
     },
   };
 }

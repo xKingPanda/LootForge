@@ -1,5 +1,9 @@
 # Credits and attribution
 
+## Razorplate charm
+
+The [Razorplate charm](https://github.com/DiabloTools/d4data/blob/33e0bfbb5f717d3e560d14a7fb27d5a7f17fd2c0/json/base/meta/Item/Talisman_Charm_Unique_Chest_Unique_Generic_100.itm.json) has a forced affix with ID 1215063. Its [native definition](https://github.com/DiabloTools/d4data/blob/33e0bfbb5f717d3e560d14a7fb27d5a7f17fd2c0/json/base/meta/Affix/Chest_Unique_Generic_100.aff.json) specifies eMagicType 2, Affix_Value_1 with parameter -1 and passive power 1215067. Imports retain it as an item power in notes and exclude it from the count of required base stats.
+
 ## October 11 requested-build audit
 
 Ten additional Unique power records were verified against DiabloTools revision 33e0bfbb5f717d3e560d14a7fb27d5a7f17fd2c0 using native eMagicType 2 and Affix_Value attributes. Direct effects within those power definitions remain part of the power, not separately imported base stats. Hellfire Torch Set_Item_Count contributions are classified as notes. Native All Stats 2604528 and Haste 2404654 were checked against their existing audited records; ordinary Attack Speed 583206 shares the canonical 1829556 attribute signature. The supplemental records do not certify all current-client roll combinations.
