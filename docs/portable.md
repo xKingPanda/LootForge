@@ -10,6 +10,16 @@ The server accepts connections only on this PC. No administrator rights, separat
 
 Your builds stay in the browser profile at the address above. Export a configuration before switching browsers, clearing site data or moving to another PC. A filter code alone cannot restore your editable build.
 
+## Mobalytics
+
+On a PC with Brave, choose **Start with Mobalytics.cmd**. It opens a dedicated Loot Forge profile with the bundled extension. Builds saved there are separate from builds in your regular browser. Keep the whole folder together.
+
+Paste the public Diablo IV guide link and press Enter. A guide tab opens. Complete any verification there. After import, check the source season and variant. If verification continues, the import times out after 90 seconds. Reopen the guide or import its saved HTML. The app never silently substitutes an example.
+
+If your browser does not load the extension automatically, you can load the **Mobalytics** folder manually through Manage extensions → Developer mode → Load unpacked, then reload the local editor. Only do this with a trusted copy. Embedded browsers without extension support can use saved HTML and offline examples.
+
+The extension pairs the editor at http://127.0.0.1:41739/ with the guide tab it opens. It returns selected build fields locally. It requests no cookies, history or clipboard permissions. Close the guide tab or choose Cancel to stop a pending transfer.
+
 ## Build the package
 
 Install the project dependencies as described in the README. Download the [official Node.js Windows x64 archive](https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip). Verify the archive SHA-256 against [SHASUMS256.txt](https://nodejs.org/dist/v24.22.3/SHASUMS256.txt). Extract node.exe and LICENSE into `../node-v24.22.3-win-x64/` beside the repository.

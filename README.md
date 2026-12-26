@@ -6,11 +6,17 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 ![The link importer with options for saved HTML and manual builds](docs/import.png)
 
-## Windows preview · 0.5.0
+## Windows preview · 0.6.0
 
 Download **LootForge-Windows-x64** from the artifacts of a successful [Checks run](https://github.com/xKingPanda/LootForge/actions/workflows/checks.yml). Sign in to GitHub to download artifacts. Extract the whole ZIP and double-click **Start Loot Forge.cmd**. Keep the terminal open while you play. Press Enter there to stop the app.
 
 The editor runs in your browser on this PC. Links and artwork require internet access. The [Season 16 update](data/current-season.md) uses patch 3.3.1 metadata. Older tooltips and artwork remain for reference. [In-game verification is open](https://github.com/xKingPanda/LootForge/issues/1).
+
+## Mobalytics links
+
+Use **Start with Mobalytics.cmd** with Brave installed. Paste a guide link and press Enter. The browser opens that guide and returns published equipment and variant details to the local editor. Complete any site verification in the guide tab. [Setup and privacy](docs/portable.md#mobalytics)
+
+Check the source season. A live link can still point to last season’s gear. The importer checks the guide, season tags and variant selection. It never applies the author’s existing Hide rules.
 
 ## Create your first filter
 

@@ -6,7 +6,7 @@ import { compile } from '../filter/compiler';
 import { decode, validatedCode } from '../filter/codec';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
-import { mobalytics } from '../importers/mobalytics';
+import { mobalytics, publicGuideState } from '../importers/mobalytics';
 import { mobalyticsStat } from '../importers/mobalytics-mapping';
 import { normalize } from '../importers/shared';
 
@@ -125,4 +125,51 @@ void test('Mobalytics aliases respect class, stat scope and specific items', () 
   assert.equal(affixFitsItem(2676555, [2686548]), true);
   assert.equal(affixFitsItem(2676555, [2684354]), false);
   assert.equal(affixFitsItem(2684371, []), false);
+});
+
+void test('all five public guide shapes preserve archived targets through the companion', () => {
+  let count = 0;
+  for (const file of readdirSync(path).filter(
+    (f) => f.startsWith('mobalytics-') && f.endsWith('.json'),
+  )) {
+    const page = JSON.parse(readFileSync(path + file, 'utf8'));
+    const slug = file.slice('mobalytics-'.length, -5);
+    const link = 'https://mobalytics.gg/diablo-4/builds/' + slug;
+    const data = {
+      status: 'PUBLISHED',
+      type: 'builds',
+      data: page.roots[0],
+      content: [{ data: { childrenVariants: page.childrenVariants } }],
+      tags: {
+        data: [
+          {
+            groupSlug: 'class',
+            slug: page.classLink.split('/').at(-1).replace('-builds', ''),
+          },
+          { groupSlug: 'season', slug: 'season-15' },
+        ],
+      },
+    };
+    const query = {
+      queryKey: ['ngf-ug-featured-document-page', 'builds', slug, []],
+      state: {
+        data: [
+          { game: { documents: { userGeneratedDocumentBySlug: { data } } } },
+        ],
+      },
+    };
+    const state = {
+      diablo4State: { apollo: { graphqlV2: { queries: [query] } } },
+    };
+    const clean = publicGuideState(state, link);
+    for (const v of mobalytics.parse(page, link).variants!) {
+      const source = normalize(mobalytics.parse(page, link, v.id), link);
+      const received = normalize(mobalytics.parse(clean, link, v.id), link);
+      assert.equal(received.variant, source.variant);
+      assert.equal(received.class, source.class);
+      assert.deepEqual(received.equipment, source.equipment);
+      count++;
+    }
+  }
+  assert.equal(count, 16);
 });

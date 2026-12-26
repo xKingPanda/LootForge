@@ -1,3 +1,4 @@
+import { companionReady, readGuide } from '../importers/browser-guide';
 import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -502,4 +503,44 @@ void test('Behavior badges provide text outcomes alongside color and icons', asy
   } finally {
     await act(async () => root.unmount());
   }
+});
+
+void test('browser companion binds guide identity, ignores stale transfers and honors cancellation', async () => {
+  const { window } = parseHTML('<html><body></body></html>');
+  Object.assign(globalThis, { window, document: window.document });
+  assert.equal(companionReady(), false);
+  document.addEventListener('loot-guide-probe', () =>
+    document.dispatchEvent(new window.Event('loot-guide-ready')),
+  );
+  assert.equal(companionReady(), true);
+  let token = '';
+  document.addEventListener('loot-guide-request', (e) => {
+    token = (e as CustomEvent).detail.id;
+  });
+  const respond = (id: string, slug: string) =>
+    document.dispatchEvent(
+      new window.CustomEvent('loot-guide-result', {
+        detail: { id, payload: { guideSlug: slug } },
+      }),
+    );
+  const controller = new AbortController();
+  const request = () =>
+    readGuide(
+      'https://mobalytics.gg/diablo-4/builds/example',
+      'example',
+      controller.signal,
+    );
+  const first = request();
+  const stale = token;
+  respond(token, 'wrong');
+  await assert.rejects(first, /Wrong guide/);
+  const second = request();
+  assert.notEqual(token, stale);
+  respond(stale, 'wrong');
+  respond(token, 'example');
+  assert.deepEqual(await second, { guideSlug: 'example' });
+  const cancelled = request();
+  controller.abort();
+  respond(token, 'example');
+  await assert.rejects(cancelled, /stopped/);
 });

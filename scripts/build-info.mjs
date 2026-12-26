@@ -21,6 +21,7 @@ export function buildInfo(root, command, edition) {
   for (const folder of [
     'app',
     'components',
+    'companion',
     'data',
     'filter',
     'importers',

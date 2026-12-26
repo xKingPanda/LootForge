@@ -1,5 +1,5 @@
-import { execFile } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { execFile, spawn } from 'node:child_process';
+import { readFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -85,18 +85,57 @@ const server = createServer({ requestTimeout: 10000 }, async (req, res) => {
 
 function openBrowser() {
   console.log('Loot Forge   ' + origin);
-  if (!process.argv.includes('--no-open'))
-    execFile(
-      join(process.env.SystemRoot, 'System32', 'rundll32.exe'),
-      [
-        join(process.env.SystemRoot, 'System32', 'url.dll') +
-          ',FileProtocolHandler',
-        origin,
-      ],
-      (error) => {
-        if (error) console.log('Open the address above in your browser.');
-      },
+  if (process.argv.includes('--no-open')) return;
+  if (process.argv.includes('--mobalytics')) {
+    const local = process.env.LOCALAPPDATA;
+    const brave = [
+      process.env['ProgramFiles(x86)'],
+      process.env.ProgramFiles,
+      local,
+    ]
+      .filter(Boolean)
+      .map((dir) =>
+        join(dir, 'BraveSoftware', 'Brave-Browser', 'Application', 'brave.exe'),
+      )
+      .find((file) => existsSync(file));
+    const companion = join(import.meta.dirname, '..', 'Mobalytics');
+    if (brave && local && existsSync(join(companion, 'manifest.json'))) {
+      const browser = spawn(
+        brave,
+        [
+          '--user-data-dir=' + join(local, 'LootForge', 'Brave'),
+          '--no-first-run',
+          '--no-default-browser-check',
+          '--load-extension=' + companion,
+          origin,
+        ],
+        { detached: true, stdio: 'ignore' },
+      );
+      browser.on('error', () =>
+        console.log(
+          'Could not open Brave. Use Start Loot Forge.cmd and load the companion manually.',
+        ),
+      );
+      browser.unref();
+      return;
+    }
+    console.log(
+      'Brave or companion missing. Use the standard launcher or open the local address.',
     );
+    return;
+  }
+
+  execFile(
+    join(process.env.SystemRoot, 'System32', 'rundll32.exe'),
+    [
+      join(process.env.SystemRoot, 'System32', 'url.dll') +
+        ',FileProtocolHandler',
+      origin,
+    ],
+    (error) => {
+      if (error) console.log('Open the address above in your browser.');
+    },
+  );
 }
 
 server.on('error', async (error) => {

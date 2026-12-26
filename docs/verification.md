@@ -1,5 +1,13 @@
 # Season 16 Windows preview checks
 
+## 0.6.0 · Mobalytics
+
+The browser companion opened the live Blazing Scream guide and returned three Season 16 variants. Its Hellfire Torch contributes to Flesh of Abaddon. The editor highlights the item and flags the bonus for manual inspection. After the mapping update, all 54 combinations of those captured variants, stages and visibility settings passed code round-trip validation.
+
+The five public pages were readable in an embedded browser. Blazing Scream, Firewall and Storm Stinger showed Season 16. Werenado and Zealspin showed Season 15. The embedded browser could not load the companion. Separate browser verification interrupted live transfer testing. End-to-end live success for all five remains unconfirmed.
+
+A disposable Chromium-based browser with the packaged companion imported all 16 archived variants from five simulated guide pages and rejected a mismatched guide. Two full saved HTML responses also transferred through the companion. These tests exercised the extension independently of the Brave launcher. The in-game checks below remain open.
+
 ## 0.5.0
 
 The progression suite imports nine archived planner snapshots and switches through 33 variants. All 594 combinations of six stages and three visibility settings produced complete filters within 25 rules, with no partial exports. Tests decode the generated code before evaluating drops.

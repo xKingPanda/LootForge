@@ -1,7 +1,5 @@
 import { provider } from '../../../importers/provider';
 const hosts = new Set([
-  'mobalytics.gg',
-  'www.mobalytics.gg',
   'maxroll.gg',
   'www.maxroll.gg',
   'd4builds.gg',
@@ -84,6 +82,10 @@ export async function POST(req: Request) {
     if (typeof url !== 'string' || url.length > 2000)
       throw Error('Enter a valid build URL.');
     const p = provider(url);
+    if (p === 'mobalytics')
+      throw Error(
+        'Open this public guide through the Loot Forge browser companion or use a saved HTML page.',
+      );
     const u = new URL(url);
     u.hash = '';
     if (p === 'maxroll') {

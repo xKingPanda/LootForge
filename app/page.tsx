@@ -1,4 +1,6 @@
 'use client';
+import { guideSlug } from '@/importers/guide-link';
+import { companionReady, readGuide } from '@/importers/browser-guide';
 import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
 import { importWithVariants, switchVariant } from '@/importers/variants';
@@ -172,6 +174,15 @@ export default function Home() {
     [saving, setSaving] = useState('Saved on this device'),
     [storageConflict, setStorageConflict] = useState(false);
   const importRequest = useRef(0);
+  const companionAbort = useRef<AbortController | null>(null);
+  const [connected, setConnected] = useState(false);
+  useEffect(() => {
+    const check = () => setConnected(companionReady());
+    check();
+    window.addEventListener('focus', check);
+    return () => window.removeEventListener('focus', check);
+  }, []);
+  const slug = guideSlug(url);
   const mainRef = useRef<HTMLElement>(null);
   const previousView = useRef(view);
   useEffect(() => {
@@ -183,6 +194,7 @@ export default function Home() {
   useEffect(
     () => () => {
       importRequest.current++;
+      companionAbort.current?.abort();
     },
     [],
   );
@@ -432,6 +444,7 @@ export default function Home() {
   };
   const resetImportContext = () => {
     importRequest.current++;
+    companionAbort.current?.abort();
     setBusy(false);
     setDragging(false);
     setLoadedFile('');
@@ -472,6 +485,7 @@ export default function Home() {
   };
   const clearImportedFile = () => {
     importRequest.current++;
+    companionAbort.current?.abort();
     setLoadedFile('');
     setBusy(false);
     setError('');
@@ -515,7 +529,24 @@ export default function Home() {
     const request = ++importRequest.current;
     setError('');
     try {
-      if (!example) provider(url);
+      if (!example && provider(url) === 'mobalytics') {
+        if (!slug)
+          throw Error(
+            'Paste a Mobalytics Diablo IV guide link with /diablo-4/builds/ in the address.',
+          );
+        if (!companionReady())
+          throw Error(
+            'Connect your browser below or open the saved HTML page.',
+          );
+        setBusy(true);
+        const controller = new AbortController();
+        companionAbort.current = controller;
+        const payload = await readGuide(url, slug, controller.signal);
+        if (request !== importRequest.current) return;
+        setLoadedFile('');
+        applyImport(payload, undefined, url);
+        return;
+      }
       setBusy(true);
       const r = example
         ? await fetch('/api/examples?id=' + encodeURIComponent(example.id))
@@ -738,6 +769,38 @@ export default function Home() {
                       )}
                     </p>
                   )}
+                  {slug && (
+                    <div className="guide-help">
+                      {!connected ? (
+                        <details open>
+                          <summary>Connect Mobalytics once</summary>
+                          <p>
+                            Use Start with Mobalytics.cmd for a dedicated Brave
+                            window. To connect this browser manually, open
+                            Extensions → Manage extensions. Turn on Developer
+                            mode, choose Load unpacked and select the{' '}
+                            <strong>Mobalytics</strong> folder beside Start Loot
+                            Forge.cmd. Reload this page.
+                          </p>
+                          <p>
+                            The companion reads the public guide you request and
+                            returns its build details to this editor. You can
+                            also use Open saved HTML.
+                          </p>
+                        </details>
+                      ) : busy ? (
+                        <div>
+                          <output>
+                            Waiting for the guide tab. Complete any browser
+                            verification there.
+                          </output>{' '}
+                          <button onClick={clearImportedFile}>Cancel</button>
+                        </div>
+                      ) : (
+                        <p>Connected · Import opens the guide in a new tab.</p>
+                      )}
+                    </div>
+                  )}
                   <p className="providers">
                     Maxroll · D4Builds · Mobalytics · Icy Veins · InfinityBuilds
                   </p>
@@ -860,6 +923,13 @@ export default function Home() {
                   </details>
                 )}
 
+                {build.warnings
+                  .filter((w) => w.startsWith('Hellfire Torch ·'))
+                  .map((w) => (
+                    <p className="catalog" key={w}>
+                      {w}
+                    </p>
+                  ))}
                 <div className="editor-layout">
                   <section>
                     <div className="section-heading">

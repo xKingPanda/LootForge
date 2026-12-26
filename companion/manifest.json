@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Loot Forge • Mobalytics",
+  "version": "0.6.0",
+  "description": "Send one selected Diablo IV guide to your local Loot Forge editor.",
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "editor.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://mobalytics.gg/diablo-4/builds/*",
+        "https://www.mobalytics.gg/diablo-4/builds/*"
+      ],
+      "js": [
+        "guide.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}

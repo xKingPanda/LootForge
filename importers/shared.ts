@@ -51,27 +51,7 @@ export type Parsed = {
   warnings: string[];
   variants?: { id: string; name: string }[];
 };
-export function jsonSlice(text: string, start: number) {
-  let depth = 0,
-    quoted = false,
-    escape = false;
-  for (let i = start; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (escape) escape = false;
-      else if (c === '\\') escape = true;
-      else if (c === '"') quoted = false;
-      continue;
-    }
-    if (c === '"') quoted = true;
-    else if (c === '{' || c === '[') depth++;
-    else if (c === '}' || c === ']') {
-      depth--;
-      if (!depth) return text.slice(start, i + 1);
-    }
-  }
-  throw Error('The planner page has incomplete build data.');
-}
+export { jsonSlice } from './json-slice';
 // Normalize provider wording only inside skill-rank affixes; never fuzzy-match stats.
 const rankKey = (name: string) =>
   norm(name.replace(/\([^)]*\)/g, ''))

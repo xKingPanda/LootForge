@@ -88,6 +88,20 @@ const css = await transform(
   },
 );
 
+const companion = join(out, 'Mobalytics');
+mkdirSync(companion, { recursive: true });
+copyFileSync('companion/manifest.json', join(companion, 'manifest.json'));
+await build({
+  entryPoints: [
+    'companion/editor.js',
+    'companion/guide.js',
+    'companion/worker.js',
+  ],
+  bundle: true,
+  platform: 'browser',
+  target: 'es2022',
+  outdir: companion,
+});
 const packages = new Set();
 for (const bundle of [client, server]) {
   for (const output of Object.values(bundle.metafile.outputs)) {
@@ -153,6 +167,15 @@ writeFileSync(
     '"%~dp0runtime\\node.exe" "%~dp0runtime\\server.mjs" %*',
     'if errorlevel 1 pause',
     '',
+  ].join('\r\n'),
+);
+writeFileSync(
+  join(out, 'Start with Mobalytics.cmd'),
+  [
+    '@echo off',
+    'title Loot Forge with Mobalytics',
+    'echo Opening a dedicated Brave profile with the local Loot Forge companion.',
+    'call "%~dp0Start Loot Forge.cmd" --mobalytics %*',
   ].join('\r\n'),
 );
 writeFileSync(

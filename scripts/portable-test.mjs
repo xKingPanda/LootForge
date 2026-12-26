@@ -41,6 +41,20 @@ test(
       assert.equal(response.status, 200);
       assert.ok((await response.text()).length > 0);
     }
+    const companion = resolve(runtime, '../Mobalytics');
+    const manifest = JSON.parse(
+      readFileSync(resolve(companion, 'manifest.json'), 'utf8'),
+    );
+    assert.equal(manifest.manifest_version, 3);
+    assert.equal(manifest.permissions, undefined);
+    assert.equal(manifest.host_permissions, undefined);
+    for (const file of [
+      manifest.background.service_worker,
+      ...manifest.content_scripts.flatMap((entry) => entry.js),
+    ]) {
+      assert.ok(readFileSync(resolve(companion, file)).length > 0);
+      assert.equal((await fetch(origin + '/Mobalytics/' + file)).status, 404);
+    }
     const release = await (await fetch(origin + '/api/version')).json();
     assert.equal(release.channel, 'Portable');
     const folder = new URL(
@@ -83,6 +97,12 @@ test(
       });
     assert.equal((await post('https://example.org', 'invalid')).status, 403);
     assert.equal((await post(origin, 'invalid')).status, 422);
+    const guide = await post(
+      origin,
+      'https://mobalytics.gg/diablo-4/builds/example',
+    );
+    assert.equal(guide.status, 422);
+    assert.match((await guide.json()).error, /companion/);
     assert.equal((await post(origin, 'x'.repeat(3000))).status, 413);
     assert.equal((await fetch(origin + '/runtime/node.exe')).status, 404);
     child.stdin.end('\r\n');

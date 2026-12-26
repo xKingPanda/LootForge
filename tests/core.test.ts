@@ -1,3 +1,4 @@
+import './moba-live.test';
 import './stages.test';
 import './import.test';
 import './maxroll-season.test';
