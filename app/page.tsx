@@ -1,31 +1,31 @@
 'use client';
+import { guideSlug } from '@/importers/guide-link';
+import { companionReady, readGuide } from '@/importers/browser-guide';
+import { BuildCheck } from '@/components/forge/build-check';
 import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
 import { importWithVariants, switchVariant } from '@/importers/variants';
 import { DropColors } from '@/components/forge/colors';
 import { reviewBehavior } from '@/filter/review';
 import { DropPreview } from '@/components/forge/drop-preview';
+import { archivedGuide, examples } from '@/data/examples';
+import { manualRules } from '@/filter/manual';
 import { explain } from '@/filter/explain';
 import { Armory } from '@/components/forge/equipment';
 import { LootPolicy } from '@/components/forge/loot-policy';
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   Shield,
-  Plus,
   ArrowUpRight,
   Undo2,
   Redo2,
-  RotateCcw,
   Save,
   Copy,
   Download,
   Trash2,
-  WandSparkles,
   Check,
   Link2,
-  ChevronRight,
   BookOpen,
-  SlidersHorizontal,
 } from 'lucide-react';
 import {
   Select,
@@ -46,21 +46,33 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Toaster, toast } from 'sonner';
 import {
+  stages,
+  applyStage,
   affixes,
   uniques,
   classes,
   newBuild,
   slotsFor,
-  preset,
   version,
   hasTarget,
 } from '@/data/index';
+import { targetSample } from '@/filter/sample';
+import { previewDrop } from '@/filter/preview';
+import { partialHighlights } from '@/filter/partial';
 import { compile } from '@/filter/compiler';
 import { validatedCode } from '@/filter/codec';
 import { parseConfig, download, saveCurrent } from '@/storage/index';
-import { parseImport } from '@/importers/index';
+import { Insignia } from '@/components/forge/insignia';
 import { provider } from '@/importers/shared';
 import type { Build, Rule } from '@/types/index';
+async function copyCode(code: string) {
+  try {
+    await navigator.clipboard.writeText(code);
+    toast.success('Filter copied', { id: 'copy', duration: 1450 });
+  } catch {
+    toast.error('Clipboard unavailable. Select and copy the code manually.');
+  }
+}
 function Choice({
   label,
   value,
@@ -155,15 +167,23 @@ export default function Home() {
       body: string;
       action: () => void;
     } | null>(null),
-    [result, setResult] = useState<{ code: string; rules: Rule[] } | null>(
-      null,
-    ),
-    [review, setReview] = useState(false),
-    [importData, setImportData] = useState<any>(null),
-    [payload, setPayload] = useState<any>(null),
+    [result, setResult] = useState<{
+      code: string;
+      rules: Rule[];
+      partial?: NonNullable<ReturnType<typeof partialHighlights>>;
+    } | null>(null),
     [saving, setSaving] = useState('Saved on this device'),
     [storageConflict, setStorageConflict] = useState(false);
   const importRequest = useRef(0);
+  const companionAbort = useRef<AbortController | null>(null);
+  const [connected, setConnected] = useState(false);
+  useEffect(() => {
+    const check = () => setConnected(companionReady());
+    check();
+    window.addEventListener('focus', check);
+    return () => window.removeEventListener('focus', check);
+  }, []);
+  const slug = guideSlug(url);
   const mainRef = useRef<HTMLElement>(null);
   const previousView = useRef(view);
   useEffect(() => {
@@ -175,86 +195,96 @@ export default function Home() {
   useEffect(
     () => () => {
       importRequest.current++;
+      companionAbort.current?.abort();
     },
     [],
   );
   const [loadedFile, setLoadedFile] = useState('');
-  const [payloadUrl, setPayloadUrl] = useState('');
-  const current = useRef(build);
   useEffect(() => {
-    current.current = build;
-  }, [build]);
-  useEffect(() => {
-    try {
-      const c = localStorage.getItem('sanctum.current');
-      if (c) {
-        const parsed = JSON.parse(c);
-        setBuild(parseConfig(JSON.stringify(parsed.build)));
-        setBaseline(parseConfig(JSON.stringify(parsed.baseline)));
-        setUrl(parsed.build.source || '');
-      } else {
-        const b = newBuild();
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const c = localStorage.getItem('sanctum.current');
+        if (c) {
+          const parsed = JSON.parse(c);
+          const restored = parseConfig(JSON.stringify(parsed.build));
+          setBuild(restored);
+          if (!restored.source && !restored.equipment.some(hasTarget))
+            setMode('import');
+          setBaseline(parseConfig(JSON.stringify(parsed.baseline)));
+          setUrl(parsed.build.source || '');
+        } else {
+          const b = applyStage(newBuild(), 'starter');
+          setMode('import');
+          setBuild(b);
+          setBaseline(b);
+        }
+      } catch {
+        try {
+          localStorage.setItem(
+            'sanctum.recovery.current',
+            localStorage.getItem('sanctum.current') || '',
+          );
+        } catch {}
+        const b = applyStage(newBuild(), 'starter');
+        setMode('import');
         setBuild(b);
         setBaseline(b);
-      }
-    } catch {
-      try {
-        localStorage.setItem(
-          'sanctum.recovery.current',
-          localStorage.getItem('sanctum.current') || '',
-        );
-      } catch {}
-      const b = newBuild();
-      setBuild(b);
-      setBaseline(b);
-      toast.error(
-        'Current build could not be read. A recovery copy is available in Saved builds.',
-      );
-    }
-    try {
-      const raw = localStorage.getItem('sanctum.saved') || '[]';
-      const candidates = JSON.parse(raw);
-      if (!Array.isArray(candidates)) throw Error('Invalid saved collection');
-      const good: Build[] = [];
-      let rejected = 0;
-      for (const value of candidates) {
-        try {
-          good.push(parseConfig(JSON.stringify(value)));
-        } catch {
-          rejected++;
-        }
-      }
-      setSaved(good);
-      if (rejected) {
-        localStorage.setItem('sanctum.recovery.saved', raw);
         toast.error(
-          rejected +
-            ' unreadable saved builds retained in recovery. Other builds are available.',
+          'Current build could not be read. A recovery copy is available in Saved builds.',
         );
       }
-    } catch {
       try {
-        localStorage.setItem(
-          'sanctum.recovery.saved',
-          localStorage.getItem('sanctum.saved') || '',
+        const raw = localStorage.getItem('sanctum.saved') || '[]';
+        const candidates = JSON.parse(raw);
+        if (!Array.isArray(candidates)) throw Error('Invalid saved collection');
+        const good: Build[] = [];
+        let rejected = 0;
+        for (const value of candidates) {
+          try {
+            good.push(parseConfig(JSON.stringify(value)));
+          } catch {
+            rejected++;
+          }
+        }
+        setSaved(good);
+        if (rejected) {
+          localStorage.setItem('sanctum.recovery.saved', raw);
+          toast.error(
+            rejected +
+              ' unreadable saved builds retained in recovery. Other builds are available.',
+          );
+        }
+      } catch {
+        try {
+          localStorage.setItem(
+            'sanctum.recovery.saved',
+            localStorage.getItem('sanctum.saved') || '',
+          );
+        } catch {}
+        toast.error(
+          'Saved collection could not be read. Your current build is preserved.',
         );
-      } catch {}
-      toast.error(
-        'Saved collection could not be read. Your current build is preserved.',
-      );
-    }
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
   useEffect(() => {
     if (!build || !baseline || storageConflict) return;
-    try {
-      saveCurrent(build, baseline);
-      setSaving('Saved on this device');
-    } catch {
-      setSaving('Autosave unavailable');
-      toast.error(
-        'Browser storage is full or unavailable. Export your build configuration.',
-      );
-    }
+    queueMicrotask(() => {
+      try {
+        saveCurrent(build, baseline);
+        setSaving('Saved on this device');
+      } catch {
+        setSaving('Autosave unavailable');
+        toast.error(
+          'Browser storage is full or unavailable. Export your build configuration.',
+        );
+      }
+    });
   }, [build, baseline, storageConflict]);
   useEffect(() => {
     const fn = (e: StorageEvent) => {
@@ -271,107 +301,116 @@ export default function Home() {
     setResult(null);
     setError('');
   };
-  const undo = () => {
+  const undo = useCallback(() => {
     if (!build || !past.length) return;
     setFuture((f) => [build, ...f]);
     setBuild(past.at(-1)!);
     setPast((p) => p.slice(0, -1));
     setResult(null);
-  };
-  const redo = () => {
+  }, [build, past]);
+  const redo = useCallback(() => {
     if (!build || !future.length) return;
     setPast((p) => [...p, build]);
     setBuild(future[0]);
     setFuture((f) => f.slice(1));
     setResult(null);
-  };
+  }, [build, future]);
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
       if (
         (e.ctrlKey || e.metaKey) &&
+        view === 'editor' &&
+        mode !== 'import' &&
+        !confirm &&
         e.key.toLowerCase() === 'z' &&
         !(e.target instanceof HTMLInputElement) &&
         !(e.target instanceof HTMLTextAreaElement)
       ) {
         e.preventDefault();
-        e.shiftKey ? redo() : undo();
+        if (e.shiftKey) redo();
+        else undo();
       }
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
-  }, [past, future, build]);
+  }, [undo, redo, view, confirm, mode]);
   const behavior = useMemo(
     () => (build ? reviewBehavior(build) : null),
     [build],
   );
   const compiled = useMemo(() => (build ? compile(build) : null), [build]);
-  const generate = () => {
-    if (!build || !compiled) return;
-    if (compiled.errors.length) {
-      setError(compiled.errors.join('\n'));
-      const slot = build.equipment.find((s) =>
-        compiled.errors.some((e) => e.startsWith(s.slot + ':')),
+  const partial = useMemo(
+    () => (build && compiled?.errors.length ? partialHighlights(build) : null),
+    [build, compiled],
+  );
+  const reviewIssue = (message: string) => {
+    const slot = build?.equipment.find((s) => message.startsWith(s.slot + ':'));
+    if (slot)
+      window.dispatchEvent(
+        new CustomEvent('forge:focus-slot', { detail: slot.slot }),
       );
-      if (slot)
-        window.dispatchEvent(
-          new CustomEvent('forge:focus-slot', { detail: slot.slot }),
-        );
-      setTimeout(() => {
-        const el = document.getElementById(
-          slot ? 'equipment-editor' : 'validation-summary',
-        );
-        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el?.focus();
-      }, 50);
-      toast.error('Review the highlighted requirements.');
-      return;
-    }
+    else setError(message);
+    setTimeout(() => {
+      const el = slot
+        ? document.querySelector<HTMLElement>(
+            '#equipment-editor .unresolved',
+          ) || document.getElementById('equipment-editor')
+        : document.getElementById('validation-summary');
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: 'center' });
+    }, 50);
+  };
+  const generate = (confirmed = false) => {
+    if (!build || !compiled) return;
+    if (compiled.errors.length) return reviewIssue(compiled.errors[0]);
     try {
-      setResult({
-        code: validatedCode(compiled.filter),
-        rules: compiled.filter.rules,
-      });
+      const rules = compiled.filter.rules;
+      const code = validatedCode(compiled.filter);
+      const hides = rules.filter((r) => r.visibility === 3);
+      if (hides.length && !confirmed) {
+        const slot = build.equipment.find(
+          (s) =>
+            s.enabled &&
+            s.minimum > 0 &&
+            !s.specificIds.length &&
+            !/Charm|Seal/.test(s.slot),
+        );
+        let example = '';
+        if (slot) {
+          const sample = targetSample(slot);
+          const miss = {
+            ...sample,
+            affixes: sample.affixes.slice(0, slot.minimum - 1),
+            greater: [],
+          };
+          const outcome = previewDrop(rules, miss);
+          example =
+            'Sample ' +
+            slot.slot +
+            ' with ' +
+            miss.affixes.length +
+            ' matching stats and no Greater Affixes · ' +
+            outcome.appearance +
+            '. ';
+        }
+        setConfirm({
+          title: 'Copy a filter that hides loot?',
+          body:
+            example +
+            'Hide rules · ' +
+            hides.map((r) => r.name).join(', ') +
+            '. Import into a separate filter in Diablo IV.',
+          action: () => generate(true),
+        });
+        return;
+      }
+      setResult({ code, rules });
       setView('result');
-      toast.success('Native code passed round-trip validation.');
+      void copyCode(code);
     } catch (e) {
       setError((e as Error).message);
     }
   };
-  useEffect(() => {
-    const ctx = (document as any).modelContext;
-    if (!ctx?.registerTool) return;
-    const abort = new AbortController();
-    Promise.resolve(
-      ctx.registerTool(
-        {
-          name: 'generate_loot_filter',
-          title: 'Generate native loot filter',
-          description:
-            'Compile the current visible build, validate it, and show its native import code.',
-          inputSchema: {
-            type: 'object',
-            properties: {},
-            additionalProperties: false,
-          },
-          annotations: { readOnlyHint: false },
-          execute(input: any) {
-            if (!input || Object.keys(input).length)
-              throw Error('No parameters accepted');
-            const b = current.current;
-            if (!b) throw Error('Build is loading');
-            const c = compile(b);
-            if (c.errors.length) throw Error(c.errors.join('; '));
-            const code = validatedCode(c.filter);
-            setResult({ code, rules: c.filter.rules });
-            setView('result');
-            return { code, rules: c.filter.rules.length };
-          },
-        },
-        { signal: abort.signal },
-      ),
-    ).catch(() => {});
-    return () => abort.abort();
-  }, []);
   if (!build || !compiled)
     return (
       <div className="loading">
@@ -404,26 +443,12 @@ export default function Home() {
       toast.success('Build saved.');
     }
   };
-  const duplicate = () => {
-    const b = {
-      ...build,
-      id: crypto.randomUUID(),
-      name: [...build.name].slice(0, 23).join('') + ' (copy)',
-    };
-    edit(b);
-    setBaseline(b);
-    persist([...saved, b]);
-    toast.success('Build duplicated.');
-    setView('editor');
-  };
   const resetImportContext = () => {
     importRequest.current++;
+    companionAbort.current?.abort();
     setBusy(false);
     setDragging(false);
     setLoadedFile('');
-    setPayload(null);
-    setPayloadUrl('');
-    setImportData(null);
     setMode('manual');
     setError('');
   };
@@ -440,58 +465,109 @@ export default function Home() {
       toast('Original snapshot unavailable; reset will use this saved build.');
     }
     setBaseline(original);
-    setReview(false);
-    setImportData(null);
     setView('editor');
     setUrl(b.source || '');
-    toast.success('Build loaded.');
   };
   const changeClass = (cls: string) => {
-    edit({
+    if (cls === build.class) return;
+    const next = {
       ...build,
       class: cls,
       equipment: slotsFor(cls, build.weaponMode),
       warnings: [],
-    });
+      variants: undefined,
+      source: '',
+      variant: '',
+    };
+    edit(build.stage ? applyStage(next, build.stage) : next);
+    setLoadedFile('');
+    setUrl('');
     toast('Equipment layout updated for ' + cls);
   };
   const clearImportedFile = () => {
     importRequest.current++;
+    companionAbort.current?.abort();
     setLoadedFile('');
     setBusy(false);
     setError('');
   };
-  const applyImport = (data: any, variant?: string, sourceUrl = url) => {
+  const applyImport = (
+    data: unknown,
+    variant?: string,
+    sourceUrl = url,
+    archive = false,
+  ) => {
     const r = importWithVariants(data, sourceUrl, variant);
-    setPayloadUrl(r.sourceUrl);
-    edit(r.build);
-    setBaseline(r.build);
-    setImportData(r);
-    setPayload(data);
+    if (archive) {
+      for (const item of [
+        r.build,
+        ...(r.build.variants?.entries.map((e) => e.build) || []),
+      ])
+        if (item) {
+          item.source = undefined;
+          item.season =
+            'Archived example' +
+            (item.season && item.season !== 'Season unknown'
+              ? ' · ' + item.season
+              : '');
+        }
+    }
+    const imported = applyStage(r.build, 'starter');
+    edit(imported);
+    setBaseline(imported);
+    setUrl(imported.source || '');
+    setTimeout(() =>
+      document
+        .querySelector<HTMLElement>('.stage-picker input:checked')
+        ?.focus(),
+    );
     setMode('manual');
     setError('');
     setDragging(false);
-    setReview(true);
     setView('editor');
-    toast.success('Equipment extracted. Review before generating.');
   };
-  const importBuild = async () => {
+  const importBuild = async (example?: (typeof examples)[number]) => {
     const request = ++importRequest.current;
     setError('');
     try {
-      provider(url);
+      if (!example && provider(url) === 'mobalytics') {
+        if (!slug)
+          throw Error(
+            'Paste a Mobalytics Diablo IV guide link with /diablo-4/builds/ in the address.',
+          );
+        if (!companionReady())
+          throw Error(
+            'Connect your browser below or open the saved HTML page.',
+          );
+        setBusy(true);
+        const controller = new AbortController();
+        companionAbort.current = controller;
+        const payload = await readGuide(url, slug, controller.signal);
+        if (request !== importRequest.current) return;
+        setLoadedFile('');
+        applyImport(payload, undefined, url);
+        return;
+      }
       setBusy(true);
-      const r = await fetch('/api/import', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url }),
-        signal: AbortSignal.timeout(25000),
-      });
-      const d: any = await r.json();
+      const r = example
+        ? await fetch('/api/examples?id=' + encodeURIComponent(example.id))
+        : await fetch('/api/import', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url }),
+            signal: AbortSignal.timeout(25000),
+          });
+      const d: { payload?: unknown; variant?: string; error?: string } =
+        await r.json();
       if (request !== importRequest.current) return;
       if (!r.ok) throw Error(d.error || 'Import failed.');
       setLoadedFile('');
-      applyImport(d.payload);
+      applyImport(
+        d.payload,
+        d.variant,
+        example ? 'https://' + example.provider.toLowerCase() + '.gg/' : url,
+        !!example,
+      );
     } catch (e) {
       if (request !== importRequest.current) return;
       setError(
@@ -527,6 +603,22 @@ export default function Home() {
       if (request === importRequest.current) setBusy(false);
     }
   };
+  const changeVariant = (id: string) => {
+    try {
+      const next = switchVariant(build, id);
+      edit(
+        build.stage && !next.stage
+          ? applyStage(next, build.stage, build.unmatched)
+          : next,
+      );
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  };
+  const archive = error && mode === 'import' ? archivedGuide(url) : undefined;
+  const hideCount = compiled.filter.rules.filter(
+    (r) => r.visibility === 3,
+  ).length;
   const configured = build.equipment.filter(
     (s) => s.enabled && hasTarget(s),
   ).length;
@@ -535,6 +627,7 @@ export default function Home() {
     .reduce((n, s) => n + s.affixes.length, 0);
   return (
     <main
+      className={view === 'editor' && mode === 'import' ? 'landing' : ''}
       ref={mainRef}
       tabIndex={-1}
       aria-label={
@@ -561,7 +654,10 @@ export default function Home() {
             <button
               className={'nav-button ' + (view === v ? 'active' : '')}
               key={v}
-              onClick={() => setView(v)}
+              onClick={() => {
+                if (busy) clearImportedFile();
+                setView(v);
+              }}
             >
               {label}
               {v === 'saved' && saved.length > 0 && (
@@ -592,87 +688,192 @@ export default function Home() {
         {view === 'editor' && (
           <>
             {mode === 'import' && (
-              <section
-                className={'import-panel ' + (dragging ? 'drag-active' : '')}
-                onDragOver={(e) => {
-                  if (Array.from(e.dataTransfer.types).includes('Files')) {
-                    e.preventDefault();
-                    e.dataTransfer.dropEffect = busy ? 'none' : 'copy';
-                    setDragging(!busy);
-                  }
-                }}
-                onDragLeave={(e) => {
-                  if (!e.currentTarget.contains(e.relatedTarget as Node))
-                    setDragging(false);
-                }}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragging(false);
-                  if (!busy) {
-                    if (e.dataTransfer.files.length !== 1)
-                      setError('Drop one HTML planner page.');
-                    else void fileImport(e.dataTransfer.files[0]);
-                  }
-                }}
-              >
-                {dragging && (
-                  <div className="drop-overlay" role="status">
-                    Drop HTML file here
-                  </div>
-                )}
-                <label htmlFor="build-url">Paste build link</label>
-                <div className="url-row">
-                  <Link2 size={18} />
-                  <input
-                    id="build-url"
-                    autoFocus
-                    value={url}
-                    onChange={(e) => setUrl(e.target.value)}
-                    placeholder="Paste a build URL…"
-                  />
-                  <button
-                    className="gold"
-                    disabled={busy}
-                    onClick={importBuild}
-                  >
-                    {busy ? 'Reading build…' : 'Import build'}{' '}
-                    <ArrowUpRight size={16} />
-                  </button>
-                </div>
-                <p className="fine">
-                  Mobalytics · Maxroll · D4Builds · Icy Veins · InfinityBuilds —
-                  availability depends on the provider. Always review extracted
-                  gear.
-                </p>
-                <p className="fine">
-                  URL not working? Drop the saved build page HTML here.
-                </p>
-                <input
-                  type="file"
-                  aria-label="Upload build HTML"
-                  accept=".html,.htm"
-                  disabled={busy}
-                  onChange={(e) => {
-                    void fileImport(e.target.files?.[0]);
-                    e.target.value = '';
+              <div className="import-layout">
+                {' '}
+                <section
+                  className={'import-panel ' + (dragging ? 'drag-active' : '')}
+                  onDragOver={(e) => {
+                    if (Array.from(e.dataTransfer.types).includes('Files')) {
+                      e.preventDefault();
+                      e.dataTransfer.dropEffect = busy ? 'none' : 'copy';
+                      setDragging(!busy);
+                    }
                   }}
-                />
-                {loadedFile && (
-                  <div className="fine" role="status">
-                    {loadedFile}{' '}
-                    <button onClick={clearImportedFile}>Clear file</button>
+                  onDragLeave={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node))
+                      setDragging(false);
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragging(false);
+                    if (!busy) {
+                      if (e.dataTransfer.files.length !== 1)
+                        setError('Drop one HTML planner page.');
+                      else void fileImport(e.dataTransfer.files[0]);
+                    }
+                  }}
+                >
+                  {dragging && (
+                    <output className="drop-overlay">
+                      Drop HTML file here
+                    </output>
+                  )}
+                  <Insignia />
+                  <div className="season-line">Season 16 · Tyrael’s Gambit</div>
+                  <h1>Diablo IV loot filter</h1>
+                  <label htmlFor="build-url">
+                    Paste a build link to highlight upgrades for your gear.
+                  </label>
+                  <div className="url-row">
+                    <Link2 size={18} />
+                    <input
+                      id="build-url"
+                      disabled={busy}
+                      type="url"
+                      autoComplete="off"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !busy) void importBuild();
+                      }}
+                      value={url}
+                      onChange={(e) => {
+                        setError('');
+                        setUrl(e.target.value.trim());
+                      }}
+                      placeholder="https://maxroll.gg/d4/planner/…"
+                    />
+                    <button
+                      className="gold"
+                      disabled={busy}
+                      onClick={() => void importBuild()}
+                    >
+                      {busy ? 'Reading build…' : 'Import build'}{' '}
+                      <ArrowUpRight size={16} />
+                    </button>
                   </div>
-                )}
-
-                {busy && (
-                  <div
-                    className="import-skeleton"
-                    aria-label="Importing equipment"
+                  {error && (
+                    <p
+                      className="error"
+                      id="validation-summary"
+                      tabIndex={-1}
+                      role="alert"
+                    >
+                      {error}
+                      {archive && (
+                        <button
+                          className="archive-link"
+                          disabled={busy}
+                          onClick={() => void importBuild(archive)}
+                        >
+                          Open archived {archive.name} · {archive.variants}{' '}
+                          variants
+                        </button>
+                      )}
+                    </p>
+                  )}
+                  {slug && (
+                    <div className="guide-help">
+                      {!connected ? (
+                        <details open>
+                          <summary>Connect Mobalytics once</summary>
+                          <p>
+                            Use Start with Mobalytics.cmd for a dedicated Brave
+                            window. To connect this browser manually, open
+                            Extensions → Manage extensions. Turn on Developer
+                            mode, choose Load unpacked and select the{' '}
+                            <strong>Mobalytics</strong> folder beside Start Loot
+                            Forge.cmd. Reload this page.
+                          </p>
+                          <p>
+                            The companion reads the public guide you request and
+                            returns its build details to this editor. You can
+                            also use Open saved HTML.
+                          </p>
+                        </details>
+                      ) : busy ? (
+                        <div>
+                          <output>
+                            Waiting for the guide tab. Complete any browser
+                            verification there.
+                          </output>{' '}
+                          <button onClick={clearImportedFile}>Cancel</button>
+                        </div>
+                      ) : (
+                        <p>Connected · Import opens the guide in a new tab.</p>
+                      )}
+                    </div>
+                  )}
+                  <p className="providers">
+                    Maxroll · D4Builds · Mobalytics · Icy Veins · InfinityBuilds
+                  </p>
+                  <div className="alternate">
+                    <button
+                      disabled={busy}
+                      onClick={() =>
+                        document.getElementById('html-file')?.click()
+                      }
+                    >
+                      Open saved HTML
+                    </button>
+                    <button
+                      onClick={() => {
+                        resetImportContext();
+                        setTimeout(() =>
+                          document
+                            .querySelector<HTMLElement>(
+                              '.stage-picker input:checked',
+                            )
+                            ?.focus(),
+                        );
+                      }}
+                    >
+                      {configured || build.source
+                        ? 'Close import'
+                        : 'Build manually'}
+                    </button>
+                  </div>
+                  <input
+                    hidden
+                    id="html-file"
+                    type="file"
+                    aria-label="Upload build HTML"
+                    accept=".html,.htm"
+                    disabled={busy}
+                    onChange={(e) => {
+                      void fileImport(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
                   />
-                )}
-              </section>
+
+                  {busy && (
+                    <div
+                      className="import-skeleton"
+                      aria-label="Importing equipment"
+                    />
+                  )}
+                </section>
+                <section className="library" aria-label="Example builds">
+                  <h2>Example builds</h2>
+                  <p>33 archived variants · Available offline</p>
+                  {examples.map((e) => (
+                    <button
+                      key={e.id}
+                      disabled={busy}
+                      onClick={() => void importBuild(e)}
+                    >
+                      <span>
+                        <strong>{e.name}</strong>
+                        <small>
+                          {e.hero} · {e.provider}
+                        </small>
+                      </span>
+                      <span>{e.variants} variants</span>
+                      <ArrowUpRight size={16} />
+                    </button>
+                  ))}
+                </section>
+              </div>
             )}
-            {error && (
+            {mode !== 'import' && error && (
               <div
                 id="validation-summary"
                 tabIndex={-1}
@@ -682,363 +883,442 @@ export default function Home() {
                 {error}
               </div>
             )}
-            {(build.source || importData) && (
-              <details className="import-details">
-                <summary>
-                  Import details ·{' '}
-                  {build.equipment.filter((s) => s.enabled).length} equipment
-                  slots · {wanted} mapped affixes
-                </summary>
-                {loadedFile && (
-                  <p className="fine">
-                    {loadedFile}{' '}
-                    <button onClick={clearImportedFile}>Clear file</button>
-                  </p>
+            {mode !== 'import' && (
+              <>
+                {(build.source ||
+                  loadedFile ||
+                  build.variants ||
+                  build.warnings.length > 0) && (
+                  <details className="import-details">
+                    <summary>
+                      Source · {build.season || 'Season unknown'} ·{' '}
+                      {build.warnings.length}{' '}
+                      {build.warnings.length === 1 ? 'note' : 'notes'}
+                    </summary>
+                    {loadedFile && (
+                      <p className="fine">
+                        {loadedFile}{' '}
+                        <button onClick={clearImportedFile}>Clear file</button>
+                      </p>
+                    )}
+                    {build.source && (
+                      <p>
+                        Source:{' '}
+                        <a href={build.source} target="_blank" rel="noreferrer">
+                          Open original build ↗
+                        </a>
+                      </p>
+                    )}
+                    {build.warnings.map((w, i) => (
+                      <p className="warning" key={i}>
+                        {w}
+                      </p>
+                    ))}
+                    <p>
+                      Unresolved stats ·{' '}
+                      {build.equipment.reduce(
+                        (n, s) => n + s.unresolved.length,
+                        0,
+                      )}
+                    </p>
+                  </details>
                 )}
-                {build.source && (
-                  <p>
-                    Source:{' '}
-                    <a href={build.source} target="_blank" rel="noreferrer">
-                      Open original build ↗
-                    </a>
-                  </p>
-                )}
-                {build.warnings.map((w, i) => (
-                  <p className="warning" key={i}>
-                    {w}
-                  </p>
-                ))}
-                <p>
-                  Import mapping failed:{' '}
-                  {build.equipment.reduce((n, s) => n + s.unresolved.length, 0)}
-                </p>
-              </details>
-            )}
-            <div className="editor-layout">
-              <section>
-                <div className="section-heading">
-                  <div>
-                    <small>BUILD EDITOR</small>
-                    <BuildTitle
-                      value={build.name}
-                      onChange={(name) => edit({ ...build, name })}
-                    />
-                  </div>
-                  <div className="history">
-                    <button
-                      aria-label="Undo"
-                      title="Undo · Ctrl/Cmd Z"
-                      disabled={!past.length}
-                      onClick={undo}
-                    >
-                      <Undo2 size={17} />
-                    </button>
-                    <button
-                      aria-label="Redo"
-                      title="Redo · Ctrl/Cmd Shift Z"
-                      disabled={!future.length}
-                      onClick={redo}
-                    >
-                      <Redo2 size={17} />
-                    </button>
-                  </div>
-                </div>
-                {build.variants && build.variants.entries.length > 1 && (
-                  <div className="variant-controls" aria-label="Build variants">
-                    {build.variants.entries.length <= 4 ? (
-                      <div role="group" aria-label="Build variant">
-                        {build.variants.entries.map((v) => (
-                          <button
-                            key={v.id}
-                            aria-pressed={v.id === build.variants!.activeId}
-                            title={v.error || v.name}
-                            disabled={!v.build}
-                            onClick={() => {
-                              try {
-                                edit(switchVariant(build, v.id));
-                              } catch (e) {
-                                setError((e as Error).message);
+
+                {build.variants && <BuildCheck build={build} />}
+                {build.warnings
+                  .filter((w) => w.startsWith('Hellfire Torch ·'))
+                  .map((w) => (
+                    <p className="catalog" key={w}>
+                      {w}
+                    </p>
+                  ))}
+                <div className="editor-layout">
+                  <section>
+                    <div className="section-heading">
+                      <div>
+                        <small>
+                          {configured} TARGET SLOTS · {wanted} STATS
+                        </small>
+                        <BuildTitle
+                          value={build.name}
+                          onChange={(name) => edit({ ...build, name })}
+                        />
+                      </div>
+                      <div className="history">
+                        <button
+                          aria-label="Undo"
+                          title="Undo · Ctrl/Cmd Z"
+                          disabled={!past.length}
+                          onClick={undo}
+                        >
+                          <Undo2 size={17} />
+                        </button>
+                        <button
+                          aria-label="Redo"
+                          title="Redo · Ctrl/Cmd Shift Z"
+                          disabled={!future.length}
+                          onClick={redo}
+                        >
+                          <Redo2 size={17} />
+                        </button>
+                      </div>
+                    </div>
+                    {build.variants && build.variants.entries.length > 1 && (
+                      <div
+                        className="variant-controls"
+                        aria-label="Build variants"
+                      >
+                        {build.variants.entries.length <= 6 ? (
+                          <fieldset aria-label="Build variant">
+                            {build.variants.entries.map((v) => (
+                              <button
+                                key={v.id}
+                                aria-pressed={v.id === build.variants!.activeId}
+                                title={v.error || v.name}
+                                disabled={!v.build}
+                                onClick={() => changeVariant(v.id)}
+                              >
+                                {v.name}
+                              </button>
+                            ))}
+                          </fieldset>
+                        ) : (
+                          <Choice
+                            label="Build variant"
+                            value={build.variants.activeId}
+                            options={build.variants.entries.map((v) => ({
+                              value: v.id,
+                              label: v.name,
+                            }))}
+                            onChange={changeVariant}
+                          />
+                        )}
+                      </div>
+                    )}
+                    <div className="build-controls compact-header-controls">
+                      <Choice
+                        label="Character class"
+                        value={build.class}
+                        options={options(classes)}
+                        onChange={(cls) =>
+                          configured && cls !== build.class
+                            ? setConfirm({
+                                title: 'Replace this loadout?',
+                                body: 'Changing class clears the current equipment and build variants. Saved builds stay available.',
+                                action: () => changeClass(cls),
+                              })
+                            : changeClass(cls)
+                        }
+                      />
+                      <button
+                        className="import-entry"
+                        onClick={() => {
+                          setMode('import');
+                          setUrl('');
+                          setTimeout(() =>
+                            document.getElementById('build-url')?.focus(),
+                          );
+                        }}
+                      >
+                        <Link2 size={15} />
+                        Import build
+                      </button>
+                    </div>
+                    <fieldset className="stage-picker">
+                      <legend>Gear progression</legend>
+                      <div className="stage-row">
+                        {stages.map((stage) => (
+                          <label key={stage.id}>
+                            <input
+                              type="radio"
+                              name="stage"
+                              value={stage.id}
+                              checked={build.stage === stage.id}
+                              onChange={() =>
+                                edit(
+                                  applyStage(
+                                    build,
+                                    stage.id,
+                                    build.stage ? build.unmatched : 'show',
+                                  ),
+                                )
                               }
-                            }}
+                            />
+
+                            {stage.label}
+                          </label>
+                        ))}
+                      </div>
+                      <p aria-live="polite">
+                        {stages.find((s) => s.id === build.stage)
+                          ?.description || 'Legacy preset · ' + build.preset}
+                      </p>
+                      <small>
+                        Changing stages resets slot rules.{' '}
+                        {build.equipment.some(
+                          (s) => s.enabled && s.alternatives,
+                        ) &&
+                          'Long stat lists are alternatives. Match up to four stats per item. Charm limits vary by rarity.'}
+                      </small>
+                    </fieldset>
+                    {build.stage && (
+                      <div className="misses">
+                        <span>Other gear</span>
+                        {(['show', 'dim', 'hide'] as const).map((v) => (
+                          <button
+                            key={v}
+                            aria-pressed={build.unmatched === v}
+                            onClick={() => edit({ ...build, unmatched: v })}
                           >
-                            {v.name}
+                            {v[0].toUpperCase() + v.slice(1)}
                           </button>
                         ))}
                       </div>
-                    ) : (
-                      <Choice
-                        label="Build variant"
-                        value={build.variants.activeId}
-                        options={build.variants.entries.map((v) => ({
-                          value: v.id,
-                          label: v.name,
-                        }))}
-                        onChange={(id) => {
-                          try {
-                            edit(switchVariant(build, id));
-                          } catch (e) {
-                            setError((e as Error).message);
-                          }
-                        }}
-                      />
                     )}
-                  </div>
-                )}
-                <div className="build-controls compact-header-controls">
-                  <Choice
-                    label="Character class"
-                    value={build.class}
-                    options={options(classes)}
-                    onChange={changeClass}
-                  />
-                  <Choice
-                    label="Filter strictness"
-                    value={build.preset}
-                    options={options([
-                      'Loose',
-                      'Upgrade Hunting',
-                      'Endgame',
-                      'Best-in-Slot',
-                    ])}
-                    onChange={(v) => {
-                      edit(preset(build, v));
-                      toast('Applied ' + v);
-                    }}
-                  />
-                  <button
-                    className="import-entry"
-                    onClick={() => {
-                      if (mode === 'import') {
-                        importRequest.current++;
-                        setBusy(false);
-                        setDragging(false);
-                        setError('');
-                      }
-                      setMode(mode === 'import' ? 'manual' : 'import');
-                    }}
-                    aria-expanded={mode === 'import'}
-                  >
-                    <Link2 size={15} />
-                    {mode === 'import' ? 'Close import' : 'Import build'}
-                  </button>
-                  <details className="preset-help">
-                    <summary aria-label="What presets change">
-                      Preset behavior
-                    </summary>
-                    <div>
-                      <p>
-                        Loose: 1 matching affix; Rare or Legendary gear; other
-                        drops shown.
-                      </p>
-                      <p>
-                        Upgrade Hunting: 2 matching affixes; unmatched gear
-                        dimmed.
-                      </p>
-                      <p>
-                        Endgame: 3 matches and 1 Greater Affix; Ancestral
-                        equipment.
-                      </p>
-                      <p>
-                        Best-in-Slot: every chosen affix and 2 Greater Affixes;
-                        Ancestral equipment.
-                      </p>
-                      <p>
-                        Requirements scale down for shorter affix lists. Build
-                        matches get priority; stricter presets hide more
-                        unrelated gear. Filters cannot detect items you already
-                        own.
-                      </p>
-                    </div>
-                  </details>
-                </div>
-                <Armory
-                  key={`${build.id}:${build.variants?.activeId || ''}`}
-                  build={build}
-                  onChange={edit}
-                  errors={compiled.errors}
-                />
-                <div className="editor-utilities">
-                  <DropColors
-                    build={build}
-                    onChange={edit}
-                    levels={compiled?.highlightLevels}
-                  />
-                  <details className="utility-panel">
-                    <summary>Visibility & safety</summary>
-                    <LootPolicy build={build} onChange={edit} />
-                  </details>
-                  <DropPreview build={build} rules={compiled.filter.rules} />
-                </div>
-                <div className="bottom-tools">
-                  <button onClick={save}>
-                    <Save size={16} /> Save build
-                  </button>
-
-                  <button
-                    className="danger-quiet"
-                    onClick={() =>
-                      setConfirm({
-                        title: 'Clear build?',
-                        body: 'This cannot be undone. All selected items, affixes, source data and generated code will be cleared. Saved builds remain available.',
-                        action: () => {
-                          resetImportContext();
-                          const b = newBuild(build.class || 'Necromancer');
-                          setBuild(b);
-                          setBaseline(b);
-                          setPast([]);
-                          setFuture([]);
-                          setResult(null);
-                          setUrl('');
-                          setImportData(null);
-                          setReview(false);
-                          setError('');
-                        },
-                      })
-                    }
-                  >
-                    <Trash2 size={16} /> Clear build
-                  </button>
-                </div>
-              </section>
-              <aside className="compact-summary">
-                <div className="generation-state">
-                  <strong>
-                    {compiled.filter.rules.length}
-                    <small> / 25 rules</small>
-                  </strong>
-                  <span
-                    className={compiled.errors.length ? 'red' : 'valid'}
-                    role="status"
-                  >
-                    {compiled.errors.length
-                      ? compiled.errors.length +
-                        (compiled.errors.length === 1
-                          ? ' fix needed'
-                          : ' fixes needed')
-                      : 'Ready to generate'}
-                  </span>
-                </div>
-                {compiled.errors.length > 0 && (
-                  <ul className="live-errors">
-                    {compiled.errors.map((message) => (
-                      <li key={message}>
+                    {partial && (
+                      <div className="partial">
+                        <p>
+                          <strong>
+                            {partial.preview.equipment.length} targets ready
+                          </strong>{' '}
+                          · {partial.skipped.length} slots need review
+                        </p>
                         <button
-                          onClick={() => {
-                            setError(message);
-                            const slot = build.equipment.find((s) =>
-                              message.startsWith(s.slot + ':'),
-                            );
-                            if (slot)
-                              window.dispatchEvent(
-                                new CustomEvent('forge:focus-slot', {
-                                  detail: slot.slot,
-                                }),
-                              );
-                            setTimeout(() => {
-                              const el = document.getElementById(
-                                slot
-                                  ? 'equipment-editor'
-                                  : 'validation-summary',
-                              );
-                              el?.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'center',
-                              });
-                              el?.focus();
-                            }, 50);
-                          }}
+                          onClick={() =>
+                            setConfirm({
+                              title: 'Copy partial highlights?',
+                              body:
+                                'No drops hidden or dimmed. Skipped slots · ' +
+                                partial.skipped.join(', ') +
+                                '. Your full build stays editable.',
+                              action: () => {
+                                try {
+                                  const code = validatedCode(partial.filter);
+                                  setResult({
+                                    code,
+                                    rules: partial.filter.rules,
+                                    partial,
+                                  });
+                                  setView('result');
+                                  void copyCode(code);
+                                } catch (e) {
+                                  setError((e as Error).message);
+                                }
+                              },
+                            })
+                          }
                         >
-                          {message}
+                          Use ready slots only
                         </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <button className="primary" onClick={generate}>
-                  <WandSparkles size={18} /> Generate filter{' '}
-                  <ArrowUpRight size={17} />
-                </button>
-                <small className="save-status">{saving}</small>
+                      </div>
+                    )}
+                    <Armory
+                      key={`${build.id}:${build.variants?.activeId || ''}`}
+                      build={build}
+                      onChange={edit}
+                      errors={compiled.errors}
+                    />
+                    <div className="editor-utilities">
+                      <DropColors
+                        build={build}
+                        onChange={edit}
+                        levels={compiled?.highlightLevels}
+                      />
+                      {!build.stage && (
+                        <details className="utility-panel">
+                          <summary>Visibility & safety</summary>
+                          <LootPolicy build={build} onChange={edit} />
+                        </details>
+                      )}
+                      <DropPreview
+                        build={build}
+                        rules={compiled.filter.rules}
+                      />
+                    </div>
+                    <div className="bottom-tools">
+                      <button onClick={save}>
+                        <Save size={16} /> Save build
+                      </button>
 
-                {(compiled.warnings.length > 0 ||
-                  (behavior?.overlaps.length || 0) > 0) && (
-                  <details>
-                    <summary>Warnings</summary>
-                    {compiled.warnings.map((w) => (
-                      <p className="fine" key={w}>
-                        {w}
+                      <button
+                        className="danger-quiet"
+                        onClick={() =>
+                          setConfirm({
+                            title: 'Clear build?',
+                            body: 'This cannot be undone. All selected items, affixes, source data and generated code will be cleared. Saved builds remain available.',
+                            action: () => {
+                              resetImportContext();
+                              const b = applyStage(
+                                newBuild(build.class || 'Necromancer'),
+                                'starter',
+                              );
+                              setMode('import');
+                              setBuild(b);
+                              setBaseline(b);
+                              setPast([]);
+                              setFuture([]);
+                              setResult(null);
+                              setUrl('');
+                              setError('');
+                            },
+                          })
+                        }
+                      >
+                        <Trash2 size={16} /> Clear build
+                      </button>
+                    </div>
+                  </section>
+                  <aside className="compact-summary">
+                    <div className="action-strip">
+                      <div className="generation-state">
+                        <strong>
+                          {compiled.filter.rules.length}
+                          <small> / 25 rules</small>
+                        </strong>
+                        <output
+                          className={
+                            compiled.errors.length || hideCount
+                              ? 'red'
+                              : 'valid'
+                          }
+                        >
+                          {compiled.errors.length
+                            ? compiled.errors.length +
+                              (compiled.errors.length === 1
+                                ? ' fix needed'
+                                : ' fixes needed')
+                            : hideCount
+                              ? hideCount +
+                                (hideCount === 1 ? ' hide rule' : ' hide rules')
+                              : 'No hide rules'}
+                        </output>
+                      </div>
+                      <button
+                        className="primary"
+                        disabled={!configured && !compiled.errors.length}
+                        onClick={() => generate()}
+                      >
+                        <Copy size={17} />{' '}
+                        {compiled.errors.length
+                          ? 'Review issues'
+                          : !configured
+                            ? 'Add a target'
+                            : hideCount
+                              ? 'Review & copy'
+                              : 'Copy filter'}
+                      </button>
+                    </div>
+                    {build.stage && (
+                      <p className="guard">
+                        <Shield size={16} />
+                        Uniques, Mythics, Greater Affixes and Codex upgrades
+                        stay visible.
                       </p>
-                    ))}
-                    {behavior?.overlaps.map((w) => (
-                      <p className="warning" key={w}>
-                        {w}
-                      </p>
-                    ))}
-                  </details>
-                )}
-              </aside>
-            </div>
+                    )}
+                    {compiled.errors.length > 0 && (
+                      <ul className="live-errors">
+                        {compiled.errors.map((message) => (
+                          <li key={message}>
+                            <button onClick={() => reviewIssue(message)}>
+                              {message}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <small className="save-status">{saving}</small>
+
+                    {(compiled.warnings.length > 0 ||
+                      (behavior?.overlaps.length || 0) > 0) && (
+                      <details>
+                        <summary>Warnings</summary>
+                        {compiled.warnings.map((w) => (
+                          <p className="fine" key={w}>
+                            {w}
+                          </p>
+                        ))}
+                        {behavior?.overlaps.map((w) => (
+                          <p className="warning" key={w}>
+                            {w}
+                          </p>
+                        ))}
+                      </details>
+                    )}
+                  </aside>
+                </div>
+              </>
+            )}
           </>
         )}
         {view === 'result' && result && (
           <section className="result">
             <small>NATIVE DIABLO IV FILTER</small>
-            <h1>Filter ready.</h1>
+            <h1>{result.partial ? 'Partial highlights' : 'Filter ready'}</h1>
+            {result.partial && (
+              <p className="warning">
+                No hide rules. Skipped slots ·{' '}
+                {result.partial.skipped.join(', ')}
+              </p>
+            )}
             <p>
-              {build.name} · {build.class} · {result.rules.length} / 25 rules
+              {build.name} · {build.class} · {build.preset} ·{' '}
+              {result.rules.length} / 25 rules
             </p>
-            {build.name.length > 30 && (
+            {!result.partial && build.name.length > 30 && (
               <p className="fine">
-                In-game filter name: {[...build.name].slice(0, 30).join('')}.
-                Your full build title stays saved here.
+                In-game filter name:{' '}
+                {Array.from(build.name).slice(0, 30).join('')}. Your full build
+                title stays saved here.
               </p>
             )}
             <div className="success">
-              <Check size={18} /> Encoding verified by local decode-and-compare.
-              Not tested inside the game client.
+              <Check size={18} /> Code verified locally. Test in a separate
+              in-game filter.
             </div>
             <textarea
               aria-label="Diablo IV native import code"
+              onFocus={(e) => e.target.select()}
               readOnly
               value={result.code}
             />
             <div className="result-tools">
-              <button
-                className="gold"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(result.code);
-                    toast.success('Copied');
-                  } catch {
-                    toast.error(
-                      'Clipboard unavailable. Select and copy the code above.',
-                    );
-                  }
-                }}
-              >
+              <button className="gold" onClick={() => copyCode(result.code)}>
                 <Copy size={17} /> Copy import code
               </button>
               <button
                 onClick={() => download(build.name + '.txt', result.code)}
               >
-                <Download size={17} /> Export text
+                <Download size={17} /> Save code
               </button>
-              <button className="primary" onClick={() => setView('editor')}>
-                Back to Build
+              <button
+                onClick={() =>
+                  download(
+                    build.name + '-rules.txt',
+                    manualRules(build.name, result.rules, !!result.partial),
+                  )
+                }
+              >
+                Save rule list
               </button>
+              <button onClick={() => setView('editor')}>Back to build</button>
               <button onClick={save}>Save build</button>
             </div>
             <p className="fine">
-              In Diablo IV: open Loot Filter → New Filter → Import. Review the
-              rules in game, especially after a patch.
+              In Diablo IV, choose Loot Filter → New Filter → Import. If Season
+              16 rejects the code, save the rule list and enter each rule in
+              order. Check the result in game before hiding gear.
             </p>
-            <DropPreview build={build} rules={result.rules} />
-            <h2>Every rule, explained.</h2>
+            <DropPreview
+              build={result.partial?.preview || build}
+              rules={result.rules}
+            />
+            <h2>Rule order</h2>
             <p className="muted">
               Evaluated in order. The first matching rule determines the
               appearance.
             </p>
-            {compiled.warnings.map((w) => (
+            {(result.partial?.warnings || compiled.warnings).map((w) => (
               <p className="fine" key={w}>
                 {w}
               </p>
@@ -1221,8 +1501,8 @@ export default function Home() {
         )}
         {view === 'about' && (
           <section className="about">
-            <small>BUILT FOR THE NEXT DROP</small>
-            <h1>Trust the rules.</h1>
+            <small>SANCTUM LOOT FORGE</small>
+            <h1>About this version</h1>
             <p>
               <a
                 className="gold"
@@ -1235,8 +1515,7 @@ export default function Home() {
             </p>
             <p>
               Sanctum turns equipment requirements into native Diablo IV
-              loot-filter codes. The editor, imports and saved configurations
-              share one build model.
+              loot-filter codes. Saved builds stay in this browser.
             </p>
             <h2>What is verified</h2>
             <p>
@@ -1250,7 +1529,7 @@ export default function Home() {
               {version}. {affixes.length} bundled affixes and {uniques.length}{' '}
               searchable item entries. This is a pinned community dataset, not a
               live Blizzard API. Slot-specific affix restrictions are
-              unavailable. Classes and weapon types use the catalog's
+              unavailable. Classes and weapon types use the catalog&apos;s
               compatibility table.
             </p>
             <p>
@@ -1270,7 +1549,7 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
               >
-                D4Guides · Season 14 item references and artwork ↗
+                D4Guides · Archived Season 14 item references and artwork ↗
               </a>
             </p>
             <p>
@@ -1336,7 +1615,7 @@ export default function Home() {
                 setConfirm(null);
               }}
             >
-              Confirm
+              {confirm?.title.startsWith('Copy') ? 'Copy filter' : 'Confirm'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

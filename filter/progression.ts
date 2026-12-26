@@ -1,3 +1,4 @@
+import { rollLimit } from '../filter/roll-limit';
 import type { Build, Equipment, Rule } from '../types/index';
 export const progressionColors = {
   1: '#65b7b0',
@@ -81,7 +82,7 @@ export function expandHighlights(
           ...new Set([
             base,
             ...levels
-              .map((n) => Math.min(n, active.length, 4))
+              .map((n) => Math.min(n, active.length, rollLimit(slot)))
               .filter((n) => n > base),
           ]),
         ]
@@ -89,16 +90,22 @@ export function expandHighlights(
     for (const count of counts) {
       let next = rule;
       if (progressive) {
-        const fixed = conditions.find((c) => c.type === 7)
-          ? conditions.find((c) => c.type === 6)
-          : conditions.find(
-              (c) =>
-                c.greater.length > 0 ||
-                c.ids.every(
-                  (id) =>
-                    slot.affixes.find((a) => a.id === id)?.mode === 'required',
-                ),
-            );
+        const flexible = conditions.find(
+          (c) => c.greater.length && c.ids.length > (c.value1 || 0),
+        );
+        const fixed = flexible
+          ? undefined
+          : conditions.find((c) => c.type === 7)
+            ? conditions.find((c) => c.type === 6)
+            : conditions.find(
+                (c) =>
+                  c.greater.length > 0 ||
+                  c.ids.every(
+                    (id) =>
+                      slot.affixes.find((a) => a.id === id)?.mode ===
+                      'required',
+                  ),
+              );
         const required = fixed ? fixed.value1 || 0 : 0;
         const rest = active.filter((id) => !fixed?.ids.includes(id));
         next = {
@@ -116,7 +123,7 @@ export function expandHighlights(
                   {
                     type: fixed ? 7 : 6,
                     ids: fixed ? rest : active,
-                    greater: [],
+                    greater: flexible?.greater || [],
                     value1: count - required,
                   },
                 ]

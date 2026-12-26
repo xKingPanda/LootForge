@@ -1,6 +1,8 @@
 import { type Adapter } from './shared';
 export const d4builds: Adapter = {
   parse(html, url) {
+    if (typeof html !== 'string')
+      throw Error('Choose the saved D4Builds planner HTML.');
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const className = doc
       .querySelector('.stat__dropdown')

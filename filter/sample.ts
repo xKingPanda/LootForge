@@ -1,3 +1,4 @@
+import { rollLimit } from '../filter/roll-limit';
 import type { Equipment } from '../types/index';
 import type { Drop } from './preview';
 // Samples represent one drop, rather than a rarity mask or an unlimited affix pool.
@@ -9,7 +10,7 @@ export function targetSample(slot: Equipment): Drop {
         Number(b.greater || b.mode === 'required') -
         Number(a.greater || a.mode === 'required'),
     )
-    .slice(0, 4);
+    .slice(0, rollLimit(slot));
   return {
     typeId: slot.typeIds[0] || 0,
     rarity: [32, 64, 16, 8, 4, 2, 1].find((r) => !!(r & slot.rarity)) || 8,

@@ -1,7 +1,7 @@
 import type { Build } from '../types/index';
 import { parseImport } from './index';
 export function variantSnapshot(build: Build): Build {
-  const { variants, ...snapshot } = build;
+  const { variants: _variants, ...snapshot } = build;
   return structuredClone(snapshot);
 }
 export function importWithVariants(

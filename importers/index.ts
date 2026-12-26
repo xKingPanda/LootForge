@@ -11,7 +11,7 @@ const adapters = {
   maxroll,
   'icy-veins': icyVeins,
 };
-export function parseImport(payload: any, url = '', variant?: string) {
+export function parseImport(payload: unknown, url = '', variant?: string) {
   let inferredRoot = false;
   if (!url && typeof payload === 'string') {
     const links = [...payload.matchAll(/<(?:link|meta)\b[^>]*>/gi)].filter(
