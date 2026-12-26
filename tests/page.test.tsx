@@ -15,25 +15,48 @@ import { TargetBehavior } from '../components/forge/target-behavior';
 import { AspectIdentity } from '../components/forge/aspects';
 import aspectIcons from '../data/aspect-icons.json';
 
-test('Aspect artwork uses verified URLs and recovers from missing or failed images', async () => {
-  const {window}=parseHTML('<html><body><div id="art-test"></div></body></html>');
-  Object.assign(globalThis,{window,document:window.document,IS_REACT_ACT_ENVIRONMENT:true});
-  const root=createRoot(document.getElementById('art-test')!);
-  const missing=Number(Object.entries(aspectIcons).find(([,url])=>!url)![0]);
-  const available=Number(Object.entries(aspectIcons).find(([,url])=>url)![0]);
+void test('Aspect artwork uses verified URLs and recovers from missing or failed images', async () => {
+  const { window } = parseHTML(
+    '<html><body><div id="art-test"></div></body></html>',
+  );
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  const root = createRoot(document.getElementById('art-test')!);
+  const missing = Number(
+    Object.entries(aspectIcons).find(([, url]) => !url)![0],
+  );
+  const available = Number(
+    Object.entries(aspectIcons).find(([, url]) => url)![0],
+  );
   try {
-    await act(async()=>root.render(<AspectIdentity id={missing} iconOnly/>));
-    assert.equal(document.querySelector('img'),null);
-    assert.ok(document.querySelector('[role="img"]')?.getAttribute('aria-label')?.includes('fallback icon'));
-    await act(async()=>root.render(<AspectIdentity id={available} iconOnly/>));
+    await act(async () =>
+      root.render(<AspectIdentity id={missing} iconOnly />),
+    );
+    assert.equal(document.querySelector('img'), null);
+    assert.ok(
+      document
+        .querySelector('.aspect-art.fallback svg')
+        ?.getAttribute('aria-label')
+        ?.includes('fallback icon'),
+    );
+    await act(async () =>
+      root.render(<AspectIdentity id={available} iconOnly />),
+    );
     assert.ok(document.querySelector('img'));
-    await act(async()=>document.querySelector('img')!.dispatchEvent(new window.Event('error')));
-    assert.equal(document.querySelector('img'),null);
-    assert.ok(document.querySelector('[role="img"]'));
-  } finally {await act(async()=>root.unmount());}
+    await act(async () =>
+      document.querySelector('img')!.dispatchEvent(new window.Event('error')),
+    );
+    assert.equal(document.querySelector('img'), null);
+    assert.ok(document.querySelector('.aspect-art.fallback svg'));
+  } finally {
+    await act(async () => root.unmount());
+  }
 });
 
-test('Release label detects changed builds on focus and tolerates offline checks', async () => {
+void test('Release label detects changed builds on focus and tolerates offline checks', async () => {
   const { window } = parseHTML(
     '<html><body><div id="version-test"></div></body></html>',
   );
@@ -73,7 +96,7 @@ test('Release label detects changed builds on focus and tolerates offline checks
   }
 });
 
-test('Home initializes and handles HTML imports, cancellation, and saved-build switching', async () => {
+void test('Home initializes and handles HTML imports, cancellation, and saved-build switching', async () => {
   const { window } = parseHTML(
     '<html><body><div id="root"></div></body></html>',
   );
@@ -103,15 +126,17 @@ test('Home initializes and handles HTML imports, cancellation, and saved-build s
       setTimeout(() => fn(0), 0),
     cancelAnimationFrame: clearTimeout,
   });
-  window.matchMedia = () =>
-    ({
+  Object.assign(window, {
+    matchMedia: () => ({
       matches: false,
       addEventListener() {},
       removeEventListener() {},
       addListener() {},
       removeListener() {},
-    }) as any;
-  window.getComputedStyle = (element: any) => element.style;
+    }),
+  });
+  window.getComputedStyle = (element: Element) =>
+    (element as HTMLElement).style;
   for (const saved of [false, true]) {
     storage.clear();
     if (saved) {
@@ -135,7 +160,9 @@ test('Home initializes and handles HTML imports, cancellation, and saved-build s
         document.querySelector('main'),
         'The loading screen must transition to the editor',
       );
-      assert.ok(document.querySelector('textarea[aria-label="Build name"]'));
+      assert.ok(
+        document.querySelector('#build-url, textarea[aria-label="Build name"]'),
+      );
       assert.equal(document.querySelector('.variant-controls'), null);
       if (saved)
         assert.equal(
@@ -182,13 +209,13 @@ test('Home initializes and handles HTML imports, cancellation, and saved-build s
       root.render(<Home />);
     });
     const original = JSON.parse(storage.get('sanctum.current')!).build.id;
-    await click('Import build');
+    assert.ok(document.querySelector('#build-url'));
     let resolve!: (text: string) => void;
     const pending = new Promise<string>((r) => {
       resolve = r;
     });
     await drop(() => pending);
-    await click('Close import');
+    await click('Build manually');
     await act(async () => {
       resolve(html);
       await pending;
@@ -210,6 +237,15 @@ test('Home initializes and handles HTML imports, cancellation, and saved-build s
       'Druid',
     );
     assert.ok(document.body.textContent?.includes('lightning.html'));
+    const imported = JSON.parse(storage.get('sanctum.current')!).build;
+    assert.equal(imported.stage, 'starter');
+    assert.equal(imported.unmatched, 'show');
+    assert.equal(document.querySelectorAll('input[name=stage]').length, 6);
+    await click('Dim');
+    assert.equal(
+      JSON.parse(storage.get('sanctum.current')!).build.unmatched,
+      'dim',
+    );
     const variants = document.querySelector('.variant-controls');
     assert.ok(variants, 'Imported variants appear beside build controls');
     const buttons = [...variants.querySelectorAll('button')];
@@ -227,6 +263,14 @@ test('Home initializes and handles HTML imports, cancellation, and saved-build s
     const current = JSON.parse(storage.get('sanctum.current')!).build.variants
       .activeId;
     assert.notEqual(current, previous);
+    assert.equal(
+      JSON.parse(storage.get('sanctum.current')!).build.stage,
+      'starter',
+    );
+    assert.equal(
+      JSON.parse(storage.get('sanctum.current')!).build.unmatched,
+      'dim',
+    );
     assert.equal(
       document.querySelectorAll('.variant-controls [aria-pressed="true"]')
         .length,
@@ -265,7 +309,7 @@ test('Home initializes and handles HTML imports, cancellation, and saved-build s
   }
 });
 
-test('Loot themes update live label samples and restore colors without changing build behavior', async () => {
+void test('Loot themes update live label samples and restore colors without changing build behavior', async () => {
   let current = newBuild('Druid');
   const initial = JSON.stringify({ ...current, colors: undefined });
   function Harness() {
@@ -372,7 +416,7 @@ test('Loot themes update live label samples and restore colors without changing 
   }
 });
 
-test('Automatic loot behavior describes actual show/highlight policy and protects Mythic Seals', async () => {
+void test('Automatic loot behavior describes actual show/highlight policy and protects Mythic Seals', async () => {
   const root = createRoot(document.getElementById('root')!);
   const b = newBuild('Necromancer');
   const slot = b.equipment[0];
@@ -427,7 +471,7 @@ test('Automatic loot behavior describes actual show/highlight policy and protect
   }
 });
 
-test('Behavior badges provide text outcomes alongside color and icons', async () => {
+void test('Behavior badges provide text outcomes alongside color and icons', async () => {
   const root = createRoot(document.getElementById('root')!);
   try {
     for (const [visibility, text] of [

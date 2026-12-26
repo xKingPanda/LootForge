@@ -1,4 +1,5 @@
-import { ShieldCheck, Info } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
+import { useId } from 'react';
 import { Switch } from '@/components/ui/switch';
 import type { Build } from '@/types/index';
 export function LootPolicy({
@@ -8,6 +9,8 @@ export function LootPolicy({
   build: Build;
   onChange: (b: Build) => void;
 }) {
+  const codexId = useId();
+  const greaterId = useId();
   return (
     <section className="loot-policy">
       <div className="focus-heading">
@@ -48,22 +51,26 @@ export function LootPolicy({
             </select>
           </label>
         ))}
-        <label>
-          <span>
+        <label htmlFor={codexId}>
+          <span id={codexId + '-label'}>
             Aspect / Codex upgrades
             <small>Keep even when gear misses your target</small>
           </span>
           <Switch
+            id={codexId}
+            aria-labelledby={codexId + '-label'}
             checked={!!build.protectCodex}
             onCheckedChange={(v) => onChange({ ...build, protectCodex: v })}
           />
         </label>
-        <label>
-          <span>
+        <label htmlFor={greaterId}>
+          <span id={greaterId + '-label'}>
             Any Greater Affix item
             <small>Safety net outside your desired affixes</small>
           </span>
           <Switch
+            id={greaterId}
+            aria-labelledby={greaterId + '-label'}
             checked={!!build.protectGA}
             onCheckedChange={(v) => onChange({ ...build, protectGA: v })}
           />

@@ -29,7 +29,7 @@ import {
   Sparkles,
   Plus,
 } from 'lucide-react';
-import { ItemArt, ItemDetails, itemReference } from './item-details';
+import { ItemArt, ItemDetails } from './item-details';
 import { AspectIdentity } from './aspects';
 import { targetResults, applyTarget, type TargetResult } from './target-search';
 import {
@@ -273,30 +273,21 @@ export function Armory({
       <div className="loadout-layout">
         <div className="paperdoll" aria-label="Character equipment">
           <div className="character-loadout">
-            <div
-              className="armor-column"
-              role="group"
-              aria-label="Armor on the left"
-            >
+            <fieldset className="armor-column" aria-label="Armor on the left">
               {armor.map(slotButton)}
-            </div>
+            </fieldset>
             <div className="loadout-center">
               <Shield size={44} />
             </div>
-            <div
+            <fieldset
               className="jewelry-column"
-              role="group"
               aria-label="Amulet and rings on the right"
             >
               {jewelry.map(slotButton)}
-            </div>
-            <div
-              className="weapons-section"
-              role="group"
-              aria-label="Weapons below"
-            >
+            </fieldset>
+            <fieldset className="weapons-section" aria-label="Weapons below">
               <div className="weapons-row">{weapons.map(slotButton)}</div>
-            </div>
+            </fieldset>
           </div>
           <section className="talisman-section" aria-label="Talisman">
             <h3>Talisman</h3>
@@ -606,8 +597,16 @@ export function Armory({
                 ))}
               </div>
               {s.unresolved.map((x, i) => (
-                <div className="unresolved" key={i}>
-                  <span>{x}</span>
+                <div className="unresolved" key={i} tabIndex={-1}>
+                  <span>
+                    <strong>{s.slot}</strong> · {x}
+                  </span>
+                  {x.startsWith(overflowPrefix) && (
+                    <span>
+                      Crafted saves a note. Use on drops adds the stat to the
+                      match list. Discard removes the source entry.
+                    </span>
+                  )}
                   {x.startsWith(overflowPrefix) && (
                     <>
                       <button
@@ -708,12 +707,9 @@ export function Armory({
                   </label>
                 </div>
                 <p className="fine">
-                  ★ prefers a Greater Affix. Show only matches and Best-in-Slot
-                  require starred GAs; Endgame does when a GA minimum is set.
-                  The count includes any Greater Affixes on the item. Per-affix
-                  minimum rolls are not supported by the native format. Affix
-                  legality is class-filtered; slot-specific restrictions are not
-                  in this catalog.
+                  ★ marks a preferred Greater Affix. Final rolls requires
+                  starred stats on ordinary gear. Check slot eligibility in
+                  game.
                 </p>
               </details>
               {named(s) && !/Charm|Seal/.test(s.slot) && (

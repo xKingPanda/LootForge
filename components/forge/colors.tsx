@@ -133,7 +133,7 @@ export function DropColors({
                             highlighting: {
                               ...build.highlighting,
                               levels: e.target.checked
-                                ? [...selected, n].sort()
+                                ? [...selected, n].sort((a, b) => a - b)
                                 : selected.filter((x) => x !== n),
                             },
                           })

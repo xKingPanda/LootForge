@@ -87,7 +87,7 @@ export function TargetBehavior({
             (preset)
           </option>
           <option value="highlight">Highlight & keep others</option>
-          <option value="only">Keep matches only</option>
+          {!build.stage && <option value="only">Keep matches only</option>}
         </select>
       </label>
       <details className="behavior-details">
