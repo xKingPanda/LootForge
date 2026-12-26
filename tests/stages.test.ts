@@ -1,6 +1,7 @@
 import { manualRules } from '../filter/manual';
 import { archivedGuide } from '../data/examples';
 import { readdirSync, readFileSync } from 'node:fs';
+import { verifyBuild } from '../filter/verify-build';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { hasSealRequirements } from '../filter/progression';
 import { rollLimit } from '../filter/roll-limit';
@@ -348,4 +349,33 @@ void test('old Seal selections never silently adopt replacement effects', () => 
     ),
   );
   assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
+});
+
+void test('variant checks respect active edits and missing variants without changing the build', () => {
+  const { build } = importWithVariants(
+    JSON.parse(
+      readFileSync(
+        'tests/fixtures/requested-builds/mobalytics-sorcerer-firewall-endgame-tower-build-guide.json',
+        'utf8',
+      ),
+    ),
+    'https://mobalytics.gg/diablo-4/builds/test',
+  );
+  const before = structuredClone(build);
+  const report = verifyBuild(build);
+  assert.deepEqual(report.errors, []);
+  assert.equal(report.total, 36);
+  assert.equal(report.passed, 36);
+  assert.ok(report.targets > 0);
+  assert.equal(report.protections, report.targets * 4);
+  assert.deepEqual(build, before);
+  build.equipment.find((s) => s.enabled)!.unresolved.push('Unknown stat');
+  const partial = verifyBuild(build);
+  assert.equal(partial.passed, 18);
+  assert.match(partial.errors.join(' '), /Unknown stat/);
+  const other = build.variants!.entries.find(
+    (v) => v.id !== build.variants!.activeId,
+  )!;
+  other.build = undefined;
+  assert.equal(verifyBuild(build).passed, 0);
 });

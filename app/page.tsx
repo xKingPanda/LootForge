@@ -1,6 +1,7 @@
 'use client';
 import { guideSlug } from '@/importers/guide-link';
 import { companionReady, readGuide } from '@/importers/browser-guide';
+import { BuildCheck } from '@/components/forge/build-check';
 import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
 import { importWithVariants, switchVariant } from '@/importers/variants';
@@ -923,6 +924,7 @@ export default function Home() {
                   </details>
                 )}
 
+                {build.variants && <BuildCheck build={build} />}
                 {build.warnings
                   .filter((w) => w.startsWith('Hellfire Torch ·'))
                   .map((w) => (

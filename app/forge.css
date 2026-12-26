@@ -1948,3 +1948,20 @@ header {
 .guide-help p {
   margin: 6px 0;
 }
+.build-check {
+  margin-bottom: 12px;
+}
+.build-check button {
+  min-height: 36px;
+  padding: 6px 12px;
+  color: #eac58b;
+}
+.build-check output {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  margin-left: 12px;
+  color: #e2d5bd;
+}
+.build-check p {
+  margin: 5px 0;
+}

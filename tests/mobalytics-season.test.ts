@@ -173,3 +173,21 @@ void test('all five public guide shapes preserve archived targets through the co
   }
   assert.equal(count, 16);
 });
+
+void test('Druid Storm requirements stay scoped by class and item', () => {
+  const rank = 'ranks-to-nature-magic-storm-skills';
+  for (const [slug, scope, expected] of [
+    [rank, 'gear', '2624399'],
+    [rank, 'charm', '2619784'],
+    ['storm-damage', 'seal', '2581754'],
+    ['nature-magic-damage', 'seal', '2581760'],
+    [rank, 'seal', rank],
+    ['storm-damage', 'charm', 'storm-damage'],
+  ] as const) {
+    assert.equal(
+      mobalyticsStat(slug, scope, 'Druid', undefined).name,
+      expected,
+    );
+    assert.equal(mobalyticsStat(slug, scope, 'Sorcerer', undefined).name, slug);
+  }
+});

@@ -1,10 +1,23 @@
 # Season 16 Windows preview checks
 
-## 0.6.0 · Mobalytics
+## 0.6.1 · Live Mobalytics imports in Brave
 
-The browser companion opened the live Blazing Scream guide and returned three Season 16 variants. Its Hellfire Torch contributes to Flesh of Abaddon. The editor highlights the item and flags the bonus for manual inspection. After the mapping update, all 54 combinations of those captured variants, stages and visibility settings passed code round-trip validation.
+On Windows x64, Start with Mobalytics.cmd opened a dedicated Brave profile. Each pasted public link returned equipment and variants to the editor. Copy filter confirmed a clipboard export for each guide's initial selection. No site verification appeared during this run.
 
-The five public pages were readable in an embedded browser. Blazing Scream, Firewall and Storm Stinger showed Season 16. Werenado and Zealspin showed Season 15. The embedded browser could not load the companion. Separate browser verification interrupted live transfer testing. End-to-end live success for all five remains unconfirmed.
+| Guide | Source season | Variants | Filters passed | Target samples | Protection checks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Werenado](https://mobalytics.gg/diablo-4/builds/tornado-druid-endgame-build-guide) | 15 | 3 | 54/54 | 918 | 3,672 |
+| [Zealspin](https://mobalytics.gg/diablo-4/builds/zealspin-paladin-aoelena) | 15 | 3 | 54/54 | 864 | 3,456 |
+| [Blazing Scream](https://mobalytics.gg/diablo-4/builds/blazing-scream-warlock-endgame-build) | 16 | 3 | 54/54 | 918 | 3,672 |
+| [Firewall](https://mobalytics.gg/diablo-4/builds/sorcerer-firewall-endgame-tower-build-guide) | 16 | 2 | 36/36 | 612 | 2,448 |
+| [Storm Stinger](https://mobalytics.gg/diablo-4/builds/spiritborn-storm-stinger-endgame) | 16 | 5 | 90/90 | 1,422 | 5,688 |
+| Total | | 16 | 288/288 | 4,734 | 18,936 |
+
+Check all variants compiled and decoded filters for six stages and three visibility settings. For each target it also tested whether a simulated Unique, Mythic, Codex upgrade or Greater Affix drop would be hidden under the first matching rule. This samples filter behavior. Game acceptance and real drops still need testing.
+
+Reimport older Werenado drafts to apply the Druid Storm rank and Seal mappings. Check Hellfire Torch set bonuses manually for Blazing Scream and Firewall. After the live run, duplicate notices for identical Torch bonuses were consolidated and covered by a regression test. All 16 files in the extracted ZIP matched the package and the extracted launcher passed a local startup and shutdown check.
+
+## 0.6.0 · Earlier companion checks
 
 A disposable Chromium-based browser with the packaged companion imported all 16 archived variants from five simulated guide pages and rejected a mismatched guide. Two full saved HTML responses also transferred through the companion. These tests exercised the extension independently of the Brave launcher. The in-game checks below remain open.
 

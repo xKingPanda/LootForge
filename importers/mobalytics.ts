@@ -114,11 +114,11 @@ function readRow(
       !a.isGreaterAffix &&
       torchSets.get(slug);
     if (torchSet) {
-      notes.push(
+      const contribution =
         'Set contribution: +1 to ' +
-          torchSet +
-          '. Check this bonus on the item.',
-      );
+        torchSet +
+        '. Check this bonus on the item.';
+      if (!notes.includes(contribution)) notes.push(contribution);
       continue;
     }
     const weaponRoll =
