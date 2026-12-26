@@ -51,9 +51,13 @@ jobs:
           Expand-Archive -LiteralPath $archive -DestinationPath ..
       - run: node scripts/portable.mjs
       - run: node scripts/portable-test.mjs
+      - name: Locate the tested package
+        id: package
+        shell: pwsh
+        run: '"folder=$((Resolve-Path -LiteralPath ../Portable).Path)" >> $env:GITHUB_OUTPUT'
       - uses: actions/upload-artifact@v7
         with:
           name: LootForge-Windows-x64
-          path: ../Portable/
+          path: ${{ steps.package.outputs.folder }}
           if-no-files-found: error
           retention-days: 14
