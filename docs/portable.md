@@ -15,13 +15,13 @@ When data is missing, review the named slots before copying partial highlights. 
 
 ## After finding an upgrade
 
-1. Choose **Found an upgrade?** and select the slot. Use **+ Add item** to update several items at once. Expand each item to check a simulated drop and a target that still gets highlighted.
+1. Choose **Found an upgrade?** and select one or more slots. Expand a row to compare simulated drops. If a target stays unchanged, check why before approving the other upgrades. Close to save your selection on this device. Choose **Resume upgrades** to continue.
 2. Choose **Apply only** to keep editing or to follow **Set up by hand**. Choose **Apply & copy** to copy the full updated code. For a partial filter, review the skipped slots first.
 3. Check **Changes since copy** when you come back. This browser remembers the last successful clipboard write for each build variant. It cannot detect your equipped gear or which code you pasted into Diablo IV. Each new code requires another import.
 
 Paste the same guide link to continue an existing build on this device. If you have several versions, choose the one you want. **Start fresh from site** imports the original guide again. **Refresh guide** in the editor checks for changes to a linked build and saves a backup before applying them.
 
-Use **Gear plan** for manual item stages. Choose **Follow build** to link an item back to the build stage.
+Use **Undo upgrades** to review and restore the last batch while your gear settings still match. Your clipboard and in-game rules stay as they were. Use **Gear plan** for manual item stages. Choose **Follow build** to link an item back to the build stage.
 
 The previously tested Diablo IV build 3.3.1.74542 rejected its own exported code. Keep your usual filter. After a game update, repeat the native control in **Game pilot.html** before trying generated codes. The pilot runs offline. For release observations, use the forms prepared for your exact ZIP. The bundled copies are for practice.
 
@@ -41,11 +41,11 @@ The browser saves your last checklist per build and variant. Reopen **Resume set
 
 ### Change an existing checklist
 
-A completed checklist can qualify for replacements when the filter name, target scope, rule count and skipped slots stay the same. Only identical rules in the same position carry over. If the count changes, make a fresh filter.
+A completed checklist can qualify for edits when the filter name, target scope and skipped slots stay the same. Only identical rules in the same position carry over. If the count changes and no rule can be kept, start fresh.
 
 1. Choose **Apply & review edits** in the upgrade preview or open **Set up by hand** after editing.
 2. Expand **Check expected rules**. Choose **Confirm same filter** only if the separate test filter matches the entire list in order. When in doubt, choose **Start fresh**.
-3. Replace each numbered rule in place with all the new settings. Choose **Mark replaced** only after making that edit. If interrupted, reopen the same build and verify the expected list again. A different target plan during an unfinished update may require a fresh checklist.
+3. Keep the test filter inactive during edits. Replace each numbered rule in place. If the list changes length, follow the instructions to add or remove rules at the end. Mark each step after making the edit. If interrupted, reopen the same build and verify the expected list again. A different target plan during an unfinished update may require a fresh checklist.
 
 In older previews, choose **Copy filter** with Show active, then **Save rule list**. In the public rc.1 preview, check skipped slots in the editor before downloading.
 

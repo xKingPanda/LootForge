@@ -44,7 +44,7 @@ function label(drop: Drop, item: Equipment) {
     .join(' · ');
 }
 
-function exampleFor(plan: Plan, targets: Equipment[]) {
+function exampleFor(plan: Plan, targets: Equipment[], recent: string[]) {
   const candidates = targets.flatMap((item) =>
     item.typeIds.flatMap((id) =>
       comparisonSamples(item, id)
@@ -59,6 +59,9 @@ function exampleFor(plan: Plan, targets: Equipment[]) {
   );
   candidates.sort(
     (a, b) =>
+      Number(recent.includes(b.item.slot)) -
+        Number(recent.includes(a.item.slot)) ||
+      Number(!!b.item.stageOverride) - Number(!!a.item.stageOverride) ||
       Number(b.drop.rarity === 8) - Number(a.drop.rarity === 8) ||
       a.drop.greater.length - b.drop.greater.length ||
       a.drop.affixes.length - b.drop.affixes.length,
@@ -101,7 +104,10 @@ function exampleFor(plan: Plan, targets: Equipment[]) {
   }
 }
 
-export function firstFilter(build: Build): FirstFilter | { error: string } {
+export function firstFilter(
+  build: Build,
+  recent: string[] = [],
+): FirstFilter | { error: string } {
   if (!build.stage || build.unmatched !== 'show')
     return { error: 'Choose a gear stage and set other gear to Show first.' };
   try {
@@ -129,7 +135,7 @@ export function firstFilter(build: Build): FirstFilter | { error: string } {
           !gear.includes(slot) &&
           !plan.skipped.includes(slot),
       );
-    const example = exampleFor(plan, regular);
+    const example = exampleFor(plan, regular, recent);
     return { plan, gear, talismans, missing, ...(example && { example }) };
   } catch (error) {
     return { error: (error as Error).message };

@@ -6,7 +6,9 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 [Supported guides and limitations](docs/compatibility.md) · [Stable release checklist](docs/release.md) · [Season updates](docs/season-update.md)
 
-This branch builds an unpublished 0.9.0-rc.8. Paste a public guide link, check the two sample drops and choose **Copy filter** or [Set up by hand](docs/portable.md#enter-rules-manually). Use **Found an upgrade?** to [update several items together](docs/progression.md#update-several-items). Paste the same link later to [continue a saved build](docs/progression.md#return-to-a-guide).
+This branch builds an unpublished 0.9.0-rc.9. Paste a public guide link, check the sample drops and choose **Copy filter** or [Set up by hand](docs/portable.md#enter-rules-manually).
+
+After a farming run, choose **Found an upgrade?** and [select everything you improved](docs/progression.md#update-several-items). Loot Forge checks which targets it can tighten together. Close to finish later, or approve the changes and copy one updated filter. You can [continue a saved build](docs/progression.md#return-to-a-guide) by pasting its guide link again.
 
 The [five-player study](docs/usability.md#frozen-rc3-study) uses the frozen rc.3 ZIP. The public download remains rc.1. Native game import and player testing are still pending.
 

@@ -8,11 +8,15 @@ Check the displayed season when a guide does not specify one. Known incompatible
 
 ## Update several items
 
-Choose **Found an upgrade?** and select one item. Use **+ Add item** for the rest. Expand each row to see what would change in the combined filter. Remove a slot to leave its settings alone. Loot Forge checks the original and final codes for every selected item. It also tests what would happen if that item stayed behind. If a target cannot advance safely, the whole group stays in the preview.
+Choose **Found an upgrade?** and select the items you improved. Each tile shows the current stage and, where available, a unique item or a stat that distinguishes similar slots. Select a tile again to remove it. Close to finish later or use **Clear all** to discard the selection. **Resume upgrades** reopens the draft on this device for the same build, profile and gear settings.
+
+Loot Forge tries the whole selection first. If a target blocks the group, it checks smaller combinations in equipment order. Each offered upgrade must change a simulated match and still highlight a target in the final decoded filter. Expand a row for examples. Some other combinations may also work. Toggle the selection to try another combination.
 
 Two targets can catch the same drop. For example, raising Ring 1 to Ancestral can leave an ordinary ring highlighted by Ring 2. When Loot Forge can identify the other target, it shows the first rule that would match in the proposed filter. **Include Ring 2 in preview** checks a possible joint change. Leave Ring 2 out if you still want its current matches.
 
-**Apply only** changes your editor. **Apply 2 & copy** updates two items and copies one filter. **Undo** reverses the whole editor change. The last copied code stays available for comparison. To follow the manual checklist, use **Apply & review edits** when available.
+**Apply only** updates Loot Forge. **Apply 2 of 3 & copy** tightens two targets, leaves the named third target unchanged and copies one filter. The remaining selection stays available for review. To follow the manual checklist, use **Apply & review edits** when available.
+
+**Undo upgrades** restores the most recent batch on this device, even after a reload, while its build and gear settings still match. Review the targets before restoring. This leaves the clipboard and game alone. Copy the restored code or update your manual rules separately.
 
 ## Update one item
 

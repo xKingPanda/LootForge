@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-rc.9 (unpublished)
+
+- Select upgraded gear together, resume an unfinished selection and see which targets can advance in one filter. A blocked item can stay unchanged while others advance.
+- Restore the last batch after reopening the same profile. Quick view prioritizes simulated drops for recently upgraded items.
+- Reuse unchanged manual rules when a checklist grows or shrinks. Confirm the expected list before replacing rules in place or adding and removing rules at the end.
+
 ## 0.9.0-rc.8 (unpublished)
 
 - Paste one public link directly from a shared message. Quick view opens the selected profile with a broad filter and shows two simulated drops when a verified pair is available.

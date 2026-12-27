@@ -1,5 +1,13 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.9
+
+1. Copy a Show filter and reload. Select Helm, Gloves and Boots. Close without applying. Check that the gear and clipboard are unchanged. Reload, resume, then clear the selection. Switch profiles and check draft isolation.
+2. Select Helm, Boots and a ring with a manually required stat. Check that the ring is named as unchanged. Copy the two ready changes and decode the result. Confirm the other targets, required stat and skipped slots survived. Check a shared ring rule, a rule budget conflict and a Hide refusal.
+3. Reload and choose **Undo upgrades**. Cancel once, then restore. Verify the original code and unchanged clipboard. Changing the targets before restoring should invalidate the saved action.
+4. Finish a full checklist for the offline Paladin. Upgrade Helm, Boots and Ring 1 and confirm the prior list. Verify unchanged positions, replacements and the appended rule. Interrupt before appending, reload and compare the intermediate filter before resuming. Restore the old targets and repeat in reverse, removing only the last rule.
+5. Keep native acceptance, real drops and independent player evidence separate from browser and archive simulations.
+
 ## 0.9.0-rc.8
 
 1. In an empty browser profile, paste two links together. Confirm no request is sent. Paste a message containing only one Maxroll planner link ending in `#2.`. Confirm that only the cleaned URL is submitted, the second profile opens and the clipboard is untouched.

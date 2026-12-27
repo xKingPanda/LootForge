@@ -380,17 +380,21 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     await click('Found an upgrade?');
     const update = document.querySelector('.gear-update');
     assert.ok(update);
-    assert.ok(update.querySelector('.upgrade-picker select'));
+    const pick = async (index: number) => {
+      const item = document.querySelectorAll('.upgrade-tile:not(:disabled)')[
+        index
+      ];
+      assert.ok(item);
+      await act(async () => {
+        item.dispatchEvent(new window.Event('click', { bubbles: true }));
+      });
+    };
+    assert.equal(update.querySelector('.upgrade-drop'), null);
+    assert.equal(update.querySelector('.gold'), null);
+    await pick(0);
     assert.ok(update.querySelector('.upgrade-drop'));
     assert.ok(update.textContent?.includes('No Hide rules'));
-    const second = update.querySelector<HTMLSelectElement>('.gear-add');
-    assert.ok(second);
-    const option = second.querySelectorAll('option')[1];
-    assert.ok(option);
-    await act(async () => {
-      option.selected = true;
-      second.dispatchEvent(new window.Event('change', { bubbles: true }));
-    });
+    await pick(1);
     assert.equal(
       update.querySelectorAll('.combined-updates > details').length,
       2,
@@ -398,11 +402,18 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     assert.equal(storage.get('sanctum.current'), beforeSetup);
     await act(async () => {
       update
-        .querySelector('[aria-label="Cancel upgrade"]')!
+        .querySelector('[aria-label="Close upgrades"]')!
         .dispatchEvent(new window.Event('click', { bubbles: true }));
     });
     assert.equal(document.querySelector('.gear-update'), null);
     assert.equal(storage.get('sanctum.current'), beforeSetup);
+    await click('Resume upgrades');
+    assert.equal(
+      document.querySelectorAll('.upgrade-tile[aria-pressed=true]').length,
+      2,
+    );
+    await click('Clear all');
+    await click('Close');
     const writes: string[] = [];
     let denied = false;
     let delay: Promise<void> | undefined;
@@ -423,6 +434,7 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
       assert.deepEqual(writes, [first]);
       assert.equal(readCopiedFilter(imported)?.code, first);
       await click('Found an upgrade?');
+      await pick(0);
       denied = true;
       await click('Apply & copy');
       const updated = JSON.parse(storage.get('sanctum.current')!).build;

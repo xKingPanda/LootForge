@@ -12,7 +12,8 @@ type ManualPlan = {
 
 export type ManualProgress = ManualPlan & {
   entered: number;
-  // Keep the completed checklist until the last replacement is marked.
+  // RC7/8 stored this as "replaced". It counts completed edits in order,
+  // including any additions or removals at the tail of the checklist.
   pending?: { code: string; replaced: number };
 };
 
@@ -67,19 +68,38 @@ export function manualUpdate(saved: ManualProgress | null, plan: ManualPlan) {
   try {
     const prior = checkedFilter(saved.code);
     const next = checkedFilter(plan.code);
-    if (
-      saved.entered !== prior.rules.length ||
-      next.rules.length !== prior.rules.length ||
-      prior.name !== next.name
-    )
-      return null;
-    // First match wins. A moved rule must be edited at its new position.
+    const previous = prior.rules.length;
+    const total = next.rules.length;
+    if (saved.entered !== previous || prior.name !== next.name) return null;
+    // First match wins. Replace at the same position, then append in order
+    // or remove from the end. No step shifts another rule's index.
     const indices = next.rules.flatMap((rule, i) =>
       JSON.stringify(rule) === JSON.stringify(prior.rules[i]) ? [] : [i],
     );
+    for (let i = previous - 1; i >= total; i--) indices.push(i);
+    const unchanged = Math.max(previous, total) - indices.length;
+    if (previous !== total && !unchanged) return null;
     const replaced = saved.pending?.replaced ?? 0;
     if (!validCount(replaced) || replaced >= indices.length) return null;
-    return { prior, indices, replaced };
+    // A returning player confirms the exact intermediate list, including
+    // completed tail edits. The original and intended codes remain intact.
+    const expected = prior.rules.slice();
+    for (const index of indices.slice(0, replaced)) {
+      if (index >= total) expected.pop();
+      else expected[index] = next.rules[index];
+    }
+    const index = indices[replaced];
+    const step =
+      index >= total ? 'remove' : index >= previous ? 'add' : 'replace';
+    return {
+      prior,
+      indices,
+      replaced,
+      total,
+      unchanged,
+      expected,
+      step,
+    } as const;
   } catch {
     return null;
   }
@@ -101,7 +121,7 @@ export function markReplacement(saved: ManualProgress): ManualProgress | null {
   const { pending, ...baseline } = saved;
   const replaced = edit.replaced + 1;
   return replaced === edit.indices.length
-    ? { ...baseline, code: pending.code }
+    ? { ...baseline, code: pending.code, entered: edit.total }
     : { ...baseline, pending: { code: pending.code, replaced } };
 }
 

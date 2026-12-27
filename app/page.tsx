@@ -11,6 +11,8 @@ import { companionReady, readGuide } from '@/importers/browser-guide';
 import { FirstFilter, BrowserHelp } from '@/components/forge/first-filter';
 import { GearPlan } from '@/components/forge/gear-plan';
 import { GearUpdate, UpgradeBar } from '@/components/forge/gear-update';
+import { readUpgradeDraft, saveUpgradeDraft } from '@/storage/upgrade-draft';
+import { lastUpgrade, saveLastUpgrade } from '@/storage/last-upgrade';
 import {
   carryCopiedFilters,
   copyKey,
@@ -320,6 +322,7 @@ export default function Home() {
     [],
   );
   const profileKey = build && copyKey(build);
+  const rollback = useMemo(() => build && lastUpgrade(build), [build]);
   const rawCopy = useSyncExternalStore(
     watchCopies,
     () => storedCopy(profileKey),
@@ -1063,8 +1066,32 @@ export default function Home() {
     (s) => s.enabled && hasTarget(s),
   ).length;
   const setupFilter = partial?.filter ?? compiled.filter;
+  const draft = readUpgradeDraft(build);
+  const reviewUndo = () => {
+    const before = rollback?.restore();
+    if (!rollback || !before)
+      return toast.error('The previous upgrade no longer matches this build.');
+    setConfirm({
+      title: 'Undo the last upgrade?',
+      body:
+        'Restore the previous targets for ' +
+        rollback.names.join(', ') +
+        '. This changes Loot Forge only. Copy the restored filter or update your manual rules separately.',
+      label: 'Restore targets',
+      comparison: { before: build, after: before },
+      collapseComparison: true,
+      action: () => {
+        if (!rollback.restore())
+          return toast.error('The saved upgrade changed. Reopen your build.');
+        edit(before);
+        setView('editor');
+      },
+    });
+  };
   const upgradeBar = build.stage && configured > 0 && (
     <UpgradeBar
+      draft={draft}
+      onRevert={rollback ? reviewUndo : undefined}
       build={build}
       saved={lastCopy}
       matches={matchesCopy}
@@ -1706,7 +1733,8 @@ export default function Home() {
                 saving={saving}
                 profileName={variantTitle}
                 progress={upgradeBar}
-                copied={!!lastCopy}
+                returning={!!lastCopy || !!draft.length || !!rollback}
+                recent={rollback?.names}
                 onProfile={changeVariant}
                 onStage={(id) => reviewChange(applyStage(build, id, 'show'))}
                 onEditor={() => openEditor()}
@@ -1828,7 +1856,7 @@ export default function Home() {
                         dismiss={dismissGuide}
                       />
                     )}
-                    {lastCopy && upgradeBar}
+                    {(lastCopy || draft.length > 0 || rollback) && upgradeBar}
                     <VariantReview build={build} onChange={reviewChange} />
                     {build.variants && !configured && (
                       <div className="empty-profile">
@@ -1985,15 +2013,19 @@ export default function Home() {
                           </button>
                         )}
                       {build.stage && <GearPlan build={build} />}
-                      {!lastCopy && !!configured && build.stage && (
-                        <button
-                          aria-haspopup="dialog"
-                          disabled={busy || storageConflict}
-                          onClick={() => setUpgradeOpen(true)}
-                        >
-                          Found an upgrade?
-                        </button>
-                      )}
+                      {!lastCopy &&
+                        !draft.length &&
+                        !rollback &&
+                        !!configured &&
+                        build.stage && (
+                          <button
+                            aria-haspopup="dialog"
+                            disabled={busy || storageConflict}
+                            onClick={() => setUpgradeOpen(true)}
+                          >
+                            Found an upgrade?
+                          </button>
+                        )}
                       {build.stage &&
                         build.source?.startsWith('https://') &&
                         (busy ? (
@@ -2795,8 +2827,16 @@ export default function Home() {
         <GearUpdate
           build={build}
           previous={!matchesCopy ? lastCopy : null}
+          hasCopy={!!lastCopy}
           onClose={() => setUpgradeOpen(false)}
-          apply={({ next, exportPlan }, action) => {
+          apply={(plan, action, remaining) => {
+            const { next, exportPlan } = plan;
+            if (!saveUpgradeDraft(next, remaining) && remaining.length)
+              toast.error('Could not save the items left for review.');
+            if (!saveLastUpgrade(build, plan))
+              toast.error(
+                'The upgrade could not be saved for undo after closing.',
+              );
             setUpgradeOpen(false);
             edit(next);
             if (action === 'copy') {

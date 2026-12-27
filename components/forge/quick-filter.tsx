@@ -30,7 +30,8 @@ type Props = {
   onSetup: () => void;
   notes: ReactNode;
   progress: ReactNode;
-  copied: boolean;
+  returning: boolean;
+  recent?: string[];
 };
 
 export function QuickFilter({
@@ -47,14 +48,24 @@ export function QuickFilter({
   onSetup,
   notes,
   progress,
-  copied,
+  returning,
+  recent,
 }: Props) {
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     title.current?.focus({ preventScroll: true });
     title.current?.scrollIntoView?.({ block: 'nearest' });
   }, []);
-  const check = useMemo(() => firstFilter(build), [build]);
+  const check = useMemo(() => firstFilter(build, recent), [build, recent]);
+  const sampleStage =
+    'example' in check
+      ? stages.find(
+          (s) =>
+            s.id ===
+            build.equipment.find((e) => e.slot === check.example?.slot)
+              ?.stageOverride,
+        )
+      : undefined;
   const checklist = 'plan' in check ? checklistStatus(build, check.plan) : null;
   const profiles = build.variants;
   const source =
@@ -75,6 +86,11 @@ export function QuickFilter({
       <h1 ref={title} tabIndex={-1} id="quick-title">
         {guideTitle(build)}
       </h1>
+      {(returning ||
+        checklist ||
+        build.equipment.some((s) => s.stageOverride)) &&
+        'plan' in check &&
+        progress}
       <div className="quick-choices">
         <div>
           {profiles ? (
@@ -102,7 +118,11 @@ export function QuickFilter({
           <p>Sets the items and stats to look for.</p>
         </div>
         <div>
-          <label htmlFor="quick-stage">Drop strictness</label>
+          <label htmlFor="quick-stage">
+            {build.equipment.some((s) => s.stageOverride)
+              ? 'Default drop strictness'
+              : 'Drop strictness'}
+          </label>
           <select
             id="quick-stage"
             disabled={disabled}
@@ -127,7 +147,14 @@ export function QuickFilter({
           <div aria-live="polite">
             {check.example && (
               <div className="quick-sample">
-                <h2>Simulated drops</h2>
+                <h2>
+                  Simulated drops
+                  {sampleStage &&
+                    ' · ' +
+                      check.example.slot +
+                      ' · ' +
+                      strictness(sampleStage.id, sampleStage.label)}
+                </h2>
                 {([check.example.hit, check.example.miss] as const).map(
                   ({ label, result }, i) => (
                     <div className="quick-drop" key={i} data-match={i === 0}>
@@ -220,18 +247,14 @@ export function QuickFilter({
                 : checklist.state === 'replace'
                   ? checklist.remaining +
                     ' ' +
-                    (checklist.remaining === 1 ? 'rule' : 'rules') +
-                    ' to replace.'
+                    (checklist.remaining === 1 ? 'edit' : 'edits') +
+                    ' remaining.'
                   : checklist.entered +
                     ' of ' +
                     checklist.total +
                     ' marked entered.'}
             </p>
           )}
-          {(copied ||
-            checklist ||
-            build.equipment.some((s) => s.stageOverride)) &&
-            progress}
         </>
       )}
       {saving !== 'Saved on this device' && <p role="alert">{saving}</p>}

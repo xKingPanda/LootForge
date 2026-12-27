@@ -5,6 +5,7 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ManualSetup } from '../components/forge/manual-setup';
 import { applyStage } from '../data/index';
+import { decode, validatedCode } from '../filter/codec';
 import { manualSetup } from '../filter/manual-setup';
 import { importWithVariants } from '../importers/variants';
 import {
@@ -49,18 +50,22 @@ async function openSetup(t: TestContext, preferCompact = false) {
     'starter',
   );
   const { code, skipped, filter } = manualSetup(build, null);
-  await act(async () =>
-    root.render(
-      <ManualSetup
-        build={build}
-        source={filter}
-        partial={false}
-        preferFull
-        preferCompact={preferCompact}
-        onClose={() => {}}
-      />,
-    ),
-  );
+  let session = 0;
+  const reopen = () =>
+    act(async () =>
+      root.render(
+        <ManualSetup
+          key={++session}
+          build={build}
+          source={filter}
+          partial={false}
+          preferFull
+          preferCompact={preferCompact}
+          onClose={() => {}}
+        />,
+      ),
+    );
+  await reopen();
   async function click(label: string) {
     const button = [...document.querySelectorAll('.manual-footer button')].find(
       (b) => b.textContent?.trim() === label,
@@ -73,11 +78,107 @@ async function openSetup(t: TestContext, preferCompact = false) {
     build,
     other,
     click,
+    reopen,
     block: (value: boolean) => {
       blocked = value;
     },
   };
 }
+
+for (const append of [true, false]) {
+  void test(
+    (append ? 'adding' : 'removing') +
+      ' tail rules requires explicit confirmation and resumes the intermediate list',
+    async (t) => {
+      const { build, other, click, reopen } = await openSetup(t);
+      const old = decode(other.code);
+      old.rules[0].name = 'Old first rule';
+      if (append) old.rules.splice(-2);
+      else
+        old.rules.push(
+          { ...old.rules[0], name: 'Old next to last' },
+          { ...old.rules[0], name: 'Old last' },
+        );
+      const previous = {
+        ...other,
+        code: validatedCode(old),
+        entered: old.rules.length,
+      };
+      assert.ok(saveManualProgress(build, previous));
+      await reopen();
+      const text = (selector: string) =>
+        document.querySelector(selector)?.textContent || '';
+      assert.match(text('.manual-footer'), /Confirm same filter/);
+      assert.match(text('.manual-update'), /Replace 1 in place/);
+      assert.match(
+        text('.manual-update'),
+        append ? /Add 2 at the end/ : /Remove 2 at the end/,
+      );
+      assert.equal(readManualProgress(build)?.pending, undefined);
+      await click('Confirm same filter');
+      assert.match(text('.manual-replace'), /Replace rule 1 .*Old first rule/);
+      await click('Mark replaced');
+      const heading = append ? 'Add rule ' : 'Remove last rule ';
+      const mark = append ? 'Mark added' : 'Mark removed';
+      assert.ok(
+        text('.manual-replace').startsWith(
+          heading + (append ? old.rules.length + 1 : old.rules.length),
+        ),
+      );
+      assert.equal(document.querySelector('.manual-finished'), null);
+      await click(mark);
+      await reopen();
+      assert.match(text('.manual-footer'), /2 of 3 edits done/);
+      assert.match(text('.manual-footer'), /Confirm same filter/);
+      assert.doesNotMatch(text('.manual-update'), /Replace 1 in place/);
+      assert.match(
+        text('.manual-update'),
+        append ? /Add 1 at the end/ : /Remove 1 at the end/,
+      );
+      assert.equal(readManualProgress(build)?.code, previous.code);
+      const names = [
+        ...document.querySelectorAll('.manual-update .manual-rule h3'),
+      ].map((h) => h.textContent);
+      const expected = decode(other.code).rules.map((r) => r.name);
+      if (append) expected.pop();
+      else expected.push('Old next to last');
+      assert.deepEqual(names, expected);
+      await click('Confirm same filter');
+      assert.ok(
+        text('.manual-replace').startsWith(
+          heading + (append ? other.entered : other.entered + 1),
+        ),
+      );
+      await click(mark);
+      assert.match(text('.manual-finished'), /Checklist complete/);
+      assert.deepEqual(readManualProgress(build), other);
+      await reopen();
+      assert.match(text('.manual-finished'), /Checklist complete/);
+    },
+  );
+}
+
+void test('a stale tail removal keeps the newer checklist intact', async (t) => {
+  const { build, other, click, reopen } = await openSetup(t);
+  const old = decode(other.code);
+  old.rules.push({ ...old.rules[0], name: 'Old final rule' });
+  assert.ok(
+    saveManualProgress(build, {
+      ...other,
+      code: validatedCode(old),
+      entered: old.rules.length,
+    }),
+  );
+  await reopen();
+  await click('Confirm same filter');
+  assert.ok(saveManualProgress(build, other));
+  await click('Mark removed');
+  assert.match(
+    document.querySelector('.manual-footer [role="alert"]')?.textContent ?? '',
+    /reopen setup/i,
+  );
+  assert.deepEqual(readManualProgress(build), other);
+});
 
 for (const action of ['Mark entered', 'Undo last']) {
   void test(

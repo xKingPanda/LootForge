@@ -1,6 +1,9 @@
 import './slot-stage.test';
 import './upgrade.test';
 import './upgrade-plan.test';
+import './upgrade-draft.test';
+import './farming-plan.test';
+import './last-upgrade.test';
 import './copied-filter.test';
 import './manual-setup.test';
 import './manual-progress.test';

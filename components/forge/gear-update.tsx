@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -7,13 +7,12 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
-import { stages, hasTarget, uniques } from '@/data/index';
+import { stages, hasTarget, uniques, affixes } from '@/data/index';
 import { requiresStarredGA } from '@/filter/target-policy';
-import {
-  planUpgrades,
-  type ItemChange,
-  type UpgradePlan,
-} from '@/filter/upgrade-plan';
+import type { ItemChange, UpgradePlan } from '@/filter/upgrade-plan';
+import { farmingPlan } from '@/filter/farming-plan';
+import { readUpgradeDraft, saveUpgradeDraft } from '@/storage/upgrade-draft';
+import { guideTitle, strictness } from './guide-labels';
 import type { CopiedFilter } from '@/storage/copied-filter';
 import { compactManualSetup, manualSetup } from '@/filter/manual-setup';
 import {
@@ -29,6 +28,27 @@ function stageFor(build: Build, item: Equipment) {
   return stages.find((s) => s.id === (item.stageOverride ?? build.stage));
 }
 
+function stageName(build: Build, item: Equipment) {
+  const stage = stageFor(build, item);
+  return strictness(stage?.id, stage?.label ?? build.preset);
+}
+
+function itemHint(item: Equipment, gear: Equipment[]) {
+  const unique = uniques.find((u) => u.ids.includes(item.specificIds[0]));
+  if (unique) return unique.name;
+  const others = gear.filter(
+    (s) => s !== item && s.typeIds.some((id) => item.typeIds.includes(id)),
+  );
+  if (!others.length) return '';
+  const stats = item.affixes.filter((a) => a.mode !== 'ignored');
+  const distinct = stats.find((a) =>
+    others.every(
+      (s) => !s.affixes.some((b) => b.id === a.id && b.mode !== 'ignored'),
+    ),
+  );
+  return affixes.find((a) => a.id === (distinct ?? stats[0])?.id)?.name ?? '';
+}
+
 function targetName(item: Equipment) {
   const unique = uniques.find((u) => u.ids.includes(item.specificIds[0]));
   return unique ? item.slot + ' · ' + unique.name : item.slot;
@@ -42,6 +62,8 @@ export function UpgradeBar({
   disabled,
   onOpen,
   onCompare,
+  draft,
+  onRevert,
 }: {
   build: Build;
   saved: CopiedFilter | null;
@@ -50,8 +72,21 @@ export function UpgradeBar({
   disabled: boolean;
   onOpen: () => void;
   onCompare: () => void;
+  draft: string[];
+  onRevert?: () => void;
 }) {
-  const pins = build.equipment.filter((s) => s.enabled && s.stageOverride);
+  const pins = stages.flatMap((stage) => {
+    const pinned = build.equipment.filter(
+      (s) => s.enabled && s.stageOverride === stage.id,
+    );
+    return pinned.length
+      ? [
+          pinned.map((s) => s.slot).join(', ') +
+            ' · ' +
+            strictness(stage.id, stage.label),
+        ]
+      : [];
+  });
   return (
     <section className="upgrade-bar" aria-label="Gear progression">
       <div>
@@ -68,21 +103,42 @@ export function UpgradeBar({
                 : 'Changed since copy'}
         </strong>
         <span>
-          {pins.length
-            ? pins
-                .map((s) => s.slot + ' · ' + stageFor(build, s)?.label)
-                .join(' / ')
-            : 'Update one or more targets as your gear improves.'}
+          {draft.length
+            ? 'Pending · ' + draft.join(', ')
+            : pins.length
+              ? pins.join(' / ')
+              : 'Update one or more targets as your gear improves.'}
         </span>
       </div>
+      {onRevert && (
+        <button disabled={disabled} onClick={onRevert}>
+          Undo upgrades
+        </button>
+      )}
       {saved && !matches && (
         <button onClick={onCompare}>Changes since copy</button>
       )}
       <button aria-haspopup="dialog" disabled={disabled} onClick={onOpen}>
-        <TrendingUp size={18} aria-hidden="true" /> Found an upgrade?
+        <TrendingUp size={18} aria-hidden="true" />{' '}
+        {draft.length ? 'Resume upgrades' : 'Found an upgrade?'}
       </button>
     </section>
   );
+}
+
+function changeSummary({ item, target }: ItemChange) {
+  const changes = [];
+  if (item.minimum !== target.minimum)
+    changes.push(item.minimum + ' → ' + target.minimum + ' matching stats');
+  if (target.ancestral && !item.ancestral) changes.push('Ancestral only');
+  if (item.rarity === 12 && target.rarity === 8) changes.push('Legendary only');
+  if (target.minGreater && target.minGreater !== item.minGreater)
+    changes.push(
+      target.minGreater +
+        '+ Greater Affix' +
+        (target.minGreater === 1 ? '' : 'es'),
+    );
+  return changes.join(' · ');
 }
 
 function Requirements({
@@ -95,7 +151,7 @@ function Requirements({
   proposed?: boolean;
 }) {
   const active = item.affixes.filter((a) => a.mode !== 'ignored');
-  const label = stageFor(build, item)?.label;
+  const label = stageName(build, item);
   const requirements = [
     item.rarity === 12 && 'Rare or Legendary',
     item.rarity === 8 && 'Legendary',
@@ -194,7 +250,7 @@ function checklistChanges(offer: UpgradePlan, saved: ManualProgress) {
   return (
     update && {
       remaining: update.indices.length - update.replaced,
-      total: plan.filter.rules.length,
+      kept: update.unchanged,
     }
   );
 }
@@ -204,63 +260,70 @@ type Action = 'apply' | 'copy' | 'manual';
 export function GearUpdate({
   build,
   previous,
+  hasCopy,
   onClose,
   apply,
 }: {
   build: Build;
   previous: CopiedFilter | null;
+  hasCopy: boolean;
   onClose: () => void;
-  apply: (proposal: UpgradePlan, action: Action) => void;
+  apply: (proposal: UpgradePlan, action: Action, remaining: string[]) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [checklist] = useState(() => readManualProgress(build));
   const gear = build.equipment.filter(
     (s) => s.enabled && hasTarget(s) && !/Charm|Seal/.test(s.slot),
   );
-  const [slots, selectSlots] = useState(() => [
-    gear.find(
-      (s) =>
-        s.slot === checklist?.slot &&
-        checklist.entered &&
-        !s.unresolved.length &&
-        stageFor(build, s)?.id !== 'final',
-    )?.slot ??
-      gear.find(
-        (s) => !s.unresolved.length && stageFor(build, s)?.id !== 'final',
-      )?.slot ??
-      gear[0]?.slot ??
-      '',
-  ]);
-  const [slot] = slots;
-  const remaining = gear.filter(
-    (s) =>
-      !slots.includes(s.slot) &&
-      !s.unresolved.length &&
-      stageFor(build, s)?.id !== 'final',
+  const [slots, setSlots] = useState(() => readUpgradeDraft(build));
+  const [unsaved, setUnsaved] = useState(false);
+  const selected = useDeferredValue(slots);
+  const pending = selected !== slots;
+  const plan = useMemo(
+    () => (selected.length ? farmingPlan(build, selected) : null),
+    [build, selected],
   );
-  const multiple = slots.length > 1;
-  const add = (name: string) => {
-    if (remaining.some((s) => s.slot === name)) selectSlots([...slots, name]);
-  };
-  const proposal = useMemo(() => planUpgrades(build, slots), [build, slots]);
-  const offer = 'next' in proposal ? proposal : null;
+  const offer = plan?.offer;
+  const held = plan?.held ?? [];
+  const count = offer?.changes.length ?? 0;
   const edits = useMemo(
     () =>
       offer && checklist?.entered ? checklistChanges(offer, checklist) : null,
     [offer, checklist],
   );
-  const blocked = 'reason' in proposal ? proposal : null;
-  const overlap = blocked?.overlap;
   const skipped = offer?.exportPlan.skipped ?? [];
+  const manualFirst = !!edits && !hasCopy;
+  const update = (next: string[]) => {
+    setSlots(next);
+    setUnsaved(!saveUpgradeDraft(build, next));
+  };
+  const toggle = (slot: string) =>
+    update(
+      slots.includes(slot) ? slots.filter((s) => s !== slot) : [...slots, slot],
+    );
   const close = () => {
     dialog.current?.close?.();
     onClose();
   };
   const commit = (action: Action) => {
-    if (!offer) return;
+    if (!offer || pending) return;
     dialog.current?.close?.();
-    apply(offer, action);
+    apply(
+      offer,
+      action,
+      held.map((h) => h.slot),
+    );
   };
+  const available = (s: Equipment) =>
+    build.unmatched !== 'hide' &&
+    !s.unresolved.length &&
+    stageFor(build, s)?.id !== 'final';
+  const applyLabel = held.length
+    ? 'Apply ' + count + ' of ' + slots.length
+    : count > 1
+      ? 'Apply ' + count
+      : 'Apply';
+  const title = guideTitle(build);
   return (
     <dialog
       className="manual-setup gear-update"
@@ -273,203 +336,245 @@ export function GearUpdate({
     >
       <div className="manual-heading">
         <div>
-          <h2 id="upgrade-title">Found an upgrade?</h2>
+          <h2 id="upgrade-title">What improved?</h2>
           <p>
-            {build.name}
+            {title}
             {build.variant &&
-              !build.name.endsWith(build.variant) &&
+              !title.endsWith(build.variant) &&
               ' · ' + build.variant}
           </p>
         </div>
-        <button onClick={close} aria-label="Cancel upgrade">
+        <button onClick={close} aria-label="Close upgrades">
           <X size={20} />
         </button>
       </div>
       <div className="upgrade-body">
-        {slot && (
-          <div className="gear-choices">
-            {!multiple ? (
-              <label className="upgrade-picker">
-                <SlotIcon slot={slot} size={34} />
-                <span>Which item improved?</span>
-                <select
-                  aria-label="Upgraded item"
-                  value={slot}
-                  onChange={(e) => selectSlots([e.target.value])}
-                >
-                  {gear.map((s) => (
-                    <option value={s.slot} key={s.slot}>
-                      {targetName(s)}
-                      {s.unresolved.length ? ' · Needs review' : ''}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            ) : (
-              <div className="gear-selected">
-                <span>{slots.length} items selected</span>
-                <div>
-                  {slots.map((name) => (
-                    <button
-                      key={name}
-                      aria-label={'Remove ' + name}
-                      onClick={() =>
-                        selectSlots(slots.filter((s) => s !== name))
-                      }
-                    >
-                      {name}
-                      <X size={14} />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-            {!!remaining.length && (
-              <select
-                aria-label="Add another item"
-                className="gear-add"
-                value=""
-                onChange={(e) => add(e.target.value)}
-              >
-                <option value="" disabled>
-                  + Add item
-                </option>
-                {remaining.map((s) => (
-                  <option value={s.slot} key={s.slot}>
-                    {targetName(s)}
-                  </option>
-                ))}
-              </select>
-            )}
+        <section className="gear-choices" aria-label="Upgraded items">
+          <div className="gear-count">
+            <strong>
+              {slots.length
+                ? slots.length + ' selected'
+                : 'Select the gear you upgraded'}
+            </strong>
+            <button
+              className="bare"
+              disabled={!slots.length}
+              onClick={() => update([])}
+            >
+              Clear all
+            </button>
           </div>
-        )}
-        <div aria-live="polite" key={slots.join('|')}>
-          {offer ? (
-            <>
-              {multiple ? (
-                <div className="combined-updates">
-                  {offer.changes.map((change) => (
-                    <details key={change.item.slot}>
-                      <summary>
-                        <strong>{targetName(change.item)}</strong>
-                        <span>
-                          {stageFor(build, change.item)?.label} →{' '}
-                          {stageFor(offer.next, change.target)?.label}
-                        </span>
-                      </summary>
-                      <PreviewChange
-                        build={build}
-                        next={offer.next}
-                        change={change}
-                      />
-                    </details>
-                  ))}
-                </div>
-              ) : (
-                <PreviewChange
-                  build={build}
-                  next={offer.next}
-                  change={offer.changes[0]}
-                />
-              )}
-              <p>
-                {multiple
-                  ? 'These items keep their new stages'
-                  : slot + ' stays at this stage'}{' '}
-                until you choose <strong>Follow build</strong>. Your other
-                targets stay the same.
-              </p>
-              {!!offer.recolored.length && (
-                <details className="upgrade-caution">
-                  <summary>
-                    Highlight colors also change on{' '}
-                    {offer.recolored.length === 1
-                      ? offer.recolored[0]
-                      : offer.recolored.length + ' other slots'}
-                  </summary>
-                  <p>
-                    Loot Forge fits the highlight colors into 25 rules. Check
-                    the simulated examples for {offer.recolored.join(', ')}.
-                  </p>
-                </details>
-              )}
-              {!!skipped.length && (
-                <p className="upgrade-caution">
-                  Partial filter. Skips {skipped.join(', ')} until you review
-                  the missing stats.
-                </p>
-              )}
-              {previous && (
-                <details className="pending-edits" key={slot}>
-                  <summary>
-                    Also includes earlier edits. Review all changes since copy
-                  </summary>
-                  <Comparison before={previous.build} after={offer.next} />
-                </details>
-              )}
-              {edits && (
-                <div className="gear-checklist">
+          <div className="gear-grid">
+            {gear.map((item) => {
+              const name = item.slot;
+              const active = slots.includes(name);
+              const hint = itemHint(item, gear);
+              const unchanged = !pending && held.some((h) => h.slot === name);
+              return (
+                <button
+                  key={name}
+                  aria-label={name}
+                  className="upgrade-tile"
+                  aria-pressed={active}
+                  data-held={unchanged}
+                  aria-describedby={'hint-' + name.replaceAll(' ', '-')}
+                  title={targetName(item) + ' · ' + stageName(build, item)}
+                  disabled={!available(item)}
+                  onClick={() => toggle(name)}
+                >
+                  <SlotIcon slot={name} size={23} />
                   <span>
-                    Manual setup · {edits.remaining} of {edits.total}{' '}
-                    {edits.total === 1 ? 'rule' : 'rules'} to replace
+                    <strong>{name}</strong>
+                    <span id={'hint-' + name.replaceAll(' ', '-')}>
+                      {unchanged
+                        ? 'Unchanged'
+                        : item.unresolved.length
+                          ? 'Needs review'
+                          : stageName(build, item)}
+                      {hint && <small>{hint}</small>}
+                    </span>
                   </span>
-                  <button onClick={() => commit('manual')}>
-                    Apply &amp; review edits
-                  </button>
-                </div>
-              )}
-            </>
+                  {active && <Check size={16} aria-hidden="true" />}
+                </button>
+              );
+            })}
+          </div>
+          {unsaved ? (
+            <p role="alert">Couldn’t save your selection on this device.</p>
           ) : (
-            <div className="upgrade-blocked">
-              <strong>
-                {multiple && blocked?.slot && blocked.slot + ' · '}
-                {blocked?.reason}
-              </strong>
-              {overlap && (
+            <p>
+              {slots.length
+                ? 'Selection saved on this device. Close to finish later.'
+                : 'Only selected items will change.'}
+            </p>
+          )}
+        </section>
+        <section
+          className="upgrade-review"
+          aria-label="Upgrade preview"
+          aria-live="polite"
+          aria-busy={pending}
+        >
+          {pending ? (
+            <p>Checking the combined filter…</p>
+          ) : !plan ? (
+            <div className="upgrade-empty">
+              <TrendingUp size={32} aria-hidden="true" />
+              <h3>
+                {gear.some(available)
+                  ? 'One filter for all your upgrades'
+                  : 'No items ready to tighten'}
+              </h3>
+              <p>
+                {build.unmatched === 'hide'
+                  ? 'Switch to Show or Dim before tightening items.'
+                  : gear.some(available)
+                    ? 'Select one or more items. Loot Forge will find the next stricter match for each and show which drops change.'
+                    : 'Review unresolved items in the editor. Items at Final rolls are already at the tightest stage.'}
+              </p>
+              {!!checklist?.entered && (
+                <p>We’ll also check which manual rules you can keep.</p>
+              )}
+            </div>
+          ) : (
+            <>
+              {plan.reason && (
+                <div className="upgrade-blocked">{plan.reason}</div>
+              )}
+              {held.map(({ slot, reason, overlap }) => {
+                const peer = gear.find((s) => s.slot === overlap?.slot);
+                return (
+                  <div key={slot} className="upgrade-blocked">
+                    <strong>{slot} stays unchanged</strong>
+                    <p>{reason}</p>
+                    {overlap && (
+                      <>
+                        <p>
+                          At {overlap.stage}, this drop still matches{' '}
+                          {overlap.rule}.
+                        </p>
+                        <p>{overlap.sample}</p>
+                        {peer &&
+                          available(peer) &&
+                          !slots.includes(peer.slot) && (
+                            <button onClick={() => toggle(peer.slot)}>
+                              Include {peer.slot} in preview
+                            </button>
+                          )}
+                      </>
+                    )}
+                  </div>
+                );
+              })}
+              {offer && (
                 <>
+                  <div className="combined-updates">
+                    {offer.changes.map((change) => (
+                      <details
+                        key={change.item.slot}
+                        open={count === 1 && !held.length}
+                      >
+                        <summary>
+                          <strong>{targetName(change.item)}</strong>
+                          <span>
+                            {stageName(build, change.item)} →{' '}
+                            {stageName(offer.next, change.target)}
+                          </span>
+                          <span className="gear-delta">
+                            {changeSummary(change)}
+                          </span>
+                        </summary>
+                        <PreviewChange
+                          build={build}
+                          next={offer.next}
+                          change={change}
+                        />
+                      </details>
+                    ))}
+                  </div>
                   <p>
-                    Even at {overlap.stage}, this simulated drop would still
-                    match <strong>{overlap.rule}</strong>.
+                    These targets keep their new stages until you choose{' '}
+                    <strong>Follow build</strong>. Other targets stay the same.
                   </p>
-                  <p>{overlap.sample}</p>
-                  {remaining.some((s) => s.slot === overlap.slot) && (
-                    <button onClick={() => add(overlap.slot)}>
-                      Include {overlap.slot} in preview
-                    </button>
+                  {!!offer.recolored.length && (
+                    <details className="upgrade-caution">
+                      <summary>Other highlight colors may change</summary>
+                      <p>
+                        To fit 25 rules, colors may change for{' '}
+                        {offer.recolored.join(', ')}.
+                      </p>
+                    </details>
+                  )}
+                  {!!skipped.length && (
+                    <p className="upgrade-caution">
+                      Partial filter. Skips {skipped.join(', ')} until you
+                      review the missing stats.
+                    </p>
+                  )}
+                  {previous && (
+                    <details className="pending-edits">
+                      <summary>
+                        Also includes earlier edits. Review all changes since
+                        copy
+                      </summary>
+                      <Comparison before={previous.build} after={offer.next} />
+                    </details>
+                  )}
+                  {edits && (
+                    <div className="gear-checklist">
+                      <span>
+                        Manual setup · {edits.remaining}{' '}
+                        {edits.remaining === 1 ? 'edit' : 'edits'} remaining ·{' '}
+                        {edits.kept} unchanged
+                      </span>
+                      {!manualFirst && (
+                        <button onClick={() => commit('manual')}>
+                          {held.length ? applyLabel : 'Apply'} &amp; review
+                          edits
+                        </button>
+                      )}
+                    </div>
                   )}
                 </>
               )}
-              {multiple && (
-                <p>
-                  No items have changed. Remove a blocked item to continue with
-                  the others.
-                </p>
-              )}
-            </div>
+            </>
           )}
-        </div>
+        </section>
       </div>
       <div className="upgrade-actions">
-        {offer ? (
+        {offer && !pending ? (
           <>
             <span>
-              <ShieldCheck size={18} aria-hidden="true" />{' '}
+              <ShieldCheck size={18} aria-hidden="true" />
               {offer.previousCount !== offer.exportPlan.filter.rules.length &&
                 offer.previousCount + ' → '}
               {offer.exportPlan.filter.rules.length} / 25 rules · No Hide rules
+              {held.length > 0 &&
+                ' · Keeping ' +
+                  held.map((h) => h.slot).join(', ') +
+                  ' unchanged'}
+              {!!skipped.length && ' · Skips ' + skipped.join(', ')}
             </span>
-            <button onClick={() => commit('apply')}>Apply only</button>
-            <button className="gold" onClick={() => commit('copy')}>
-              <Copy size={17} />{' '}
-              {skipped.length
-                ? 'Apply & copy partial'
-                : multiple
-                  ? 'Apply ' + slots.length + ' & copy'
-                  : 'Apply & copy'}
+            <button onClick={() => commit('apply')}>
+              {held.length ? applyLabel : 'Apply only'}
             </button>
+            <button
+              className={manualFirst ? '' : 'gold'}
+              onClick={() => commit('copy')}
+            >
+              <Copy size={17} />
+              {applyLabel} &amp; copy{skipped.length ? ' partial' : ''}
+            </button>
+            {manualFirst && (
+              <button className="gold" onClick={() => commit('manual')}>
+                {held.length ? applyLabel : 'Apply'} &amp; review edits
+              </button>
+            )}
           </>
         ) : (
-          <button onClick={close}>Close</button>
+          <button onClick={close}>
+            {slots.length && !unsaved ? 'Finish later' : 'Close'}
+          </button>
         )}
       </div>
     </dialog>

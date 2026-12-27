@@ -133,11 +133,16 @@ export function ManualSetup({
   const choosing = edit && mode === 'choose';
   const replacing = edit && mode === 'edit';
   const index = replacing ? edit.indices[edit.replaced] : entered;
+  const resize = edit ? total - edit.prior.rules.length : 0;
   const done = edit?.replaced ?? entered;
   const count = edit?.indices.length ?? total;
-  const action = edit ? 'replaced' : 'entered';
-  const replaced = edit?.indices.slice(0, edit.replaced) ?? [];
-  const current = plan?.filter.rules[index];
+  const tailLeft = edit ? Math.abs(total - edit.expected.length) : 0;
+  const replacementsLeft = count - done - tailLeft;
+  const action = resize ? 'edits done' : edit ? 'replaced' : 'entered';
+  const current =
+    replacing && edit.step === 'remove'
+      ? edit.expected[index]
+      : plan?.filter.rules[index];
   const sameScope = saved?.slot === slot && !!saved.compact === compact;
   const changed = saved && saved.entered > 0 && sameScope && !entered;
   const change =
@@ -378,35 +383,67 @@ export function ManualSetup({
               {edit && (
                 <div className="manual-update manual-change" aria-live="polite">
                   <strong>
-                    {edit.indices.length} changed ·{' '}
-                    {total - edit.indices.length} unchanged
+                    {resize
+                      ? edit.prior.rules.length + ' → ' + total + ' rules'
+                      : edit.indices.length + ' changed'}{' '}
+                    · {edit.unchanged} unchanged
                   </strong>
+                  {!!resize && (
+                    <p>
+                      Keep your test filter inactive until the update is
+                      complete.
+                    </p>
+                  )}
                   {choosing ? (
                     <>
+                      {!!resize && (
+                        <p>
+                          {replacementsLeft > 0 &&
+                            'Replace ' + replacementsLeft + ' in place. '}
+                          {resize > 0 ? 'Add ' : 'Remove '}
+                          {tailLeft} at the end.
+                          {count - done >= total &&
+                            ' Starting fresh takes ' +
+                              total +
+                              (total === 1 ? ' entry.' : ' entries.')}
+                        </p>
+                      )}
                       <p>
                         Confirm only if your separate test filter “
                         {edit.prior.name}” still matches the exact list below in
                         order. Otherwise start fresh.
                       </p>
-                      {!!edit.replaced && (
+                      {!!edit.replaced && !resize && (
                         <p>
                           Already marked as replaced ·{' '}
-                          {replaced.map((i) => i + 1).join(', ')}
+                          {edit.indices
+                            .slice(0, edit.replaced)
+                            .map((i) => i + 1)
+                            .join(', ')}
                         </p>
                       )}
                       <details>
                         <summary>Check expected rules</summary>
-                        {edit.prior.rules.map((rule, i) => (
-                          <RuleStep
-                            key={i}
-                            number={i + 1}
-                            rule={
-                              replaced.includes(i) ? plan.filter.rules[i] : rule
-                            }
-                          />
+                        {edit.expected.map((rule, i) => (
+                          <RuleStep key={i} number={i + 1} rule={rule} />
                         ))}
                       </details>
                     </>
+                  ) : edit.step === 'remove' ? (
+                    <>
+                      <p className="manual-replace">
+                        Remove last rule {index + 1} ·{' '}
+                        {edit.expected[index].name}
+                      </p>
+                      <p>
+                        Remove only the last rule from your test filter. If its
+                        settings differ from the rule below, start fresh.
+                      </p>
+                    </>
+                  ) : edit.step === 'add' ? (
+                    <p className="manual-replace">
+                      Add rule {index + 1} at the end of your test filter.
+                    </p>
                   ) : (
                     <>
                       <p className="manual-replace">
@@ -470,7 +507,11 @@ export function ManualSetup({
             <strong>
               {done} of {count} {action}
             </strong>
-            <progress max={count} value={done} aria-label={'Rules ' + action} />
+            <progress
+              max={count}
+              value={done}
+              aria-label={resize ? 'Edits completed' : 'Rules ' + action}
+            />
             {unsaved && <span>Progress only lasts while setup is open.</span>}
           </output>
           {edit || mode === 'edit' ? (
@@ -497,7 +538,12 @@ export function ManualSetup({
               className="gold"
               onClick={() => saveEdit(markReplacement(saved))}
             >
-              <Check size={17} /> Mark replaced
+              <Check size={17} />{' '}
+              {edit.step === 'add'
+                ? 'Mark added'
+                : edit.step === 'remove'
+                  ? 'Mark removed'
+                  : 'Mark replaced'}
             </button>
           ) : current ? (
             <button className="gold" onClick={() => update(entered + 1)}>

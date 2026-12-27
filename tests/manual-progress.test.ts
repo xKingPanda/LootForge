@@ -154,7 +154,7 @@ void test('a complete checklist keeps only exact same-position rules and does no
   );
 });
 
-void test('manual replacements require canonical, enabled, same-scope no-Hide filters with equal counts', () => {
+void test('manual edits require canonical, enabled, same-scope no-Hide filters', () => {
   const { before, saved, next } = filters();
   for (const change of [
     { entered: 3 },
@@ -167,7 +167,8 @@ void test('manual replacements require canonical, enabled, same-scope no-Hide fi
     assert.equal(manualUpdate({ ...saved, ...change }, next), null);
   const unsafe = ['broken', saved.code + ' '];
   for (const change of [
-    (f: NativeFilter) => f.rules.pop(),
+    (f: NativeFilter) => (f.rules = []),
+    (f: NativeFilter) => (f.rules = Array(26).fill(f.rules[0])),
     (f: NativeFilter) => (f.name = 'Other filter'),
     (f: NativeFilter) => (f.unknown2 = 9),
     (f: NativeFilter) => (f.rules[0].enabled = false),
@@ -181,6 +182,125 @@ void test('manual replacements require canonical, enabled, same-scope no-Hide fi
   for (const code of unsafe) {
     assert.equal(manualUpdate({ ...saved, code }, next), null);
     assert.equal(manualUpdate(saved, { ...next, code }), null);
+  }
+});
+
+void test('unequal lists replace in place, append in order or remove last first, and resume at every step', (t) => {
+  mockStorage(t);
+  const build = newBuild();
+  const { before, after } = filters();
+  after.rules.push(...before.rules.slice(0, 2));
+  for (const [source, destination, order] of [
+    [before, after, [1, 3, 4, 5]],
+    [after, before, [1, 3, 5, 4]],
+  ] as const) {
+    const working = structuredClone(source.rules);
+    const next = { ...plan, code: validatedCode(destination) };
+    const prior = {
+      ...plan,
+      code: validatedCode(source),
+      entered: source.rules.length,
+    };
+    assert.ok(
+      saveManualProgress(build, {
+        ...prior,
+        pending: { code: next.code, replaced: 0 },
+      }),
+    );
+    for (const index of order) {
+      const saved = readManualProgress(build)!;
+      const edit = manualUpdate(saved, next)!;
+      assert.equal(saved.code, prior.code);
+      assert.equal(enteredCount(saved, next, destination.rules.length), 0);
+      assert.equal(enteredCount(saved, prior, source.rules.length), 0);
+      assert.deepEqual(edit.indices, order);
+      assert.equal(edit.unchanged, 2);
+      assert.deepEqual(edit.expected, working);
+      assert.equal(edit.indices[edit.replaced], index);
+      if (index >= destination.rules.length) {
+        assert.equal(edit.step, 'remove');
+        assert.equal(index, working.length - 1);
+        working.pop();
+      } else if (index >= working.length) {
+        assert.equal(edit.step, 'add');
+        assert.equal(index, working.length);
+        working.push(destination.rules[index]);
+      } else {
+        assert.equal(edit.step, 'replace');
+        working[index] = destination.rules[index];
+      }
+      assert.ok(saveManualProgress(build, markReplacement(saved)!));
+    }
+    assert.deepEqual(working, destination.rules);
+    assert.deepEqual(readManualProgress(build), {
+      ...next,
+      entered: destination.rules.length,
+    });
+  }
+});
+
+void test('unequal plans require a shared exact position and reject incomplete, hidden or changed-scope tails', () => {
+  const { before, saved } = filters();
+  const shorter = { ...before, rules: before.rules.slice(0, 2) };
+  const next = { ...plan, code: validatedCode(shorter) };
+  assert.equal(manualUpdate({ ...saved, entered: 2 }, next), null);
+  assert.equal(manualUpdate(saved, { ...next, skipped: [] }), null);
+  assert.equal(manualUpdate(saved, { ...next, slot: 'Ring 2' }), null);
+  assert.equal(
+    manualUpdate(saved, {
+      ...next,
+      code: validatedCode({
+        ...shorter,
+        rules: shorter.rules.slice().reverse(),
+      }),
+    }),
+    null,
+  );
+  const half = { ...saved, pending: { code: next.code, replaced: 1 } };
+  assert.equal(manualUpdate(half, next)?.expected.length, 3);
+  assert.equal(
+    manualUpdate(half, {
+      ...next,
+      code: validatedCode({ ...shorter, rules: shorter.rules.slice(0, 1) }),
+    }),
+    null,
+  );
+  assert.equal(
+    markReplacement({ ...saved, pending: { code: next.code, replaced: 2 } }),
+    null,
+  );
+  const hidden = structuredClone(before);
+  hidden.rules[3].visibility = 3;
+  const withHide = { ...saved, code: validatedCode(hidden) };
+  assert.equal(manualUpdate(withHide, next), null);
+  assert.equal(manualUpdate({ ...next, entered: 2 }, withHide), null);
+});
+
+void test('maximum legal grow and shrink stay between one and 25 rules', () => {
+  const { before } = filters();
+  const one = {
+    ...plan,
+    code: validatedCode({ ...before, rules: [before.rules[0]] }),
+    entered: 1,
+  };
+  const rules = Array.from({ length: 25 }, (_, i) => ({
+    ...before.rules[0],
+    name: 'Target ' + (i + 1),
+  }));
+  const max = {
+    ...plan,
+    code: validatedCode({ ...before, rules }),
+    entered: 25,
+  };
+  for (const [source, target] of [
+    [one, max],
+    [max, one],
+  ]) {
+    const last = { ...source, pending: { code: target.code, replaced: 23 } };
+    const edit = manualUpdate(last, target)!;
+    assert.equal(edit.indices.length, 24);
+    assert.equal(edit.expected.length, source.entered === 1 ? 24 : 2);
+    assert.deepEqual(markReplacement(last), target);
   }
 });
 
