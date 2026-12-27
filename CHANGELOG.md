@@ -2,6 +2,7 @@
 
 ## 0.9.0-rc.3 (unpublished)
 
+- Compare ordinary and Horadric Legendary gear in the exact preview. Look for a warning before copying or manually entering a filter that can hide Legendary equipment. The seasonal property has no verified filter mapping yet. [#16](https://github.com/xKingPanda/LootForge/issues/16)
 - Use **Save rule list** beside the copy button when Diablo IV rejects a code. Partial downloads name the slots they skipped. The file explains rule order and flags experimental Hide rules. [#15](https://github.com/xKingPanda/LootForge/issues/15)
 
 ## 0.9.0-rc.2 (unpublished)

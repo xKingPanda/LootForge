@@ -19,5 +19,5 @@ export function horadricWarning(rules: readonly Rule[]): string | undefined {
       }),
   );
   if (canHideLegendaryGear)
-    return 'Horadric gear may be hidden. Use Show and turn off "Keep matches only" on gear.';
+    return 'Horadric gear may be hidden. Use Show. For custom gear rules, turn off "Keep matches only".';
 }
