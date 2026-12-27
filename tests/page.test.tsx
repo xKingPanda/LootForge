@@ -1,4 +1,8 @@
-import { resolveImported } from '../components/forge/variant-review';
+import {
+  resolveImported,
+  VariantReview,
+} from '../components/forge/variant-review';
+import { compile } from '../filter/compiler';
 import { companionReady, readGuide } from '../importers/browser-guide';
 import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
 import test from 'node:test';
@@ -10,7 +14,7 @@ import { selectedTheme } from '../filter/colors';
 import { BehaviorBadge } from '../components/forge/behavior-badge';
 import { createRoot } from 'react-dom/client';
 import Home from '../app/page';
-import { newBuild } from '../data/index';
+import { applyStage, newBuild, setSlotStage } from '../data/index';
 import { ReleaseLabel } from '../components/forge/release-label';
 import { release } from '../lib/release';
 import { TargetBehavior } from '../components/forge/target-behavior';
@@ -608,4 +612,74 @@ void test('reviewing an obsolete guide field preserves the original and requires
     [1829592, 1829560],
   );
   assert.deepEqual(slot.unresolved, ['ranks-oppressive']);
+});
+
+function unmatchedAmulet() {
+  const b = newBuild('Spiritborn');
+  const slot = b.equipment.find((x) => x.slot === 'Amulet')!;
+  slot.enabled = true;
+  slot.baseSelected = true;
+  slot.unresolved = ['ranks-oppressive'];
+  slot.affixes = [{ id: 1829592, greater: false }];
+  return applyStage(b, 'gaps');
+}
+
+void test('matching a guide stat respects a pinned item stage', () => {
+  const b = setSlotStage(unmatchedAmulet(), 'Amulet', 'starter');
+  const resolved = resolveImported(b, 'ranks-oppressive', 1829560);
+  const slot = resolved.equipment.find((s) => s.slot === 'Amulet')!;
+  assert.equal(slot.minimum, 1);
+  assert.equal(slot.affixes.length, 2);
+  assert.equal(slot.stageOverride, 'starter');
+  assert.deepEqual(compile(resolved).errors, []);
+});
+
+void test('previewing an imported stat leaves the full export blocked until a choice is confirmed', async () => {
+  const { window } = parseHTML(
+    '<html><body><div id="review"></div></body></html>',
+  );
+  Object.assign(globalThis, {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  });
+  const b = unmatchedAmulet();
+  const applied: (typeof b)[] = [];
+  const root = createRoot(document.getElementById('review')!);
+  try {
+    await act(async () =>
+      root.render(
+        <VariantReview build={b} onChange={(next) => applied.push(next)} />,
+      ),
+    );
+    const select = document.querySelector('select')!;
+    Object.defineProperty(select, 'value', {
+      value: '1829560',
+      configurable: true,
+    });
+    await act(async () =>
+      select.dispatchEvent(new window.Event('change', { bubbles: true })),
+    );
+    assert.equal(applied.length, 0);
+    assert.match(compile(b).errors.join(' '), /unresolved/);
+    const text = document.body.textContent!;
+    assert.match(text, /ranks-oppressive/);
+    assert.match(text, /Amulet/);
+    assert.match(text, /Simulated/);
+    assert.match(text, /Highlighted/);
+    assert.match(text, /Visible/);
+    const button = [...document.querySelectorAll('button')].find(
+      (b) => b.textContent === 'Use on drops',
+    );
+    assert.ok(button);
+    await act(async () => button.click());
+    assert.equal(applied.length, 1);
+    assert.deepEqual(compile(applied[0]).errors, []);
+    assert.equal(
+      applied[0].equipment.find((s) => s.slot === 'Amulet')!.minimum,
+      2,
+    );
+  } finally {
+    await act(async () => root.unmount());
+  }
 });
