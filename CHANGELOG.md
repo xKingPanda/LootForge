@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Check saved guides from all five supported providers in CI. The [saved-page guide](docs/development.md#check-saved-planner-pages) describes the equipment data each file needs. [#2](https://github.com/xKingPanda/LootForge/issues/2)
+
 - Prepare the [five-player RC3 study](docs/usability.md#frozen-rc3-study) against one verified ZIP. Separate practice, explicit ring choices and the manual fallback exercise. The frozen app stays unchanged. [#12](https://github.com/xKingPanda/LootForge/issues/12)
 
 ## 0.9.0-rc.3 (unpublished)
