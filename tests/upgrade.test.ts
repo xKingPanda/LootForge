@@ -1,13 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { affixes, applyStage, newBuild, setSlotStage } from '../data/index';
+import {
+  affixes,
+  applyStage,
+  newBuild,
+  setSlotStage,
+  uniques,
+} from '../data/index';
 import { decode, validatedCode } from '../filter/codec';
 import { compile } from '../filter/compiler';
 import { outcome } from '../filter/export-check';
+import { manualSetup } from '../filter/manual-setup';
 import { partialHighlights } from '../filter/partial';
 import { targetSample } from '../filter/sample';
-import { nextUpgrade } from '../filter/upgrade';
+import { nextUpgrade, recoloredSlots } from '../filter/upgrade';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import type { Build } from '../types/index';
 
@@ -56,7 +63,8 @@ void test('a gear upgrade follows the item pin and shows a real near miss in the
   item.affixes[2].mode = 'ignored';
   item.affixes[3].greater = true;
   const original = structuredClone(b);
-  const { next, sample, before, after, hit, previousCount } = offer(b);
+  const { next, sample, before, after, hit, previousCount, missDrop, hitDrop } =
+    offer(b);
   assert.deepEqual(b, original);
   assert.deepEqual(next, setSlotStage(original, 'Ring 1', 'gaps'));
   assert.equal(slot(next).minimum, 2);
@@ -67,6 +75,9 @@ void test('a gear upgrade follows the item pin and shows a real near miss in the
   assert.equal(after.appearance, 'Shown');
   assert.match(after.first, /Show other target types/);
   assert.equal(hit.result.appearance, 'Highlighted');
+  assert.deepEqual(outcome(rules(b), missDrop), before);
+  assert.deepEqual(outcome(rules(next), missDrop), after);
+  assert.deepEqual(outcome(rules(next), hitDrop), hit.result);
   assert.equal(
     hit.sample,
     sample.replace(' · No GA', ', Maximum Life · No GA'),
@@ -98,8 +109,65 @@ void test('one-stat targets skip an unchanged minimum and can still advance thro
 void test('a second ring can mask all lost highlights despite a changed first ring threshold', () => {
   const b = ringBuild();
   slot(b, 'Ring 2').baseSelected = true;
-  assert.notDeepEqual(rules(b), rules(setSlotStage(b, 'Ring 1', 'gaps')));
-  assert.ok('reason' in nextUpgrade(b, 'Ring 1'));
+  const proposed = setSlotStage(b, 'Ring 1', 'gaps');
+  assert.notDeepEqual(rules(b), rules(proposed));
+  const blocked = nextUpgrade(b, 'Ring 1');
+  assert.ok('reason' in blocked);
+  const drop = {
+    ...targetSample(slot(b)),
+    affixes: [slot(b).affixes[0].id],
+    greater: [],
+  };
+  const actual = outcome(rules(proposed), drop);
+  assert.equal(actual.appearance, 'Highlighted');
+  assert.deepEqual(blocked.overlap, {
+    slot: 'Ring 2',
+    sample: 'Legendary Ring · Maximum Life · No GA',
+    rule: actual.first,
+    stage: 'Fill gaps',
+  });
+  const isolated = (name: string) =>
+    outcome(manualSetup(proposed, name).filter.rules, drop).appearance;
+  assert.equal(isolated('Ring 1'), 'Show normally');
+  assert.equal(isolated('Ring 2'), 'Highlighted');
+});
+
+void test('a higher priority ring can make the entire proposed partial export identical', () => {
+  const b = ringBuild();
+  Object.assign(slot(b, 'Ring 2'), { baseSelected: true, priority: 10 });
+  slot(b, 'Boots').unresolved = ['Unknown guide stat'];
+  const proposed = setSlotStage(b, 'Ring 1', 'gaps');
+  assert.equal(manualSetup(b, null).code, manualSetup(proposed, null).code);
+  const blocked = nextUpgrade(b, 'Ring 1');
+  assert.ok('reason' in blocked);
+  assert.equal(blocked.overlap?.slot, 'Ring 2');
+  assert.equal(blocked.overlap?.stage, 'Fill gaps');
+  assert.match(blocked.overlap!.rule, /^#1 · /);
+});
+
+void test('a global Unique color that survives removing a matching peer is not attributed to the peer', () => {
+  const b = ringBuild();
+  const unique = uniques.find(
+    (u) => u.name === "Mother's Embrace" && u.typeId === slot(b).typeIds[0],
+  )!;
+  for (const name of ['Ring 1', 'Ring 2']) {
+    slot(b, name).specificIds = unique.ids;
+    slot(b, name).rarity = 16;
+  }
+  const peer = nextUpgrade(b, 'Ring 1');
+  assert.ok('reason' in peer && peer.overlap?.slot === 'Ring 2');
+  b.colors = { unique: '#ff7700' };
+  const ambiguous = nextUpgrade(b, 'Ring 1');
+  assert.ok('reason' in ambiguous);
+  assert.equal(ambiguous.overlap, undefined);
+});
+
+void test('a blocked rarity change does not suppress the next effective stat upgrade', () => {
+  const b = applyStage(ringBuild(), 'leveling', 'show');
+  Object.assign(slot(b, 'Ring 2'), { baseSelected: true, rarity: 4 });
+  const proposal = offer(b);
+  assert.equal(slot(proposal.next).stageOverride, 'gaps');
+  assert.equal(proposal.missDrop.rarity, 8);
 });
 
 void test('a shared stat does not mask an upgrade for other combinations on the first ring', () => {
@@ -165,6 +233,13 @@ void test('gear upgrades report automatic recolors and stop at a fixed 25-rule b
   const guide = profile('blazing-scream-warlock', 'Endgame');
   const proposal = offer(guide, 'Helm');
   assert.ok(proposal.recolored.includes('Chest Armor'));
+  assert.deepEqual(
+    recoloredSlots(manualSetup(guide, null), proposal.exportPlan, [
+      'Helm',
+      'Chest Armor',
+    ]),
+    proposal.recolored.filter((name) => name !== 'Chest Armor'),
+  );
   assert.deepEqual(
     slot(proposal.next, 'Chest Armor'),
     slot(guide, 'Chest Armor'),

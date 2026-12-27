@@ -1,5 +1,14 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.7
+
+1. Paste a guide link, pin an item and copy the filter. Paste the same link under **Import another build**. Verify that continuing needs no guide request and restores the same code. Add a second saved version. Pressing Enter should focus the choices without opening either. Check that **Start fresh from site** keeps the old build in Saved builds.
+2. Select two slots under **Found an upgrade?**. Expand each and verify the sample outcomes against the original and final decoded filters. Remove one, cancel and check that nothing changed. Apply both and copy. Undo and redo should each take one action. Check the 25-rule cap, Hide refusal, a partial result and the exact skipped slots.
+3. Try two rings with overlapping targets. If a second target is named, verify the proposed first matching rule. Removing the named target should stop the example from highlighting in the simulation. Include both in the preview and check each item independently.
+4. Complete a full manual checklist. Make an upgrade that keeps the same rule count. Confirm the expected previous filter, then replace only differing positions. Interrupt and resume after a reload. Verify a stale checklist cannot mark a replacement, a different rule count requires a fresh list and an unchanged approved refresh preserves progress.
+
+Use an isolated browser and a clipboard substitute for automation. Keep game and player evidence separate.
+
 ## 0.9.0-rc.6
 
 1. Copy the offline Paladin Endgame example with Show active. Choose **Found an upgrade?** and select Ring 1. Expect one of six listed stats to become two. Inspect the near miss and a qualifying example. Cancel and confirm the original build stays intact.

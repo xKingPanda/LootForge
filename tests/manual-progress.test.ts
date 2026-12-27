@@ -1,8 +1,17 @@
 import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
-import { newBuild } from '../data/index';
+import { applyStage, newBuild } from '../data/index';
+import { encode, validatedCode } from '../filter/codec';
+import { manualSetup } from '../filter/manual-setup';
+import { refreshBuild } from '../importers/refresh';
+import { importWithVariants, switchVariant } from '../importers/variants';
+import type { Build, NativeFilter } from '../types/index';
+import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
 import {
+  carryManualProgress,
   enteredCount,
+  manualUpdate,
+  markReplacement,
   readManualProgress,
   saveManualProgress,
 } from '../storage/manual-progress';
@@ -96,4 +105,195 @@ void test('unreadable progress and unavailable storage leave setup usable', (t) 
   });
   assert.equal(readManualProgress(build), null);
   assert.equal(saveManualProgress(build, progress), false);
+});
+
+function filters() {
+  const before: NativeFilter = {
+    name: 'Test gear',
+    rules: [1, 2, 3, 4].map((id) => ({
+      name: 'Target ' + id,
+      enabled: true,
+      visibility: 2,
+      color: 0xffeeeeee,
+      conditions: [{ type: 6, ids: [id, id + 10], greater: [], value1: 1 }],
+    })),
+    unknown1: 3,
+    unknown2: 3,
+  };
+  const after = structuredClone(before);
+  after.rules[1].conditions[0].value1 = 2;
+  after.rules[3].color = 0xffccffcc;
+  const saved = {
+    ...plan,
+    code: validatedCode(before),
+    entered: before.rules.length,
+  };
+  const next = { ...plan, code: validatedCode(after) };
+  return { before, after, saved, next };
+}
+
+void test('a complete checklist keeps only exact same-position rules and does not auto-complete', () => {
+  const { before, after, saved, next } = filters();
+  assert.deepEqual(manualUpdate(saved, next)?.indices, [1, 3]);
+  assert.equal(enteredCount(saved, next, 4), 0);
+  assert.equal(enteredCount(saved, saved, 4), 4);
+  assert.equal(manualUpdate(saved, saved), null);
+  assert.equal(markReplacement(saved), null);
+  const moved = structuredClone(before);
+  [moved.rules[0], moved.rules[2]] = [moved.rules[2], moved.rules[0]];
+  assert.deepEqual(
+    manualUpdate(saved, { ...next, code: validatedCode(moved) })?.indices,
+    [0, 2],
+  );
+  after.rules[0].conditions[0].greater = [1];
+  after.rules[2].name = 'New name';
+  assert.deepEqual(
+    manualUpdate(saved, { ...next, code: validatedCode(after) })?.indices,
+    [0, 1, 2, 3],
+  );
+});
+
+void test('manual replacements require canonical, enabled, same-scope no-Hide filters with equal counts', () => {
+  const { before, saved, next } = filters();
+  for (const change of [
+    { entered: 3 },
+    { entered: 5 },
+    { slot: null },
+    { slot: 'Ring 2' },
+    { skipped: ['Boots', 'Helm'] },
+    { skipped: [] },
+  ])
+    assert.equal(manualUpdate({ ...saved, ...change }, next), null);
+  const unsafe = ['broken', saved.code + ' '];
+  for (const change of [
+    (f: NativeFilter) => f.rules.pop(),
+    (f: NativeFilter) => (f.name = 'Other filter'),
+    (f: NativeFilter) => (f.unknown2 = 9),
+    (f: NativeFilter) => (f.rules[0].enabled = false),
+    (f: NativeFilter) => (f.rules[2].visibility = 3),
+    (f: NativeFilter) => (f.rules[0].conditions[0].value1 = 4),
+  ]) {
+    const filter = structuredClone(before);
+    change(filter);
+    unsafe.push(encode(filter));
+  }
+  for (const code of unsafe) {
+    assert.equal(manualUpdate({ ...saved, code }, next), null);
+    assert.equal(manualUpdate(saved, { ...next, code }), null);
+  }
+});
+
+void test('an interrupted update keeps the old code and can only resume its exact replacements', (t) => {
+  const storage = mockStorage(t);
+  const { saved, next, after } = filters();
+  const build = newBuild();
+  const started = { ...saved, pending: { code: next.code, replaced: 0 } };
+  assert.ok(saveManualProgress(build, started));
+  assert.equal(enteredCount(started, saved, 4), 0);
+  const first = markReplacement(started)!;
+  assert.ok(saveManualProgress(build, first));
+  const restored = readManualProgress(build)!;
+  assert.equal(restored.code, saved.code);
+  assert.equal(enteredCount(restored, next, 4), 0);
+  assert.equal(enteredCount(restored, saved, 4), 0);
+  const resume = manualUpdate(restored, next)!;
+  assert.equal(resume.indices[resume.replaced], 3);
+  after.rules[0].color = 0xffaa0000;
+  assert.equal(
+    manualUpdate(restored, { ...next, code: validatedCode(after) }),
+    null,
+  );
+  const finished = markReplacement(restored)!;
+  assert.ok(saveManualProgress(build, finished));
+  assert.deepEqual(readManualProgress(build), { ...next, entered: 4 });
+  assert.equal(enteredCount(finished, next, 4), 4);
+  assert.equal(markReplacement(finished), null);
+  const [key] = storage.keys();
+  for (const pending of [
+    null,
+    {},
+    { code: 'broken', replaced: 1 },
+    ...[-1, 0.5, 2, 26].map((replaced) => ({ code: next.code, replaced })),
+  ]) {
+    storage.set(key, JSON.stringify({ ...saved, pending }));
+    assert.equal(readManualProgress(build), null);
+  }
+});
+
+const guide = () =>
+  importWithVariants(shield, 'https://maxroll.gg/d4/planner/example').build;
+
+function checklist(build: Build, slot: string | null) {
+  const { code, skipped, filter } = manualSetup(build, slot);
+  return { code, skipped, slot, entered: filter.rules.length };
+}
+
+void test('refresh carries exact manual progress for active and inactive variants after profile reordering', (t) => {
+  mockStorage(t);
+  const source = guide();
+  const first = applyStage(source, 'starter');
+  const current = applyStage(switchVariant(first, '0'), 'starter');
+  const complete = checklist(first, 'Ring 1');
+  const partial = { ...checklist(current, null), entered: 1 };
+  assert.ok(saveManualProgress(first, complete));
+  assert.ok(saveManualProgress(current, partial));
+  const fresh = guide();
+  const variants = fresh.variants!;
+  variants.entries.reverse().forEach((v, i) => {
+    v.id = String(i);
+    if (v.name === fresh.variant) variants.activeId = v.id;
+  });
+  const updated = refreshBuild(current, fresh, source).build;
+  const other = switchVariant(updated, variants.activeId);
+  assert.notEqual(updated.variants!.activeId, current.variants!.activeId);
+  assert.ok(carryManualProgress(current, updated));
+  assert.deepEqual(readManualProgress(updated), partial);
+  assert.deepEqual(readManualProgress(other), complete);
+  assert.deepEqual(readManualProgress(current), partial);
+  assert.deepEqual(readManualProgress(first), complete);
+  const changed = { ...partial, entered: 2 };
+  assert.ok(saveManualProgress(updated, changed));
+  assert.ok(carryManualProgress(current, updated));
+  assert.deepEqual(readManualProgress(updated), changed);
+});
+
+void test('refresh skips damaged, interrupted and incompatible checklists and preserves the old one if storage fails', (t) => {
+  const data = mockStorage(t);
+  const current = applyStage(guide(), 'starter');
+  const refreshed = applyStage(guide(), 'starter');
+  const original = checklist(current, null);
+  const target = manualSetup(current, null).filter;
+  target.rules[0].color = 0xff123456;
+  const saved = { ...original, code: validatedCode(target) };
+  assert.ok(saveManualProgress(current, { ...saved, code: 'damaged' }));
+  assert.ok(carryManualProgress(current, refreshed));
+  assert.ok(
+    saveManualProgress(current, {
+      ...saved,
+      pending: { code: original.code, replaced: 0 },
+    }),
+  );
+  assert.ok(carryManualProgress(current, refreshed));
+  assert.ok(saveManualProgress(current, saved));
+  for (const patch of [
+    { class: 'Druid' },
+    { season: 'other' },
+    { dataVersion: 'old' },
+    { source: 'https://maxroll.gg/d4/planner/different' },
+  ]) {
+    assert.ok(carryManualProgress(current, { ...refreshed, ...patch }));
+  }
+  assert.equal(data.size, 1);
+  assert.ok(carryManualProgress(current, refreshed));
+  assert.deepEqual(readManualProgress(refreshed), saved);
+  assert.equal(enteredCount(saved, original, original.entered), 0);
+  assert.deepEqual(manualUpdate(saved, original)?.indices, [0]);
+  localStorage.setItem = () => {
+    throw Error('Quota exceeded');
+  };
+  assert.equal(
+    carryManualProgress(current, applyStage(guide(), 'starter')),
+    false,
+  );
+  assert.deepEqual(readManualProgress(current), saved);
 });

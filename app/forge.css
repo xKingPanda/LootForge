@@ -4289,7 +4289,8 @@ body:has(.manual-setup[open]) {
 .upgrade-picker > svg {
   grid-row: span 2;
 }
-.upgrade-picker select {
+.upgrade-picker select,
+.gear-add {
   font-size: 16px;
   background: #111213;
   border: 1px solid #65543d;
@@ -4413,5 +4414,151 @@ body:has(.manual-setup[open]) {
   }
   .upgrade-picker span {
     font-size: 14px;
+  }
+}
+.gear-choices {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.gear-choices .upgrade-picker,
+.gear-selected {
+  flex: 1;
+  min-width: 0;
+}
+.gear-choices .gear-add {
+  width: 128px;
+  color: #f6deb5;
+  background: #30281f;
+  cursor: pointer;
+}
+.gear-selected > span {
+  color: #f6deb5;
+}
+.gear-checklist {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  border-top: 1px solid #393b3a;
+  margin-top: 14px;
+  padding-top: 12px;
+  font-size: 14px;
+  color: #bbdbce;
+}
+.gear-checklist button {
+  color: #f6deb5;
+  min-height: 40px;
+}
+.gear-selected > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.gear-selected button {
+  padding: 8px 10px;
+  min-height: 40px;
+}
+.combined-updates,
+.upgrade-blocked,
+.manual-update {
+  background: #131516;
+  padding: 0 15px;
+  margin: 16px 0;
+  border: 1px solid #3d4241;
+  border-radius: 9px;
+}
+.combined-updates > details + details {
+  border-top: 1px solid #363838;
+}
+.combined-updates > details > summary {
+  padding: 13px 0;
+  color: #f2d6a9;
+}
+.combined-updates > details > summary > span {
+  display: block;
+  margin: 3px 0 0 19px;
+  font-size: 14px;
+  color: #d1d3ce;
+}
+.combined-updates .upgrade-steps {
+  margin-top: 0;
+}
+.upgrade-blocked,
+.manual-update {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  color: #e9cd9e;
+}
+.upgrade-blocked button,
+.manual-update button {
+  justify-self: start;
+}
+.resume-guide {
+  margin: 16px auto;
+  background: linear-gradient(100deg, #19241f, #171a19);
+  border: 1px solid #43554b;
+  padding: 16px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.resume-guide > strong {
+  color: #afd9bc;
+}
+.resume-choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 9px;
+  max-height: min(300px, 38dvh);
+  overflow: auto;
+}
+.resume-choices > button {
+  text-align: left;
+  display: grid;
+  justify-content: stretch;
+  gap: 4px;
+  padding: 10px 12px;
+  color: #f4dfbb;
+  white-space: normal;
+}
+.resume-choices span,
+.resume-guide p {
+  display: block;
+  color: #c2cbc4;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.resume-guide p {
+  margin: 12px 0;
+}
+@media (max-width: 520px) {
+  .gear-choices .gear-add {
+    width: 107px;
+    font-size: 14px;
+    padding: 0 5px;
+  }
+  .gear-choices .upgrade-picker {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gear-choices .upgrade-picker > svg {
+    display: none;
+  }
+  .gear-choices {
+    gap: 6px;
+  }
+  .gear-choices .upgrade-picker select {
+    font-size: 14px;
+    padding: 0 6px;
+  }
+  .gear-selected button {
+    font-size: 13px;
+    padding: 7px;
   }
 }

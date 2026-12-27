@@ -13,15 +13,24 @@ import { matches, type Drop } from './preview';
 import { rollLimit } from './roll-limit';
 import { targetSample } from './sample';
 
-type Upgrade = {
+export type Upgrade = {
   next: Build;
   exportPlan: ReturnType<typeof manualSetup>;
   sample: string;
+  missDrop: Drop;
+  hitDrop: Drop;
   before: ReturnType<typeof outcome>;
   after: ReturnType<typeof outcome>;
   hit: { sample: string; result: ReturnType<typeof outcome> };
   previousCount: number;
   recolored: string[];
+};
+
+type Overlap = {
+  slot: string;
+  sample: string;
+  rule: string;
+  stage: string;
 };
 
 const rarities: Record<number, string> = {
@@ -31,7 +40,7 @@ const rarities: Record<number, string> = {
   32: 'Mythic',
 };
 
-function describeDrop(drop: Drop, target: Equipment) {
+function describeDrop(drop: Drop, target: Equipment, peer?: Equipment) {
   const type = itemTypes.find((t) => t.id === drop.typeId)?.name;
   const { uniqueId } = drop;
   const unique = uniqueId && uniques.find((u) => u.ids.includes(uniqueId));
@@ -48,7 +57,7 @@ function describeDrop(drop: Drop, target: Equipment) {
   return [
     [quality, rarities[drop.rarity], type].filter(Boolean).join(' '),
     unique && unique.name,
-    target.minPower && 'Power ' + drop.power,
+    (target.minPower || peer?.minPower) && 'Power ' + drop.power,
     stats.join(', ') || 'No listed stats',
     drop.greater.length ? drop.greater.length + ' GA' : 'No GA',
   ]
@@ -113,10 +122,68 @@ function probes(item: Equipment, equipment: Equipment[]) {
   });
 }
 
+export function recoloredSlots(
+  before: ReturnType<typeof manualSetup>,
+  after: ReturnType<typeof manualSetup>,
+  exclude: string[],
+): string[] {
+  return before.preview.equipment
+    .filter(
+      (s) =>
+        !exclude.includes(s.slot) &&
+        s.enabled &&
+        hasTarget(s) &&
+        probes(s, before.preview.equipment).some((drop) => {
+          const a = highlight(before.filter.rules, drop);
+          const b = highlight(after.filter.rules, drop);
+          return a !== undefined && b !== undefined && a !== b;
+        }),
+    )
+    .map((s) => s.slot);
+}
+
+function diagnoseOverlap(
+  preview: Build,
+  target: Equipment,
+  drop: Drop,
+  rule: string,
+  stage: string,
+): Overlap | undefined {
+  try {
+    const peers = preview.equipment.filter(
+      (s) =>
+        s.slot !== target.slot &&
+        s.enabled &&
+        hasTarget(s) &&
+        s.typeIds.includes(drop.typeId) &&
+        highlight(manualSetup(preview, s.slot).filter.rules, drop) !==
+          undefined,
+    );
+    if (peers.length !== 1) return;
+    const [peer] = peers;
+    const without = manualSetup(
+      {
+        ...preview,
+        equipment: preview.equipment.filter((s) => s !== peer),
+      },
+      null,
+    );
+    if (highlight(without.filter.rules, drop) !== undefined) return;
+    return {
+      slot: peer.slot,
+      sample: describeDrop(drop, target, peer),
+      rule,
+      stage,
+    };
+  } catch {
+    return;
+  }
+}
+
 export function nextUpgrade(
   build: Build,
   slot: string,
-): Upgrade | { reason: string } {
+): Upgrade | { reason: string; overlap?: Overlap } {
   const item = build.equipment.find((s) => s.slot === slot);
   if (!build.stage) return { reason: 'Choose a gear stage first.' };
   if (build.unmatched === 'hide')
@@ -142,6 +209,7 @@ export function nextUpgrade(
           a.greater.length - b.greater.length ||
           a.affixes.length - b.affixes.length,
       );
+    let overlap: Overlap | undefined;
     for (const stage of stages.slice(index + 1)) {
       const next = setSlotStage(build, slot, stage.id);
       const target = next.equipment.find((s) => s.slot === slot)!;
@@ -163,14 +231,16 @@ export function nextUpgrade(
         return {
           reason: 'Resolve the skipped slots before tightening this item.',
         };
-      if (left.code === right.code) continue;
+      const unchanged = left.code === right.code;
+      if (unchanged && overlap) continue;
       const proposed = right.filter.rules;
       const stricter = manualSetup(next, slot).filter.rules;
       const hit = targetSample(target);
       const result = outcome(proposed, hit);
       if (
-        highlight(stricter, hit) === undefined ||
-        result.appearance !== 'Highlighted'
+        !unchanged &&
+        (highlight(stricter, hit) === undefined ||
+          result.appearance !== 'Highlighted')
       )
         return {
           reason:
@@ -180,34 +250,29 @@ export function nextUpgrade(
         if (highlight(stricter, drop) !== undefined) continue;
         const before = outcome(original, drop);
         const after = outcome(proposed, drop);
-        if (
-          before.appearance !== 'Highlighted' ||
-          after.appearance === 'Highlighted'
-        )
+        if (before.appearance !== 'Highlighted') continue;
+        if (after.appearance === 'Highlighted') {
+          overlap ??= diagnoseOverlap(
+            right.preview,
+            target,
+            drop,
+            after.first,
+            stage.label,
+          );
           continue;
+        }
         const example =
           nearbyHits(drop, target).find(
             (candidate) =>
               highlight(stricter, candidate) !== undefined &&
               outcome(proposed, candidate).appearance === 'Highlighted',
           ) ?? hit;
-        const recolored = left.preview.equipment
-          .filter(
-            (s) =>
-              s.slot !== slot &&
-              s.enabled &&
-              hasTarget(s) &&
-              probes(s, left.preview.equipment).some((d) => {
-                const a = highlight(original, d);
-                const b = highlight(proposed, d);
-                return a !== undefined && b !== undefined && a !== b;
-              }),
-          )
-          .map((s) => s.slot);
         return {
           next,
           exportPlan: right,
           sample: describeDrop(drop, target),
+          missDrop: drop,
+          hitDrop: example,
           before,
           after,
           hit: {
@@ -215,14 +280,16 @@ export function nextUpgrade(
             result: outcome(proposed, example),
           },
           previousCount: original.length,
-          recolored,
+          recolored: recoloredSlots(left, right, [slot]),
         };
       }
     }
-    return {
-      reason:
-        'A stricter stage still highlights the same examples. Check other targets of the same type.',
-    };
+    return overlap
+      ? { reason: overlap.slot + ' still highlights this drop.', overlap }
+      : {
+          reason:
+            'No later stage changed these examples from highlighted to visible or dimmed.',
+        };
   } catch (error) {
     return { reason: (error as Error).message };
   }

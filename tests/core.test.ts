@@ -1,10 +1,12 @@
 import './slot-stage.test';
 import './upgrade.test';
+import './upgrade-plan.test';
 import './copied-filter.test';
 import './manual-setup.test';
 import './manual-progress.test';
 import './comparison.test';
 import './refresh.test';
+import './resume-guide.test';
 import './export-check.test';
 import { verifyBuild } from '../filter/verify-build';
 import { exportSamples } from '../filter/export-check';

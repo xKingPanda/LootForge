@@ -8,8 +8,11 @@ import { affixNames, explain } from '@/filter/explain';
 import { download } from '@/storage/index';
 import {
   enteredCount,
+  manualUpdate,
+  markReplacement,
   readManualProgress,
   saveManualProgress,
+  type ManualProgress,
 } from '@/storage/manual-progress';
 import type { Build, NativeFilter, Rule } from '@/types/index';
 import { ExportCheck } from './export-check';
@@ -73,6 +76,8 @@ export function ManualSetup({
   const panel = useRef<HTMLDivElement>(null);
   const [saved, setSaved] = useState(() => readManualProgress(build));
   const [unsaved, setUnsaved] = useState(false);
+  const [mode, setMode] = useState<'choose' | 'edit' | 'fresh'>('choose');
+  const [editError, setEditError] = useState(false);
   const items = build.stage ? setupTargets(build) : [];
   const hides = source.rules.some((rule) => rule.visibility === 3);
   const [item, setItem] = useState(
@@ -91,17 +96,48 @@ export function ManualSetup({
   }, [build, slot]);
   const plan = result.plan;
   const total = plan?.filter.rules.length ?? 0;
-  const entered = plan ? enteredCount(saved, { ...plan, slot }, total) : 0;
-  const current = plan?.filter.rules[entered];
+  const entered =
+    plan && mode !== 'fresh'
+      ? enteredCount(saved, { ...plan, slot }, total)
+      : 0;
+  const edit =
+    plan && mode !== 'fresh' ? manualUpdate(saved, { ...plan, slot }) : null;
+  const choosing = edit && mode === 'choose';
+  const replacing = edit && mode === 'edit';
+  const index = replacing ? edit.indices[edit.replaced] : entered;
+  const done = edit?.replaced ?? entered;
+  const count = edit?.indices.length ?? total;
+  const action = edit ? 'replaced' : 'entered';
+  const replaced = edit?.indices.slice(0, edit.replaced) ?? [];
+  const current = plan?.filter.rules[index];
   const changed = saved && saved.entered > 0 && saved.slot === slot && !entered;
   const change =
-    changed && plan ? firstSetupChange(saved.code, plan) : undefined;
+    changed && plan && !saved.pending
+      ? firstSetupChange(saved.code, plan)
+      : undefined;
   const stage =
     plan &&
     stages.find((s) => s.id === plan.preview.equipment[0]?.stageOverride);
   const context = [build.variant, (single && stage?.label) || build.preset]
     .filter(Boolean)
     .join(' · ');
+  function choose(next: typeof mode) {
+    setMode(next);
+    setEditError(false);
+    if (panel.current) panel.current.scrollTop = 0;
+  }
+  function saveEdit(progress: ManualProgress | null) {
+    if (
+      !progress ||
+      JSON.stringify(readManualProgress(build)) !== JSON.stringify(saved) ||
+      !saveManualProgress(build, progress)
+    ) {
+      setEditError(true);
+      return;
+    }
+    setSaved(progress);
+    choose('edit');
+  }
   function update(count: number) {
     if (!plan) return;
     const progress = {
@@ -112,7 +148,7 @@ export function ManualSetup({
     };
     setSaved(progress);
     setUnsaved(!saveManualProgress(build, progress));
-    if (panel.current) panel.current.scrollTop = 0;
+    choose('choose');
   }
   const close = () => {
     dialog.current?.close?.();
@@ -144,14 +180,20 @@ export function ManualSetup({
             <button
               aria-pressed={single}
               disabled={!items.length}
-              onClick={() => setSingle(true)}
+              onClick={() => {
+                choose('choose');
+                setSingle(true);
+              }}
             >
               One item
             </button>
             <button
               aria-pressed={!single}
               disabled={hides}
-              onClick={() => setSingle(false)}
+              onClick={() => {
+                choose('choose');
+                setSingle(false);
+              }}
             >
               {partial ? 'Ready rules' : 'All rules'} · {source.rules.length}
             </button>
@@ -160,7 +202,10 @@ export function ManualSetup({
             <select
               aria-label="Item to highlight"
               value={item}
-              onChange={(e) => setItem(e.target.value)}
+              onChange={(e) => {
+                choose('choose');
+                setItem(e.target.value);
+              }}
             >
               {items.map((s) => {
                 const unique =
@@ -179,7 +224,7 @@ export function ManualSetup({
           <p>
             {single && 'Only this target lights up, in the default color. '}
             {slot?.startsWith('Ring') && 'Both slots share one ring type. '}
-            {total > 1 && 'Enter rules in order. First match wins.'}
+            {total > 1 && 'Keep rules in order. First match wins.'}
           </p>
           {hides && (
             <p className="manual-note">
@@ -200,13 +245,23 @@ export function ManualSetup({
                   <ShieldCheck size={17} /> No Hide rules
                 </strong>
                 <p>
-                  Keep your original. Start a new filter with unmatched items
-                  visible.
+                  Keep your original.{' '}
+                  {edit
+                    ? 'Keep unmatched items visible.'
+                    : 'Start a new filter with unmatched items visible.'}
                 </p>
               </div>
-              {changed && (
+              {changed && (!edit || change) && (
                 <div aria-live="polite" className="manual-change">
-                  <strong>Setup changed. Start a fresh filter.</strong>
+                  <strong>
+                    {edit ? 'What changes' : 'Start a fresh filter.'}
+                  </strong>
+                  {!edit && saved.pending && (
+                    <p>
+                      An earlier update may be incomplete. Leave that test
+                      filter untouched.
+                    </p>
+                  )}
                   {change && (
                     <>
                       <p>Simulated drop · {change.sample}</p>
@@ -252,8 +307,67 @@ export function ManualSetup({
           {result.error && <p role="alert">{result.error}</p>}
           {plan && (
             <>
-              {current ? (
-                <RuleStep rule={current} number={entered + 1} />
+              {edit && (
+                <div className="manual-update manual-change" aria-live="polite">
+                  <strong>
+                    {edit.indices.length} changed ·{' '}
+                    {total - edit.indices.length} unchanged
+                  </strong>
+                  {choosing ? (
+                    <>
+                      <p>
+                        Confirm only if your separate test filter “
+                        {edit.prior.name}” still matches the exact list below in
+                        order. Otherwise start fresh.
+                      </p>
+                      {!!edit.replaced && (
+                        <p>
+                          Already marked as replaced ·{' '}
+                          {replaced.map((i) => i + 1).join(', ')}
+                        </p>
+                      )}
+                      <details>
+                        <summary>Check expected rules</summary>
+                        {edit.prior.rules.map((rule, i) => (
+                          <RuleStep
+                            key={i}
+                            number={i + 1}
+                            rule={
+                              replaced.includes(i) ? plan.filter.rules[i] : rule
+                            }
+                          />
+                        ))}
+                      </details>
+                    </>
+                  ) : (
+                    <>
+                      <p className="manual-replace">
+                        Replace rule {index + 1} ·{' '}
+                        {edit.prior.rules[index].name}
+                      </p>
+                      <p>
+                        Edit this rule in place. Keep its position and use all
+                        the settings below.
+                      </p>
+                      <details key={index}>
+                        <summary>Check previous rule</summary>
+                        <RuleStep
+                          number={index + 1}
+                          rule={edit.prior.rules[index]}
+                        />
+                      </details>
+                    </>
+                  )}
+                  {editError && (
+                    <p role="alert">
+                      The saved checklist changed or could not be saved. Reopen
+                      setup to check it or start fresh.
+                    </p>
+                  )}
+                </div>
+              )}
+              {choosing ? null : current ? (
+                <RuleStep rule={current} number={index + 1} />
               ) : (
                 <div className="manual-finished">
                   <Check size={30} />
@@ -278,15 +392,38 @@ export function ManualSetup({
         <div className="manual-footer">
           <output>
             <strong>
-              {entered} of {total} entered
+              {done} of {count} {action}
             </strong>
-            <progress max={total} value={entered} aria-label="Rules entered" />
+            <progress max={count} value={done} aria-label={'Rules ' + action} />
             {unsaved && <span>Progress only lasts while setup is open.</span>}
           </output>
-          <button disabled={!entered} onClick={() => update(entered - 1)}>
-            <Undo2 size={16} /> Undo last
-          </button>
-          {current ? (
+          {edit || mode === 'edit' ? (
+            <button onClick={() => choose('fresh')}>Start fresh</button>
+          ) : (
+            <button disabled={!entered} onClick={() => update(entered - 1)}>
+              <Undo2 size={16} /> Undo last
+            </button>
+          )}
+          {choosing && saved ? (
+            <button
+              className="gold"
+              onClick={() =>
+                saveEdit({
+                  ...saved,
+                  pending: { code: plan.code, replaced: edit.replaced },
+                })
+              }
+            >
+              Confirm same filter
+            </button>
+          ) : replacing && saved ? (
+            <button
+              className="gold"
+              onClick={() => saveEdit(markReplacement(saved))}
+            >
+              <Check size={17} /> Mark replaced
+            </button>
+          ) : current ? (
             <button className="gold" onClick={() => update(entered + 1)}>
               <Check size={17} /> Mark entered
             </button>

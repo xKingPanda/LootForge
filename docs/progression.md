@@ -1,5 +1,19 @@
 # Character progression
 
+## Return to a guide
+
+Paste a familiar link and choose **Continue build**. This opens the current or saved build in this browser, with its variant, gear settings and pins. If several versions match, choose one by name. No guide fetch is needed to continue. A cached guide is the original import and can differ from your edited build.
+
+Check the displayed season when a guide does not specify one. Known incompatible seasons, old catalogs and mismatched explicit profiles do not qualify. **Start fresh from site** downloads another copy at the initial settings. To keep your changes while checking the latest guide, continue first and use **Refresh guide**.
+
+## Update several items
+
+Choose **Found an upgrade?** and select one item. Use **+ Add item** for the rest. Expand each row to see what would change in the combined filter. Remove a slot to leave its settings alone. Loot Forge checks the original and final codes for every selected item. It also tests what would happen if that item stayed behind. If a target cannot advance safely, the whole group stays in the preview.
+
+Two targets can catch the same drop. For example, raising Ring 1 to Ancestral can leave an ordinary ring highlighted by Ring 2. When Loot Forge can identify the other target, it shows the first rule that would match in the proposed filter. **Include Ring 2 in preview** checks a possible joint change. Leave Ring 2 out if you still want its current matches.
+
+**Apply only** changes your editor. **Apply 2 & copy** updates two items and copies one filter. **Undo** reverses the whole editor change. The last copied code stays available for comparison. To follow the manual checklist, use **Apply & review edits** when available.
+
 ## Update one item
 
 Paste a guide, pick your variant and start with **Show**. Choose **Copy filter**. When you replace a piece of gear, choose **Found an upgrade?** in the editor or on the result screen. Select the item you improved.

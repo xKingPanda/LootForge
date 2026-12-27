@@ -311,6 +311,19 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     assert.ok(update.querySelector('.upgrade-picker select'));
     assert.ok(update.querySelector('.upgrade-drop'));
     assert.ok(update.textContent?.includes('No Hide rules'));
+    const second = update.querySelector<HTMLSelectElement>('.gear-add');
+    assert.ok(second);
+    const option = second.querySelectorAll('option')[1];
+    assert.ok(option);
+    await act(async () => {
+      option.selected = true;
+      second.dispatchEvent(new window.Event('change', { bubbles: true }));
+    });
+    assert.equal(
+      update.querySelectorAll('.combined-updates > details').length,
+      2,
+    );
+    assert.equal(storage.get('sanctum.current'), beforeSetup);
     await act(async () => {
       update
         .querySelector('[aria-label="Cancel upgrade"]')!

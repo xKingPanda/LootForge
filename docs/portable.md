@@ -9,11 +9,13 @@ If you get a version conflict, exit the older copy first. If files are missing, 
 
 ## After finding an upgrade
 
-1. Choose **Found an upgrade?** and select the slot. Compare the current and proposed targets. The simulation shows the same drop under both filters. Expand the example to see a drop that still gets highlighted.
+1. Choose **Found an upgrade?** and select the slot. Use **+ Add item** to update several items at once. Expand each item to check a simulated drop and a target that still gets highlighted.
 2. Choose **Apply only** to keep editing or to follow **Set up by hand**. Choose **Apply & copy** to copy the full updated code. For a partial filter, review the skipped slots first.
 3. Check **Changes since copy** when you come back. This browser remembers the last successful clipboard write for each build variant. It cannot detect your equipped gear or which code you pasted into Diablo IV. Each new code requires another import.
 
-Use **Gear plan** for manual item stages. Choose **Follow build** to link an item back to the build stage. Use **Refresh guide** on a linked build to review changes. Applying an update saves a separate copy in Saved builds.
+Paste the same guide link to continue an existing build on this device. If you have several versions, choose the one you want. **Start fresh from site** imports the original guide again. **Refresh guide** in the editor checks for changes to a linked build and saves a backup before applying them.
+
+Use **Gear plan** for manual item stages. Choose **Follow build** to link an item back to the build stage.
 
 The previously tested Diablo IV build 3.3.1.74542 rejected its own exported code. Keep your usual filter. After a game update, repeat the native control in **Game pilot.html** before trying generated codes. The pilot runs offline. For release observations, use the forms prepared for your exact ZIP. The bundled copies are for practice.
 
@@ -29,7 +31,15 @@ Your builds stay in the browser profile at the address above. Export a configura
 4. Enter each rule with its action, color, and conditions. The first matching rule wins. A drop must meet every condition in a rule. For a list of item types or rarities, any listed value can match. Keep separate stat groups and their individual minimums.
 5. Choose **Mark entered** after each rule. **Undo last** steps back one rule. **Save rule list** downloads the selected plan as text. Use **Compare simulated drops** to check a hit and a near miss. If the game differs, restore your original filter. Keep experimental Hide disabled during play.
 
-The browser saves the last checklist per build and variant on this device. If the code or skipped slots change, start a fresh filter. When a sample changes, the checklist shows its previous and current appearance. Completing a checklist records your progress only. Loot Forge cannot see your in-game filter or confirm a drop.
+The browser saves your last checklist per build and variant. Loot Forge cannot see your in-game filter or confirm a drop.
+
+### Change an existing checklist
+
+A completed checklist can qualify for replacements when the filter name, target scope, rule count and skipped slots stay the same. Only identical rules in the same position carry over. If the count changes, make a fresh filter.
+
+1. Choose **Apply & review edits** in the upgrade preview or open **Set up by hand** after editing.
+2. Expand **Check expected rules**. Choose **Confirm same filter** only if the separate test filter matches the entire list in order. When in doubt, choose **Start fresh**.
+3. Replace each numbered rule in place with all the new settings. Choose **Mark replaced** only after making that edit. If interrupted, reopen the same build and verify the expected list again. A different target plan during an unfinished update may require a fresh checklist.
 
 In older previews, choose **Copy filter** with Show active, then **Save rule list**. In the public rc.1 preview, check skipped slots in the editor before downloading.
 

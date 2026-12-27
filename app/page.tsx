@@ -20,6 +20,7 @@ import {
 } from '@/storage/copied-filter';
 import { Comparison } from '@/components/forge/comparison';
 import { refreshBuild } from '@/importers/refresh';
+import { matchingBuilds } from '@/importers/resume-guide';
 import { BuildCheck } from '@/components/forge/build-check';
 import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
@@ -35,6 +36,7 @@ import { newlyHidden } from '@/filter/export-check';
 import { archivedGuide, examples } from '@/data/examples';
 import { manualRules } from '@/filter/manual';
 import { ManualSetup } from '@/components/forge/manual-setup';
+import { carryManualProgress } from '@/storage/manual-progress';
 import { explain } from '@/filter/explain';
 import { Armory } from '@/components/forge/equipment';
 import { LootPolicy } from '@/components/forge/loot-policy';
@@ -816,10 +818,13 @@ export default function Home() {
             return;
           }
           if (!persist([...saved, backup])) return;
-          const transferred = carryCopiedFilters(build, checked);
-          if (!carryCopiedFilters(build, backup) || !transferred)
+          const transfers = [checked, backup].flatMap((destination) => [
+            carryCopiedFilters(build, destination),
+            carryManualProgress(build, destination),
+          ]);
+          if (transfers.includes(false))
             toast.error(
-              'Could not carry over all previous copies on this device.',
+              'Could not carry over all previous copies or checklists on this device.',
             );
           edit(checked);
           setBaseline(applyStage(r.build, 'starter'));
@@ -863,18 +868,21 @@ export default function Home() {
   };
   const importBuild = async (
     example?: (typeof examples)[number],
-    refresh = false,
+    intent: 'local' | 'fresh' | 'refresh' = 'local',
     originalUrl = url,
   ) => {
     const url = originalUrl;
     const slug = browserBuildKey(url);
-    const updating = refresh && !!build.source && url === build.source;
+    const updating =
+      intent === 'refresh' && !!build.source && url === build.source;
     const request = ++importRequest.current;
     setError('');
     try {
       setBusy(true);
       const local =
-        !example && !refresh && (await cachedGuide(url).catch(() => undefined));
+        !example &&
+        intent === 'local' &&
+        (await cachedGuide(url).catch(() => undefined));
       if (request !== importRequest.current) return;
       if (local) {
         applyImport(local.payload, local.variant, url);
@@ -1105,6 +1113,28 @@ export default function Home() {
     setMode('manual');
   };
   const switching = !!(configured || build.source || loadedFile);
+  const resumes =
+    mode === 'import' && url ? matchingBuilds(url, build, saved) : [];
+  const resumeBuild = (candidate: Build) => {
+    if (storageConflict || busy) return;
+    if (candidate === build) return cancelImport();
+    if (switching && !save()) {
+      setError(
+        'Could not save your current build. Export a backup before switching.',
+      );
+      return;
+    }
+    load(candidate);
+    toast.success('Continued your saved build.');
+  };
+  const openLink = () => {
+    if (busy || storageConflict) return;
+    if (!resumes.length) return void importBuild();
+    if (resumes.length === 1) return resumeBuild(resumes[0]);
+    document
+      .querySelector<HTMLButtonElement>('.resume-choices button')
+      ?.focus();
+  };
   const ImportContainer = switching ? 'dialog' : 'div';
   return (
     <main
@@ -1246,7 +1276,10 @@ export default function Home() {
                       enterKeyHint="go"
                       autoComplete="off"
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter' && !busy) void importBuild();
+                        if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                          e.preventDefault();
+                          if (!e.repeat) openLink();
+                        }
                       }}
                       value={url}
                       onChange={(e) => {
@@ -1257,16 +1290,82 @@ export default function Home() {
                     />
                     <button
                       className="gold"
-                      disabled={busy}
-                      onClick={() => void importBuild()}
+                      disabled={busy || storageConflict}
+                      onClick={openLink}
                     >
                       {busy
                         ? 'Reading build…'
-                        : recentGuide
-                          ? 'Open local copy'
-                          : 'Import build'}
+                        : resumes.length > 1
+                          ? 'Choose build'
+                          : resumes.length === 1
+                            ? 'Continue build'
+                            : recentGuide
+                              ? 'Open local copy'
+                              : 'Import build'}
                     </button>
                   </div>
+                  {!!resumes.length && !busy && (
+                    <section
+                      className="resume-guide"
+                      aria-label="Continue a build"
+                    >
+                      <strong>
+                        {resumes.length === 1
+                          ? 'Pick up where you left off'
+                          : 'Choose the version to continue'}
+                      </strong>
+                      <div className="resume-choices">
+                        {resumes.map((candidate) => {
+                          const pins = candidate.equipment.filter(
+                            (s) => s.enabled && s.stageOverride,
+                          );
+                          const label = (
+                            <>
+                              <strong>
+                                {candidate.name}
+                                {candidate === build && ' · Current'}
+                              </strong>
+                              <span>
+                                {[
+                                  candidate.variant,
+                                  candidate.preset,
+                                  candidate.season,
+                                  pins.length ? pins.length + ' pinned' : '',
+                                  candidate.unmatched === 'hide'
+                                    ? 'Hide active'
+                                    : '',
+                                ]
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </span>
+                            </>
+                          );
+                          return resumes.length === 1 ? (
+                            <div key={candidate.id}>{label}</div>
+                          ) : (
+                            <button
+                              key={candidate.id}
+                              disabled={storageConflict}
+                              onClick={() => resumeBuild(candidate)}
+                            >
+                              {label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p>
+                        Keep your settings offline. Use{' '}
+                        <strong>Refresh guide</strong> in the editor to check
+                        for updates.
+                      </p>
+                      <button
+                        disabled={storageConflict}
+                        onClick={() => void importBuild(undefined, 'fresh')}
+                      >
+                        Start fresh from site
+                      </button>
+                    </section>
+                  )}
                   {error && (
                     <p
                       className="error"
@@ -1286,7 +1385,7 @@ export default function Home() {
                       )}
                     </p>
                   )}
-                  {(slug || recentGuide) && (
+                  {(slug || recentGuide) && (busy || !resumes.length) && (
                     <div className="guide-help">
                       {recentGuide && !busy ? (
                         <div className="guide-ready">
@@ -1296,7 +1395,7 @@ export default function Home() {
                             { dateStyle: 'short', timeStyle: 'short' },
                           )}{' '}
                           <button
-                            onClick={() => void importBuild(undefined, true)}
+                            onClick={() => void importBuild(undefined, 'fresh')}
                           >
                             Get latest from site
                           </button>
@@ -1788,7 +1887,11 @@ export default function Home() {
                           <button
                             disabled={storageConflict}
                             onClick={() =>
-                              void importBuild(undefined, true, build.source)
+                              void importBuild(
+                                undefined,
+                                'refresh',
+                                build.source,
+                              )
                             }
                           >
                             Refresh guide
@@ -2573,10 +2676,10 @@ export default function Home() {
           build={build}
           previous={!matchesCopy ? lastCopy : null}
           onClose={() => setUpgradeOpen(false)}
-          apply={({ next, exportPlan }, copy) => {
+          apply={({ next, exportPlan }, action) => {
             setUpgradeOpen(false);
             edit(next);
-            if (copy) {
+            if (action === 'copy') {
               presentExport(next, {
                 code: exportPlan.code,
                 rules: exportPlan.filter.rules,
@@ -2584,9 +2687,9 @@ export default function Home() {
               });
             } else {
               setView('editor');
-              toast.success(
-                'Gear target updated. Undo is available in the editor.',
-              );
+              if (action === 'manual') setSetupOpen(true);
+              else
+                toast.success('Gear updated. Undo is available in the editor.');
             }
           }}
         />

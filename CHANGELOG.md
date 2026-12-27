@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-rc.7 (unpublished)
+
+- Continue a saved build by pasting its guide link. Choose between matching versions or start fresh from the site.
+- Preview several upgrades in a single filter. Apply them together, copy once and undo the whole edit in one step.
+- See which other item and first matching rule still highlight a simulated drop. Add that item to the preview if you want to tighten both.
+- Update only changed rules on a compatible completed checklist. Check the previous filter before confirming, resume interrupted replacements and keep matching progress through guide refreshes.
+
 ## 0.9.0-rc.6 (unpublished)
 
 - [Update one item](docs/progression.md#update-one-item) when you find an upgrade. Preview a simulated drop that loses its highlight and one that still qualifies. Apply the change alone or copy the updated filter in the same step.

@@ -1,0 +1,121 @@
+import type { Build, Equipment } from '../types/index';
+import { outcome } from './export-check';
+import { manualSetup } from './manual-setup';
+import { nextUpgrade, recoloredSlots, type Upgrade } from './upgrade';
+
+type Blocked = Exclude<ReturnType<typeof nextUpgrade>, Upgrade> & {
+  slot: string;
+};
+export type ItemChange = Pick<
+  Upgrade,
+  'sample' | 'before' | 'after' | 'hit' | 'missDrop' | 'hitDrop'
+> & {
+  item: Equipment;
+  target: Equipment;
+};
+export type UpgradePlan = Pick<
+  Upgrade,
+  'next' | 'previousCount' | 'exportPlan' | 'recolored'
+> & {
+  changes: ItemChange[];
+};
+
+function evidence(
+  item: Equipment,
+  target: Equipment,
+  step: Upgrade,
+  before = step.before,
+): ItemChange {
+  const { sample, after, hit, missDrop, hitDrop } = step;
+  return { item, target, sample, before, after, hit, missDrop, hitDrop };
+}
+
+export function planUpgrades(
+  build: Build,
+  slots: string[],
+): UpgradePlan | Blocked {
+  const selected = build.equipment.filter((s) => slots.includes(s.slot));
+  if (!slots.length || slots.length !== selected.length)
+    return { slot: '', reason: 'Select each gear slot once.' };
+  if (selected.length === 1) {
+    const [item] = selected;
+    const step = nextUpgrade(build, item.slot);
+    if ('reason' in step) return { slot: item.slot, ...step };
+    const { next, previousCount, exportPlan, recolored } = step;
+    const target = next.equipment.find((s) => s.slot === item.slot)!;
+    return {
+      next,
+      previousCount,
+      exportPlan,
+      recolored,
+      changes: [evidence(item, target, step)],
+    };
+  }
+  if (build.unmatched === 'hide')
+    return {
+      slot: '',
+      reason: 'Switch to Show or Dim before tightening items.',
+    };
+  try {
+    const original = manualSetup(build, null);
+    const targets = new Map<string, Equipment>();
+    for (const item of selected) {
+      const competitors = selected.filter(
+        (other) =>
+          other !== item &&
+          other.typeIds.some((id) => item.typeIds.includes(id)),
+      );
+      const preview = competitors.length
+        ? {
+            ...build,
+            equipment: build.equipment.filter((s) => !competitors.includes(s)),
+          }
+        : build;
+      const step = nextUpgrade(preview, item.slot);
+      if ('reason' in step) return { slot: item.slot, ...step };
+      targets.set(
+        item.slot,
+        step.next.equipment.find((s) => s.slot === item.slot)!,
+      );
+    }
+    const next = {
+      ...build,
+      equipment: build.equipment.map((s) => targets.get(s.slot) ?? s),
+    };
+    const exportPlan = manualSetup(next, null);
+    if (JSON.stringify(original.skipped) !== JSON.stringify(exportPlan.skipped))
+      return {
+        slot: '',
+        reason: 'Review the skipped slots before updating these items.',
+      };
+    const changes: ItemChange[] = [];
+    for (const item of selected) {
+      const without = {
+        ...next,
+        equipment: next.equipment.map((s) => (s.slot === item.slot ? item : s)),
+      };
+      const proof = nextUpgrade(without, item.slot);
+      if ('reason' in proof) return { slot: item.slot, ...proof };
+      const before = outcome(original.filter.rules, proof.missDrop);
+      if (
+        proof.exportPlan.code !== exportPlan.code ||
+        before.appearance !== 'Highlighted'
+      )
+        return {
+          slot: item.slot,
+          reason:
+            'These changes affect each other. Review this item separately.',
+        };
+      changes.push(evidence(item, targets.get(item.slot)!, proof, before));
+    }
+    return {
+      next,
+      exportPlan,
+      changes,
+      previousCount: original.filter.rules.length,
+      recolored: recoloredSlots(original, exportPlan, slots),
+    };
+  } catch (error) {
+    return { slot: '', reason: (error as Error).message };
+  }
+}
