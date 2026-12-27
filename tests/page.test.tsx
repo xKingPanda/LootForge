@@ -5,6 +5,9 @@ import {
 import { compile } from '../filter/compiler';
 import { validatedCode } from '../filter/codec';
 import { readCopiedFilter } from '../storage/copied-filter';
+import { importWithVariants, switchVariant } from '../importers/variants';
+import { planUpgrades } from '../filter/upgrade-plan';
+import { lastUpgrade, saveLastUpgrade } from '../storage/last-upgrade';
 import { companionReady, readGuide } from '../importers/browser-guide';
 import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
 import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
@@ -106,7 +109,7 @@ void test('Release label detects changed builds on focus and tolerates offline c
   }
 });
 
-void test('Home initializes and handles HTML imports, cancellation, and saved-build switching', async () => {
+function homeFixture() {
   const { window } = parseHTML(
     '<html><body><div id="root"></div></body></html>',
   );
@@ -147,6 +150,168 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
   });
   window.getComputedStyle = (element: Element) =>
     (element as HTMLElement).style;
+  return { window, storage };
+}
+
+void test('Saved builds resumes the upgraded filter and its undo after switching and restarting', async () => {
+  const { window, storage } = homeFixture();
+  const original = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test#1').build,
+    'starter',
+  );
+  const other = { ...newBuild('Druid'), name: 'Other save' };
+  const plan = planUpgrades(original, ['Helm']);
+  if ('reason' in plan) assert.fail(plan.reason);
+  assert.ok(saveLastUpgrade(original, plan));
+  storage.set('sanctum.saved', JSON.stringify([original, other]));
+  storage.set(
+    'sanctum.current',
+    JSON.stringify({ build: plan.next, baseline: original }),
+  );
+  const current = () => JSON.parse(storage.get('sanctum.current')!).build;
+  const click = async (selector: string) => {
+    const button = document.querySelector(selector);
+    assert.ok(button, selector);
+    await act(async () => {
+      button.dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+  };
+  const open = async (name: string) => {
+    const root = createRoot(document.getElementById('root')!);
+    try {
+      await act(async () => root.render(<Home />));
+      await click('nav button:nth-child(2)');
+      await click('button[aria-label="Load build ' + name + '"]');
+    } finally {
+      await act(async () => root.unmount());
+    }
+  };
+  const write = localStorage.setItem.bind(localStorage);
+  try {
+    localStorage.setItem = (key: string, value: string) => {
+      if (key === 'sanctum.saved') throw Error('Out of space');
+      write(key, value);
+    };
+    await open(other.name);
+    assert.equal(
+      current().id,
+      original.id,
+      'Failed saves must block switching',
+    );
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      plan.exportPlan.code,
+    );
+  } finally {
+    localStorage.setItem = write;
+  }
+  await open(original.name);
+  assert.equal(validatedCode(compile(current()).filter), plan.exportPlan.code);
+  await open(other.name);
+  assert.equal(current().id, other.id);
+  await open(original.name);
+  assert.equal(current().id, original.id);
+  assert.equal(
+    current().equipment[0].stageOverride,
+    'gaps',
+    'A previously saved version must not replace the helm upgrade',
+  );
+  assert.equal(validatedCode(compile(current()).filter), plan.exportPlan.code);
+  const undo = lastUpgrade(current())?.restore();
+  assert.ok(undo);
+  assert.equal(
+    validatedCode(compile(undo).filter),
+    validatedCode(compile(original).filter),
+  );
+  const root = createRoot(document.getElementById('root')!);
+  try {
+    await act(async () => root.render(<Home />));
+    await click('nav button:nth-child(2)');
+    await click('.saved-grid .fine button');
+    assert.notEqual(current().id, original.id);
+    assert.notEqual(
+      current().variants.entries[1].build.id,
+      original.variants!.entries[1].build!.id,
+    );
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      validatedCode(compile(original).filter),
+      'Opening the saved snapshot should not include the newer edits',
+    );
+  } finally {
+    await act(async () => root.unmount());
+  }
+  await open(original.name);
+  assert.equal(validatedCode(compile(current()).filter), plan.exportPlan.code);
+});
+
+void test('Saved builds preserves independent upgrades when leaving through another profile', async () => {
+  const { window, storage } = homeFixture();
+  const original = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test#1').build,
+    'starter',
+  );
+  const second = applyStage(switchVariant(original, '1'), 'starter');
+  const alternate = setSlotStage(second, 'Boots', 'ancestral');
+  const other = newBuild('Druid');
+  const edited = setSlotStage(original, 'Helm', 'gaps');
+  storage.set('sanctum.saved', JSON.stringify([original, alternate, other]));
+  storage.set(
+    'sanctum.current',
+    JSON.stringify({ build: edited, baseline: original }),
+  );
+  const current = () => JSON.parse(storage.get('sanctum.current')!).build;
+  const click = async (button: Element | null | undefined) => {
+    assert.ok(button);
+    await act(async () => {
+      button.dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+  };
+  const choose = async (name: string) =>
+    click(
+      [...document.querySelectorAll('.variant-controls button')].find((b) =>
+        b.textContent?.trim().startsWith(name),
+      ),
+    );
+  const openSaved = async (name: string) => {
+    await click(document.querySelector('nav button:nth-child(2)'));
+    await click(
+      document.querySelector('button[aria-label="Load build ' + name + '"]'),
+    );
+  };
+  let root = createRoot(document.getElementById('root')!);
+  try {
+    await act(async () => root.render(<Home />));
+    await choose('Midgame');
+    assert.equal(current().id, alternate.id);
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      validatedCode(compile(alternate).filter),
+      'The sibling profile must keep its own boots',
+    );
+    await openSaved(other.name);
+    assert.equal(current().id, other.id);
+    await act(async () => root.unmount());
+    root = createRoot(document.getElementById('root')!);
+    await act(async () => root.render(<Home />));
+    await openSaved(original.name);
+    assert.equal(current().id, original.id);
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      validatedCode(compile(edited).filter),
+    );
+    await choose('Midgame');
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      validatedCode(compile(alternate).filter),
+    );
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+void test('Home initializes and handles HTML imports, cancellation, and saved-build switching', async () => {
+  const { window, storage } = homeFixture();
   for (const saved of [false, true]) {
     storage.clear();
     if (saved) {
@@ -860,6 +1025,56 @@ void test('previewing an imported stat leaves the full export blocked until a ch
     assert.equal(
       applied[0].equipment.find((s) => s.slot === 'Amulet')!.minimum,
       2,
+    );
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+void test('Changing profiles never carries Hide to new gear without a review', async () => {
+  const { window, storage } = homeFixture();
+  const initial = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test#1').build,
+    'starter',
+    'hide',
+  );
+  const original = validatedCode(compile(initial).filter);
+  storage.set(
+    'sanctum.current',
+    JSON.stringify({ build: initial, baseline: initial }),
+  );
+  const root = createRoot(document.getElementById('root')!);
+  const current = () => JSON.parse(storage.get('sanctum.current')!).build;
+  const select = async (name: string) => {
+    const button = [
+      ...document.querySelectorAll('.variant-controls button'),
+    ].find((b) => b.textContent?.trim().startsWith(name));
+    assert.ok(button, 'Missing profile ' + name);
+    await act(async () => {
+      button.dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+  };
+  try {
+    await act(async () => root.render(<Home />));
+    assert.equal(current().unmatched, 'hide');
+    await select('Endgame');
+    assert.equal(current().variant, 'Endgame');
+    assert.equal(
+      current().unmatched,
+      'show',
+      'New profiles must start with Show when leaving Hide',
+    );
+    assert.ok(!compile(current()).filter.rules.some((r) => r.visibility === 3));
+    const endgame = storage.get('sanctum.current');
+    await select('Starter');
+    assert.equal(
+      storage.get('sanctum.current'),
+      endgame,
+      'A saved Hide filter needs review first',
+    );
+    assert.equal(
+      validatedCode(compile(current().variants.entries[0].build).filter),
+      original,
     );
   } finally {
     await act(async () => root.unmount());

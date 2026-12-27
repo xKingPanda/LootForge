@@ -1,4 +1,5 @@
 import './slot-stage.test';
+import './preferred-ga.test';
 import './upgrade.test';
 import './upgrade-plan.test';
 import './upgrade-draft.test';
