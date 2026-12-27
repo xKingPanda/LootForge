@@ -1,6 +1,6 @@
 # Five-player study of first use and return visits
 
-Open **Usability study.html** from the extracted ZIP on the moderator’s PC. Keep the same candidate and a known working public guide with a ring target for each participant. Recruit five distinct first-time players who follow build guides. Do not collect names, credentials or private planner links.
+Open **Usability study.html** from the [prepared moderator folder](release.md#check-a-candidate) on the moderator’s PC. Check the full ZIP checksum before recording. Keep the same candidate and a known working public guide with a ring target for each participant. Recruit five distinct first-time players who follow build guides. Do not collect names, credentials or private planner links.
 
 Read the supplied task aloud. Observe the download, setup, export and stage change without directing the player. Mark assistance and blockers honestly. Compare the ordinary ring and an unrelated miss using the decoded preview. Stop on unintended hiding and document the reproduction. Keep gameplay on Show while client compatibility is open.
 
@@ -17,17 +17,15 @@ Use the same player number and candidate. Keep names, contact details, links and
 
 The JSON report retains the original fields. Each record includes `followUp` with eligibility, elapsed days, visit, export status, preview safety and game status. The aggregate `followUp` counts eligible players, pending visits, nonresponses, players without gear changes, confirmed nonreturns, returns, observed exports and incidents. A pending visit can mean a missing day count or conflicting responses. An independent repeat export requires an unprompted return and an observed unaided export. That count alone does not confirm preview safety or game acceptance. Report the raw counts and missing observations. Five players cannot establish a general retention rate.
 
-## Use the current sheet with an earlier package
+## Use the public RC1 archive
 
-Run from the repository with Node 24. Use a dedicated output folder and the **actual tested package’s** release metadata. A newer checkout can generate a sheet for the existing prerelease.
+With Node 24 and the dependencies installed, run these commands from the checkout. Use a fresh moderator folder and the original public ZIP.
 
 ```powershell
-node scripts/usability.mjs ../Moderator ../Published-0.9.0-rc.1/Windows/release.json
+node scripts/evidence.mjs ../Published-0.9.0-rc.1/Windows ../Published-0.9.0-rc.1/LootForge-0.9.0-rc.1-Windows-x64.zip ../Moderator
 node scripts/usability-test.mjs ../Moderator
 ```
 
-Check the header before recording. The published 0.9.0-rc.1 package has source fingerprint `51d4f127a834`. Without the final argument the generator uses the current checkout. The supplied metadata labels the study and does not verify a package’s integrity.
+The [published RC1](https://github.com/xKingPanda/LootForge/releases/tag/v0.9.0-rc.1) has ZIP SHA-256 `b115d94eea988b5a1a9b3a56a8c1c21fc512a2b7dde31359a7f4673848f60136`. A local build can share its source fingerprint and still be a different archive. Each prepared sheet keeps separate browser storage for its ZIP. Export the report before moving the file or changing browsers.
 
-Export the previous report before changing files. Within the same browser storage and candidate, existing first-run fields restore and new fields start pending. A different file location or browser may provide separate storage. If the old fields are missing, use the exported report to re-enter those anonymous observations for the same candidate and player numbers. Keep different builds in separate reports.
-
-No participant results are included with the candidate. Use [issue 12](https://github.com/xKingPanda/LootForge/issues/12) for anonymous observations and follow-up fixes.
+Keep legacy records for reference. The bundled sheet and sheets generated from release metadata alone are for practice. They cannot supply ZIP-specific evidence. Use [issue 12](https://github.com/xKingPanda/LootForge/issues/12) for anonymous findings. Keep raw records private.

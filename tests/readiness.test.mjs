@@ -4,6 +4,10 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempDisposableSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { runInNewContext } from 'node:vm';
+import { parseHTML } from 'linkedom';
+import { zipSync } from 'fflate';
 import { evaluate, report } from '../scripts/readiness.mjs';
 
 // These reports live in memory only. They exercise the decision logic, never release evidence.
@@ -90,8 +94,114 @@ test('changing both the ZIP and its review cannot transfer observations', (t) =>
   assert.equal(evaluate({ ...swapped, game }).ready, false);
   assert.equal(evaluate({ ...swapped, study }).ready, false);
   assert.equal(evaluate({ ...swapped, game, study }).ready, true);
-  assert.equal(evaluate({ ...s, study: { ...s.study, sha256: undefined } }).ready, false);
-  assert.equal(evaluate({ ...s, game: s.game.replace('ZIP SHA-256 ' + s.archive, '') }).ready, false);
+  assert.equal(
+    evaluate({ ...s, study: { ...s.study, sha256: undefined } }).ready,
+    false,
+  );
+  assert.equal(
+    evaluate({ ...s, game: s.game.replace('ZIP SHA-256 ' + s.archive, '') })
+      .ready,
+    false,
+  );
+  assert.equal(
+    evaluate({ ...s, game: s.game + '\nZIP SHA-256 ' + archive }).ready,
+    false,
+  );
+});
+
+test('two ZIPs with identical files produce isolated studies and distinct game reports', (t) => {
+  const s = simulation(t);
+  const temp = mkdtempDisposableSync(join(tmpdir(), 'loot-forms-'));
+  t.after(() => temp.remove());
+  const localStorage = new Map();
+  const storage = {
+    getItem: (key) => localStorage.get(key),
+    setItem: (key, value) => localStorage.set(key, value),
+  };
+  const open = (dir, file) => {
+    const { document, window } = parseHTML(
+      readFileSync(join(dir, file), 'utf8'),
+    );
+    runInNewContext(document.querySelector('script').textContent, {
+      document,
+      localStorage: storage,
+    });
+    return {
+      document,
+      window,
+      report: () => document.getElementById('report').value,
+    };
+  };
+  const files = {
+    'release.json': readFileSync(join(s.dir, 'release.json')),
+    'Game pilot.html': readFileSync(join(s.dir, 'Game pilot.html')),
+  };
+  const prepare = (zip, dir) =>
+    spawnSync(process.execPath, ['scripts/evidence.mjs', s.dir, zip, dir], {
+      encoding: 'utf8',
+    });
+  for (const level of [0, 6]) {
+    const zip = join(temp.path, level + '.zip');
+    const dir = join(temp.path, 'forms-' + level);
+    const data = zipSync(files, { level });
+    writeFileSync(zip, data);
+    const sha256 = createHash('sha256').update(data).digest('hex');
+    const prepared = prepare(zip, dir);
+    assert.equal(prepared.status, 0, prepared.stderr);
+    const game = open(dir, 'Game pilot.html');
+    const lines = game.report().split('\n');
+    assert.equal(lines.filter((line) => line.endsWith(' Pending')).length, 33);
+    assert.ok(lines.includes('ZIP SHA-256 ' + sha256));
+    for (const code of ['0', 'A', 'B', 'C', 'D']) {
+      const el = game.document.getElementById('code' + code);
+      assert.ok(
+        el.value.length > 0 && s.pilot.includes('>' + el.value + '</textarea>'),
+      );
+    }
+    const study = open(dir, 'Usability study.html');
+    const report = JSON.parse(study.report());
+    assert.equal(report.sha256, sha256);
+    assert.equal(report.records.length, 0);
+    const participant = study.document.getElementById('P1-participant');
+    participant.options[1].selected = true;
+    participant.dispatchEvent(
+      new study.window.Event('change', { bubbles: true }),
+    );
+    assert.equal(
+      JSON.parse(open(dir, 'Usability study.html').report()).records.length,
+      1,
+    );
+    assert.notEqual(prepare(zip, dir).status, 0);
+    const strict = () =>
+      spawnSync(
+        process.execPath,
+        ['scripts/readiness.mjs', s.dir, temp.path, zip, '--strict'],
+        { encoding: 'utf8' },
+      );
+    const review = { ...s.review, sha256 };
+    writeFileSync(join(temp.path, 'review.json'), JSON.stringify(review));
+    assert.equal(strict().status, 2);
+    writeFileSync(
+      join(temp.path, 'study.json'),
+      JSON.stringify({ ...s.study, sha256 }),
+    );
+    assert.equal(strict().status, 2);
+    writeFileSync(
+      join(temp.path, 'game.txt'),
+      s.game.replace(s.archive, sha256),
+    );
+    const complete = strict();
+    assert.equal(complete.status, 0, complete.stderr);
+    assert.match(complete.stdout, /Ready for human review/);
+  }
+  const zip = join(temp.path, '6.zip');
+  writeFileSync(
+    join(s.dir, 'release.json'),
+    JSON.stringify({ ...s.release, commit: 'd'.repeat(40) }),
+  );
+  const mismatch = prepare(zip, join(temp.path, 'wrong'));
+  assert.notEqual(mismatch.status, 0);
+  assert.match(mismatch.stderr, /ZIP content does not match/);
 });
 test('a fresh real pilot starts on HOLD, strict exits 2 and malformed input fails', (t) => {
   const s = simulation(t);

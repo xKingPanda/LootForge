@@ -2,29 +2,6 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { buildInfo } from './build-info.mjs';
 
-if (!process.argv[2])
-  throw Error(
-    'Usage: node scripts/usability.mjs <output directory> [release.json]',
-  );
-const root = resolve(import.meta.dirname, '..');
-const { version, source, channel } = process.argv[3]
-  ? JSON.parse(readFileSync(resolve(process.argv[3]), 'utf8'))
-  : {
-      ...buildInfo(root, 'build', 'Portable'),
-      version: JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
-        .version,
-    };
-if (
-  channel !== 'Portable' ||
-  typeof source !== 'string' ||
-  !/^[0-9a-f]{12}$/.test(source) ||
-  typeof version !== 'string' ||
-  !/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(version)
-)
-  throw Error(
-    'Expected a portable release.json with a valid version and source fingerprint.',
-  );
-const candidate = 'Loot Forge ' + version + ' · ' + source;
 const outcomes = ['Pending', 'Independent', 'Helped', 'Failed', 'Not reached'];
 const criteria = {
   participant: [
@@ -135,7 +112,10 @@ const players = Array.from({ length: 5 }, (_, i) => {
 function runStudy() {
   const byId = (id) => document.getElementById(id);
   const candidate = byId('candidate').textContent;
-  const key = 'loot-forge-study-v1:' + candidate;
+  const sha256 = byId('archive')?.textContent;
+  const key = sha256
+    ? 'loot-forge-study-v2:' + sha256
+    : 'loot-forge-study-v1:' + candidate;
   const fields = Array.from(document.querySelectorAll('select,input'));
   let timer;
   let started;
@@ -370,6 +350,7 @@ function runStudy() {
     byId('report').value = JSON.stringify(
       {
         candidate,
+        sha256,
         verdict,
         completed,
         independent: count,
@@ -474,7 +455,21 @@ function runStudy() {
   refresh();
 }
 
-const html = `<!doctype html>
+export function studyHtml({ version, source, channel }, sha256) {
+  if (
+    channel !== 'Portable' ||
+    typeof source !== 'string' ||
+    !/^[0-9a-f]{12}$/.test(source) ||
+    typeof version !== 'string' ||
+    !/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(version)
+  )
+    throw Error(
+      'Expected a portable release.json with a valid version and source fingerprint.',
+    );
+  const candidate = 'Loot Forge ' + version + ' · ' + source;
+  if (sha256 !== undefined && !/^[a-f0-9]{64}$/.test(sha256))
+    throw Error('Invalid ZIP identity');
+  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Loot Forge · First use and return visits</title>
@@ -492,6 +487,7 @@ input{width:5.5rem}textarea{width:100%;font:14px/1.4 monospace;display:block;mar
 @media(max-width:38rem){.field>label:first-child,select{flex-basis:100%}summary span{float:none;display:block}}
 </style></head><body><main>
 <small id="candidate">${candidate}</small><h1>First use and return visits</h1>
+${sha256 ? '<small style="overflow-wrap:anywhere">ZIP SHA-256 <span id="archive">' + sha256 + '</span></small>' : '<small>Practice sheet. For release evidence, prepare both forms with scripts/evidence.mjs before observing players.</small>'}
 <p>Moderator sheet · Use one record per distinct first-time player who follows a build guide. Keep this sheet on your machine. No names, links or codes are collected. Nothing is sent.</p>
 <section><h2>Read this task aloud</h2>
 <p>“Get Loot Forge running. Use the public guide I supplied, choose the requested variant and copy a filter with other gear visible. Now imagine you still need a ring. Make the filter stricter for other equipment while keeping ordinary rings visible. Show me what will happen to a ring with none of your preferred stats. Copy your updated filter.”</p>
@@ -514,6 +510,22 @@ ${players}
 <div class="actions"><button id="copy">Copy report</button><button id="download">Download JSON</button><button id="reset">Reset study</button></div>
 <p id="status" role="status"></p><textarea id="report" aria-label="Study report" rows="8" readonly></textarea></section>
 </main><script>(${runStudy.toString()})();</script></body></html>`;
-const out = resolve(process.argv[2]);
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'Usability study.html'), html);
+}
+
+if (import.meta.main) {
+  if (!process.argv[2])
+    throw Error(
+      'Usage: node scripts/usability.mjs <output directory> [release.json]',
+    );
+  const root = resolve(import.meta.dirname, '..');
+  const release = process.argv[3]
+    ? JSON.parse(readFileSync(resolve(process.argv[3]), 'utf8'))
+    : {
+        ...buildInfo(root, 'build', 'Portable'),
+        version: JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+          .version,
+      };
+  const out = resolve(process.argv[2]);
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, 'Usability study.html'), studyHtml(release));
+}

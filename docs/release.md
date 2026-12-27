@@ -9,18 +9,23 @@ Use Node 24 from the checkout. Keep the extracted ZIP, original ZIP and private 
 ```powershell
 node scripts/verify-download.mjs ../Extracted
 node scripts/catalog-check.mjs ../Extracted/release.json
-node scripts/usability.mjs ../Moderator ../Extracted/release.json
+node scripts/evidence.mjs ../Extracted ../LootForge.zip ../Moderator
+node scripts/usability-test.mjs ../Moderator
 node scripts/readiness.mjs ../Extracted ../Evidence ../LootForge.zip
 node scripts/readiness.mjs ../Extracted ../Evidence ../LootForge.zip --strict
 ```
 
 The public check streams the GitHub asset anonymously and compares the tag commit, release state, size and SHA-256 against both GitHub's digest and the checksum file. It requires a published tag. Use the [Windows packaging checks](portable.md) for an unpublished candidate and independently check the Actions artifact before distribution. Never transfer a passing report to a different version, source fingerprint, game build or archive.
 
+Before observing anyone, run the first four commands above with the trusted ZIP, a clean extraction and a new moderator folder outside the extraction. The preparation step compares every extracted file against the ZIP, then writes two offline forms. It preserves the candidate's five pilot codes and adds the ZIP checksum to both reports. Compare the displayed SHA-256 with the expected digest. Use these forms throughout the study. Keep the original ZIP unchanged.
+
+Run the final two commands after collecting evidence. The reports must contain the same full SHA-256 as the ZIP and the review. A rebuild or repack needs new observations even if the version and source match. Keep unbound reports for reference. Never add a checksum to old observations.
+
 The default report prints missing evidence and succeeds on a correctly evaluated hold. Strict mode returns 2 for a hold. Invalid package metadata or unreadable inputs return a processing error. A passing report means ready for human review. The tool checks link format, record consistency and candidate identity. It cannot authenticate observations, interpret free-text notes or inspect the linked comments. Inspect those before deciding.
 
 ## Collect the evidence
 
-- **game.txt** contains the unedited Copy report output from the extracted Game pilot.html. Enter the complete numeric build followed by a comma and PC. Repeat the game's own export and reimport first. Stop on failure. Record unseen drops as Pending. The release checklist requires the full [pilot](game-pilot.md), including the controlled D test if shipping Hide. D is optional during individual sessions. If it is unsafe or unobservable, leave it pending. It cannot prove general Hide behavior.
+- **game.txt** contains the unedited Copy report output from the moderator folder's Game pilot.html. Enter the complete numeric build followed by a comma and PC. Repeat the game's own export and reimport first. Stop on failure. Record unseen drops as Pending. The current strict report requires the full [pilot](game-pilot.md), including D. D is optional during individual sessions. If it is unsafe or unobservable, leave it pending. It cannot prove general Hide behavior.
 - **study.json** is the exported [moderator sheet](usability.md) from the command above. Keep the same candidate for five distinct, real participants. Require at least four independent completions and zero unexpected hides. For evidence that people return, require at least one observed, unprompted and unaided later export after a gear change with its safety check. This is a proposed minimum signal, not a retention estimate. Report the actual counts, including nonresponses.
 - **review.json** links observations on the exact build. Copy the template below, use the full commit from release.json and the SHA-256 of the ZIP. Each reference must be a permalink to a comment on a LootForge issue or PR. Keep raw participant data, private links and account details out of GitHub.
 

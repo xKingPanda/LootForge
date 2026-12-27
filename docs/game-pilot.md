@@ -2,7 +2,7 @@
 
 The game rejected its own export on Windows build 3.3.1.74542 in the [previous control](https://github.com/xKingPanda/LootForge/issues/1#issuecomment-8113706838). Repeat that control after a client update before trying generated codes.
 
-Open **Game pilot.html** in the extracted Windows package. Alternatively run `node scripts/game-pilot.mjs ../Pilot` after installing dependencies. No app server is needed. All codes are synthetic fixtures generated with the candidate codec. The report stays on this page until you copy it. Record the game build in the form.
+For release evidence, [prepare the two forms](release.md#check-a-candidate) before testing. Open **Game pilot.html** in the moderator folder and verify the ZIP checksum at the top. Use the copy inside the Windows package only for practice or diagnosis. No app server is needed. All codes are synthetic fixtures generated with the candidate codec. The report stays on this page until you copy it. Record the game build in the form.
 
 1. Note your active filter. Keep it intact. In a new filter create one rule highlighting Legendary rings. Export it, then import that unchanged code into another test filter. If the game rejects its own code, record the exact error and stop. This does not establish a generator failure.
 2. Try **0**, the equivalent one-rule Loot Forge code. If rejected, record the error and stop. If accepted, compare Legendary rings against Legendary boots. Rings should highlight.

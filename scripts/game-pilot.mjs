@@ -214,6 +214,7 @@ details{margin:1rem 0}#optional{padding:.8rem;border:1px solid #d5935c}#optional
 @media(max-width:32rem){body{font-size:14px;padding:0 .4rem}select{padding:.2rem}}
 </style>
 <h1>Diablo IV filter check</h1><p>${escape(buildLabel)}</p>
+<p id="practice">For release evidence, prepare both forms with scripts/evidence.mjs before observing drops.</p>
 <p>Use a separate test filter. Keep your usual filter and record its name. Nothing here is sent or saved. Copy the report before closing.</p>
 <p><a style="color:#b8ebd6" href="#report-heading">Skip to your report</a></p>
 <label>Game patch and platform <input id="patch" placeholder="Build number, PC"></label>
