@@ -705,6 +705,13 @@ function compileRules(
   };
 }
 
+export function compileBasicHighlights(b: Build) {
+  return compileRules(b, validateBuild(b), {
+    preferredHighlights: false,
+    levels: [],
+  });
+}
+
 export function compile(b: Build, options?: { optimize?: boolean }) {
   const validation = validateBuild(b);
   const automatic =

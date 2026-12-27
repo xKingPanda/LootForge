@@ -1,4 +1,6 @@
 import './slot-stage.test';
+import './manual-setup.test';
+import './manual-progress.test';
 import './comparison.test';
 import './refresh.test';
 import './export-check.test';

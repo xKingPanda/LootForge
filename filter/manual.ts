@@ -2,6 +2,20 @@ import { currentSeason } from '../data/index';
 import { explain } from './explain';
 import { horadricWarning } from './seasonal';
 import type { Rule } from '../types/index';
+
+export function highlightColor(rule: Rule) {
+  return rule.visibility === 2 && rule.color !== undefined
+    ? '#' + (rule.color & 0xffffff).toString(16).padStart(6, '0')
+    : undefined;
+}
+
+export function ruleAction(rule: Rule) {
+  if (rule.visibility === 3) return 'Hide';
+  if (rule.visibility !== 2) return 'Show';
+  const color = highlightColor(rule);
+  return color ? 'Highlight ' + color : 'Highlight';
+}
+
 export function manualRules(
   name: string,
   rules: readonly Rule[],
@@ -21,17 +35,8 @@ export function manualRules(
         : 'No Hide rules. Keep unmatched items visible.',
       ...(seasonal ? [seasonal] : []),
       ...rules.map((r, i) => {
-        const action =
-          r.visibility === 3
-            ? 'Hide'
-            : r.visibility === 2
-              ? 'Highlight' +
-                (r.color === undefined
-                  ? ''
-                  : ' #' + (r.color & 0xffffff).toString(16).padStart(6, '0'))
-              : 'Show';
         return [
-          i + 1 + '. ' + r.name + ' | ' + action,
+          i + 1 + '. ' + r.name + ' | ' + ruleAction(r),
           ...r.conditions.map((c) => '  ' + explain(c)),
         ].join('\n');
       }),
