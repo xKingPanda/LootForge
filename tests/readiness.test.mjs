@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import { parseHTML } from 'linkedom';
+import { studyHtml } from '../scripts/usability.mjs';
 import { zipSync } from 'fflate';
 import { evaluate, report } from '../scripts/readiness.mjs';
 
@@ -83,6 +84,45 @@ function simulation(t) {
     review,
   };
 }
+const frozen =
+  'ca54f5fd2dc02715f56098c7698f7f1756b712edfe9861cc7ea3039f2c3a8552';
+test('the frozen study requires a ring decision and isolates practice and fallback observations', (t) => {
+  const s = simulation(t);
+  const release = {
+    ...s.release,
+    source: 'fbae4b7f23a8',
+    version: '0.9.0-rc.3',
+  };
+  const html = studyHtml(release, frozen);
+  const dir = mkdtempDisposableSync(join(tmpdir(), 'rc3-study-'));
+  t.after(() => dir.remove());
+  writeFileSync(join(dir.path, 'Usability study.html'), html);
+  const result = spawnSync(
+    process.execPath,
+    ['scripts/usability-test.mjs', dir.path],
+    { encoding: 'utf8' },
+  );
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(html, /Shield of Retribution/);
+  assert.doesNotMatch(studyHtml(release, s.archive), /Shield of Retribution/);
+  assert.throws(
+    () => studyHtml({ ...release, source: 'b'.repeat(12) }, frozen),
+    /mismatch/,
+  );
+});
+
+test('an unrelated sheet or a visible ring alone cannot clear the frozen study', (t) => {
+  const s = simulation(t);
+  s.archive = s.review.sha256 = s.study.sha256 = frozen;
+  s.game = s.game.replace('b'.repeat(64), frozen);
+  assert.equal(evaluate(s).ready, false);
+  s.study.protocol = 'rc3-endgame-v1';
+  for (const row of s.study.records) row.ring = 'Choice and preview verified';
+  assert.equal(evaluate(s).ready, true);
+  s.study.records[0].ring = 'Preview only';
+  assert.equal(evaluate(s).ready, false);
+});
+
 test('changing both the ZIP and its review cannot transfer observations', (t) => {
   const s = simulation(t);
   const archive = 'c'.repeat(64);
