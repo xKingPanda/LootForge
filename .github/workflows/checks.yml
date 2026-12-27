@@ -24,6 +24,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: node scripts/catalog-check.mjs
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
@@ -66,6 +67,10 @@ jobs:
             node $script "../Test package"
             if ($LASTEXITCODE) { throw "$script failed" }
           }
+          node scripts/catalog-check.mjs "../Test package/release.json"
+          if ($LASTEXITCODE) { throw "Package catalog mismatch" }
+          node scripts/readiness.mjs "../Test package" >> $env:GITHUB_STEP_SUMMARY
+          if ($LASTEXITCODE) { throw "Readiness report could not be generated" }
           $checksum = (Get-FileHash "../$filename").Hash.ToLowerInvariant()
           "filename=$filename" >> $env:GITHUB_OUTPUT
           "archive=$((Resolve-Path -LiteralPath "../$filename").Path)" >> $env:GITHUB_OUTPUT

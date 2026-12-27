@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-rc.2 (unpublished)
+
+- Check catalog structure and package metadata in CI. Document supported guides, season changes and rollback.
+- Verify public Windows downloads and report missing game, player and release evidence before stable review.
+- Track follow-up exports after gear changes on the local moderator sheet.
+- Allow the browser helper to read supported www.infinitybuilds.gg links.
+
 ## 0.9.0-rc.1
 
 - Launch the local Windows editor from Loot Forge.exe without an open terminal. Reopen or exit from the notification area. The launcher checks the runtime and avoids starting duplicate servers.

@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.2
+
+[Phase 4](https://github.com/xKingPanda/LootForge/issues/13) checks the [catalog](season-update.md) against the extracted package and reports missing [release evidence](release.md) in the Windows job. Automated tests use synthetic reports to check mismatched candidates, duplicate players, assisted returns and unexpected hides. See the [compatibility matrix](compatibility.md) for the limits of provider coverage. The public rc.1 ZIP remains separate from this candidate.
+
 ## 0.9.0-rc.1
 
 [Phase 3](https://github.com/xKingPanda/LootForge/issues/10) tests helper readiness, startup failure and cancellation, existing-save behavior and the first-filter preview. The Windows job exercises the GUI executable in smoke mode, checks repeat launches and shutdown, tests missing files and a conflicting server and checks the extracted moderator sheet. Smoke mode suppresses actual browser opening and tray interaction. A separate runner checks the downloaded archive hash and source commit. [Human evaluation](usability.md) and game acceptance are separate.

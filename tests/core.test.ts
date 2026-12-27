@@ -3828,3 +3828,21 @@ void test('gear names and aliases preserve active skill identity and slot scope'
   );
   assert.equal(nativeAffix('2041556')?.secondary, 'Legacy');
 });
+
+void test('InfinityBuilds helper can read every accepted host and localized path', () => {
+  const { content_scripts } = JSON.parse(
+    readFileSync('companion/manifest.json', 'utf8'),
+  );
+  const routes = content_scripts.find((entry: { js: string[] }) =>
+    entry.js.includes('guide.js'),
+  ).matches;
+  for (const host of ['infinitybuilds.gg', 'www.infinitybuilds.gg'])
+    for (const prefix of ['/builds/', '/en/builds/']) {
+      const base = 'https://' + host + prefix;
+      assert.equal(
+        browserBuildKey(base + 'abc?v=test'),
+        'infinitybuilds.gg/builds/abc?v=test',
+      );
+      assert.ok(routes.includes(base + '*'));
+    }
+});
