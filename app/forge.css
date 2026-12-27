@@ -3322,6 +3322,10 @@ main select:focus-visible {
 body:has(.hide-review) [data-sonner-toaster] {
   visibility: hidden;
 }
+.popup[data-slot='alert-dialog-content']:has(.hide-review) {
+  max-width: min(30rem, 100vw - 2rem);
+  padding: 16px;
+}
 .hide-review {
   display: block;
   margin-bottom: 10px;
