@@ -3,6 +3,7 @@ import './comparison.test';
 import './refresh.test';
 import './export-check.test';
 import { verifyBuild } from '../filter/verify-build';
+import { exportSamples } from '../filter/export-check';
 import './infinity-live.test';
 import './aspect-db.test';
 import { browserBuildKey } from '../importers/guide-link';
@@ -78,6 +79,85 @@ import freshMaxroll from './fixtures/maxroll-shield-charge-current.json';
 import secondaryNative from '../data/native-secondary.json';
 import mythicSeals from '../data/mythic-seals.json';
 const find = (name: string) => affixes.find((a) => a.name === name)!.id;
+
+void test('Horadric gear follows the same decoded rules as ordinary gear until its property is supported', () => {
+  const build = newBuild('Necromancer');
+  const helm = build.equipment[0];
+  helm.affixes = [{ id: find('Maximum Life'), greater: false }];
+  const ordinary = {
+    ...targetSample(helm),
+    rarity: 8,
+    ancestral: false,
+    greater: [],
+    affixes: [],
+  };
+  for (const mode of ['show', 'dim', 'hide'] as const) {
+    const staged = applyStage(build, 'starter', mode);
+    const result = compile(staged);
+    assert.deepEqual(result.errors, []);
+    const code = validatedCode(result.filter);
+    const rules = decode(code).rules;
+    for (const horadric of [false, true]) {
+      const drop = { ...ordinary, horadric };
+      const miss = previewDrop(rules, drop);
+      assert.equal(miss.appearance === 'Hidden', mode === 'hide');
+      assert.equal(
+        previewDrop(rules, { ...drop, affixes: [find('Maximum Life')] })
+          .appearance,
+        'Highlighted',
+      );
+      for (const protection of [
+        { greater: [find('Armor')], affixes: [find('Armor')] },
+        { codex: true },
+      ])
+        assert.notEqual(
+          previewDrop(rules, { ...drop, ...protection }).appearance,
+          'Hidden',
+        );
+      assert.equal(miss.explanation.includes('Horadric'), horadric);
+    }
+    for (const rarity of [16, 32])
+      assert.notEqual(
+        previewDrop(rules, { ...ordinary, rarity }).appearance,
+        'Hidden',
+      );
+    const slots = exportSamples(staged, code);
+    const sample = slots
+      .find((s) => s.slot === 'Helm')!
+      .samples.find((s) => s.label.startsWith('Horadric'));
+    assert.equal(
+      sample?.appearance,
+      { show: 'Show normally', dim: 'Dimmed', hide: 'Hidden' }[mode],
+    );
+    assert.ok(
+      !slots.some(
+        (s) =>
+          /Charm|Seal/.test(s.slot) &&
+          s.samples.some((row) => row.label.startsWith('Horadric')),
+      ),
+    );
+    assert.equal(
+      result.warnings.some((w) => w.includes('Horadric')),
+      mode === 'hide',
+    );
+  }
+});
+
+void test('Horadric warning covers item-specific Hide but ignores Seals, Charms and low rarities', () => {
+  const build = preset(newBuild('Necromancer'), 'Loose');
+  build.categories = { 'Horadric Seal': 'hide', Charm: 'hide' };
+  build.hideLowRarity = true;
+  const helm = build.equipment[0];
+  helm.affixes = [{ id: find('Maximum Life'), greater: false }];
+  const special = compile(build);
+  assert.deepEqual(special.errors, []);
+  assert.ok(special.filter.rules.some((r) => r.visibility === 3));
+  assert.ok(!special.warnings.some((w) => w.includes('Horadric')));
+  helm.behavior = 'only';
+  const targeted = compile(build);
+  assert.deepEqual(targeted.errors, []);
+  assert.match(targeted.warnings.join(' '), /Horadric.*Show/);
+});
 
 void test('Current Maxroll build preserves Mythic Seals and classifies transformed properties', () => {
   const b = normalize(
