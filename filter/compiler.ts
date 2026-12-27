@@ -8,6 +8,7 @@ import {
   validProgression,
 } from './progression';
 import { optimize } from './optimizer';
+import { horadricWarning } from './seasonal';
 import type { Build, Condition, Rule, NativeFilter } from '../types/index';
 import {
   validTargetAffix,
@@ -668,6 +669,8 @@ function compileRules(
   }
   const pre = rules.length;
   const uniqueRules = options?.optimize === false ? rules : optimize(rules);
+  const seasonal = horadricWarning(uniqueRules);
+  if (seasonal) warnings.push(seasonal);
   const merged = pre - uniqueRules.length;
   if (uniqueRules.length > 25)
     errors.push(

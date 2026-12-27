@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import { FlaskConical } from 'lucide-react';
 import type { Build, NativeFilter } from '../../types/index';
-import { validatedCode } from '../../filter/codec';
+import { decode, validatedCode } from '../../filter/codec';
 import { exportSamples, type Change } from '../../filter/export-check';
+import { horadricWarning } from '../../filter/seasonal';
 
 type Props = { build: Build; skipped?: string[] } & (
   | { filter: NativeFilter; code?: never }
@@ -116,18 +117,18 @@ export function StageChanges({ changes }: { changes: Change[] | null }) {
 }
 
 export function HideSamples({ build, code }: { build: Build; code: string }) {
+  const seasonal = horadricWarning(decode(code).rules);
   const samples = exportSamples(build, code).flatMap((s) => {
     const hidden = s.samples.find((row) => row.appearance === 'Hidden');
     return hidden ? [{ ...hidden, slot: s.label, key: s.key }] : [];
   });
-  if (!samples.length)
-    return (
-      <span className="warning">
-        Hide rules can affect drops outside these samples.
-      </span>
-    );
   return (
     <span className="stage-changes">
+      {seasonal && (
+        <span className="hide-sample">
+          <strong>{seasonal}</strong>
+        </span>
+      )}
       {samples.slice(0, 2).map((s) => (
         <span className="hide-sample" key={s.key}>
           <span>
@@ -136,7 +137,13 @@ export function HideSamples({ build, code }: { build: Build; code: string }) {
           <strong>Hidden</strong>
         </span>
       ))}
-      <span>Examples only. Other drops may also be hidden. </span>
+      {samples.length ? (
+        <span>Examples only. Other drops may also be hidden. </span>
+      ) : (
+        <span className="warning">
+          Hide rules can affect drops outside these samples.
+        </span>
+      )}
     </span>
   );
 }

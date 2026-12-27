@@ -56,6 +56,10 @@ function examples(slot: Equipment, typeId: number) {
   });
   if (other.rarity === 8) {
     samples.push(
+      {
+        label: 'Horadric Legendary · no listed stats',
+        drop: { ...other, horadric: true },
+      },
       { label: 'Rare · no listed stats', drop: { ...other, rarity: 4 } },
       {
         label: 'One unrelated Greater Affix',
