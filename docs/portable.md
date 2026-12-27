@@ -1,5 +1,7 @@
 # Loot Forge for Windows x64
 
+For the client test, open **Game pilot.html** directly after extracting. No server or guide is required.
+
 1. Extract the entire ZIP to a folder. Leave the runtime folder beside Start Loot Forge.cmd.
 2. Double-click Start Loot Forge.cmd. If the browser stays closed, open http://127.0.0.1:41739 in your browser.
 3. Paste a public planner link, check the build variant and choose your gear stage. Fix any flagged slots before copying the code.
@@ -26,6 +28,6 @@ The extension pairs the editor at http://127.0.0.1:41739/ with the guide tab it 
 
 Install the project dependencies as described in the README. Download the [official Node.js Windows x64 archive](https://nodejs.org/dist/v24.22.3/node-v24.22.3-win-x64.zip). Verify the archive SHA-256 against [SHASUMS256.txt](https://nodejs.org/dist/v24.22.3/SHASUMS256.txt). Extract node.exe and LICENSE into `../node-v24.22.3-win-x64/` beside the repository.
 
-Run `node scripts/portable.mjs` from the repository root. The script checks both runtime files, bundles the React editor and local routes, then writes the package to `../Portable/`. Use a dedicated output folder. Rebuilding replaces generated files there. Zip the launcher, Read me.txt and the runtime folder together.
+Run `node scripts/portable.mjs` from the repository root. The script checks both runtime files, bundles the React editor and local routes, then writes the package to `../Portable/`. Use a dedicated output folder. Rebuilding replaces generated files there. Use a fresh destination, optionally passed as the first argument. Zip the entire contents including both launchers, Game pilot.html, release.json, Read me.txt, Mobalytics and runtime. Extract to a clean directory and run `node scripts/portable-test.mjs <extracted-directory>`. Record the archive SHA-256 and the commit from release.json.
 
 Stop any running copy. Run `node scripts/portable-test.mjs` to test the packaged editor assets, API routes, request limits and shutdown. Run `../Portable/runtime/node.exe ../Portable/runtime/server.mjs --no-open` for headless browser testing. Restart the process after rebuilding.

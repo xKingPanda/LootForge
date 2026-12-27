@@ -258,6 +258,11 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     assert.equal(imported.stage, 'starter');
     assert.equal(imported.unmatched, 'show');
     assert.equal(document.querySelectorAll('input[name=stage]').length, 6);
+    assert.match(
+      document.querySelector('.export-check summary')?.textContent || '',
+      /Preview exact/,
+    );
+    assert.ok(document.querySelector('.export-sample'));
     await click('Dim');
     assert.equal(
       JSON.parse(storage.get('sanctum.current')!).build.unmatched,

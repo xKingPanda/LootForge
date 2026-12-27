@@ -5,7 +5,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 
-const runtime = resolve(import.meta.dirname, '../../Portable/runtime');
+const runtime = resolve(
+  process.argv[2] || resolve(import.meta.dirname, '../../Portable'),
+  'runtime',
+);
 const origin = 'http://127.0.0.1:41739';
 const catalog = JSON.parse(
   readFileSync(new URL('../data/item-details.json', import.meta.url)),
@@ -57,6 +60,21 @@ test(
     }
     const release = await (await fetch(origin + '/api/version')).json();
     assert.equal(release.channel, 'Portable');
+    const read = (name) => readFileSync(resolve(runtime, '..', name), 'utf8');
+    const info = JSON.parse(read('release.json'));
+    assert.equal(info.version, release.version);
+    assert.equal(info.source, release.source);
+    assert.equal(info.companion, manifest.version);
+    assert.equal(
+      info.catalog.revision,
+      JSON.parse(
+        readFileSync(new URL('../data/current-season.json', import.meta.url)),
+      ).revision,
+    );
+    assert.ok(read('Game pilot.html').includes(info.version));
+    assert.ok(read('Game pilot.html').includes(info.source));
+    assert.match(read('Start Loot Forge.cmd'), /server.mjs/);
+    assert.match(read('Start with browser.cmd'), /--mobalytics/);
     const folder = new URL(
       '../tests/fixtures/requested-builds/',
       import.meta.url,
@@ -97,12 +115,9 @@ test(
       });
     assert.equal((await post('https://example.org', 'invalid')).status, 403);
     assert.equal((await post(origin, 'invalid')).status, 422);
-    const guide = await post(
-      origin,
-      'https://mobalytics.gg/diablo-4/builds/example',
-    );
+    const guide = await post(origin, 'https://mobalytics.gg/diablo-4/invalid');
     assert.equal(guide.status, 422);
-    assert.match((await guide.json()).error, /companion/);
+    assert.match((await guide.json()).error, /public Mobalytics/);
     assert.equal((await post(origin, 'x'.repeat(3000))).status, 413);
     assert.equal((await fetch(origin + '/runtime/node.exe')).status, 404);
     child.stdin.end('\r\n');

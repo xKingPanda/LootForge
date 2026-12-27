@@ -210,6 +210,12 @@ void test('only verified Hellfire Torch set contributions become notes', () => {
           values: [
             {
               id: '1',
+              talismansPriorityList: [
+                {
+                  type: 'season-12-charm-5',
+                  modifiers: [{ type: 'charm', id, isGreater: greater }],
+                },
+              ],
               genericBuilder: {
                 slots: [
                   {
@@ -229,6 +235,10 @@ void test('only verified Hellfire Torch set contributions become notes', () => {
         },
       },
       url,
+    );
+    assert.equal(
+      parsed.warnings.filter((w) => w.startsWith('Hellfire Torch ·')).length,
+      recognized ? 1 : 0,
     );
     const slot = normalize(parsed, url).equipment.find(
       (s) => s.slot === 'Charm 5',

@@ -484,6 +484,7 @@ export function applyStage(
   b: Build,
   id: string,
   visibility: Build['unmatched'] = 'show',
+  { resetExceptions = false }: { resetExceptions?: boolean } = {},
 ): Build {
   const stage = stages.find((x) => x.id === id);
   if (!stage) throw Error('Choose a valid progression stage.');
@@ -496,7 +497,14 @@ export function applyStage(
     protectCodex: true,
     hideLowRarity: false,
     categories: {},
-    equipment: b.equipment.map((s) => stageTarget(s, id)),
+    equipment: b.equipment.map((s) => {
+      const target = stageTarget(s, id);
+      // A stage changes match thresholds within this variant. Keep explicit
+      // visibility choices, but never carry a legacy "only" rule into a stage.
+      if (!resetExceptions && s.behavior === 'highlight')
+        target.behavior = 'highlight';
+      return target;
+    }),
   };
 }
 

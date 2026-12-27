@@ -1,3 +1,4 @@
+import { verifyBuild } from '../filter/verify-build';
 import { manualRules } from '../filter/manual';
 import { archivedGuide } from '../data/examples';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -115,6 +116,108 @@ void test('each stage protects valuable drops and both visible modes contain no 
         assert.notEqual(result(valuable), 3);
     }
   }
+});
+
+void test('all 30 stage changes preserve a shared ring exception without relaxing other gear', () => {
+  const base = newBuild('Necromancer');
+  const rings = base.equipment.filter((s) => s.slot.startsWith('Ring'));
+  rings.forEach((ring, i) => {
+    ring.affixes = [
+      i ? 'Critical Strike Chance' : 'Intelligence',
+      'Maximum Life',
+    ].map((name) => ({
+      id: affixes.find((a) => a.name === name)!.id,
+      greater: false,
+    }));
+  });
+  const miss = {
+    ...targetSample(rings[0]),
+    rarity: 8,
+    affixes: [],
+    greater: [],
+    ancestral: false,
+  };
+  let transitions = 0;
+  for (const from of stages) {
+    const before = applyStage(base, from.id, 'hide');
+    before.equipment.find((s) => s.slot === 'Ring 1')!.behavior = 'highlight';
+    assert.equal(previewDrop(exported(before), miss).appearance, 'Shown');
+    for (const to of stages) {
+      if (to.id === from.id) continue;
+      const saved = parseConfig(JSON.stringify(before));
+      const after = applyStage(saved, to.id, saved.unmatched);
+      const rules = exported(after);
+      const context = from.id + ' to ' + to.id;
+      assert.equal(previewDrop(rules, miss).appearance, 'Shown', context);
+      const helmMiss = { ...miss, typeId: typeByName('Helm')!.id };
+      assert.equal(previewDrop(rules, helmMiss).appearance, 'Hidden', context);
+      for (const slot of after.equipment.filter((s) =>
+        s.slot.startsWith('Ring'),
+      )) {
+        assert.equal(slot.minimum, Math.min(2, to.stats));
+        assert.equal(slot.minGreater, to.ga);
+        assert.equal(slot.ancestral, to.ancestral);
+        assert.equal(
+          previewDrop(rules, targetSample(slot)).appearance,
+          'Highlighted',
+          context,
+        );
+      }
+      const reset = applyStage(after, to.id, 'hide', { resetExceptions: true });
+      assert.equal(
+        previewDrop(exported(reset), miss).appearance,
+        'Hidden',
+        context,
+      );
+      transitions++;
+    }
+  }
+  assert.equal(transitions, 30);
+});
+
+void test('ring exceptions stay with their variant and cannot be traded for extra highlight levels', () => {
+  const source = JSON.parse(
+    readFileSync(
+      'tests/fixtures/requested-builds/maxroll-blood-wave-necromancer-guide.json',
+      'utf8',
+    ),
+  );
+  const { build } = importWithVariants(
+    source,
+    'https://maxroll.gg/diablo-4/builds/test',
+  );
+  const { activeId, entries } = build.variants!;
+  const active = applyStage(build, 'gaps', 'hide');
+  const ring = active.equipment.find((s) => s.slot === 'Ring 1')!;
+  ring.behavior = 'highlight';
+  const other = switchVariant(
+    active,
+    entries.find((e) => e.id !== activeId)!.id,
+  );
+  assert.equal(
+    other.equipment.find((s) => s.slot === 'Ring 1')!.behavior,
+    undefined,
+  );
+  const restored = applyStage(
+    switchVariant(other, activeId),
+    'starter',
+    'hide',
+  );
+  const miss = {
+    ...targetSample(ring),
+    rarity: 8,
+    uniqueId: undefined,
+    affixes: [],
+    greater: [],
+  };
+  assert.equal(previewDrop(exported(restored), miss).appearance, 'Shown');
+  const overflow = compile({
+    ...restored,
+    highlighting: { enabled: true, levels: [1, 2, 3, 4] },
+  });
+  assert.match(overflow.errors.join(' '), /allows 25/);
+  assert.throws(() => validatedCode(overflow.filter), /25 rules/);
+  assert.equal(previewDrop(overflow.filter.rules, miss).appearance, 'Shown');
 });
 
 void test('final rolls require starred stats to be Greater while an earlier stage accepts any GA', () => {
@@ -373,4 +476,33 @@ void test('earlier catalog selections preserve intent and flag changed set links
   );
   assert.match(checked.unresolved[0], /Wolves/);
   assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
+});
+
+void test('variant checks respect active edits and missing variants without changing the build', () => {
+  const { build } = importWithVariants(
+    JSON.parse(
+      readFileSync(
+        'tests/fixtures/requested-builds/mobalytics-sorcerer-firewall-endgame-tower-build-guide.json',
+        'utf8',
+      ),
+    ),
+    'https://mobalytics.gg/diablo-4/builds/test',
+  );
+  const before = structuredClone(build);
+  const report = verifyBuild(build);
+  assert.deepEqual(report.errors, []);
+  assert.equal(report.total, 36);
+  assert.equal(report.passed, 36);
+  assert.ok(report.targets > 0);
+  assert.equal(report.protections, report.targets * 4);
+  assert.deepEqual(build, before);
+  build.equipment.find((s) => s.enabled)!.unresolved.push('Unknown stat');
+  const partial = verifyBuild(build);
+  assert.equal(partial.passed, 18);
+  assert.match(partial.errors.join(' '), /Unknown stat/);
+  const other = build.variants!.entries.find(
+    (v) => v.id !== build.variants!.activeId,
+  )!;
+  other.build = undefined;
+  assert.equal(verifyBuild(build).passed, 0);
 });

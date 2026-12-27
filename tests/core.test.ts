@@ -1,3 +1,4 @@
+import './export-check.test';
 import { verifyBuild } from '../filter/verify-build';
 import './infinity-live.test';
 import './aspect-db.test';

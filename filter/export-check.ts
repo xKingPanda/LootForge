@@ -1,0 +1,181 @@
+import { hasTarget, itemTypes } from '../data/index';
+import type { Build, Equipment, Rule } from '../types/index';
+import { decode, validatedCode } from './codec';
+import { compile } from './compiler';
+import { previewDrop, type Drop } from './preview';
+import { targetSample } from './sample';
+
+function sampleSlots(build: Build) {
+  const slots = build.equipment.filter((s) => s.enabled && s.typeIds.length);
+  return [...slots.filter(hasTarget), ...slots.filter((s) => !hasTarget(s))];
+}
+
+function listedStats(count: number) {
+  return count + (count === 1 ? ' listed stat' : ' listed stats');
+}
+
+function slotLabel(slot: Equipment, typeId: number) {
+  const name = itemTypes.find((t) => t.id === typeId)?.name;
+  return slot.slot + (slot.typeIds.length > 1 ? ' · ' + (name ?? typeId) : '');
+}
+
+function examples(slot: Equipment, typeId: number) {
+  const target = { ...targetSample(slot), typeId };
+  const other: Drop = {
+    typeId,
+    rarity: /Charm|Seal/.test(slot.slot) ? 4 : 8,
+    ancestral: false,
+    power: 800,
+    affixes: [],
+    greater: [],
+    codex: false,
+  };
+  const samples: { label: string; drop: Drop }[] = [];
+  if (hasTarget(slot)) {
+    samples.push({
+      label: 'Target sample · ' + target.greater.length + ' GA',
+      drop: target,
+    });
+    if (target.affixes.length && !/Charm|Seal/.test(slot.slot)) {
+      const count = Math.min(target.affixes.length, Math.max(slot.minimum, 1));
+      const affixes = target.affixes.slice(0, count);
+      samples.push({
+        label: listedStats(count) + ' · no GA',
+        drop: { ...target, affixes, greater: [] },
+      });
+      if (count > 1)
+        samples.push({
+          label: listedStats(count - 1) + ' · no GA',
+          drop: { ...target, affixes: affixes.slice(0, -1), greater: [] },
+        });
+    }
+  }
+  samples.push({
+    label: (other.rarity === 4 ? 'Rare' : 'Legendary') + ' · no listed stats',
+    drop: other,
+  });
+  if (other.rarity === 8) {
+    samples.push(
+      { label: 'Rare · no listed stats', drop: { ...other, rarity: 4 } },
+      {
+        label: 'One unrelated Greater Affix',
+        drop: {
+          ...other,
+          ancestral: true,
+          greater: [-1],
+          affixes: [-1],
+        },
+      },
+      { label: 'Codex upgrade', drop: { ...other, codex: true } },
+    );
+  }
+  samples.push(
+    { label: 'Other Unique', drop: { ...other, rarity: 16 } },
+    { label: 'Other Mythic', drop: { ...other, rarity: 32 } },
+  );
+  return samples;
+}
+
+function outcome(rules: Rule[], drop: Drop) {
+  const result = previewDrop(rules, drop);
+  const appearance =
+    result.rule?.visibility === 2 && result.rule.color === 0xff777777
+      ? 'Dimmed'
+      : result.appearance;
+  return {
+    appearance,
+    first: result.rule
+      ? '#' + (result.index + 1) + ' · ' + result.rule.name
+      : 'No matching rule',
+    explanation:
+      appearance === 'Dimmed'
+        ? result.explanation.replace(/^Highlighted/, 'Dimmed')
+        : result.explanation,
+  };
+}
+
+export function exportSamples(build: Build, code: string) {
+  const { rules } = decode(code);
+  return sampleSlots(build).flatMap((slot) =>
+    slot.typeIds.map((typeId) => {
+      return {
+        slot: slot.slot,
+        label: slotLabel(slot, typeId),
+        key: slot.slot + ':' + typeId,
+        samples: examples(slot, typeId).map(({ label, drop }) => ({
+          label,
+          ...outcome(rules, drop),
+        })),
+      };
+    }),
+  );
+}
+
+export type Change = {
+  slot: string;
+  example: string;
+  before: string;
+  first: string;
+};
+
+// Compare the same drops on both sides. A stage can raise the threshold
+// within an item type even when the list of hidden types is unchanged.
+export function newlyHidden(before: Build, after: Build): Change[] | null {
+  try {
+    const old = compile(before);
+    const next = compile(after);
+    if (old.errors.length || next.errors.length) return null;
+    const left = decode(validatedCode(old.filter)).rules;
+    const right = decode(validatedCode(next.filter)).rules;
+    if (!right.some((rule) => rule.enabled && rule.visibility === 3)) return [];
+    const changes: Change[] = [];
+    for (const slot of sampleSlots(before)) {
+      for (const typeId of slot.typeIds) {
+        // A lost keep-visible exception should show an ordinary miss first.
+        const candidates = examples(slot, typeId).sort(
+          (a, b) => a.drop.affixes.length - b.drop.affixes.length,
+        );
+        if (hasTarget(slot) && !/Charm|Seal/.test(slot.slot)) {
+          const target = targetSample(slot);
+          for (const rarity of [8, 4]) {
+            for (let n = target.affixes.length; n >= 0; n--) {
+              candidates.push({
+                label:
+                  (rarity === 8 ? 'Legendary' : 'Rare') +
+                  ' · ' +
+                  listedStats(n) +
+                  ' · no GA' +
+                  (target.ancestral ? ' · Ancestral' : ''),
+                drop: {
+                  ...target,
+                  typeId,
+                  rarity,
+                  uniqueId: undefined,
+                  setId: undefined,
+                  affixes: target.affixes.slice(0, n),
+                  greater: [],
+                },
+              });
+            }
+          }
+        }
+        for (const { label, drop } of candidates) {
+          const current = outcome(right, drop);
+          if (current.appearance !== 'Hidden') continue;
+          const previous = outcome(left, drop);
+          if (previous.appearance === 'Hidden') continue;
+          changes.push({
+            slot: slotLabel(slot, typeId),
+            example: label,
+            before: previous.appearance,
+            first: current.first,
+          });
+          break;
+        }
+      }
+    }
+    return changes;
+  } catch {
+    return null;
+  }
+}

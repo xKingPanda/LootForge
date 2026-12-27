@@ -14,7 +14,12 @@ import { BehaviorBadge } from '@/components/forge/behavior-badge';
 import { importWithVariants, switchVariant } from '@/importers/variants';
 import { DropColors } from '@/components/forge/colors';
 import { reviewBehavior } from '@/filter/review';
-import { DropPreview } from '@/components/forge/drop-preview';
+import {
+  ExportCheck,
+  HideSamples,
+  StageChanges,
+} from '@/components/forge/export-check';
+import { newlyHidden } from '@/filter/export-check';
 import { archivedGuide, examples } from '@/data/examples';
 import { manualRules } from '@/filter/manual';
 import { explain } from '@/filter/explain';
@@ -64,8 +69,6 @@ import {
   version,
   hasTarget,
 } from '@/data/index';
-import { targetSample } from '@/filter/sample';
-import { previewDrop } from '@/filter/preview';
 import { partialHighlights } from '@/filter/partial';
 import {
   VariantReview,
@@ -524,33 +527,6 @@ export default function Home() {
       const code = validatedCode(compiled.filter);
       const hides = rules.filter((r) => r.visibility === 3);
       if (hides.length && !confirmed) {
-        const slot = build.equipment.find(
-          (s) =>
-            s.enabled &&
-            s.minimum > 0 &&
-            !s.specificIds.length &&
-            !/Charm|Seal/.test(s.slot),
-        );
-        let example: React.ReactNode = null;
-        if (slot) {
-          const sample = targetSample(slot);
-          const miss = {
-            ...sample,
-            affixes: sample.affixes.slice(0, slot.minimum - 1),
-            greater: [],
-          };
-          const outcome = previewDrop(rules, miss);
-          example = (
-            <span className="hide-sample">
-              <span>
-                {slot.slot} · {miss.affixes.length}{' '}
-                {miss.affixes.length === 1 ? 'match' : 'matches'} · No Greater
-                Affixes
-              </span>
-              <strong>{outcome.appearance}</strong>
-            </span>
-          );
-        }
         setConfirm({
           title: 'Copy a filter that hides loot?',
           label: 'Copy filter',
@@ -559,7 +535,9 @@ export default function Home() {
               <span className="hide-names">
                 {hides.map((r) => r.name).join(', ')}
               </span>
-              {example}Test in a separate Diablo IV filter.
+              <HideSamples build={build} code={code} />
+              Hide is experimental. Compare these examples in a separate Diablo
+              IV filter before relying on it.
             </>
           ),
           action: () => generate(true),
@@ -862,6 +840,38 @@ export default function Home() {
     (s) => s.enabled && hasTarget(s),
   ).length;
 
+  const keepSlots = build.equipment
+    .filter((s) => s.behavior === 'highlight')
+    .map((s) => s.slot);
+  const reviewChange = (next: Build, reset = false) => {
+    const changes = newlyHidden(build, next);
+    if (
+      !reset &&
+      (changes?.length === 0 ||
+        (!changes && next.unmatched !== 'hide' && !hideCount))
+    ) {
+      edit(next);
+      return;
+    }
+    setConfirm({
+      title: reset
+        ? 'Remove keep-visible exceptions?'
+        : 'Review what could disappear',
+      label: reset ? 'Remove exceptions' : 'Apply change',
+      body: (
+        <>
+          {reset && (
+            <span>
+              Use the normal filter rules for {keepSlots.join(', ')}. Other
+              settings stay the same.
+            </span>
+          )}
+          <StageChanges changes={changes} />
+        </>
+      ),
+      action: () => edit(next),
+    });
+  };
   const cancelImport = () => {
     importRequest.current++;
     companionAbort.current?.abort();
@@ -1378,8 +1388,8 @@ export default function Home() {
                         </summary>
                         <fieldset className="stage-picker">
                           <legend>
-                            Choose how strictly to filter gear. Changing stage
-                            resets individual item rules.
+                            Stages reset match requirements. Keep-visible
+                            exceptions stay in this variant.
                           </legend>
                           <div className="stage-row">
                             {stages.map((stage) => (
@@ -1390,7 +1400,7 @@ export default function Home() {
                                   value={stage.id}
                                   checked={build.stage === stage.id}
                                   onChange={() =>
-                                    edit(
+                                    reviewChange(
                                       applyStage(
                                         build,
                                         stage.id,
@@ -1410,6 +1420,30 @@ export default function Home() {
                               'Legacy preset · ' + build.preset}
                           </p>
                         </fieldset>
+                        {keepSlots.length > 0 && (
+                          <div className="kept-slots">
+                            <span>Keep visible · {keepSlots.join(', ')}</span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                reviewChange(
+                                  {
+                                    ...build,
+                                    equipment: build.equipment.map((s) => {
+                                      if (s.behavior !== 'highlight') return s;
+                                      const { behavior: _behavior, ...slot } =
+                                        s;
+                                      return slot;
+                                    }),
+                                  },
+                                  true,
+                                )
+                              }
+                            >
+                              Reset exceptions
+                            </button>
+                          </div>
+                        )}
                       </details>
                       {build.stage && (
                         <div className="misses">
@@ -1424,7 +1458,9 @@ export default function Home() {
                                   : undefined
                               }
                               aria-pressed={build.unmatched === v}
-                              onClick={() => edit({ ...build, unmatched: v })}
+                              onClick={() =>
+                                reviewChange({ ...build, unmatched: v })
+                              }
                             >
                               {v[0].toUpperCase() + v.slice(1)}
                             </button>
@@ -1507,10 +1543,17 @@ export default function Home() {
                           <LootPolicy build={build} onChange={edit} />
                         </details>
                       )}
-                      <DropPreview
-                        build={build}
-                        rules={compiled.filter.rules}
-                      />
+                      {partial ? (
+                        <ExportCheck
+                          build={partial.preview}
+                          filter={partial.filter}
+                          skipped={partial.skipped}
+                        />
+                      ) : (
+                        !compiled.errors.length && (
+                          <ExportCheck build={build} filter={compiled.filter} />
+                        )
+                      )}
                     </div>
                     <div className="build-meta source-footer">
                       {(build.source ||
@@ -1766,6 +1809,11 @@ export default function Home() {
                 {result.partial.skipped.join(', ')}
               </p>
             )}
+            <ExportCheck
+              build={result.partial?.preview ?? build}
+              code={result.code}
+              skipped={result.partial?.skipped}
+            />
             <div className="result-tools">
               <button
                 className="gold"
@@ -1827,10 +1875,6 @@ export default function Home() {
                 value={result.code}
               />
             </details>
-            <DropPreview
-              build={result.partial?.preview || build}
-              rules={result.rules}
-            />
             {(result.partial?.warnings || compiled.warnings).length > 0 && (
               <details className="result-notes">
                 <summary>

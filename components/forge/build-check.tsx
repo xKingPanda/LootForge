@@ -20,7 +20,7 @@ export function BuildCheck({
         onClick={() => setLast({ source: build, result: verifyBuild(build) })}
       >
         <ListChecks size={16} aria-hidden="true" />
-        Check all variants
+        Check variant presets
       </button>
       <output>
         {report && (
@@ -31,8 +31,11 @@ export function BuildCheck({
               <CircleCheck size={16} aria-label="Passed" />
             )}
             {report.total
-              ? report.passed + '/' + report.total + ' filters passed'
-              : 'No filters to check'}
+              ? report.passed +
+                '/' +
+                report.total +
+                ' preset simulations passed'
+              : 'No presets to check'}
             {report.excluded > 0 && ' · ' + report.excluded + ' skipped'}
           </>
         )}
@@ -50,7 +53,8 @@ export function BuildCheck({
             {report.protections} protection checks
           </p>
           <p className="fine">
-            Six stages with Show, Dim and Hide. Settings unchanged.
+            Simulates stage presets across variants. To check your custom rules,
+            preview the exact export. Neither check runs Diablo IV.
           </p>
         </details>
       )}

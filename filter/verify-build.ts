@@ -48,7 +48,9 @@ export function verifyBuild(build: Build) {
     for (const stage of stages)
       for (const policy of policies) {
         try {
-          const current = applyStage(b, stage.id, policy);
+          const current = applyStage(b, stage.id, policy, {
+            resetExceptions: true,
+          });
           const full = compile(current);
           if (full.errors.length) throw Error(full.errors.join(' '));
           const rules = decode(validatedCode(full.filter)).rules;

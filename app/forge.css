@@ -3597,3 +3597,17 @@ dialog.import-layout .url-row {
 .example-slot select {
   max-width: 65%;
 }
+
+.kept-slots {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding-block: 8px;
+  color: #e4cf9c;
+}
+.kept-slots button { text-decoration: underline; }
+.export-check, .export-sample { min-width: 0; overflow-wrap: anywhere; }
+.stage-changes { display:block; max-height:min(35vh,18rem); overflow:auto; margin:10px 0; }
+.stage-changes strong { flex-shrink: 0; }
+.export-sample > summary { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
