@@ -27,6 +27,7 @@ function simulation(t) {
     channel: 'Portable',
   };
   writeFileSync(join(temp.path, 'release.json'), JSON.stringify(release));
+  const archive = 'b'.repeat(64);
   const game = [
     title,
     'Game ' + build + ', PC',
@@ -34,6 +35,7 @@ function simulation(t) {
       pilot.matchAll(/data-item="([^"]+)"/g),
       (m) => m[1] + ' Pass',
     ),
+    'ZIP SHA-256 ' + archive,
   ].join('\n');
   const records = Array.from({ length: 5 }, (_, i) => ({
     id: 'P' + (i + 1),
@@ -56,7 +58,6 @@ function simulation(t) {
       independently: i === 0,
     },
   }));
-  const archive = 'b'.repeat(64);
   const review = { commit: release.commit, source, build, sha256: archive };
   for (const [i, k] of [
     'distribution',
@@ -72,12 +73,26 @@ function simulation(t) {
     dir: temp.path,
     release,
     pilot,
-    study: { candidate, records },
+    study: { candidate, sha256: archive, records },
     game,
     archive,
     review,
   };
 }
+test('changing both the ZIP and its review cannot transfer observations', (t) => {
+  const s = simulation(t);
+  const archive = 'c'.repeat(64);
+  const swapped = { ...s, archive, review: { ...s.review, sha256: archive } };
+  assert.equal(evaluate(swapped).ready, false);
+  assert.equal(evaluate(s).ready, true);
+  const game = s.game.replace(s.archive, archive);
+  const study = { ...s.study, sha256: archive };
+  assert.equal(evaluate({ ...swapped, game }).ready, false);
+  assert.equal(evaluate({ ...swapped, study }).ready, false);
+  assert.equal(evaluate({ ...swapped, game, study }).ready, true);
+  assert.equal(evaluate({ ...s, study: { ...s.study, sha256: undefined } }).ready, false);
+  assert.equal(evaluate({ ...s, game: s.game.replace('ZIP SHA-256 ' + s.archive, '') }).ready, false);
+});
 test('a fresh real pilot starts on HOLD, strict exits 2 and malformed input fails', (t) => {
   const s = simulation(t);
   for (const strict of [true, false]) {
