@@ -10,6 +10,14 @@ import { browserBuildKey } from '@/importers/guide-link';
 import { companionReady, readGuide } from '@/importers/browser-guide';
 import { FirstFilter, BrowserHelp } from '@/components/forge/first-filter';
 import { GearPlan } from '@/components/forge/gear-plan';
+import { GearUpdate, UpgradeBar } from '@/components/forge/gear-update';
+import {
+  carryCopiedFilters,
+  copyKey,
+  parseCopy,
+  storedCopy,
+  saveCopiedFilter,
+} from '@/storage/copied-filter';
 import { Comparison } from '@/components/forge/comparison';
 import { refreshBuild } from '@/importers/refresh';
 import { BuildCheck } from '@/components/forge/build-check';
@@ -30,7 +38,14 @@ import { ManualSetup } from '@/components/forge/manual-setup';
 import { explain } from '@/filter/explain';
 import { Armory } from '@/components/forge/equipment';
 import { LootPolicy } from '@/components/forge/loot-policy';
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  useCallback,
+  useSyncExternalStore,
+} from 'react';
 import {
   Search,
   Shield,
@@ -240,6 +255,15 @@ function BuildTitle({
 }
 const options = (xs: string[]) => xs.map((x) => ({ value: x, label: x }));
 type HistoryEntry = { build: Build; baseline: Build | null };
+function watchCopies(notify: () => void) {
+  window.addEventListener('storage', notify);
+  window.addEventListener('forge:copied', notify);
+  return () => {
+    window.removeEventListener('storage', notify);
+    window.removeEventListener('forge:copied', notify);
+  };
+}
+
 export default function Home() {
   const [build, setBuild] = useState<Build | null>(null),
     [baseline, setBaseline] = useState<Build | null>(null),
@@ -273,6 +297,7 @@ export default function Home() {
   const savedNow =
     !!build && savedVersion === build && saved.some((x) => x.id === build.id);
   const copySequence = useRef(0);
+  const successfulCopies = useRef(new Map<string, number>());
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
@@ -287,12 +312,32 @@ export default function Home() {
     },
     [],
   );
-  async function copyCode(code: string) {
+  const profileKey = build && copyKey(build);
+  const rawCopy = useSyncExternalStore(
+    watchCopies,
+    () => storedCopy(profileKey),
+    () => null,
+  );
+  const lastCopy = useMemo(
+    () => parseCopy(profileKey, rawCopy),
+    [profileKey, rawCopy],
+  );
+  async function copyCode(
+    snapshot: Build,
+    code: string,
+    skipped: string[] = [],
+  ) {
     const request = ++copySequence.current;
     clearTimeout(copyTimer.current);
     setCopyState('idle');
     try {
       await navigator.clipboard.writeText(code);
+      const key = copyKey(snapshot);
+      if (request <= (successfulCopies.current.get(key) ?? 0)) return;
+      successfulCopies.current.set(key, request);
+      if (!saveCopiedFilter(snapshot, code, skipped))
+        toast.error('Copied, but this device could not remember the filter.');
+      window.dispatchEvent(new CustomEvent('forge:copied'));
       if (request !== copySequence.current) return;
       setCopyState('copied');
       copyTimer.current = setTimeout(() => setCopyState('idle'), 2400);
@@ -302,6 +347,7 @@ export default function Home() {
   }
   const [guidance, setGuidance] = useState(false);
   const [setupOpen, setSetupOpen] = useState(false);
+  const [upgradeOpen, setUpgradeOpen] = useState(false);
   const dismissGuide = () => {
     setGuidance(false);
     try {
@@ -506,6 +552,7 @@ export default function Home() {
         mode !== 'import' &&
         !confirm &&
         !setupOpen &&
+        !upgradeOpen &&
         e.key.toLowerCase() === 'z' &&
         !(e.target instanceof HTMLInputElement) &&
         !(e.target instanceof HTMLTextAreaElement)
@@ -517,7 +564,7 @@ export default function Home() {
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
-  }, [undo, redo, view, confirm, mode, setupOpen]);
+  }, [undo, redo, view, confirm, mode, setupOpen, upgradeOpen]);
   const behavior = useMemo(
     () => (build ? reviewBehavior(build) : null),
     [build],
@@ -527,6 +574,26 @@ export default function Home() {
     () => (build && compiled?.errors.length ? partialHighlights(build) : null),
     [build, compiled],
   );
+  const matchesCopy = useMemo(() => {
+    if (!lastCopy || !compiled || (compiled.errors.length && !partial))
+      return false;
+    try {
+      return (
+        lastCopy.code === validatedCode(partial?.filter ?? compiled.filter) &&
+        JSON.stringify(lastCopy.skipped) ===
+          JSON.stringify(partial?.skipped ?? [])
+      );
+    } catch {
+      return false;
+    }
+  }, [compiled, partial, lastCopy]);
+  const presentExport = (source: Build, output: NonNullable<typeof result>) => {
+    if (guidance) dismissGuide();
+    setError('');
+    setResult(output);
+    setView('result');
+    void copyCode(source, output.code, output.partial?.skipped);
+  };
   const reviewIssue = (message: string) => {
     const slot = build?.equipment.find((s) => message.startsWith(s.slot + ':'));
     if (slot?.unresolved.some(needsChoice)) {
@@ -576,11 +643,7 @@ export default function Home() {
         });
         return;
       }
-      if (guidance) dismissGuide();
-      setError('');
-      setResult({ code, rules });
-      setView('result');
-      void copyCode(code);
+      presentExport(build, { code, rules });
     } catch (e) {
       setError((e as Error).message);
     }
@@ -753,6 +816,11 @@ export default function Home() {
             return;
           }
           if (!persist([...saved, backup])) return;
+          const transferred = carryCopiedFilters(build, checked);
+          if (!carryCopiedFilters(build, backup) || !transferred)
+            toast.error(
+              'Could not carry over all previous copies on this device.',
+            );
           edit(checked);
           setBaseline(applyStage(r.build, 'starter'));
           setUrl(checked.source || '');
@@ -962,6 +1030,26 @@ export default function Home() {
     (s) => s.enabled && hasTarget(s),
   ).length;
   const setupFilter = partial?.filter ?? compiled.filter;
+  const upgradeBar = build.stage && configured > 0 && (
+    <UpgradeBar
+      build={build}
+      saved={lastCopy}
+      matches={matchesCopy}
+      blocked={!!compiled.errors.length && !partial}
+      disabled={busy || storageConflict}
+      onOpen={() => setUpgradeOpen(true)}
+      onCompare={() =>
+        lastCopy &&
+        setConfirm({
+          title: 'Changes since copy',
+          body: 'Last successful copy → current filter',
+          label: 'Done',
+          comparison: { before: lastCopy.build, after: build },
+          action: () => {},
+        })
+      }
+    />
+  );
   const setupButton =
     configured && (!compiled.errors.length || partial) ? (
       <button
@@ -1511,6 +1599,7 @@ export default function Home() {
                         dismiss={dismissGuide}
                       />
                     )}
+                    {lastCopy && upgradeBar}
                     <VariantReview build={build} onChange={reviewChange} />
                     {build.variants && !configured && (
                       <div className="empty-profile">
@@ -1656,6 +1745,15 @@ export default function Home() {
                     </div>
                     <div className="plan-tools">
                       {build.stage && <GearPlan build={build} />}
+                      {!lastCopy && !!configured && build.stage && (
+                        <button
+                          aria-haspopup="dialog"
+                          disabled={busy || storageConflict}
+                          onClick={() => setUpgradeOpen(true)}
+                        >
+                          Found an upgrade?
+                        </button>
+                      )}
                       {build.stage &&
                         build.source?.startsWith('https://') &&
                         (busy ? (
@@ -1735,13 +1833,11 @@ export default function Home() {
                               action: () => {
                                 try {
                                   const code = validatedCode(partial.filter);
-                                  setResult({
+                                  presentExport(build, {
                                     code,
                                     rules: partial.filter.rules,
                                     partial,
                                   });
-                                  setView('result');
-                                  void copyCode(code);
                                 } catch (e) {
                                   setError((e as Error).message);
                                 }
@@ -2053,8 +2149,10 @@ export default function Home() {
               skipped={result.partial?.skipped}
             />
             <p className="game-advice">
-              If Diablo IV rejects the code, choose{' '}
-              <strong>Set up by hand</strong>. Keep your original filter.
+              Paste each new code in Diablo IV. Keep your original filter.
+              <br />
+              If the game rejects the code, choose{' '}
+              <strong>Set up by hand</strong>.
             </p>
             <div className="result-tools">
               <button
@@ -2062,7 +2160,9 @@ export default function Home() {
                 aria-label="Copy import code"
                 title="Copy import code"
                 data-copied={copyState === 'copied'}
-                onClick={() => copyCode(result.code)}
+                onClick={() =>
+                  copyCode(build, result.code, result.partial?.skipped)
+                }
               >
                 {copyState === 'copied' ? (
                   <Check size={18} />
@@ -2099,9 +2199,11 @@ export default function Home() {
                 <li>Diablo IV</li>
                 <li>Loot Filter</li>
                 <li>New Filter</li>
-                <li>Import</li>
+                <li>Import Loot Filter</li>
+                <li>Paste code</li>
               </ol>
             </div>
+            {upgradeBar}
             <details
               className="raw-code"
               key={copyState === 'failed' ? 'manual' : 'auto'}
@@ -2466,6 +2568,29 @@ export default function Home() {
         )}
       </div>
 
+      {upgradeOpen && !storageConflict && (
+        <GearUpdate
+          build={build}
+          previous={!matchesCopy ? lastCopy : null}
+          onClose={() => setUpgradeOpen(false)}
+          apply={({ next, exportPlan }, copy) => {
+            setUpgradeOpen(false);
+            edit(next);
+            if (copy) {
+              presentExport(next, {
+                code: exportPlan.code,
+                rules: exportPlan.filter.rules,
+                partial: exportPlan.partial ?? undefined,
+              });
+            } else {
+              setView('editor');
+              toast.success(
+                'Gear target updated. Undo is available in the editor.',
+              );
+            }
+          }}
+        />
+      )}
       {setupOpen && (
         <ManualSetup
           build={build}

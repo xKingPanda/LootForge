@@ -1,0 +1,111 @@
+import { validatedCode } from '../filter/codec';
+import { compile } from '../filter/compiler';
+import { partialHighlights } from '../filter/partial';
+import { matchingRefreshProfiles } from '../importers/refresh';
+import type { Build } from '../types/index';
+import { parseConfig } from './index';
+
+export type CopiedFilter = { build: Build; code: string; skipped: string[] };
+
+function profile(build: Build) {
+  return build.variant?.trim() || build.variants?.activeId;
+}
+
+export function copyKey(build: Build): string {
+  return (
+    'sanctum.copied.v1.' +
+    JSON.stringify([
+      build.id,
+      build.class,
+      build.dataVersion,
+      profile(build)?.toLowerCase(),
+    ])
+  );
+}
+
+function compact(build: Build): Build {
+  const { source: _source, variants: _variants, ...active } = build;
+  return {
+    ...active,
+    variant: profile(build),
+    warnings: [],
+    equipment: build.equipment.map(
+      ({ notes: _notes, unresolved, ...slot }) => ({
+        ...slot,
+        unresolved: unresolved.length ? ['unresolved stat'] : [],
+      }),
+    ),
+  };
+}
+
+function verified(key: string, value: CopiedFilter): CopiedFilter | null {
+  const { code, skipped } = value;
+  if (copyKey(value.build) !== key || !Array.isArray(skipped)) return null;
+  const build = parseConfig(JSON.stringify(value.build));
+  const full = compile(build);
+  const partial = full.errors.length ? partialHighlights(build) : null;
+  if (full.errors.length && !partial) return null;
+  const expected = partial?.skipped ?? [];
+  if (
+    skipped.length !== expected.length ||
+    skipped.some((slot, i) => slot !== expected[i]) ||
+    code !== validatedCode(partial?.filter ?? full.filter)
+  )
+    return null;
+  return { build, code, skipped };
+}
+
+export function storedCopy(key: string | null) {
+  try {
+    return key ? localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function parseCopy(
+  key: string | null,
+  raw: string | null,
+): CopiedFilter | null {
+  try {
+    return key && raw ? verified(key, JSON.parse(raw)) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function readCopiedFilter(build: Build): CopiedFilter | null {
+  const key = copyKey(build);
+  return parseCopy(key, storedCopy(key));
+}
+
+export function saveCopiedFilter(
+  build: Build,
+  code: string,
+  skipped: string[],
+): boolean {
+  const key = copyKey(build);
+  try {
+    const copy = verified(key, { build: compact(build), code, skipped });
+    if (copy) {
+      localStorage.setItem(key, JSON.stringify(copy));
+      return true;
+    }
+  } catch {}
+  try {
+    localStorage.removeItem(key);
+  } catch {}
+  return false;
+}
+
+export function carryCopiedFilters(current: Build, refreshed: Build): boolean {
+  let saved = true;
+  for (const { prior, next } of matchingRefreshProfiles(current, refreshed)) {
+    const copy = readCopiedFilter(prior);
+    if (!copy || copy.build.season !== next.season || readCopiedFilter(next))
+      continue;
+    const build = { ...copy.build, id: next.id, variant: profile(next) };
+    if (!saveCopiedFilter(build, copy.code, copy.skipped)) saved = false;
+  }
+  return saved;
+}

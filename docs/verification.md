@@ -1,5 +1,14 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.6
+
+1. Copy the offline Paladin Endgame example with Show active. Choose **Found an upgrade?** and select Ring 1. Expect one of six listed stats to become two. Inspect the near miss and a qualifying example. Cancel and confirm the original build stays intact.
+2. Choose **Apply only**. Check **Changes since copy**, undo, redo and reload. Deny clipboard access during a copy. Confirm the earlier copy remains available for comparison. Retry successfully and check that the exported text matches the displayed code.
+3. Upgrade Ring 1 again using **Apply & copy**. Decode the code and verify the Ancestral gate. Change the build stage and confirm the ring remains pinned. Check Hide refusal, a partial export with an unresolved Helm and a second ring that still matches the first ring's misses.
+4. Import a fresh linked guide. Repeat the copy and upgrade on each variant. Refresh, approve the update and switch through all variants again. Compare each code with its own earlier copy.
+
+These checks cover simulated drops. Keep [client validation](game-pilot.md) and the [frozen RC3 study](usability.md#frozen-rc3-study) separate.
+
 ## 0.9.0-rc.5
 
 This local candidate tests manual setup. Keep its results separate from the [RC3 study](usability.md#frozen-rc3-study) and the [game pilot](game-pilot.md).

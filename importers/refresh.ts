@@ -42,6 +42,30 @@ function indexOfProfile(list: ReturnType<typeof profiles>, name: string) {
   return i;
 }
 
+export function matchingRefreshProfiles(previous: Build, refreshed: Build) {
+  const link = source(previous.source);
+  if (!link || source(refreshed.source) !== link) return [];
+  const before = profiles(previous);
+  const after = profiles(refreshed);
+  return after.flatMap(({ name, build: next }) => {
+    const prior = before[indexOfProfile(before, name)]?.build;
+    if (
+      !prior ||
+      !next ||
+      indexOfProfile(after, name) < 0 ||
+      nameKey(prior.variant ?? '') !== nameKey(name) ||
+      nameKey(next.variant ?? '') !== nameKey(name) ||
+      source(prior.source) !== link ||
+      source(next.source) !== link ||
+      prior.class !== next.class ||
+      prior.dataVersion !== next.dataVersion ||
+      prior.season !== next.season
+    )
+      return [];
+    return [{ prior, next }];
+  });
+}
+
 function sameIds(a: number[], b: number[]) {
   return a.length === b.length && a.every((id) => b.includes(id));
 }

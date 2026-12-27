@@ -70,6 +70,33 @@ void test('all 36 build and slot combinations survive reload and follow the sele
   }
 });
 
+void test('pinned custom requirements survive whole-build progression until explicitly reset', () => {
+  const pinned = setSlotStage(gear(), 'Helm', 'gaps');
+  const helm = pinned.equipment[0];
+  helm.affixes[0].mode = 'required';
+  helm.affixes[3].mode = 'ignored';
+  helm.minimum = 3;
+  helm.minGreater = 1;
+  helm.ancestral = true;
+  const restored = parseConfig(JSON.stringify(pinned));
+  for (const stage of stages) {
+    const next = applyStage(restored, stage.id, 'show');
+    assert.deepEqual(next.equipment[0], restored.equipment[0]);
+    assert.notEqual(next.equipment[0], restored.equipment[0]);
+    const reset = applyStage(restored, stage.id, 'show', {
+      resetExceptions: true,
+    }).equipment[0];
+    assert.equal(reset.behavior, undefined);
+    assert.equal(reset.stageOverride, undefined);
+    assert.equal(reset.affixes[0].mode, 'preferred');
+    assert.deepEqual(setSlotStage(next, 'Helm').equipment[0], {
+      ...reset,
+      behavior: 'highlight',
+    });
+    rules(next);
+  }
+});
+
 void test('starred Greater Affixes follow the item stage in both directions', () => {
   const base = gear();
   const ordinary = setSlotStage(applyStage(base, 'final'), 'Helm', 'greater');

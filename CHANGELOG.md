@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-rc.6 (unpublished)
+
+- [Update one item](docs/progression.md#update-one-item) when you find an upgrade. Preview a simulated drop that loses its highlight and one that still qualifies. Apply the change alone or copy the updated filter in the same step.
+- Compare against the last successful copy for this build and variant, even after a reload or a matching guide refresh. A failed clipboard write keeps the earlier comparison.
+- Preserve a pinned item's custom stat and Greater Affix requirements when you change the build stage.
+
 ## 0.9.0-rc.5 (unpublished)
 
 - [Set up a filter by hand](docs/portable.md#enter-rules-manually) without copying a code. Start with a single item or follow the ordered rules for a full or partial filter. The checklist excludes Hide and leaves your build intact.

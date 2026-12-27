@@ -7,7 +7,13 @@
 
 If you get a version conflict, exit the older copy first. If files are missing, extract the entire ZIP again. The diagnostic launcher **Start Loot Forge.cmd** shows server messages. Press Enter in its terminal to stop it. The local editor address is http://127.0.0.1:41739/.
 
-Open **Gear plan** to choose a slot and set its **Item stage**. Use **Refresh guide** on a linked build to review changes. Applying an update saves a separate copy in Saved builds. Choose **Compare last change** to inspect the simulated effects.
+## After finding an upgrade
+
+1. Choose **Found an upgrade?** and select the slot. Compare the current and proposed targets. The simulation shows the same drop under both filters. Expand the example to see a drop that still gets highlighted.
+2. Choose **Apply only** to keep editing or to follow **Set up by hand**. Choose **Apply & copy** to copy the full updated code. For a partial filter, review the skipped slots first.
+3. Check **Changes since copy** when you come back. This browser remembers the last successful clipboard write for each build variant. It cannot detect your equipped gear or which code you pasted into Diablo IV. Each new code requires another import.
+
+Use **Gear plan** for manual item stages. Choose **Follow build** to link an item back to the build stage. Use **Refresh guide** on a linked build to review changes. Applying an update saves a separate copy in Saved builds.
 
 The previously tested Diablo IV build 3.3.1.74542 rejected its own exported code. Keep your usual filter. After a game update, repeat the native control in **Game pilot.html** before trying generated codes. The pilot runs offline. For release observations, use the forms prepared for your exact ZIP. The bundled copies are for practice.
 

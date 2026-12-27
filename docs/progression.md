@@ -1,5 +1,19 @@
 # Character progression
 
+## Update one item
+
+Paste a guide, pick your variant and start with **Show**. Choose **Copy filter**. When you replace a piece of gear, choose **Found an upgrade?** in the editor or on the result screen. Select the item you improved.
+
+Loot Forge tries stricter stages in order. It checks the first matching rule in both decoded codes. The suggested stage must stop highlighting at least one example for that slot and still highlight a target example. This skips changes that only affect color. A second ring can still match a drop that misses the first ring. If no example distinguishes the two filters, use the item editor.
+
+The preview lists any other slots where sample colors change. A different number of rules can fit under the 25-rule limit when Loot Forge combines rules or adjusts automatic color levels. Check the new count, skipped slots and any earlier edits before copying. The shortcut refuses Hide, requirements it would weaken and filters over budget.
+
+- **Apply & copy** pins the item and copies the previewed code. A partial copy requires an explicit choice and names the missing slots. Paste each new code in the game. Keep your original filter.
+- **Apply only** pins the item without touching the clipboard. Use this to update several slots before copying or to follow the manual checklist.
+- **Changes since copy** compares the current export to the last successful clipboard write here. Undo changes the editor. A download, a manual copy or a failed write leaves this comparison point alone. Retry with **Copy import code**.
+
+The comparison stays in this browser for each build variant. Matching guide refreshes carry it forward only when the source, class, season, catalog and unique variant name agree. The stored comparison excludes guide links, notes and other variants. Clearing browser data removes it. Loot Forge cannot see your inventory, the game's active filter or the contents of your clipboard.
+
 ## Keep a slot open for upgrades
 
 1. Start in Show. Open Gear plan, then pick the slot you still need. For an empty slot select an item or add a stat. The count reflects your filter targets, not your inventory.

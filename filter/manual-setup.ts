@@ -49,5 +49,11 @@ export function manualSetup(build: Build, slot: string | null) {
       'This filter contains Hide rules. Choose Show before using all rules.',
     );
   if (!filter.rules.length) throw Error('There are no rules to enter.');
-  return { preview, code, filter, skipped: partial?.skipped ?? [] };
+  return {
+    preview,
+    code,
+    filter,
+    skipped: partial?.skipped ?? [],
+    partial: slot === null ? partial : null,
+  };
 }

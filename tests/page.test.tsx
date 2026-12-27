@@ -3,6 +3,8 @@ import {
   VariantReview,
 } from '../components/forge/variant-review';
 import { compile } from '../filter/compiler';
+import { validatedCode } from '../filter/codec';
+import { readCopiedFilter } from '../storage/copied-filter';
 import { companionReady, readGuide } from '../importers/browser-guide';
 import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
 import test from 'node:test';
@@ -303,6 +305,72 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     assert.match(setup()?.textContent || '', /0 of \d+ entered/);
     await click('Close setup');
     assert.equal(storage.get('sanctum.current'), beforeSetup);
+    await click('Found an upgrade?');
+    const update = document.querySelector('.gear-update');
+    assert.ok(update);
+    assert.ok(update.querySelector('.upgrade-picker select'));
+    assert.ok(update.querySelector('.upgrade-drop'));
+    assert.ok(update.textContent?.includes('No Hide rules'));
+    await act(async () => {
+      update
+        .querySelector('[aria-label="Cancel upgrade"]')!
+        .dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+    assert.equal(document.querySelector('.gear-update'), null);
+    assert.equal(storage.get('sanctum.current'), beforeSetup);
+    const writes: string[] = [];
+    let denied = false;
+    let delay: Promise<void> | undefined;
+    const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (code: string) => {
+          if (denied) throw Error('Clipboard denied');
+          if (delay) await delay;
+          writes.push(code);
+        },
+      },
+    });
+    try {
+      await click('Copy filter');
+      const first = validatedCode(compile(imported).filter);
+      assert.deepEqual(writes, [first]);
+      assert.equal(readCopiedFilter(imported)?.code, first);
+      await click('Found an upgrade?');
+      denied = true;
+      await click('Apply & copy');
+      const updated = JSON.parse(storage.get('sanctum.current')!).build;
+      const second = validatedCode(compile(updated).filter);
+      assert.notEqual(second, first);
+      assert.deepEqual(writes, [first]);
+      assert.equal(readCopiedFilter(updated)?.code, first);
+      assert.match(
+        document.querySelector('.upgrade-bar')?.textContent || '',
+        /Changed since copy/,
+      );
+      denied = false;
+      const pending = Promise.withResolvers<void>();
+      delay = pending.promise;
+      await click('Copy import code');
+      denied = true;
+      await click('Copy import code');
+      assert.equal(readCopiedFilter(updated)?.code, first);
+      await act(async () => {
+        pending.resolve();
+        await pending.promise;
+      });
+      assert.deepEqual(writes, [first, second]);
+      assert.equal(readCopiedFilter(updated)?.code, second);
+      assert.match(
+        document.querySelector('.upgrade-bar')?.textContent || '',
+        /Matches last copy/,
+      );
+      await click('← Back to build');
+    } finally {
+      if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
+      else Reflect.deleteProperty(navigator, 'clipboard');
+    }
     await click('Dim');
     assert.equal(
       JSON.parse(storage.get('sanctum.current')!).build.unmatched,
