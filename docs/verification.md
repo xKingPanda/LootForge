@@ -1,5 +1,11 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.4
+
+This test build is separate from the [RC3 player study](usability.md#frozen-rc3-study). Compare the imported Amulet with a replacement and with a note. Changing the selection must leave the saved build untouched. After confirmation, inspect the copied code for the expected one or two matching stats. Verify that another unresolved requirement still blocks full copy. Check a pinned item stage independently of the build stage.
+
+Repeat with the keyboard at 1360 and 375 pixels. From **Review issues**, choose a replacement, tab to **Use on drops** or **Keep as note** and confirm. Check the extra-stat controls as well. Confirm that the slot, guide text and simulated result fit the screen. The [offline importer checks](development.md#check-saved-planner-pages) run separately.
+
 ## 0.9.0-rc.3
 
 ### Study rehearsal on 27 December 2026

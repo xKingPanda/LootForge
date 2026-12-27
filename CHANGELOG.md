@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.9.0-rc.4 (unpublished)
+
+- [Preview a guide stat](docs/progression.md#review-imported-stats) before applying a replacement. Compare the simulated drop against keeping a crafting note. Resolving an affix now respects the item’s pinned stage. [#3](https://github.com/xKingPanda/LootForge/issues/3)
 
 - Check saved guides from all five supported providers in CI. The [saved-page guide](docs/development.md#check-saved-planner-pages) describes the equipment data each file needs. [#2](https://github.com/xKingPanda/LootForge/issues/2)
 
