@@ -390,6 +390,7 @@ function compileRules(
           );
           continue;
         }
+        const alternatives = [base];
         if (required.length) {
           base.push(condition(6, required, required.length, greater));
           const extra = minimum - required.length;
@@ -401,6 +402,19 @@ function compileRules(
                 extra,
               ),
             );
+        } else if (
+          alternativeGA &&
+          prefer &&
+          active.length - starred.length >= minimum
+        ) {
+          const ordinary = active.filter((a) => !a.greater).map((a) => a.id);
+          for (let stars = 1; stars < minimum; stars++)
+            alternatives.push([
+              ...base,
+              condition(6, starred, stars, starred),
+              condition(7, ordinary, minimum - stars),
+            ]);
+          base.push(condition(6, starred, minimum, starred));
         } else if (active.length)
           base.push(
             condition(
@@ -410,42 +424,44 @@ function compileRules(
               alternativeGA ? starred : [],
             ),
           );
-        add(
-          (prefer
-            ? 'Preferred GA - '
-            : s.specificIds.length
-              ? 'Target - '
-              : greater.length || s.minGreater
-                ? 'Greater - '
-                : 'Upgrade - ') + s.slot,
-          base,
-          s.behavior === 'only'
-            ? 0
-            : s.behavior === 'highlight' || prefer
-              ? 2
-              : s.action,
-          colorFor(
-            b,
-            prefer
-              ? 'greater'
-              : /Charm/.test(s.slot)
-                ? 'charm'
-                : s.slot === 'Seal'
-                  ? 'seal'
-                  : s.rarity === 32
-                    ? 'mythic'
-                    : [16, 48].includes(s.rarity)
-                      ? 'unique'
-                      : greater.length || s.minGreater
-                        ? 'greater'
-                        : 'legendary',
-          ),
-        );
-        targets.push({
-          rule: rules[rules.length - 1],
-          slot: s,
-          preferred: prefer,
-        });
+        for (const conditions of alternatives) {
+          add(
+            (prefer
+              ? 'Preferred GA - '
+              : s.specificIds.length
+                ? 'Target - '
+                : greater.length || s.minGreater
+                  ? 'Greater - '
+                  : 'Upgrade - ') + s.slot,
+            conditions,
+            s.behavior === 'only'
+              ? 0
+              : s.behavior === 'highlight' || prefer
+                ? 2
+                : s.action,
+            colorFor(
+              b,
+              prefer
+                ? 'greater'
+                : /Charm/.test(s.slot)
+                  ? 'charm'
+                  : s.slot === 'Seal'
+                    ? 'seal'
+                    : s.rarity === 32
+                      ? 'mythic'
+                      : [16, 48].includes(s.rarity)
+                        ? 'unique'
+                        : greater.length || s.minGreater
+                          ? 'greater'
+                          : 'legendary',
+            ),
+          );
+          targets.push({
+            rule: rules[rules.length - 1],
+            slot: s,
+            preferred: prefer,
+          });
+        }
       }
     }
   }

@@ -1,5 +1,12 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.10
+
+1. Save a Starter Paladin and duplicate it. Upgrade Helm and copy the filter. Load the duplicate and reload. Return to the original. Check the upgraded code, the previous snapshot as a copy and Undo. Repeat with a full storage quota and separate saved profiles.
+2. Select Hide in Starter and open an untouched Endgame profile. Expect Show and no Hide rules. Return to Starter, cancel once, then confirm. Check the original code and the separate review before copying.
+3. In the Starter Paladin, try Legendary gloves with Life On Hit alone, an unrelated Greater Affix, and a starred Greater Strength. Only the last should trigger the preferred Greater Affix color. Check mixed requirements and Final rolls separately.
+4. Import fresh links in isolated browser sessions. Select every available profile. Compare the actual clipboard with the displayed code and decoded rules. Log blocked sources and empty profiles separately. A successful copy does not verify the game client.
+
 ## 0.9.0-rc.9
 
 1. Copy a Show filter and reload. Select Helm, Gloves and Boots. Close without applying. Check that the gear and clipboard are unchanged. Reload, resume, then clear the selection. Switch profiles and check draft isolation.

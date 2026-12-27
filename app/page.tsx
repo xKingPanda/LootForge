@@ -107,6 +107,12 @@ import {
 import { compile, hasGearTarget } from '@/filter/compiler';
 import { validatedCode } from '@/filter/codec';
 import { parseConfig, download, saveCurrent } from '@/storage/index';
+import {
+  copyBuild,
+  parseSavedBuild,
+  serializeSavedBuilds,
+  type SavedBuild,
+} from '@/storage/saved-builds';
 import { Insignia } from '@/components/forge/insignia';
 import { provider } from '@/importers/shared';
 import type { Build, Rule } from '@/types/index';
@@ -277,7 +283,7 @@ export default function Home() {
     [baseline, setBaseline] = useState<Build | null>(null),
     [past, setPast] = useState<HistoryEntry[]>([]),
     [future, setFuture] = useState<HistoryEntry[]>([]),
-    [saved, setSaved] = useState<Build[]>([]),
+    [library, setLibrary] = useState<SavedBuild[]>([]),
     [view, setView] = useState('editor'),
     [mode, setMode] = useState('manual'),
     [url, setUrl] = useState(''),
@@ -303,6 +309,8 @@ export default function Home() {
     'idle',
   );
   const [savedVersion, setSavedVersion] = useState<Build | null>(null);
+  const saved = library.map(({ snapshot, draft }) => draft ?? snapshot);
+  const libraryVersion = useRef<string | null>(null);
   const savedNow =
     !!build && savedVersion === build && saved.some((x) => x.id === build.id);
   const copySequence = useRef(0);
@@ -483,19 +491,20 @@ export default function Home() {
         );
       }
       try {
-        const raw = localStorage.getItem('sanctum.saved') || '[]';
+        libraryVersion.current = localStorage.getItem('sanctum.saved');
+        const raw = libraryVersion.current || '[]';
         const candidates = JSON.parse(raw);
         if (!Array.isArray(candidates)) throw Error('Invalid saved collection');
-        const good: Build[] = [];
+        const good: SavedBuild[] = [];
         let rejected = 0;
         for (const value of candidates) {
           try {
-            good.push(parseConfig(JSON.stringify(value)));
+            good.push(parseSavedBuild(value));
           } catch {
             rejected++;
           }
         }
-        setSaved(good);
+        setLibrary(good);
         if (rejected) {
           localStorage.setItem('sanctum.recovery.saved', raw);
           toast.error(
@@ -681,10 +690,21 @@ export default function Home() {
         <Shield /> Loading your forge…
       </div>
     );
-  const persist = (list: Build[]) => {
+  const persist = (list: SavedBuild[]) => {
     try {
-      localStorage.setItem('sanctum.saved', JSON.stringify(list));
-      setSaved(list);
+      if (
+        latest.current.storageConflict ||
+        localStorage.getItem('sanctum.saved') !== libraryVersion.current
+      ) {
+        toast.error(
+          'Another tab changed your builds. Export your changes before reloading.',
+        );
+        return false;
+      }
+      const raw = serializeSavedBuilds(list);
+      localStorage.setItem('sanctum.saved', raw);
+      libraryVersion.current = raw;
+      setLibrary(list);
       return true;
     } catch {
       toast.error('Could not save. Export a configuration backup.');
@@ -702,13 +722,30 @@ export default function Home() {
       toast.error('Original reset snapshot could not be saved.');
       return;
     }
-    if (persist([...saved.filter((s) => s.id !== build.id), build])) {
+    if (
+      persist([
+        ...library.filter((s) => s.snapshot.id !== build.id),
+        { snapshot: build },
+      ])
+    ) {
       if (!build.source) setBaseline(build);
       clearTimeout(saveTimer.current);
       setSavedVersion(build);
       saveTimer.current = setTimeout(() => setSavedVersion(null), 2200);
       return true;
     }
+  };
+  const preserveCurrent = (savedOnly = false) => {
+    if (latest.current.storageConflict || latest.current.build !== build)
+      return false;
+    const entry = library.find((s) => s.snapshot.id === build.id);
+    if (!entry)
+      return savedOnly || !(configured || build.source || loadedFile) || save();
+    const current = JSON.stringify(build);
+    if (current === JSON.stringify(entry.draft ?? entry.snapshot)) return true;
+    const draft =
+      current === JSON.stringify(entry.snapshot) ? undefined : build;
+    return persist(library.map((s) => (s === entry ? { ...s, draft } : s)));
   };
   const resetImportContext = () => {
     importRequest.current++;
@@ -720,6 +757,19 @@ export default function Home() {
     setError('');
   };
   const load = (b: Build) => {
+    if (latest.current.storageConflict || latest.current.build !== build)
+      return false;
+    if (b.id === build.id) {
+      cancelImport();
+      setView('editor');
+      return true;
+    }
+    if (!preserveCurrent()) {
+      setError(
+        'Could not save your changes. Export a backup before switching.',
+      );
+      return false;
+    }
     resetImportContext();
     edit(b);
     let original = b;
@@ -734,6 +784,7 @@ export default function Home() {
     setBaseline(original);
     setView('editor');
     setUrl(b.source || '');
+    return true;
   };
   const changeClass = (cls: string) => {
     if (cls === build.class) return;
@@ -823,8 +874,7 @@ export default function Home() {
             return;
           }
           const backup = {
-            ...build,
-            id: crypto.randomUUID(),
+            ...copyBuild(build),
             name: 'Before refresh · ' + build.name.slice(0, 180),
           };
           try {
@@ -842,7 +892,7 @@ export default function Home() {
             );
             return;
           }
-          if (!persist([...saved, backup])) return;
+          if (!persist([...library, { snapshot: backup }])) return;
           const transfers = [checked, backup].flatMap((destination) => [
             carryCopiedFilters(build, destination),
             carryManualProgress(build, destination),
@@ -870,7 +920,7 @@ export default function Home() {
       return;
     }
     const imported = applyStage(r.build, 'starter');
-    if ((configured || build.source) && !save())
+    if (!preserveCurrent())
       throw Error(
         'Could not save your current build. Export a backup before switching.',
       );
@@ -1014,8 +1064,11 @@ export default function Home() {
       const text = await file.text();
       if (request !== importRequest.current) return;
       if (config) {
-        load(parseConfig(text));
-        toast.success('Build configuration imported.');
+        const backup = parseConfig(text);
+        const exists =
+          build.id === backup.id || saved.some((s) => s.id === backup.id);
+        if (load(exists ? copyBuild(backup) : backup))
+          toast.success('Build configuration imported.');
       } else {
         applyImport(text, undefined, '');
         setLoadedFile(file.name);
@@ -1048,12 +1101,57 @@ export default function Home() {
   };
   const changeVariant = (id: string) => {
     try {
-      const next = switchVariant(build, id);
-      edit(
-        build.stage && !next.stage
-          ? applyStage(next, build.stage, build.unmatched)
-          : next,
+      const selected = switchVariant(build, id);
+      if (selected === build) return;
+      const savedProfile = saved.find(
+        (s) =>
+          s.id === selected.id &&
+          s.variants?.activeId === id &&
+          s.variants.entries.some((v) => v.build?.id === build.id),
       );
+      const profile = savedProfile
+        ? { ...savedProfile, variants: selected.variants }
+        : selected;
+      const next =
+        build.stage && !profile.stage
+          ? applyStage(
+              profile,
+              build.stage,
+              build.unmatched === 'dim' ? 'dim' : 'show',
+            )
+          : profile;
+      const hides =
+        next.unmatched === 'hide' ||
+        compile(next).filter.rules.some((r) => r.enabled && r.visibility === 3);
+      const apply = () => {
+        if (!preserveCurrent(true)) return;
+        if (quick && (hides || next.unmatched !== 'show')) setMode('manual');
+        edit(next);
+        if (!hides && build.unmatched === 'hide' && next.unmatched === 'show')
+          toast(
+            'Other gear stays visible in this profile. Your previous profile keeps its Hide settings.',
+          );
+      };
+      if (hides) {
+        setConfirm({
+          title: 'Switch to a profile that hides loot?',
+          label: 'Switch profile',
+          body: (
+            <>
+              <span>
+                {next.variant || next.name} has its own Hide settings. Review
+                them before copying.
+              </span>
+              <StageChanges changes={newlyHidden(build, next)} />
+            </>
+          ),
+          comparison: { before: build, after: next },
+          collapseComparison: true,
+          action: apply,
+        });
+        return;
+      }
+      apply();
     } catch (e) {
       setError((e as Error).message);
     }
@@ -1186,14 +1284,16 @@ export default function Home() {
   const resumeBuild = (candidate: Build) => {
     if (storageConflict || busy) return;
     if (candidate === build) return cancelImport();
-    if (switching && !save()) {
-      setError(
-        'Could not save your current build. Export a backup before switching.',
-      );
-      return;
+    if (load(candidate)) {
+      if (
+        quick &&
+        candidate.stage &&
+        candidate.unmatched === 'show' &&
+        !compile(candidate).filter.rules.some((r) => r.visibility === 3)
+      )
+        setMode('quick');
+      toast.success('Continued your saved build.');
     }
-    load(candidate);
-    toast.success('Continued your saved build.');
   };
   const openLink = (text = url, pasted = false) => {
     if (busy || storageConflict) return;
@@ -2606,7 +2706,9 @@ export default function Home() {
                 className="saved-grid"
                 aria-label="Builds saved in this browser"
               >
-                {saved.map((b) => {
+                {library.map((entry) => {
+                  const { snapshot, draft } = entry;
+                  const b = draft ?? snapshot;
                   const targets = b.equipment.filter(
                     (s) => s.enabled && hasTarget(s),
                   ).length;
@@ -2615,22 +2717,41 @@ export default function Home() {
                       <BuildTitle
                         value={b.name}
                         label={'Rename ' + b.name}
-                        onChange={(name) =>
-                          persist(
-                            saved.map((x) =>
-                              x.id === b.id ? { ...x, name } : x,
-                            ),
+                        onChange={(name) => {
+                          const renamed = {
+                            snapshot: { ...snapshot, name },
+                            draft: draft && { ...draft, name },
+                          };
+                          if (
+                            persist(
+                              library.map((x) => (x === entry ? renamed : x)),
+                            ) &&
+                            build.id === b.id
                           )
-                        }
+                            setBuild({ ...build, name });
+                        }}
                       />
 
                       <p className="fine">
                         {b.class} · {b.preset} · {targets}{' '}
                         {targets === 1 ? 'target' : 'targets'}
+                        {draft && (
+                          <>
+                            {' · Latest edits · '}
+                            <button
+                              className="bare"
+                              disabled={storageConflict}
+                              onClick={() => load(copyBuild(snapshot))}
+                            >
+                              Open last save as a copy
+                            </button>
+                          </>
+                        )}
                       </p>
                       <div className="saved-actions">
                         <button
                           onClick={() => load(b)}
+                          disabled={storageConflict}
                           aria-label={'Load build ' + b.name}
                         >
                           Load build
@@ -2654,11 +2775,12 @@ export default function Home() {
                           onClick={() => {
                             if (
                               persist([
-                                ...saved,
+                                ...library,
                                 {
-                                  ...b,
-                                  id: crypto.randomUUID(),
-                                  name: b.name.slice(0, 193) + ' (copy)',
+                                  snapshot: {
+                                    ...copyBuild(b),
+                                    name: b.name.slice(0, 193) + ' (copy)',
+                                  },
                                 },
                               ])
                             )
@@ -2679,7 +2801,7 @@ export default function Home() {
                                 (b.name || 'Untitled build') +
                                 '” from this browser? This cannot be undone.',
                               action: () => {
-                                if (persist(saved.filter((x) => x.id !== b.id)))
+                                if (persist(library.filter((x) => x !== entry)))
                                   toast.success('Build deleted');
                               },
                             })

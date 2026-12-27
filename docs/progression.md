@@ -2,6 +2,10 @@
 
 ## Return to a guide
 
+**Load build** resumes the latest edits, including gear upgrades made since your last save. In **Saved builds**, **Open last save as a copy** gives you the earlier version under a separate identity. Save again to replace your snapshot. If browser storage fills up or another tab changes the library, resolve the conflict or export your configuration before switching.
+
+When you leave Hide for a new guide profile, the new profile starts with Show. Dim carries over. Returning to a profile with Hide opens a review first. Cancel to leave your current profile untouched. Only an explicit copy changes your clipboard.
+
 Paste a familiar link and choose **Continue build**. This opens the current or saved build in this browser, with its variant, gear settings and pins. If several versions match, choose one by name. No guide fetch is needed to continue. A cached guide is the original import and can differ from your edited build.
 
 Check the displayed season when a guide does not specify one. Known incompatible seasons, old catalogs and mismatched explicit profiles do not qualify. **Start fresh from site** downloads another copy at the initial settings. To keep your changes while checking the latest guide, continue first and use **Refresh guide**.

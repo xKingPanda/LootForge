@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-rc.10 (unpublished)
+
+- Resume your latest gear choices after switching saved builds or guide profiles. Open the last explicit save as a separate copy when you need it.
+- A new guide profile starts with Show when you leave Hide. Returning to a profile that hides drops asks for confirmation before switching.
+- The preferred Greater Affix color now requires a starred guide stat to roll Greater, even on long lists of alternatives. Ordinary matches keep their normal highlight.
+
 ## 0.9.0-rc.9 (unpublished)
 
 - Select upgraded gear together, resume an unfinished selection and see which targets can advance in one filter. A blocked item can stay unchanged while others advance.
