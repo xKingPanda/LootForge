@@ -565,8 +565,7 @@ export default function Home() {
                 {hides.map((r) => r.name).join(', ')}
               </span>
               <HideSamples build={build} code={code} />
-              Hide is experimental. Compare these examples in a separate Diablo
-              IV filter before relying on it.
+              Hide is experimental. Keep Show active during play.
             </>
           ),
           action: () => generate(true),

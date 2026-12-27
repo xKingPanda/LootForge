@@ -3319,6 +3319,13 @@ main select:focus-visible {
   display: block;
   margin-bottom: 12px;
 }
+body:has(.hide-review) [data-sonner-toaster] {
+  visibility: hidden;
+}
+.hide-review {
+  display: block;
+  margin-bottom: 10px;
+}
 .hide-sample {
   display: flex;
   align-items: center;

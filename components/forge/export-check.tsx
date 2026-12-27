@@ -123,7 +123,7 @@ export function HideSamples({ build, code }: { build: Build; code: string }) {
     return hidden ? [{ ...hidden, slot: s.label, key: s.key }] : [];
   });
   return (
-    <span className="stage-changes">
+    <span className="hide-review">
       {seasonal && (
         <span className="hide-sample">
           <strong>{seasonal}</strong>
