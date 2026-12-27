@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0-rc.1
+
+- Launch the local Windows editor from Loot Forge.exe without an open terminal. Reopen or exit from the notification area. The launcher checks the runtime and avoids starting duplicate servers.
+- Try an offline example and preview drops with first filter help. Existing saved builds skip the introduction.
+- Check browser support on guide links. Missing or disconnected helpers fall back to a direct request when possible.
+- Package an offline moderator sheet for five first-time players. Human usability and native game acceptance remain open.
+- Test the extracted ZIP and verify its download before distributing the unsigned Windows preview.
+
 ## 0.8.0-rc.1
 
 - Set stages per equipment slot and keep choices across changes to the build stage, saves and reloads. Gear plan lists independent stages and missing targets.

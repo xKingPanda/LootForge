@@ -30,6 +30,13 @@ export function buildInfo(root, command, edition) {
     'types',
   ])
     scan(folder);
+  for (const file of [
+    'scripts/browser-setup.mjs',
+    'scripts/portable-server.mjs',
+    'scripts/portable.mjs',
+  ]) {
+    hash.update(readFileSync(join(root, file), 'utf8').replace(/\r\n/g, '\n'));
+  }
   hash.update(
     JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version,
   );

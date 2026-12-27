@@ -58,6 +58,12 @@ test(
       assert.ok(readFileSync(resolve(companion, file)).length > 0);
       assert.equal((await fetch(origin + '/Mobalytics/' + file)).status, 404);
     }
+    const status = await (await fetch(origin + '/api/browser-status')).json();
+    assert.deepEqual(Object.keys(status).sort(), ['available', 'reason']);
+    assert.equal(status.available, status.reason === 'ready');
+    assert.ok(
+      ['ready', 'missing-brave', 'unavailable'].includes(status.reason),
+    );
     const release = await (await fetch(origin + '/api/version')).json();
     assert.equal(release.channel, 'Portable');
     const read = (name) => readFileSync(resolve(runtime, '..', name), 'utf8');

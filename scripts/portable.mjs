@@ -221,4 +221,10 @@ writeFileSync(
 execFileSync(process.execPath, ['scripts/game-pilot.mjs', out], {
   stdio: 'inherit',
 });
+for (const script of ['scripts/usability.mjs', 'scripts/launcher/build.mjs']) {
+  execFileSync(process.execPath, [script, out], {
+    stdio: 'inherit',
+    windowsHide: true,
+  });
+}
 console.log('Portable build', release.source, 'in', out);

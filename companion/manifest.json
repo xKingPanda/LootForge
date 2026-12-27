@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Loot Forge Build Import",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Send one selected Diablo IV guide to your local Loot Forge editor.",
   "background": {
     "service_worker": "worker.js"
