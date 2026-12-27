@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { StatImpact } from './stat-impact';
 import { affixesForSlot, hasTarget, stageTarget } from '@/data/index';
 import {
   aspects,
@@ -95,7 +97,7 @@ export function resolveImported(
         { id: choice.id, greater: false, mode: 'preferred' as const },
       ];
       next.minimum = build.stage
-        ? stageTarget(next, build.stage).minimum
+        ? stageTarget(next, s.stageOverride ?? build.stage).minimum
         : Math.max(1, s.minimum);
       return next;
     }),
@@ -108,6 +110,15 @@ export function VariantReview({
   build: Build;
   onChange: (b: Build) => void;
 }) {
+  const [preview, setPreview] = useState<{
+    build: Build;
+    field: string;
+    id: number;
+  }>();
+  const apply = (next: Build) => {
+    setPreview(undefined);
+    onChange(next);
+  };
   const fields = [
     ...new Set(
       build.equipment
@@ -133,24 +144,40 @@ export function VariantReview({
         const choices = replacements(build, slots, aspect).sort((a, b) =>
           a.name.localeCompare(b.name),
         );
+        const choice =
+          preview?.build === build && preview.field === field
+            ? choices.find((c) => c.id === preview.id)
+            : undefined;
+        const note = resolveImported(build, field);
+        const match = choice && resolveImported(build, field, choice.id);
+        const action = aspect ? 'Use aspect' : 'Use on drops';
+        const targets = slots.map((s) => s.slot).join(', ');
         return (
-          <div key={field} className="resolve-line">
+          <div
+            key={field}
+            className="resolve-line"
+            role="group"
+            aria-label={targets + ' · ' + labels[field]}
+          >
             <div>
-              <b>{labels[field]}</b>
-              <small>{slots.map((s) => s.slot).join(' · ')}</small>
+              <b>
+                {targets} · {labels[field]}
+              </b>
+              <small>Guide · {field}</small>
             </div>
             {choices.length > 0 && (
               <select
-                aria-label={'Replace ' + labels[field]}
-                value=""
-                onChange={(e) => {
-                  if (e.target.value)
-                    onChange(
-                      resolveImported(build, field, Number(e.target.value)),
-                    );
-                }}
+                aria-label={'Replace ' + labels[field] + ' on ' + targets}
+                value={choice?.id ?? ''}
+                onChange={(e) =>
+                  setPreview(
+                    e.target.value
+                      ? { build, field, id: Number(e.target.value) }
+                      : undefined,
+                  )
+                }
               >
-                <option value="" disabled>
+                <option value="">
                   {aspect ? 'Choose aspect…' : 'Choose affix…'}
                 </option>
                 {choices.map((c) => (
@@ -160,12 +187,30 @@ export function VariantReview({
                 ))}
               </select>
             )}
-            <button
-              onClick={() => onChange(resolveImported(build, field))}
-              title="Keep the original in item notes and omit it from the filter"
-            >
-              {slots.length > 1 ? 'Match charms only' : 'Keep as note'}
-            </button>
+            {match && <button onClick={() => apply(match)}>{action}</button>}
+            <button onClick={() => apply(note)}>Keep as note</button>
+            <div className="stat-impact" role="status">
+              {aspect ? (
+                'Aspects are crafting references. Drops match by item type and stats.'
+              ) : choice ? (
+                <>
+                  {choice.name} counts toward a match. A note adds no drop
+                  requirement.
+                </>
+              ) : choices.length ? (
+                'Choose a stat to preview a match. A note adds no drop requirement.'
+              ) : (
+                'No compatible replacement. A note adds no drop requirement.'
+              )}
+              {match && (
+                <StatImpact
+                  note={note}
+                  match={match}
+                  slots={slots}
+                  action={action}
+                />
+              )}
+            </div>
           </div>
         );
       })}

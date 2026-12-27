@@ -665,6 +665,7 @@ void test('previewing an imported stat leaves the full export blocked until a ch
     const text = document.body.textContent!;
     assert.match(text, /ranks-oppressive/);
     assert.match(text, /Amulet/);
+    assert.match(text, /1 to 2 matching stats/);
     assert.match(text, /Simulated/);
     assert.match(text, /Highlighted/);
     assert.match(text, /Visible/);
@@ -674,6 +675,7 @@ void test('previewing an imported stat leaves the full export blocked until a ch
     assert.ok(button);
     await act(async () => button.click());
     assert.equal(applied.length, 1);
+    assert.doesNotMatch(document.body.textContent!, /Simulated drop/);
     assert.deepEqual(compile(applied[0]).errors, []);
     assert.equal(
       applied[0].equipment.find((s) => s.slot === 'Amulet')!.minimum,

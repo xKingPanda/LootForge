@@ -1,5 +1,6 @@
 'use client';
 import { needsChoice } from './variant-review';
+import { StatImpact } from './stat-impact';
 import { ArmorFigure } from './armor-figure';
 import { aspectById } from '@/data/aspect-catalog';
 import { rollLimit } from '@/filter/roll-limit';
@@ -112,6 +113,43 @@ function title(s: Equipment) {
       : s.slot)
   );
 }
+function ExtraStat({
+  slot,
+  index,
+  draft,
+  onChange,
+}: {
+  slot: Equipment;
+  index: number;
+  draft: (patch: Partial<Equipment>) => Build;
+  onChange: (next: Build) => void;
+}) {
+  const stat = reviewedAffix(slot, slot.unresolved[index]);
+  const note = draft(classifyReviewedStat(slot, index, true));
+  const match =
+    stat &&
+    (slot.affixes.length < 4 || slot.affixes.some((a) => a.id === stat.id))
+      ? draft(classifyReviewedStat(slot, index, false))
+      : undefined;
+  return (
+    <>
+      <div className="stat-impact">
+        {!stat
+          ? 'No single compatible match.'
+          : !match
+            ? 'Four stats are selected. Mark one as Crafted or remove it to make room.'
+            : 'Use on drops includes this stat in matching.'}{' '}
+        A crafting note adds no drop requirement.
+        {match && <StatImpact note={note} match={match} slots={[slot]} />}
+      </div>
+      <button onClick={() => onChange(note)}>Save as note</button>
+      <button disabled={!match} onClick={() => match && onChange(match)}>
+        Use on drops
+      </button>
+    </>
+  );
+}
+
 export function Armory({
   build,
   onChange,
@@ -144,13 +182,13 @@ export function Armory({
   const occupied = hasTarget(s),
     active = s.affixes.filter((a) => a.mode !== 'ignored'),
     slotErrors = errors.filter((e) => e.startsWith(s.slot + ':'));
-  const edit = (patch: Partial<Equipment>) =>
-    onChange({
-      ...build,
-      equipment: build.equipment.map((x) =>
-        x.slot === s.slot ? { ...x, ...patch, enabled: true } : x,
-      ),
-    });
+  const draft = (patch: Partial<Equipment>): Build => ({
+    ...build,
+    equipment: build.equipment.map((x) =>
+      x.slot === s.slot ? { ...x, ...patch, enabled: true } : x,
+    ),
+  });
+  const edit = (patch: Partial<Equipment>) => onChange(draft(patch));
   const clear = () => {
     onChange(clearTarget(build, s.slot));
     setQuery('');
@@ -717,31 +755,21 @@ export function Armory({
               {s.unresolved.map((x, i) =>
                 needsChoice(x) ? null : (
                   <div className="unresolved" key={i} tabIndex={-1}>
-                    <span>{x}</span>
-                    {x.startsWith(overflowPrefix) && (
-                      <>
-                        <button
-                          title="Keep in notes, not drop requirements"
-                          onClick={() => edit(classifyReviewedStat(s, i, true))}
-                        >
-                          Save as note
-                        </button>
-                        <button
-                          disabled={
-                            !reviewedAffix(s, x) ||
-                            (s.affixes.length >= 4 &&
-                              !s.affixes.some(
-                                (a) => a.id === reviewedAffix(s, x)?.id,
-                              ))
-                          }
-                          title="Move or remove an existing affix first if all four drop affixes are selected"
-                          onClick={() =>
-                            edit(classifyReviewedStat(s, i, false))
-                          }
-                        >
-                          Use on drops
-                        </button>
-                      </>
+                    <span>
+                      <b>{s.slot}</b> · {x}
+                    </span>
+                    {x.startsWith(overflowPrefix) ? (
+                      <ExtraStat
+                        slot={s}
+                        index={i}
+                        draft={draft}
+                        onChange={onChange}
+                      />
+                    ) : (
+                      <span>
+                        Discard removes this entry without adding a drop
+                        requirement.
+                      </span>
                     )}
                     <button
                       onClick={() =>
