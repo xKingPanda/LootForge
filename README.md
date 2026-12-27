@@ -6,7 +6,7 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 [Supported guides and limitations](docs/compatibility.md) · [Stable release checklist](docs/release.md) · [Season updates](docs/season-update.md)
 
-This branch builds an unpublished 0.9.0-rc.7. Paste a guide, pick a variant and choose **Copy filter**. Paste the same link later to [continue a saved build](docs/progression.md#return-to-a-guide). Use **Found an upgrade?** to [update several items together](docs/progression.md#update-several-items) and copy one new code. For [manual setup](docs/portable.md#enter-rules-manually), the checklist can show which rules to replace in a completed filter.
+This branch builds an unpublished 0.9.0-rc.8. Paste a public guide link, check the two sample drops and choose **Copy filter** or [Set up by hand](docs/portable.md#enter-rules-manually). Use **Found an upgrade?** to [update several items together](docs/progression.md#update-several-items). Paste the same link later to [continue a saved build](docs/progression.md#return-to-a-guide).
 
 The [five-player study](docs/usability.md#frozen-rc3-study) uses the frozen rc.3 ZIP. The public download remains rc.1. Native game import and player testing are still pending.
 
@@ -42,10 +42,10 @@ To try progression, open an example and choose **Gear plan**. After a client upd
 
 <img align="right" width="242" src="docs/stages.png" alt="A Paladin build with six stages and separate visibility controls">
 
-1. Paste a link and press Enter. Try [Shield of Retribution](https://maxroll.gg/d4/build-guides/shield-of-retribution-paladin-guide) or open an offline example. The nine archived guides have 33 variants. Live guides can change.
-2. Check the variant. The variant chooses the gear. Your stage sets how closely a drop should match it.
-3. Start with **Show**. A highlight flags a possible upgrade. Check **Review issues** for missing stats.
-4. Open **Preview exact export** to see examples decoded from your current rules. Preset checks cover standard combinations only. Choose **Copy filter**. Import the code into a separate Diablo IV filter. Keep your previous filter until you compare real drops with the preview. If the game rejects the code, choose **Save rule list** and enter the rules in order.
+1. Paste one link in the build field. Try [Shield of Retribution](https://maxroll.gg/d4/build-guides/shield-of-retribution-paladin-guide) or open an offline example. The nine archived guides have 33 variants. Live guides can change.
+2. The **Guide profile** selects the gear. **Drop strictness** sets the match threshold. **Broad** uses the editor's Season start stage with **Show**. Quick view simulates a highlighted drop and one missing a matching stat when it can verify both against your export.
+3. Check any skipped items. Choose **Open editor** to resolve missing stats or customize the filter. Choose **Quick view** to return with your edits.
+4. Choose **Copy filter** to test the code in a separate Diablo IV filter. Keep your original filter. If the game rejects the code, choose **Set up by hand**. When available, **Fewer rules** skips bonus color tiers to shorten the checklist. **All rules** follows the exact export.
 
 | Stage | Ordinary gear to highlight |
 | --- | --- |

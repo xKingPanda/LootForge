@@ -15,7 +15,7 @@ import {
   type UpgradePlan,
 } from '@/filter/upgrade-plan';
 import type { CopiedFilter } from '@/storage/copied-filter';
-import { manualSetup } from '@/filter/manual-setup';
+import { compactManualSetup, manualSetup } from '@/filter/manual-setup';
 import {
   manualUpdate,
   readManualProgress,
@@ -184,7 +184,12 @@ function checklistChanges(offer: UpgradePlan, saved: ManualProgress) {
     (offer.changes.length !== 1 || offer.changes[0].item.slot !== slot)
   )
     return null;
-  const plan = slot === null ? offer.exportPlan : manualSetup(offer.next, slot);
+  const plan = saved.compact
+    ? compactManualSetup(offer.exportPlan)
+    : slot === null
+      ? offer.exportPlan
+      : manualSetup(offer.next, slot);
+  if (!plan) return null;
   const update = manualUpdate(saved, { ...plan, slot });
   return (
     update && {

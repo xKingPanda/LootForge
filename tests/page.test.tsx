@@ -7,6 +7,7 @@ import { validatedCode } from '../filter/codec';
 import { readCopiedFilter } from '../storage/copied-filter';
 import { companionReady, readGuide } from '../importers/browser-guide';
 import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
+import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
@@ -22,6 +23,7 @@ import { release } from '../lib/release';
 import { TargetBehavior } from '../components/forge/target-behavior';
 import { AspectIdentity } from '../components/forge/aspects';
 import aspectIcons from '../data/aspect-icons.json';
+import './manual-session.test';
 
 void test('Aspect artwork uses verified URLs and recovers from missing or failed images', async () => {
   const { window } = parseHTML(
@@ -172,11 +174,81 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
         document.querySelector('#build-url, textarea[aria-label="Build name"]'),
       );
       assert.equal(document.querySelector('.variant-controls'), null);
-      if (saved)
+      if (saved) {
         assert.equal(
           JSON.parse(storage.get('sanctum.current')!).build.name,
           'Saved hook regression',
         );
+      } else {
+        const input = document.querySelector<HTMLInputElement>('#build-url')!;
+        const paste = async (text: string) => {
+          const event = new window.Event('paste', {
+            bubbles: true,
+            cancelable: true,
+          });
+          Object.assign(event, {
+            clipboardData: {
+              getData: (type: string) => (type === 'text/plain' ? text : ''),
+            },
+          });
+          await act(async () => {
+            input.dispatchEvent(event);
+          });
+          assert.ok(event.defaultPrevented);
+        };
+        const requests: unknown[] = [];
+        const originalFetch = globalThis.fetch;
+        globalThis.fetch = async (path, init) => {
+          if (path !== '/api/import') return Response.json(release);
+          requests.push({ method: init?.method, body: init?.body });
+          return Response.json({ payload: shield });
+        };
+        try {
+          const url = 'https://maxroll.gg/d4/planner/abc123#2';
+          await paste(url + ' or https://maxroll.gg/d4/planner/xyz456');
+          assert.deepEqual(requests, []);
+          assert.equal(input.value, '');
+          assert.match(
+            document.querySelector('#validation-summary')?.textContent ?? '',
+            /one public HTTPS build link/i,
+          );
+          await paste('Try my Paladin build ' + url + '. Good luck!');
+          assert.deepEqual(requests, [
+            { method: 'POST', body: JSON.stringify({ url }) },
+          ]);
+          assert.deepEqual(errors, []);
+          assert.equal(document.querySelector('#validation-summary'), null);
+          const quick = document.querySelector('.quick-filter');
+          assert.ok(quick);
+          assert.equal(
+            quick.querySelector('#quick-profile option:checked')?.textContent,
+            'Midgame',
+          );
+          assert.deepEqual(
+            [...quick.querySelectorAll('.quick-drop strong')].map((el) =>
+              el.textContent?.trim(),
+            ),
+            ['Highlighted', 'Visible'],
+          );
+          const actions = [...quick.querySelectorAll('button:enabled')];
+          assert.ok(
+            actions.some((b) => b.textContent?.trim() === 'Copy filter'),
+          );
+          const edit = actions.find(
+            (b) => b.textContent?.trim() === 'Open editor',
+          );
+          assert.ok(edit);
+          await act(async () => {
+            edit.dispatchEvent(new window.Event('click', { bubbles: true }));
+          });
+          assert.ok(
+            document.querySelector('textarea[aria-label="Build name"]'),
+          );
+          assert.equal(document.querySelector('.quick-filter'), null);
+        } finally {
+          globalThis.fetch = originalFetch;
+        }
+      }
     } finally {
       await act(async () => root.unmount());
     }

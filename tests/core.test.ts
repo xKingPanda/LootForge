@@ -7,6 +7,8 @@ import './manual-progress.test';
 import './comparison.test';
 import './refresh.test';
 import './resume-guide.test';
+import './paste-link.test';
+import './first-filter.test';
 import './export-check.test';
 import { verifyBuild } from '../filter/verify-build';
 import { exportSamples } from '../filter/export-check';

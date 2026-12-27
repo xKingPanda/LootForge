@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-rc.8 (unpublished)
+
+- Paste one public link directly from a shared message. Quick view opens the selected profile with a broad filter and shows two simulated drops when a verified pair is available.
+- Copy from Quick view or switch to the full editor. Check skipped gear before approving partial highlights. Existing builds and local copies still ask which version to open.
+- Enter fewer rules by omitting bonus color tiers from eligible manual checklists. Resume by profile and review upgrades even if you have never copied a code.
+- Review the settings a stage change would replace on customized items. Pinned items keep their own requirements.
+
 ## 0.9.0-rc.7 (unpublished)
 
 - Continue a saved build by pasting its guide link. Choose between matching versions or start fresh from the site.

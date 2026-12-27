@@ -1,10 +1,11 @@
 import { decode, validatedCode } from '../filter/codec';
-import { manualSetup } from '../filter/manual-setup';
+import { compactManualSetup, manualSetup } from '../filter/manual-setup';
 import { matchingRefreshProfiles } from '../importers/refresh';
 import type { Build } from '../types/index';
 
 type ManualPlan = {
   slot: string | null;
+  compact?: true;
   code: string;
   skipped: string[];
 };
@@ -34,6 +35,7 @@ function validCount(entered: number) {
 function sameScope(saved: ManualProgress, plan: ManualPlan) {
   return (
     saved.slot === plan.slot &&
+    saved.compact === plan.compact &&
     saved.skipped.length === plan.skipped.length &&
     saved.skipped.every((name, i) => name === plan.skipped[i])
   );
@@ -107,9 +109,10 @@ export function readManualProgress(build: Build): ManualProgress | null {
   try {
     const raw = localStorage.getItem(progressKey(build));
     if (!raw) return null;
-    const { slot, code, skipped, entered, pending } = JSON.parse(raw);
+    const { slot, code, skipped, entered, pending, compact } = JSON.parse(raw);
     if (
       (slot !== null && typeof slot !== 'string') ||
+      (compact !== undefined && (compact !== true || slot !== null)) ||
       typeof code !== 'string' ||
       !code ||
       !Array.isArray(skipped) ||
@@ -117,7 +120,13 @@ export function readManualProgress(build: Build): ManualProgress | null {
       !validCount(entered)
     )
       return null;
-    const saved = { slot, code, skipped, entered };
+    const saved: ManualProgress = {
+      slot,
+      code,
+      skipped,
+      entered,
+      ...(compact && { compact: true as const }),
+    };
     if (pending === undefined) return saved;
     if (!pendingUpdate({ ...saved, pending })) return null;
     return {
@@ -133,13 +142,17 @@ export function saveManualProgress(
   build: Build,
   value: ManualProgress,
 ): boolean {
-  const { slot, code, skipped, entered, pending } = value;
-  if (!validCount(entered) || (pending !== undefined && !pendingUpdate(value)))
+  const { slot, code, skipped, entered, pending, compact } = value;
+  if (
+    (compact !== undefined && (compact !== true || slot !== null)) ||
+    !validCount(entered) ||
+    (pending !== undefined && !pendingUpdate(value))
+  )
     return false;
   try {
     localStorage.setItem(
       progressKey(build),
-      JSON.stringify({ slot, code, skipped, entered, pending }),
+      JSON.stringify({ slot, code, skipped, entered, compact, pending }),
     );
     return true;
   } catch {
@@ -165,6 +178,52 @@ export function enteredCount(
   return saved.entered;
 }
 
+export function checklistStatus(
+  build: Build,
+  full: ReturnType<typeof manualSetup>,
+) {
+  const saved = readManualProgress(build);
+  if (!saved?.entered) return null;
+  const { slot } = saved;
+  const scope = slot
+    ? slot + ' only'
+    : saved.compact
+      ? 'Fewer rules'
+      : saved.skipped.length
+        ? 'Ready rules'
+        : 'All rules';
+  try {
+    const selected =
+      slot !== null
+        ? manualSetup(build, slot)
+        : saved.compact
+          ? compactManualSetup(full)
+          : full;
+    if (selected) {
+      const current = { ...selected, slot };
+      const total = current.filter.rules.length;
+      const entered = enteredCount(saved, current, total);
+      if (entered)
+        return {
+          state: entered === total ? 'complete' : 'started',
+          scope,
+          entered,
+          total,
+        } as const;
+      const edit = manualUpdate(saved, current);
+      if (edit)
+        return {
+          state: 'replace',
+          scope,
+          remaining: edit.indices.length - edit.replaced,
+        } as const;
+    }
+  } catch {
+    // The previously selected item may no longer be available.
+  }
+  return { state: 'changed', scope } as const;
+}
+
 // Inactive snapshots omit variants. Restore the key used when that profile
 // was selected, including its position in its own version of the guide.
 function selectedProfile(workspace: Build, profile: Build) {
@@ -184,7 +243,10 @@ export function carryManualProgress(current: Build, refreshed: Build): boolean {
     const saved = readManualProgress(from);
     if (!saved?.entered || saved.pending) continue;
     try {
-      const plan = { ...manualSetup(to, saved.slot), slot: saved.slot };
+      const full = manualSetup(to, saved.slot);
+      const selected = saved.compact ? compactManualSetup(full) : full;
+      if (!selected) continue;
+      const plan = { ...selected, slot: saved.slot };
       if (
         !enteredCount(saved, plan, plan.filter.rules.length) &&
         !manualUpdate(saved, plan)

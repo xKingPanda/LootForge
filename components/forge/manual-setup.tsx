@@ -1,7 +1,11 @@
 import { useMemo, useRef, useState } from 'react';
 import { Check, Download, ShieldCheck, Undo2, X } from 'lucide-react';
 import { stages, uniques } from '@/data/index';
-import { manualSetup, setupTargets } from '@/filter/manual-setup';
+import {
+  compactManualSetup,
+  manualSetup,
+  setupTargets,
+} from '@/filter/manual-setup';
 import { highlightColor, manualRules, ruleAction } from '@/filter/manual';
 import { firstSetupChange } from '@/filter/comparison';
 import { affixNames, explain } from '@/filter/explain';
@@ -16,6 +20,7 @@ import {
 } from '@/storage/manual-progress';
 import type { Build, NativeFilter, Rule } from '@/types/index';
 import { ExportCheck } from './export-check';
+import { guideTitle, strictness } from './guide-labels';
 
 function RuleStep({ rule, number }: { rule: Rule; number: number }) {
   const color = highlightColor(rule);
@@ -62,6 +67,7 @@ type Props = {
   source: NativeFilter;
   partial: boolean;
   preferFull: boolean;
+  preferCompact?: boolean;
   onClose: () => void;
 };
 
@@ -70,11 +76,15 @@ export function ManualSetup({
   source,
   partial,
   preferFull,
+  preferCompact = false,
   onClose,
 }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const [saved, setSaved] = useState(() => readManualProgress(build));
+  // A failed write can leave the displayed count ahead of this device's copy.
+  const persisted = useRef(saved);
+  const [stale, setStale] = useState(false);
   const [unsaved, setUnsaved] = useState(false);
   const [mode, setMode] = useState<'choose' | 'edit' | 'fresh'>('choose');
   const [editError, setEditError] = useState(false);
@@ -83,17 +93,35 @@ export function ManualSetup({
   const [item, setItem] = useState(
     () => items.find((s) => s.slot === saved?.slot)?.slot ?? items[0]?.slot,
   );
-  const [single, setSingle] = useState(
-    !!item && (hides || (!preferFull && saved?.slot !== null)),
-  );
+  const plans = useMemo(() => {
+    try {
+      const full = manualSetup(build, null);
+      return { full, compact: hides ? null : compactManualSetup(full) };
+    } catch (e) {
+      return { error: (e as Error).message };
+    }
+  }, [build, hides]);
+  const [scope, setScope] = useState<'single' | 'compact' | 'full'>(() => {
+    if (hides && item) return 'single';
+    if (saved?.entered) {
+      if (saved.slot && saved.slot === item) return 'single';
+      return saved.compact && plans.compact ? 'compact' : 'full';
+    }
+    if (preferCompact) return plans.compact ? 'compact' : 'full';
+    return item && !preferFull && saved?.slot !== null ? 'single' : 'full';
+  });
+  const single = scope === 'single';
+  const compact = scope === 'compact' && !!plans.compact;
   const slot = single ? item : null;
   const result = useMemo(() => {
+    if (!single)
+      return { plan: compact ? plans.compact : plans.full, error: plans.error };
     try {
       return { plan: manualSetup(build, slot) };
     } catch (e) {
       return { error: (e as Error).message };
     }
-  }, [build, slot]);
+  }, [build, slot, single, compact, plans]);
   const plan = result.plan;
   const total = plan?.filter.rules.length ?? 0;
   const entered =
@@ -110,7 +138,8 @@ export function ManualSetup({
   const action = edit ? 'replaced' : 'entered';
   const replaced = edit?.indices.slice(0, edit.replaced) ?? [];
   const current = plan?.filter.rules[index];
-  const changed = saved && saved.entered > 0 && saved.slot === slot && !entered;
+  const sameScope = saved?.slot === slot && !!saved.compact === compact;
+  const changed = saved && saved.entered > 0 && sameScope && !entered;
   const change =
     changed && plan && !saved.pending
       ? firstSetupChange(saved.code, plan)
@@ -118,7 +147,12 @@ export function ManualSetup({
   const stage =
     plan &&
     stages.find((s) => s.id === plan.preview.equipment[0]?.stageOverride);
-  const context = [build.variant, (single && stage?.label) || build.preset]
+  const selected =
+    single && stage ? stage : { id: build.stage, label: build.preset };
+  const context = [
+    build.variant,
+    preferCompact ? strictness(selected.id, selected.label) : selected.label,
+  ]
     .filter(Boolean)
     .join(' · ');
   function choose(next: typeof mode) {
@@ -126,12 +160,20 @@ export function ManualSetup({
     setEditError(false);
     if (panel.current) panel.current.scrollTop = 0;
   }
-  function saveEdit(progress: ManualProgress | null) {
+  function persist(progress: ManualProgress) {
     if (
-      !progress ||
-      JSON.stringify(readManualProgress(build)) !== JSON.stringify(saved) ||
-      !saveManualProgress(build, progress)
+      JSON.stringify(readManualProgress(build)) !==
+      JSON.stringify(persisted.current)
     ) {
+      setStale(true);
+      return 'stale';
+    }
+    if (!saveManualProgress(build, progress)) return 'unavailable';
+    persisted.current = progress;
+    return 'saved';
+  }
+  function saveEdit(progress: ManualProgress | null) {
+    if (!progress || persist(progress) !== 'saved') {
       setEditError(true);
       return;
     }
@@ -140,14 +182,17 @@ export function ManualSetup({
   }
   function update(count: number) {
     if (!plan) return;
-    const progress = {
+    const progress: ManualProgress = {
       slot,
       code: plan.code,
       skipped: plan.skipped,
       entered: count,
+      ...(compact && { compact: true as const }),
     };
+    const status = persist(progress);
+    if (status === 'stale') return;
     setSaved(progress);
-    setUnsaved(!saveManualProgress(build, progress));
+    setUnsaved(status === 'unavailable');
     choose('choose');
   }
   const close = () => {
@@ -167,7 +212,7 @@ export function ManualSetup({
       <div className="manual-heading">
         <div>
           <h2 id="setup-title">Set up by hand</h2>
-          <p>{build.name}</p>
+          <p>{preferCompact ? guideTitle(build) : build.name}</p>
         </div>
         <button onClick={close} aria-label="Close setup">
           <X size={19} aria-hidden="true" />
@@ -182,17 +227,28 @@ export function ManualSetup({
               disabled={!items.length}
               onClick={() => {
                 choose('choose');
-                setSingle(true);
+                setScope('single');
               }}
             >
               One item
             </button>
+            {plans.compact && (
+              <button
+                aria-pressed={compact}
+                onClick={() => {
+                  choose('choose');
+                  setScope('compact');
+                }}
+              >
+                Fewer rules · {plans.compact.filter.rules.length}
+              </button>
+            )}
             <button
-              aria-pressed={!single}
+              aria-pressed={!single && !compact}
               disabled={hides}
               onClick={() => {
                 choose('choose');
-                setSingle(false);
+                setScope('full');
               }}
             >
               {partial ? 'Ready rules' : 'All rules'} · {source.rules.length}
@@ -221,6 +277,14 @@ export function ManualSetup({
             </select>
           )}
           <p className="manual-context">{context}</p>
+          {compact && plans.full && (
+            <p className="manual-compact">
+              {plans.full.filter.rules.length - total} fewer{' '}
+              {plans.full.filter.rules.length - total === 1 ? 'rule' : 'rules'}.
+              Same targets without bonus color tiers. Your import code stays the
+              same.
+            </p>
+          )}
           <p>
             {single && 'Only this target lights up, in the default color. '}
             {slot?.startsWith('Ring') && 'Both slots share one ring type. '}
@@ -271,21 +335,25 @@ export function ManualSetup({
                   )}
                 </div>
               )}
-              {saved && saved.entered > 0 && saved.slot !== slot && (
+              {saved && saved.entered > 0 && !sameScope && (
                 <p className="manual-note">
                   Marking a rule replaces your saved checklist for{' '}
-                  {saved.slot ?? 'all rules'}.
+                  {saved.compact ? 'Fewer rules' : (saved.slot ?? 'all rules')}.
                 </p>
               )}
               <button
                 className="manual-save"
                 onClick={() =>
                   download(
-                    plan.filter.name + '-rules.txt',
+                    plan.filter.name +
+                      (compact ? '-fewer-rules.txt' : '-rules.txt'),
                     [
                       build.name,
                       context,
                       slot ? slot + ' only · Bonus colors off' : '',
+                      compact
+                        ? 'Fewer rules · Simplified colors for manual setup'
+                        : '',
                     ]
                       .filter(Boolean)
                       .join(' | ') +
@@ -358,10 +426,9 @@ export function ManualSetup({
                       </details>
                     </>
                   )}
-                  {editError && (
+                  {editError && !stale && (
                     <p role="alert">
-                      The saved checklist changed or could not be saved. Reopen
-                      setup to check it or start fresh.
+                      This update could not be saved. Retry or start fresh.
                     </p>
                   )}
                 </div>
@@ -388,7 +455,16 @@ export function ManualSetup({
           )}
         </div>
       </div>
-      {plan && (
+      {stale && (
+        <div className="manual-footer">
+          <p role="alert">
+            This checklist changed while setup was open. Close and reopen setup
+            to see the latest progress.
+          </p>
+          <button onClick={close}>Close</button>
+        </div>
+      )}
+      {plan && !stale && (
         <div className="manual-footer">
           <output>
             <strong>

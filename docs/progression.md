@@ -16,7 +16,9 @@ Two targets can catch the same drop. For example, raising Ring 1 to Ancestral ca
 
 ## Update one item
 
-Paste a guide, pick your variant and start with **Show**. Choose **Copy filter**. When you replace a piece of gear, choose **Found an upgrade?** in the editor or on the result screen. Select the item you improved.
+Paste a guide and check the selected profile. Quick view starts with **Broad** and leaves other drops visible. After copying the filter or marking a rule entered by hand, choose **Found an upgrade?** and select the item you improved. This action is also available in the editor.
+
+Changing drop strictness updates the whole build except pinned items. If this would replace custom requirements such as a required stat or a Greater Affix minimum, Loot Forge lists the affected settings before you apply the change. Cancel to keep them.
 
 Loot Forge tries stricter stages in order. It checks the first matching rule in both decoded codes. The suggested stage must stop highlighting at least one example for that slot and still highlight a target example. This skips changes that only affect color. A second ring can still match a drop that misses the first ring. If no example distinguishes the two filters, use the item editor.
 

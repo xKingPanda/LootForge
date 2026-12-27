@@ -2,13 +2,14 @@ import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { applyStage, newBuild } from '../data/index';
 import { encode, validatedCode } from '../filter/codec';
-import { manualSetup } from '../filter/manual-setup';
+import { compactManualSetup, manualSetup } from '../filter/manual-setup';
 import { refreshBuild } from '../importers/refresh';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import type { Build, NativeFilter } from '../types/index';
 import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
 import {
   carryManualProgress,
+  checklistStatus,
   enteredCount,
   manualUpdate,
   markReplacement,
@@ -223,6 +224,100 @@ void test('an interrupted update keeps the old code and can only resume its exac
 const guide = () =>
   importWithVariants(shield, 'https://maxroll.gg/d4/planner/example').build;
 
+void test('Fewer rules resumes in its own scope across refresh and never grants full checklist credit', (t) => {
+  const storage = mockStorage(t);
+  const original = applyStage(guide(), 'starter');
+  const full = manualSetup(original, null);
+  const compact = compactManualSetup(full)!;
+  const { code, skipped, filter } = compact;
+  const saved = {
+    slot: null,
+    code,
+    skipped,
+    entered: 1,
+    compact: true as const,
+  };
+  assert.ok(saveManualProgress(original, saved));
+  assert.deepEqual(checklistStatus(original, full), {
+    scope: 'Fewer rules',
+    state: 'started',
+    entered: 1,
+    total: filter.rules.length,
+  });
+  const tighter = applyStage(original, 'gaps');
+  assert.deepEqual(checklistStatus(tighter, manualSetup(tighter, null)), {
+    scope: 'Fewer rules',
+    state: 'changed',
+  });
+  const refreshed = refreshBuild(original, guide()).build;
+  assert.ok(carryManualProgress(original, refreshed));
+  const copy = readManualProgress(refreshed);
+  assert.deepEqual(copy, saved);
+  assert.equal(
+    enteredCount(copy, { ...compact, slot: null }, filter.rules.length),
+    1,
+  );
+  assert.equal(
+    enteredCount(copy, { slot: null, code, skipped }, filter.rules.length),
+    0,
+  );
+  assert.equal(
+    enteredCount(copy, { ...full, slot: null }, full.filter.rules.length),
+    0,
+  );
+  assert.equal(
+    saveManualProgress(original, { ...saved, slot: 'Ring 1' }),
+    false,
+  );
+  const [key] = storage.keys();
+  storage.set(key, JSON.stringify({ ...saved, compact: 'no' }));
+  assert.equal(readManualProgress(original), null);
+});
+
+void test('completed fewer-rule plans only offer replacements against the same scope', (t) => {
+  mockStorage(t);
+  const build = applyStage(guide(), 'starter');
+  const compact = compactManualSetup(manualSetup(build, null))!;
+  const original = structuredClone(compact.filter);
+  original.rules[0].color = 0xff112233;
+  const saved = {
+    slot: null,
+    code: validatedCode(original),
+    skipped: [],
+    entered: original.rules.length,
+    compact: true as const,
+  };
+  assert.equal(
+    manualUpdate(saved, { slot: null, code: compact.code, skipped: [] }),
+    null,
+  );
+  assert.deepEqual(
+    manualUpdate(saved, { ...compact, slot: null })?.indices,
+    [0],
+  );
+  const pending = { ...saved, pending: { code: compact.code, replaced: 0 } };
+  assert.ok(saveManualProgress(build, pending));
+  assert.deepEqual(checklistStatus(build, manualSetup(build, null)), {
+    scope: 'Fewer rules',
+    state: 'replace',
+    remaining: 1,
+  });
+  const final = markReplacement(readManualProgress(build)!)!;
+  assert.ok(saveManualProgress(build, final));
+  assert.deepEqual(checklistStatus(build, manualSetup(build, null)), {
+    scope: 'Fewer rules',
+    state: 'complete',
+    entered: original.rules.length,
+    total: original.rules.length,
+  });
+  assert.equal(final.compact, true);
+  assert.equal(final.code, compact.code);
+  assert.equal(
+    enteredCount(final, { ...compact, slot: null }, original.rules.length),
+    original.rules.length,
+  );
+});
+
 function checklist(build: Build, slot: string | null) {
   const { code, skipped, filter } = manualSetup(build, slot);
   return { code, skipped, slot, entered: filter.rules.length };
@@ -236,6 +331,10 @@ void test('refresh carries exact manual progress for active and inactive variant
   const complete = checklist(first, 'Ring 1');
   const partial = { ...checklist(current, null), entered: 1 };
   assert.ok(saveManualProgress(first, complete));
+  assert.equal(
+    checklistStatus(first, manualSetup(first, null))?.scope,
+    'Ring 1 only',
+  );
   assert.ok(saveManualProgress(current, partial));
   const fresh = guide();
   const variants = fresh.variants!;

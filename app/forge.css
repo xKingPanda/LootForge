@@ -2924,7 +2924,10 @@ main select:focus-visible {
   background: #bce0ca;
 }
 .import-path {
-  margin-bottom: 24px;
+  margin: 20px 0 12px;
+  border-left: 2px solid #cba569;
+  padding: 10px 14px;
+  background: #201d19;
 }
 .import-path ol {
   padding: 0;
@@ -3772,8 +3775,8 @@ dialog.import-layout .url-row {
   margin: 0 auto 24px;
 }
 .game-advice {
-  max-width: 60ch;
-  margin: 14px auto;
+  margin: 12px 0;
+  text-align: left;
 }
 .example-start,
 .first-filter {
@@ -4560,5 +4563,242 @@ body:has(.manual-setup[open]) {
   .gear-selected button {
     font-size: 13px;
     padding: 7px;
+  }
+}
+
+.quick-filter {
+  max-width: 752px;
+  margin: clamp(0px, 3.5vh, 52px) auto 32px;
+  color: #eae7e1;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.quick-kicker,
+.quick-tools,
+.quick-summary,
+.quick-summary span,
+.quick-drop strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.quick-kicker > span {
+  color: #d4b079;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+}
+.quick-filter .bare {
+  font-size: 14px;
+  flex: none;
+  padding: 8px 0 8px 6px;
+  color: #ccc8bf;
+}
+.quick-filter .bare:hover,
+.quick-tools summary:hover {
+  color: #fff0d6;
+}
+.quick-filter h1 {
+  font:
+    normal clamp(27px, 3.4vw, 39px)/1.16 Georgia,
+    serif;
+  color: #ffe3b7;
+  margin: 4px 0 25px;
+  outline: none;
+}
+.quick-choices,
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.quick-label,
+.quick-choices label,
+.quick-sample h2 {
+  color: #d7d2ca;
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 600;
+}
+.quick-choices select,
+.quick-choices strong {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  color: #fff6e5;
+  background: #1e1f20;
+  border: 1px solid #4a4741;
+  border-radius: 7px;
+  padding: 8px 12px;
+  font-size: 16px;
+  margin: 6px 0;
+  text-overflow: ellipsis;
+}
+.quick-choices select {
+  cursor: pointer;
+}
+.quick-choices p,
+.quick-hint,
+.quick-tools p,
+.manual-compact {
+  color: #b9b6af;
+  font-size: 14px;
+}
+.quick-sample {
+  margin-top: 24px;
+}
+.quick-sample h2 {
+  margin: 0 0 8px;
+}
+.quick-drop {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  background: #161719;
+  color: #cbc8c3;
+  border: 1px solid #333335;
+  border-top: 0;
+  border-radius: 0 0 9px 9px;
+}
+.quick-drop[data-match='true'] {
+  background: linear-gradient(100deg, #342719, #211e1a 75%);
+  border: 1px solid #725538;
+  color: #ffdb9d;
+  border-radius: 9px 9px 0 0;
+}
+.quick-drop strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.quick-summary {
+  margin: 18px 0;
+  font-size: 14px;
+  color: #cac6be;
+  flex-wrap: wrap;
+}
+.quick-summary span:first-child {
+  color: #aed3b3;
+}
+.quick-actions button {
+  min-height: 48px;
+}
+.quick-hint {
+  margin-top: 11px;
+  text-align: center;
+}
+.quick-resume {
+  margin: 15px 0 8px;
+  color: #e8c48d;
+  font-size: 14px;
+}
+.quick-tools {
+  align-items: flex-start;
+  border-top: 1px solid #383532;
+  margin-top: 22px;
+  padding-top: 10px;
+}
+.quick-tools summary {
+  cursor: pointer;
+  color: #cec9be;
+  font-size: 14px;
+  padding: 8px 0;
+}
+.quick-tools details[open] {
+  flex: 1;
+  min-width: 0;
+}
+.quick-tools:has(details[open]) {
+  flex-wrap: wrap;
+}
+.quick-tools details[open] {
+  flex-basis: 100%;
+}
+.quick-warning,
+.quick-missing {
+  margin-top: 12px;
+  color: #f0c98d;
+  font-size: 14px;
+}
+.quick-warning button {
+  padding: 6px 9px;
+}
+.manual-compact {
+  margin: 6px 0;
+}
+.manual-scope fieldset:has(button:nth-of-type(3)) [aria-pressed] {
+  line-height: 1.3;
+  text-wrap: balance;
+}
+@media (max-width: 650px) {
+  .quick-filter {
+    margin: 0 auto 18px;
+  }
+  .quick-kicker > span {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .quick-filter h1 {
+    margin: 3px 0 14px;
+    font-size: 26px;
+  }
+  .quick-choices,
+  .quick-actions {
+    gap: 10px;
+  }
+  .quick-choices select,
+  .quick-choices strong {
+    padding: 7px;
+    min-height: 42px;
+  }
+  .quick-choices p,
+  .quick-summary,
+  .quick-hint {
+    font-size: 13px;
+  }
+  .quick-sample {
+    margin-top: 16px;
+  }
+  .quick-drop {
+    grid-template-columns: 28px 1fr;
+    gap: 2px 12px;
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+  .quick-drop > :first-child {
+    grid-row: span 2;
+  }
+  .quick-drop strong {
+    justify-self: start;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .quick-drop strong svg {
+    width: 14px;
+  }
+  .quick-summary {
+    gap: 4px;
+    margin: 13px 0;
+  }
+  .quick-actions button {
+    font-size: 14px;
+    padding: 7px 5px;
+    gap: 6px;
+  }
+  .quick-hint {
+    text-align: left;
+  }
+  .quick-tools {
+    margin-top: 14px;
+    padding-top: 5px;
+  }
+}
+@media (max-width: 355px) {
+  .quick-actions button svg,
+  .quick-kicker button svg {
+    display: none;
   }
 }

@@ -251,9 +251,9 @@ export const download = (
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-export function saveCurrent(b: Build, baseline: Build) {
+export function saveCurrent(b: Build, baseline: Build, quick = false) {
   localStorage.setItem(
     'sanctum.current',
-    JSON.stringify({ build: b, baseline }),
+    JSON.stringify({ build: b, baseline, quick: quick || undefined }),
   );
 }

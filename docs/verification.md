@@ -1,5 +1,13 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.8
+
+1. In an empty browser profile, paste two links together. Confirm no request is sent. Paste a message containing only one Maxroll planner link ending in `#2.`. Confirm that only the cleaned URL is submitted, the second profile opens and the clipboard is untouched.
+2. Change the strictness and reload. Check the profile, stage and simulated hit and near miss against the decoded code. Reject clipboard permission and verify the visible code and successful retry. Confirm that skipped slots require approval before copying. Cancel a build switch and check the original is still active.
+3. Compare **Fewer rules**, **All rules** and **One item** with their downloaded lists. Mark the first short rule, close and reload. Confirm that **Resume setup** opens rule two. Finish the checklist. Use **Found an upgrade?** and confirm eligible replacements in place. Changing scope or losing a target must invalidate stale progress.
+4. Check narrow and desktop layouts. Treat browser and simulated results separately from Diablo IV. A match here does not establish native import acceptance or actual drop behavior.
+5. Require a custom stat, Ancestral and one Greater Affix on a ring. Switch from Broad to Fill gaps. Verify the warning names the ring and requirements. Cancel, compare the original, then apply and verify other pinned slots are unchanged. In two tabs, update a checklist in the second tab and verify the first tab cannot overwrite it with **Mark entered** or **Undo last**.
+
 ## 0.9.0-rc.7
 
 1. Paste a guide link, pin an item and copy the filter. Paste the same link under **Import another build**. Verify that continuing needs no guide request and restores the same code. Add a second saved version. Pressing Enter should focus the choices without opening either. Check that **Start fresh from site** keeps the old build in Saved builds.

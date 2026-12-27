@@ -1,9 +1,12 @@
 import { hasTarget } from '../data/index';
-import type { Build } from '../types/index';
+import type { Build, Rule } from '../types/index';
 import { decode, validatedCode } from './codec';
 import { compile, compileBasicHighlights } from './compiler';
+import { comparisonSamples } from './export-check';
 import { partialHighlights } from './partial';
+import { matches, type Drop } from './preview';
 import { hasSealRequirements } from './progression';
+import { targetSample } from './sample';
 
 export function setupTargets(build: Build) {
   return build.equipment.filter(
@@ -55,5 +58,80 @@ export function manualSetup(build: Build, slot: string | null) {
     filter,
     skipped: partial?.skipped ?? [],
     partial: slot === null ? partial : null,
+  };
+}
+
+function appearance(rules: Rule[], drop: Drop) {
+  const first = rules.find(
+    (r) => r.enabled && r.conditions.every((c) => matches(c, drop)),
+  );
+  if (first?.visibility !== 2) return 'show';
+  return first.color === 0xff777777 ? 'dim' : 'highlight';
+}
+
+// Compact setup is a separate checklist. Always start from the ready preview
+// so missing guide stats cannot add, remove or silently replace a target.
+export function compactManualSetup(full: ReturnType<typeof manualSetup>) {
+  const { preview: original, filter } = full;
+  const targets = setupTargets(original);
+  if (
+    !original.stage ||
+    original.unmatched === 'hide' ||
+    filter.rules.some((r) => r.visibility === 3) ||
+    !targets.length ||
+    // Preferred GA rules can be the only highlight on a Show target.
+    targets.some((s) => s.action !== 2 || s.behavior === 'only') ||
+    // This exact color represents Dim in the decoded preview.
+    [
+      ...Object.values(original.colors ?? {}),
+      ...Object.values(original.highlighting?.colors ?? {}),
+    ].some((color) => color === '#777777')
+  )
+    return null;
+  const preview = { ...original, highlighting: { enabled: false } };
+  const basic = compileBasicHighlights(preview);
+  if (
+    basic.errors.length ||
+    !basic.filter.rules.length ||
+    basic.filter.rules.length >= filter.rules.length ||
+    basic.filter.rules.some((r) => r.visibility === 3)
+  )
+    return null;
+  let code, compact;
+  try {
+    code = validatedCode(basic.filter);
+    compact = decode(code);
+  } catch {
+    return null;
+  }
+  // Check the decoded first match, including overlaps between shared types.
+  for (const item of targets) {
+    for (const typeId of item.typeIds) {
+      const hit = { ...targetSample(item), typeId };
+      if (
+        appearance(filter.rules, hit) !== 'highlight' ||
+        appearance(compact.rules, hit) !== 'highlight' ||
+        comparisonSamples(item, typeId).some(
+          ({ drop }) =>
+            appearance(filter.rules, drop) !== appearance(compact.rules, drop),
+        )
+      )
+        return null;
+    }
+  }
+  return {
+    compact: true as const,
+    preview,
+    code,
+    filter: compact,
+    skipped: full.skipped,
+    partial: full.partial
+      ? {
+          preview,
+          filter: compact,
+          skipped: full.skipped,
+          warnings: basic.warnings,
+        }
+      : null,
   };
 }

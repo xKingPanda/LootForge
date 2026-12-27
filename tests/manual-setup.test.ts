@@ -13,7 +13,12 @@ import {
 import { decode, validatedCode } from '../filter/codec';
 import { compile } from '../filter/compiler';
 import { firstSetupChange } from '../filter/comparison';
-import { manualSetup, setupTargets } from '../filter/manual-setup';
+import {
+  compactManualSetup,
+  manualSetup,
+  setupTargets,
+} from '../filter/manual-setup';
+import { comparisonSamples, outcome } from '../filter/export-check';
 import { partialHighlights } from '../filter/partial';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
@@ -68,6 +73,140 @@ void test('full manual setup refuses hidden loot even when unmatched gear says S
     assert.throws(() => manualSetup(build, null), /hide/i);
   }
   assert.throws(() => manualSetup(preset(rings(), 'Loose'), 'Ring 1'));
+});
+
+void test('fewer rules keeps mandatory stats, Greater Affixes, power and the partial skip list while leaving the export alone', () => {
+  const build = applyStage(rings(), 'starter', 'show');
+  const first = slot(build, 'Ring 1');
+  first.affixes[0].mode = 'required';
+  first.affixes[1].greater = true;
+  first.minimum = 2;
+  first.ancestral = true;
+  first.minGreater = 1;
+  first.minPower = 800;
+  slot(build, 'Ring 2').enabled = false;
+  slot(build, 'Boots').unresolved = ['Unknown guide stat'];
+  const saved = structuredClone(build);
+  const full = manualSetup(build, null);
+  const shorter = compactManualSetup(full);
+  assert.ok(shorter);
+  assert.equal(shorter.filter.rules.length, 1);
+  assert.deepEqual(shorter.skipped, ['Boots']);
+  assert.deepEqual(shorter.partial?.filter, decode(shorter.code));
+  assert.deepEqual(shorter.preview.equipment, [first]);
+  const hit = targetSample(first);
+  const [life, chance, damage] = hit.affixes;
+  const partial = { ...hit, affixes: [life, damage], greater: [damage] };
+  for (const plan of [full, shorter]) {
+    const appearance = (drop: typeof hit) =>
+      outcome(plan.filter.rules, drop).appearance;
+    assert.equal(appearance(hit), 'Highlighted');
+    assert.equal(appearance(partial), 'Highlighted');
+    for (const miss of [
+      { ...partial, power: 799 },
+      { ...partial, ancestral: false },
+      { ...partial, affixes: [chance, damage] },
+      { ...partial, greater: [] },
+      { ...partial, affixes: [life], greater: [life] },
+    ])
+      assert.notEqual(appearance(miss), 'Highlighted');
+  }
+  assert.deepEqual(build, saved);
+  assert.equal(manualSetup(build, null).code, full.code);
+  assert.notEqual(shorter.code, full.code);
+});
+
+void test('compact colors preserve a pinned Final rolls target and its required starred stat', () => {
+  const source = applyStage(rings(), 'starter', 'dim');
+  const first = slot(source, 'Ring 1');
+  first.affixes[0].greater = true;
+  slot(source, 'Ring 2').enabled = false;
+  const boots = slot(source, 'Boots');
+  boots.affixes = structuredClone(first.affixes);
+  boots.minimum = 1;
+  const build = setSlotStage(source, 'Ring 1', 'final');
+  const full = manualSetup(build, null);
+  const short = compactManualSetup(full)!;
+  assert.ok(short);
+  const hit = targetSample(slot(build, 'Ring 1'));
+  const [starred, second, third] = hit.affixes;
+  for (const plan of [full, short]) {
+    const status = (greater: number[]) =>
+      outcome(plan.filter.rules, { ...hit, greater }).appearance;
+    assert.equal(status([starred, second]), 'Highlighted');
+    assert.notEqual(status([second, third]), 'Highlighted');
+    assert.notEqual(status([starred]), 'Highlighted');
+  }
+});
+
+void test('compact setup refuses Hide, Show-only targets, reserved gray, and plans that save no work', () => {
+  const base = applyStage(rings(), 'starter', 'show');
+  const full = manualSetup(base, null);
+  assert.ok(compactManualSetup(full));
+  for (const edit of [
+    (b: Build) => (slot(b, 'Ring 1').action = 0),
+    (b: Build) => (b.colors = { legendary: '#777777' }),
+    (b: Build) => (b.highlighting = { colors: { 4: '#777777' } }),
+    (b: Build) => (b.highlighting = { enabled: false }),
+  ]) {
+    const custom = structuredClone(base);
+    edit(custom);
+    assert.equal(compactManualSetup(manualSetup(custom, null)), null);
+  }
+  assert.equal(
+    compactManualSetup({ ...full, filter: compile(rings()).filter }),
+    null,
+  );
+});
+
+void test('every archived starter profile offers fewer rules and preserves highlighted targets and near misses', () => {
+  let count = 0,
+    targets = 0;
+  for (const example of examples) {
+    const data: unknown = JSON.parse(
+      readFileSync(
+        'tests/fixtures/requested-builds/' + example.id + '.json',
+        'utf8',
+      ),
+    );
+    const { build } = importWithVariants(
+      data,
+      'https://' + example.provider.toLowerCase() + '.gg/diablo-4/builds/test',
+    );
+    for (const entry of build.variants!.entries) {
+      const active = applyStage(
+        switchVariant(build, entry.id),
+        'starter',
+        'show',
+      );
+      const full = manualSetup(active, null);
+      const short = compactManualSetup(full);
+      assert.ok(short, example.id + ' / ' + entry.name);
+      assert.ok(short.filter.rules.length < full.filter.rules.length);
+      const rules = decode(short.code).rules;
+      assert.ok(!rules.some((r) => r.visibility === 3));
+      for (const item of setupTargets(active)) {
+        assert.equal(
+          outcome(rules, targetSample(item)).appearance,
+          'Highlighted',
+        );
+        for (const id of item.typeIds) {
+          for (const { drop } of comparisonSamples(item, id)) {
+            const appearance = (rs: typeof rules) =>
+              outcome(rs, drop).appearance.replace(
+                /^(Shown|Show normally)$/,
+                'Visible',
+              );
+            assert.equal(appearance(rules), appearance(full.filter.rules));
+          }
+        }
+        targets++;
+      }
+      count++;
+    }
+  }
+  assert.equal(count, 33);
+  assert.equal(targets, 535);
 });
 
 void test('a maximum-length build name still fits a single-item filter without splitting a character', () => {
