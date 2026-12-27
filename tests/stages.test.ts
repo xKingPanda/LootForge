@@ -315,9 +315,6 @@ void test('saved planner variants keep valuable drops visible at every stage and
   let completed = 0,
     highlights = 0,
     protectedDrops = 0;
-  const extraRolls = ['Maximum Life', 'Armor', 'Movement Speed'].map(
-    (name) => affixes.find((a) => a.name === name)!.id,
-  );
   for (const file of readdirSync(folder).filter((name) =>
     name.endsWith('.json'),
   )) {
@@ -348,14 +345,7 @@ void test('saved planner variants keep valuable drops visible at every stage and
             const where = context + ' / ' + s.slot;
             assert.ok(s.typeIds.length, where);
             const drop = targetSample(s);
-            // The minimum GA count includes rolls outside the planner's short stat list.
-            for (const id of extraRolls) {
-              if (drop.greater.length >= (s.minGreater || 0)) break;
-              if (!drop.affixes.includes(id)) {
-                drop.affixes.push(id);
-                drop.greater.push(id);
-              }
-            }
+            assert.ok(drop.greater.length >= (s.minGreater ?? 0), where);
             assert.ok(drop.affixes.length <= rollLimit(s), where);
             const hit = previewDrop(rules, drop).rule;
             if (s.slot === 'Seal' && !hasSealRequirements(s)) {

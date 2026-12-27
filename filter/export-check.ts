@@ -36,9 +36,10 @@ function examples(slot: Equipment, typeId: number) {
       label: 'Target sample · ' + target.greater.length + ' GA',
       drop: target,
     });
-    if (target.affixes.length && !/Charm|Seal/.test(slot.slot)) {
-      const count = Math.min(target.affixes.length, Math.max(slot.minimum, 1));
-      const affixes = target.affixes.slice(0, count);
+    const listed = target.affixes.filter((id) => id > 0);
+    if (listed.length && !/Charm|Seal/.test(slot.slot)) {
+      const count = Math.min(listed.length, Math.max(slot.minimum, 1));
+      const affixes = listed.slice(0, count);
       samples.push({
         label: listedStats(count) + ' · no GA',
         drop: { ...target, affixes, greater: [] },
@@ -123,11 +124,12 @@ export function comparisonSamples(slot: Equipment, typeId: number) {
   );
   if (hasTarget(slot) && !/Charm|Seal/.test(slot.slot)) {
     const target = targetSample(slot);
+    const listed = target.affixes.filter((id) => id > 0);
     // Probe alternatives beyond the leading stats. A guide can replace a
     // secondary affix while the first threshold sample still passes.
     const count = Math.max(slot.minimum, 1);
-    if (target.affixes.length >= count) {
-      const leading = target.affixes.slice(0, count - 1);
+    if (listed.length >= count) {
+      const leading = listed.slice(0, count - 1);
       for (const stat of slot.affixes) {
         if (stat.mode === 'ignored' || leading.includes(stat.id)) continue;
         const affixes = [...leading, stat.id];
@@ -145,7 +147,7 @@ export function comparisonSamples(slot: Equipment, typeId: number) {
       });
     }
     for (const rarity of [8, 4]) {
-      for (let n = target.affixes.length; n >= 0; n--) {
+      for (let n = listed.length; n >= 0; n--) {
         candidates.push({
           label:
             (rarity === 8 ? 'Legendary' : 'Rare') +
@@ -159,7 +161,7 @@ export function comparisonSamples(slot: Equipment, typeId: number) {
             rarity,
             uniqueId: undefined,
             setId: undefined,
-            affixes: target.affixes.slice(0, n),
+            affixes: listed.slice(0, n),
             greater: [],
           },
         });

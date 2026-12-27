@@ -1,4 +1,4 @@
-import { applyStage, stages, affixes, hasTarget } from '../data/index';
+import { applyStage, stages, hasTarget } from '../data/index';
 import type { Build } from '../types/index';
 import { compile, hasGearTarget } from './compiler';
 import { decode, validatedCode } from './codec';
@@ -7,9 +7,6 @@ import { matches, type Drop } from './preview';
 import { hasSealRequirements } from './progression';
 import { rollLimit } from './roll-limit';
 
-const extraRolls = ['Maximum Life', 'Armor', 'Movement Speed'].map(
-  (name) => affixes.find((a) => a.name === name)!.id,
-);
 const visibility = ['show', 'dim', 'hide'] as const;
 export function verifyBuild(build: Build) {
   const variants = build.variants?.entries ?? [
@@ -69,13 +66,6 @@ export function verifyBuild(build: Build) {
           if (!slots.length) throw Error('No gear targets');
           for (const slot of slots) {
             const drop = targetSample(slot);
-            for (const id of extraRolls) {
-              if (drop.greater.length >= (slot.minGreater || 0)) break;
-              if (!drop.affixes.includes(id)) {
-                drop.affixes.push(id);
-                drop.greater.push(id);
-              }
-            }
             const hit = first(drop);
             const keep = slot.slot === 'Seal' && !hasSealRequirements(slot);
             if (
