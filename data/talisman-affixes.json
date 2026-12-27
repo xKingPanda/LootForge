@@ -116,12 +116,13 @@
   },
   {
     "id": 2545754,
-    "name": "Ranks to Imbuements Skills",
+    "name": "Ranks to Imbuement Skills",
     "classes": [
       "Rogue"
     ],
     "keys": [
-      "Talisman_Charm_SkillRankBonus_Rogue_Category_Imbuements"
+      "Talisman_Charm_SkillRankBonus_Rogue_Category_Imbuements",
+      "Ranks to Imbuements Skills"
     ],
     "scope": "charm",
     "internal": "Talisman_Charm_SkillRankBonus_Rogue_Category_Imbuements"
@@ -1065,23 +1066,25 @@
   },
   {
     "id": 2619772,
-    "name": "Ranks to Bludgeoning Skills",
+    "name": "Ranks to Combat Skills",
     "classes": [
       "Barbarian"
     ],
     "keys": [
-      "Talisman_Charm_SkillRankBonus_Barb_Category_Bludgeoning"
+      "Talisman_Charm_SkillRankBonus_Barb_Category_Bludgeoning",
+      "Ranks to Bludgeoning Skills"
     ],
     "scope": "charm",
     "internal": "Talisman_Charm_SkillRankBonus_Barb_Category_Bludgeoning"
   },
   {
     "id": 2619776,
-    "name": "Ranks to Dual Wield Skills",
+    "name": "Ranks to Martial Skills",
     "classes": [
       "Barbarian"
     ],
     "keys": [
+      "ranks-to-dual-wield-skills",
       "Talisman_Charm_SkillRankBonus_Barb_Category_DualWield"
     ],
     "scope": "charm",

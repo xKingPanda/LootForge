@@ -90,8 +90,16 @@ function readRow(
           .flatMap((p) => p.modifiers || [])
           .filter((a) => a?.type === kind);
   const itemName = item.title || item.slug;
+  // Affix 1227283 still has a name, but no class can roll it.
+  const legacyAspect = item.slug === 'aspect-of-shared-misery';
   const notes = [
-    ...(item.type === 'aspects' ? ['Aspect: ' + itemName] : []),
+    ...(item.type === 'aspects'
+      ? [
+          legacyAspect
+            ? 'Legacy: Aspect of Shared Misery'
+            : 'Aspect: ' + itemName,
+        ]
+      : []),
     ...noteFields.flatMap(([key, label, fallbackLabel]) =>
       (modifiers[key] || [])
         .filter(Boolean)
@@ -105,6 +113,19 @@ function readRow(
     const slug = String(
       a.id || a.slug || a.title || a.name || 'Unrecognized source affix',
     );
+    // Passive ranks became legacy in 3.0. The old SNO now grants All Stats.
+    if (
+      cls === 'spiritborn' &&
+      slot === 'amulet' &&
+      slug === 'ranks-oppressive'
+    ) {
+      stats.set(slug, {
+        name: 'Ranks to Oppressive',
+        kind: 'Legacy',
+        greater: false,
+      });
+      continue;
+    }
     const torchSet =
       kind === 'charm' &&
       item.slug === 'hellfire-torch' &&
@@ -114,17 +135,25 @@ function readRow(
       !a.isGreaterAffix &&
       torchSets.get(slug);
     if (torchSet) {
-      const contribution =
+      const note =
         'Set contribution: +1 to ' +
         torchSet +
         '. Check this bonus on the item.';
-      if (!notes.includes(contribution)) notes.push(contribution);
+      if (!notes.includes(note)) notes.push(note);
       continue;
     }
     const weaponRoll =
       (slot === 'weapon' || slot === 'offhand') && slug === 'weapon-damage-min';
+    const spiritbornAttackSpeed =
+      cls === 'spiritborn' &&
+      slot === 'weapon' &&
+      slug === 'attack-speed-2h-only';
     const mapped = mobalyticsStat(
-      weaponRoll ? 'weapon-damage' : slug,
+      weaponRoll
+        ? 'weapon-damage'
+        : spiritbornAttackSpeed
+          ? 'attack-speed'
+          : slug,
       kind,
       cls,
       item.slug,
@@ -296,6 +325,19 @@ export const mobalytics: Adapter = {
       );
     const rows = chosen.genericBuilder.slots
       .filter((s): s is Slot & { gameEntity: Entity } => !!s.gameEntity)
+      .filter(({ gameSlotSlug, gameEntity }) => {
+        if (
+          !['divineGifts', 'elixirsAndIncenses'].includes(gameEntity.type || '')
+        )
+          return true;
+        warnings.push(
+          'Seasonal power outside drop rules · ' +
+            gameSlotSlug +
+            ' · ' +
+            (gameEntity.title || gameEntity.slug || 'Unspecified'),
+        );
+        return false;
+      })
       .map((s) => readRow(s, chosen, cl));
     for (const row of rows)
       for (const note of row.notes || [])
@@ -327,7 +369,10 @@ export const mobalytics: Adapter = {
       );
     return {
       candidatePool,
-      name: typeof root.name === 'string' ? root.name : '',
+      name:
+        typeof root.name === 'string'
+          ? root.name.replace(/ Build Guide$/i, '')
+          : '',
       className: cl,
       season: season ? 'Season ' + season : undefined,
       activeVariantId: String(chosen.id),

@@ -1,6 +1,6 @@
 import { applyStage, stages, affixes, hasTarget } from '../data/index';
 import type { Build } from '../types/index';
-import { compile } from './compiler';
+import { compile, hasGearTarget } from './compiler';
 import { decode, validatedCode } from './codec';
 import { targetSample } from './sample';
 import { matches, type Drop } from './preview';
@@ -16,6 +16,8 @@ export function verifyBuild(build: Build) {
     { id: '', name: build.name, build },
   ];
   const errors = new Set<string>();
+  const skipped: string[] = [];
+  let excluded = 0;
   let passed = 0,
     protections = 0,
     targets = 0;
@@ -26,13 +28,25 @@ export function verifyBuild(build: Build) {
       fail(v.error || 'Missing variant');
       continue;
     }
+    if (!b.equipment.some((s) => s.enabled && hasTarget(s))) {
+      skipped.push(v.name + ' · No gear supplied');
+      excluded += stages.length * visibility.length;
+      continue;
+    }
+    const policies = hasGearTarget(b)
+      ? visibility
+      : visibility.filter((p) => p !== 'hide');
+    if (policies.length < visibility.length) {
+      skipped.push(v.name + ' · Talismans only. Hide unavailable.');
+      excluded += stages.length;
+    }
     const missing = b.equipment.filter((s) => s.enabled && s.unresolved.length);
     if (missing.length) {
       for (const s of missing) fail(s.slot + ' · ' + s.unresolved.join(', '));
       continue;
     }
     for (const stage of stages)
-      for (const policy of visibility) {
+      for (const policy of policies) {
         try {
           const current = applyStage(b, stage.id, policy);
           const full = compile(current);
@@ -61,9 +75,7 @@ export function verifyBuild(build: Build) {
               }
             }
             const hit = first(drop);
-            const keep =
-              slot.slot === 'Seal' &&
-              (slot.rarity === 32 || !hasSealRequirements(slot));
+            const keep = slot.slot === 'Seal' && !hasSealRequirements(slot);
             if (
               drop.affixes.length > rollLimit(slot) ||
               (keep
@@ -99,7 +111,9 @@ export function verifyBuild(build: Build) {
   }
   return {
     passed,
-    total: variants.length * stages.length * visibility.length,
+    total: variants.length * stages.length * visibility.length - excluded,
+    skipped,
+    excluded,
     variants: variants.length,
     protections,
     targets,

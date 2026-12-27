@@ -9058,76 +9058,6 @@
       "internalName": "Talisman_Druid_01",
       "items": [
         {
-          "displayName": "Phoba of the Den Mother",
-          "internalName": "Item_Talisman_Charm_Set_Druid_01_01",
-          "hash": "0x0025072a"
-        },
-        {
-          "displayName": "Fer of the Den Mother",
-          "internalName": "Item_Talisman_Charm_Set_Druid_01_02",
-          "hash": "0x0025072d"
-        },
-        {
-          "displayName": "Mlor of the Den Mother",
-          "internalName": "Item_Talisman_Charm_Set_Druid_01_03",
-          "hash": "0x00250731"
-        },
-        {
-          "displayName": "Linta of the Den Mother",
-          "internalName": "Item_Talisman_Charm_Set_Druid_01_04",
-          "hash": "0x00250734"
-        },
-        {
-          "displayName": "Ber\u00FA of the Den Mother",
-          "internalName": "Item_Talisman_Charm_Set_Druid_01_05",
-          "hash": "0x00250737"
-        }
-      ],
-      "classes": [
-        "Druid"
-      ],
-      "hash": "0x00230326"
-    },
-    {
-      "displayName": "Song of the Old Mountain",
-      "internalName": "Talisman_Druid_02",
-      "items": [
-        {
-          "displayName": "Phoba of the Red Wolf Moon",
-          "internalName": "Item_Talisman_Charm_Set_Druid_02_01",
-          "hash": "0x0025073b"
-        },
-        {
-          "displayName": "Fer of the Red Wolf Moon",
-          "internalName": "Item_Talisman_Charm_Set_Druid_02_02",
-          "hash": "0x0025073f"
-        },
-        {
-          "displayName": "Mlor of the Red Wolf Moon",
-          "internalName": "Item_Talisman_Charm_Set_Druid_02_03",
-          "hash": "0x00250742"
-        },
-        {
-          "displayName": "Linta of the Red Wolf Moon",
-          "internalName": "Item_Talisman_Charm_Set_Druid_02_04",
-          "hash": "0x00250749"
-        },
-        {
-          "displayName": "Ber\u00FA of the Red Wolf Moon",
-          "internalName": "Item_Talisman_Charm_Set_Druid_02_05",
-          "hash": "0x0025074c"
-        }
-      ],
-      "classes": [
-        "Druid"
-      ],
-      "hash": "0x00230380"
-    },
-    {
-      "displayName": "Might of the Den Mother",
-      "internalName": "Talisman_Druid_03",
-      "items": [
-        {
           "displayName": "Phoba of the Storm Shepherd",
           "internalName": "Item_Talisman_Charm_Set_Druid_03_01",
           "hash": "0x00250750"
@@ -9156,11 +9086,11 @@
       "classes": [
         "Druid"
       ],
-      "hash": "0x00230383"
+      "hash": "0x00230326"
     },
     {
-      "displayName": "Rush of the Red Wolf Moon",
-      "internalName": "Talisman_Druid_04",
+      "displayName": "Song of the Old Mountain",
+      "internalName": "Talisman_Druid_02",
       "items": [
         {
           "displayName": "Phoba of the Old Mountain",
@@ -9186,6 +9116,76 @@
           "displayName": "Ber\u00FA of the Old Mountain",
           "internalName": "Item_Talisman_Charm_Set_Druid_04_05",
           "hash": "0x0025077e"
+        }
+      ],
+      "classes": [
+        "Druid"
+      ],
+      "hash": "0x00230380"
+    },
+    {
+      "displayName": "Might of the Den Mother",
+      "internalName": "Talisman_Druid_03",
+      "items": [
+        {
+          "displayName": "Phoba of the Den Mother",
+          "internalName": "Item_Talisman_Charm_Set_Druid_01_01",
+          "hash": "0x0025072a"
+        },
+        {
+          "displayName": "Fer of the Den Mother",
+          "internalName": "Item_Talisman_Charm_Set_Druid_01_02",
+          "hash": "0x0025072d"
+        },
+        {
+          "displayName": "Mlor of the Den Mother",
+          "internalName": "Item_Talisman_Charm_Set_Druid_01_03",
+          "hash": "0x00250731"
+        },
+        {
+          "displayName": "Linta of the Den Mother",
+          "internalName": "Item_Talisman_Charm_Set_Druid_01_04",
+          "hash": "0x00250734"
+        },
+        {
+          "displayName": "Ber\u00FA of the Den Mother",
+          "internalName": "Item_Talisman_Charm_Set_Druid_01_05",
+          "hash": "0x00250737"
+        }
+      ],
+      "classes": [
+        "Druid"
+      ],
+      "hash": "0x00230383"
+    },
+    {
+      "displayName": "Rush of the Red Wolf Moon",
+      "internalName": "Talisman_Druid_04",
+      "items": [
+        {
+          "displayName": "Phoba of the Red Wolf Moon",
+          "internalName": "Item_Talisman_Charm_Set_Druid_02_01",
+          "hash": "0x0025073b"
+        },
+        {
+          "displayName": "Fer of the Red Wolf Moon",
+          "internalName": "Item_Talisman_Charm_Set_Druid_02_02",
+          "hash": "0x0025073f"
+        },
+        {
+          "displayName": "Mlor of the Red Wolf Moon",
+          "internalName": "Item_Talisman_Charm_Set_Druid_02_03",
+          "hash": "0x00250742"
+        },
+        {
+          "displayName": "Linta of the Red Wolf Moon",
+          "internalName": "Item_Talisman_Charm_Set_Druid_02_04",
+          "hash": "0x00250749"
+        },
+        {
+          "displayName": "Ber\u00FA of the Red Wolf Moon",
+          "internalName": "Item_Talisman_Charm_Set_Druid_02_05",
+          "hash": "0x0025074c"
         }
       ],
       "classes": [
@@ -9233,29 +9233,29 @@
       "internalName": "Talisman_Necro_01",
       "items": [
         {
-          "displayName": "Phoba of the Waking Touch",
-          "internalName": "Item_Talisman_Charm_Set_Necro_01_01",
-          "hash": "0x00250791"
+          "displayName": "Phoba of Desecration",
+          "internalName": "Item_Talisman_Charm_Set_Necro_05_01",
+          "hash": "0x002507dc"
         },
         {
-          "displayName": "Fer of the Waking Touch",
-          "internalName": "Item_Talisman_Charm_Set_Necro_01_02",
-          "hash": "0x00250793"
+          "displayName": "Fer of Desecration",
+          "internalName": "Item_Talisman_Charm_Set_Necro_05_02",
+          "hash": "0x002507e0"
         },
         {
-          "displayName": "Mlor of the Waking Touch",
-          "internalName": "Item_Talisman_Charm_Set_Necro_01_03",
-          "hash": "0x00250796"
+          "displayName": "Mlor of Desecration",
+          "internalName": "Item_Talisman_Charm_Set_Necro_05_03",
+          "hash": "0x002507e3"
         },
         {
-          "displayName": "Linta of the Waking Touch",
-          "internalName": "Item_Talisman_Charm_Set_Necro_01_04",
-          "hash": "0x00250799"
+          "displayName": "Linta of Desecration",
+          "internalName": "Item_Talisman_Charm_Set_Necro_05_04",
+          "hash": "0x002507e6"
         },
         {
-          "displayName": "Ber\u00FA of the Waking Touch",
-          "internalName": "Item_Talisman_Charm_Set_Necro_01_05",
-          "hash": "0x0025079b"
+          "displayName": "Ber\u00FA of Desecration",
+          "internalName": "Item_Talisman_Charm_Set_Necro_05_05",
+          "hash": "0x002507eb"
         }
       ],
       "classes": [
@@ -9373,29 +9373,29 @@
       "internalName": "Talisman_Necro_05",
       "items": [
         {
-          "displayName": "Phoba of Desecration",
-          "internalName": "Item_Talisman_Charm_Set_Necro_05_01",
-          "hash": "0x002507dc"
+          "displayName": "Phoba of the Waking Touch",
+          "internalName": "Item_Talisman_Charm_Set_Necro_01_01",
+          "hash": "0x00250791"
         },
         {
-          "displayName": "Fer of Desecration",
-          "internalName": "Item_Talisman_Charm_Set_Necro_05_02",
-          "hash": "0x002507e0"
+          "displayName": "Fer of the Waking Touch",
+          "internalName": "Item_Talisman_Charm_Set_Necro_01_02",
+          "hash": "0x00250793"
         },
         {
-          "displayName": "Mlor of Desecration",
-          "internalName": "Item_Talisman_Charm_Set_Necro_05_03",
-          "hash": "0x002507e3"
+          "displayName": "Mlor of the Waking Touch",
+          "internalName": "Item_Talisman_Charm_Set_Necro_01_03",
+          "hash": "0x00250796"
         },
         {
-          "displayName": "Linta of Desecration",
-          "internalName": "Item_Talisman_Charm_Set_Necro_05_04",
-          "hash": "0x002507e6"
+          "displayName": "Linta of the Waking Touch",
+          "internalName": "Item_Talisman_Charm_Set_Necro_01_04",
+          "hash": "0x00250799"
         },
         {
-          "displayName": "Ber\u00FA of Desecration",
-          "internalName": "Item_Talisman_Charm_Set_Necro_05_05",
-          "hash": "0x002507eb"
+          "displayName": "Ber\u00FA of the Waking Touch",
+          "internalName": "Item_Talisman_Charm_Set_Necro_01_05",
+          "hash": "0x0025079b"
         }
       ],
       "classes": [
@@ -9759,18 +9759,18 @@
       "items": [
         {
           "displayName": "Phoba of Slaughter",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic01_01",
-          "hash": "0x002328b0"
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic01_01",
+          "hash": "0x0027e3f7"
         },
         {
           "displayName": "Fer of Slaughter",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic01_02",
-          "hash": "0x00255b18"
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic01_02",
+          "hash": "0x0027e3f9"
         },
         {
           "displayName": "Mlor of Slaughter",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic01_03",
-          "hash": "0x00255b1a"
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic01_03",
+          "hash": "0x0027e3fb"
         }
       ],
       "classes": [
@@ -9783,19 +9783,19 @@
       "internalName": "Talisman_Small_Generic02",
       "items": [
         {
-          "displayName": "Phoba of Lethality",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic02_01",
-          "hash": "0x00233a66"
+          "displayName": "Phoba of Practiced Technique",
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic02_01",
+          "hash": "0x0027e3fd"
         },
         {
-          "displayName": "Fer of Lethality",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic02_02",
-          "hash": "0x00255b1e"
+          "displayName": "Fer of Practiced Technique",
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic02_02",
+          "hash": "0x0027e3ff"
         },
         {
-          "displayName": "Mlor of Lethality",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic02_03",
-          "hash": "0x00255b22"
+          "displayName": "Mlor of Practiced Technique",
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic02_03",
+          "hash": "0x0027e401"
         }
       ],
       "classes": [
@@ -9808,19 +9808,19 @@
       "internalName": "Talisman_Small_Generic03",
       "items": [
         {
-          "displayName": "Phoba of Cruel Fate",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic03_01",
-          "hash": "0x00233c95"
+          "displayName": "Phoba of Survival",
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic03_01",
+          "hash": "0x0027e403"
         },
         {
-          "displayName": "Fer of Cruel Fate",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic03_02",
-          "hash": "0x00255b24"
+          "displayName": "Fer of Survival",
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic03_02",
+          "hash": "0x0027e405"
         },
         {
-          "displayName": "Mlor of Cruel Fate",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic03_03",
-          "hash": "0x00255b28"
+          "displayName": "Mlor of Survival",
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic03_03",
+          "hash": "0x0027e407"
         }
       ],
       "classes": [
@@ -9834,18 +9834,13 @@
       "items": [
         {
           "displayName": "Phoba of Dark Pact",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic06_01",
-          "hash": "0x002353a6"
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic04_01",
+          "hash": "0x0027e409"
         },
         {
           "displayName": "Fer of Dark Pact",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic06_02",
-          "hash": "0x00255b32"
-        },
-        {
-          "displayName": "Mlor of Dark Pact",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic06_03",
-          "hash": "0x00255b34"
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic04_02",
+          "hash": "0x0027e40b"
         }
       ],
       "classes": [
@@ -9859,13 +9854,13 @@
       "items": [
         {
           "displayName": "Phoba of Mastery",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic09_01",
-          "hash": "0x0023598d"
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic05_01",
+          "hash": "0x0027e40d"
         },
         {
           "displayName": "Fer of Mastery",
-          "internalName": "Item_Talisman_Charm_Set_Small_Generic09_02",
-          "hash": "0x00255b3d"
+          "internalName": "Item_Talisman_Charm_Set_Small_PreTorment_Generic05_02",
+          "hash": "0x0027e40f"
         }
       ],
       "classes": [

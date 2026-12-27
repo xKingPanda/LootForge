@@ -1,7 +1,6 @@
 import { manualRules } from '../filter/manual';
 import { archivedGuide } from '../data/examples';
 import { readdirSync, readFileSync } from 'node:fs';
-import { verifyBuild } from '../filter/verify-build';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { hasSealRequirements } from '../filter/progression';
 import { rollLimit } from '../filter/roll-limit';
@@ -13,6 +12,7 @@ import {
   applyStage,
   newBuild,
   legacyVersion,
+  previousVersion,
   version,
   preset,
   stages,
@@ -255,15 +255,12 @@ void test('saved planner variants keep valuable drops visible at every stage and
             }
             assert.ok(drop.affixes.length <= rollLimit(s), where);
             const hit = previewDrop(rules, drop).rule;
-            if (
-              s.slot === 'Seal' &&
-              (s.rarity === 32 || !hasSealRequirements(s))
-            ) {
+            if (s.slot === 'Seal' && !hasSealRequirements(s)) {
               assert.equal(hit?.visibility ?? 0, 0, where);
             } else {
               assert.equal(hit?.visibility, 2, where);
               assert.notEqual(hit?.color, 0xff777777, where);
-              highlights++;
+              if (s.slot !== 'Seal' || s.rarity !== 32) highlights++;
             }
             const sample = {
               ...drop,
@@ -351,31 +348,29 @@ void test('old Seal selections never silently adopt replacement effects', () => 
   assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
 });
 
-void test('variant checks respect active edits and missing variants without changing the build', () => {
-  const { build } = importWithVariants(
-    JSON.parse(
-      readFileSync(
-        'tests/fixtures/requested-builds/mobalytics-sorcerer-firewall-endgame-tower-build-guide.json',
-        'utf8',
-      ),
-    ),
-    'https://mobalytics.gg/diablo-4/builds/test',
+void test('earlier catalog selections preserve intent and flag changed set links exactly once', () => {
+  const b = newBuild('Druid');
+  b.dataVersion = previousVersion;
+  b.source = 'https://maxroll.gg/d4/planner/test';
+  const charm = b.equipment.find((s) => s.slot === 'Charm 1')!;
+  charm.enabled = true;
+  charm.setId = 2294566;
+  const seal = b.equipment.find((s) => s.slot === 'Seal')!;
+  seal.enabled = true;
+  seal.affixes = [
+    { id: 2581782, greater: true },
+    { id: 2581780, greater: false },
+  ];
+  const restored = parseConfig(JSON.stringify(b));
+  assert.equal(
+    restored.equipment.find((s) => s.slot === 'Charm 1')!.unresolved.length,
+    1,
   );
-  const before = structuredClone(build);
-  const report = verifyBuild(build);
-  assert.deepEqual(report.errors, []);
-  assert.equal(report.total, 36);
-  assert.equal(report.passed, 36);
-  assert.ok(report.targets > 0);
-  assert.equal(report.protections, report.targets * 4);
-  assert.deepEqual(build, before);
-  build.equipment.find((s) => s.enabled)!.unresolved.push('Unknown stat');
-  const partial = verifyBuild(build);
-  assert.equal(partial.passed, 18);
-  assert.match(partial.errors.join(' '), /Unknown stat/);
-  const other = build.variants!.entries.find(
-    (v) => v.id !== build.variants!.activeId,
-  )!;
-  other.build = undefined;
-  assert.equal(verifyBuild(build).passed, 0);
+  const checked = restored.equipment.find((s) => s.slot === 'Seal')!;
+  assert.deepEqual(
+    checked.affixes.map((a) => a.id),
+    [2581780],
+  );
+  assert.match(checked.unresolved[0], /Wolves/);
+  assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
 });

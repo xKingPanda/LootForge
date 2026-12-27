@@ -10,11 +10,13 @@ The server accepts connections only on this PC. No administrator rights, separat
 
 Your builds stay in the browser profile at the address above. Export a configuration before switching browsers, clearing site data or moving to another PC. A filter code alone cannot restore your editable build.
 
-## Mobalytics
+## Browser import for Mobalytics, D4Builds, InfinityBuilds and Icy Veins
 
-On a PC with Brave, choose **Start with Mobalytics.cmd**. It opens a dedicated Loot Forge profile with the bundled extension. Builds saved there are separate from builds in your regular browser. Keep the whole folder together.
+Paste the public guide link in the regular editor. On Windows, Loot Forge starts a separate minimized Brave helper for supported guides. If a verification prompt persists, the guide comes forward. Complete it in Brave. If a prompt is missed, open the minimized Brave window from the taskbar.
 
-Paste the public Diablo IV guide link and press Enter. A guide tab opens. Complete any verification there. After import, check the source season and variant. Select **Check all variants** to simulate Show, Dim and Hide across all six stages, including edits to the active variant. Inspect any listed problems before copying. Check Hellfire Torch set bonuses on the item. The filter can highlight the Torch but cannot distinguish those bonuses. If verification continues, the import times out after 90 seconds. Reopen the guide or import its saved HTML. The app never silently substitutes an example.
+To run the editor inside Brave instead, choose **Start with browser.cmd**. It opens a dedicated Loot Forge profile with the bundled extension. Builds saved there are separate from builds in your regular browser. Keep the whole folder together.
+
+Paste the public Diablo IV guide link and press Enter. A guide tab opens. Complete any verification there. After import, check the source season and variant. If verification continues, the import times out after 90 seconds. Reopen the guide or import its saved HTML. The app never silently substitutes an example.
 
 If your browser does not load the extension automatically, you can load the **Mobalytics** folder manually through Manage extensions → Developer mode → Load unpacked, then reload the local editor. Only do this with a trusted copy. Embedded browsers without extension support can use saved HTML and offline examples.
 

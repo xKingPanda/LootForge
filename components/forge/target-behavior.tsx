@@ -11,19 +11,11 @@ export function TargetBehavior({
   slot: Equipment;
   onChange: (patch: Partial<Equipment>) => void;
 }) {
-  const strict = build.preset === 'Endgame' || build.preset === 'Best-in-Slot';
   const mythicSeal = slot.slot === 'Seal' && slot.rarity === 32;
   const preferredGA =
     slot.action === 0 &&
     !requiresStarredGA(build, { ...slot, behavior: undefined }) &&
     slot.affixes.some((a) => a.greater && a.mode !== 'ignored');
-  const defaultLabel = mythicSeal
-    ? 'Shown normally'
-    : slot.action === 2
-      ? 'Highlighted'
-      : preferredGA
-        ? 'Shown; preferred GAs highlighted'
-        : 'Shown normally';
   const shared = build.equipment.some(
     (s) =>
       s.enabled &&
@@ -42,8 +34,8 @@ export function TargetBehavior({
     ),
   );
   const onlyOutcome = visibleSharedTypes.length
-    ? `Show matching drops normally. ${visibleSharedTypes.length === slot.typeIds.length ? 'Other drops stay' : 'Some other drops stay'} visible because another target highlights the shared item type. Starred affixes must be Greater Affixes.`
-    : 'Show matching drops normally; hide other non-Mythic drops of this item type. Starred affixes must be Greater Affixes.';
+    ? `${visibleSharedTypes.length === slot.typeIds.length ? 'Other drops stay' : 'Some other drops stay'} visible because another target highlights this type. Starred stats require Greater Affixes.`
+    : 'Hides unmatched non-Mythics of this type. Starred stats require Greater Affixes.';
   if (mythicSeal)
     return (
       <div className="target-behavior">
@@ -51,7 +43,6 @@ export function TargetBehavior({
           <Eye size={15} aria-hidden="true" />
           Always visible
         </span>
-        <p className="fine">Mythic Seals stay visible.</p>
       </div>
     );
   return (
@@ -62,13 +53,11 @@ export function TargetBehavior({
             <Eye size={15} aria-hidden="true" />
           ) : (
             <Sparkles size={15} aria-hidden="true" />
-          )}{' '}
-          Loot behavior
+          )}
         </span>
         <select
           aria-label="Target loot behavior"
-          value={mythicSeal ? 'preset' : slot.behavior || 'preset'}
-          disabled={mythicSeal}
+          value={slot.behavior || 'preset'}
           onChange={(e) =>
             onChange({
               behavior:
@@ -90,25 +79,23 @@ export function TargetBehavior({
           {!build.stage && <option value="only">Keep matches only</option>}
         </select>
       </label>
-      <details className="behavior-details">
-        <summary>How this works</summary>
-        <p className="fine">
-          {mythicSeal
-            ? 'Mythic Seals always remain visible.'
-            : slot.behavior === 'highlight'
-              ? 'Color matching drops; keep other drops of this item type visible.'
-              : slot.behavior === 'only'
-                ? onlyOutcome
-                : `${defaultLabel}. ${strict ? 'Weaker gear follows' : 'Other progression gear follows'} the preset’s quality and safety rules.`}
-        </p>
-        {shared &&
-          !(slot.behavior === 'only' && visibleSharedTypes.length > 0) && (
+      {slot.behavior === 'only' ? (
+        <p className="fine">{onlyOutcome}</p>
+      ) : (
+        <details className="behavior-details">
+          <summary>Details</summary>
+          <p className="fine">
+            {slot.behavior === 'highlight'
+              ? 'Highlights matches and keeps other drops of this type visible.'
+              : 'Other drops follow the preset’s quality and safety rules.'}
+          </p>
+          {shared && (
             <p className="fine">
-              Shared item types use all matching targets. Highlight matches
-              takes priority if their overrides differ.
+              Highlight takes priority for shared item types.
             </p>
           )}
-      </details>
+        </details>
+      )}
     </div>
   );
 }

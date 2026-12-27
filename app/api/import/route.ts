@@ -1,5 +1,8 @@
+import { guideSlug } from '../../../importers/guide-link';
 import { provider } from '../../../importers/provider';
 const hosts = new Set([
+  'mobalytics.gg',
+  'www.mobalytics.gg',
   'maxroll.gg',
   'www.maxroll.gg',
   'd4builds.gg',
@@ -82,9 +85,9 @@ export async function POST(req: Request) {
     if (typeof url !== 'string' || url.length > 2000)
       throw Error('Enter a valid build URL.');
     const p = provider(url);
-    if (p === 'mobalytics')
+    if (p === 'mobalytics' && !guideSlug(url))
       throw Error(
-        'Open this public guide through the Loot Forge browser companion or use a saved HTML page.',
+        'Paste a public Mobalytics Diablo IV guide link containing /diablo-4/builds/.',
       );
     const u = new URL(url);
     u.hash = '';

@@ -1,3 +1,7 @@
+import { verifyBuild } from '../filter/verify-build';
+import './infinity-live.test';
+import './aspect-db.test';
+import { browserBuildKey } from '../importers/guide-link';
 import './moba-live.test';
 import './stages.test';
 import './import.test';
@@ -50,7 +54,7 @@ import {
   uniques,
 } from '../data/index';
 import { targetResults, applyTarget } from '../components/forge/target-search';
-import { hasTarget, blankSlot, talismanSets } from '../data/index';
+import { applyStage, hasTarget, blankSlot, talismanSets } from '../data/index';
 import { compile } from '../filter/compiler';
 import { encode, decode, validatedCode } from '../filter/codec';
 import { parseImport } from '../importers/index';
@@ -2663,6 +2667,7 @@ void test('D4Builds pairs reordered gear by slot and classifies icons after the 
       ['Amulet', "Locran's Talisman"],
       ['Helm', "Gathlen's Birthright"],
       ['Weapon', 'The Basilisk'],
+      ['Charm 1', 'Fractured Runestone'],
     ],
   );
   assert.deepEqual(
@@ -2670,7 +2675,9 @@ void test('D4Builds pairs reordered gear by slot and classifies icons after the 
     [undefined, 'Tempering', 'Transfiguration'],
   );
   assert.ok(parsed.rows[0].stats.every((s) => s.greater));
-  assert.ok(parsed.warnings.some((w) => w.includes('Fractured Runestone')));
+  assert.ok(
+    parsed.warnings.some((w) => w.includes('Charms matched by identity')),
+  );
   assert.throws(
     () =>
       d4builds.parse(
@@ -3413,4 +3420,407 @@ void test('Validated Mobalytics progression variants highlight targets and prese
       }
     }
   }
+});
+
+void test('browser build requests bind public paths and variants', () => {
+  const link = 'https://d4builds.gg/builds/test/';
+  assert.equal(browserBuildKey(link), browserBuildKey(link + '?var=0'));
+  assert.notEqual(browserBuildKey(link), browserBuildKey(link + '?var=1'));
+  for (const invalid of [
+    link + '?var=0&var=1',
+    link + 'edit',
+    link.replace('https:', 'http:'),
+    link.replace('d4builds.gg', 'd4builds.gg.example.com'),
+    'https://infinitybuilds.gg/account',
+    'https://www.icy-veins.com/d4/',
+  ])
+    assert.equal(browserBuildKey(invalid), undefined);
+});
+void test('D4Builds separates a Crossbow base and rolled stats', () => {
+  Object.assign(globalThis, { DOMParser: TestDOMParser });
+  const stat = (name: string) =>
+    '<div class="builder__stat"><div class="stat__dropdown filled rogue"><button class="dropdown__button"><span>' +
+    name +
+    '</span></button></div></div>';
+  const row = d4builds.parse(
+    '<div class="builder__stats__group"><span class="builder__stats__slot">Ranged Weapon</span>' +
+      stat('Crossbow') +
+      stat('26.25% Attack Speed') +
+      '</div>',
+    'https://d4builds.gg/builds/example/',
+  ).rows[0];
+  assert.ok(row.type);
+  assert.deepEqual(
+    row.stats.map((a) => a.name),
+    ['Attack Speed'],
+  );
+});
+void test('Icy Veins retains the off-hand, both ring aspects and greater affix icons', () => {
+  Object.assign(globalThis, { DOMParser: TestDOMParser });
+  const parsed = icyVeins.parse(
+    '<table><tr><th>Slot</th><th>Gearing Affixes</th></tr><tr><td>Totem</td><td>Weapon Damage<br><img src="greater_affix.webp">Willpower</td></tr><tr><td>Rings – Legendary<span class="d4-codex-text">Crushing Aspect</span><span class="d4-codex-text">Envenomed Aspect</span></td><td>Maximum Life</td></tr></table>',
+    'https://www.icy-veins.com/d4/guides/druid/',
+  );
+  assert.deepEqual(
+    parsed.rows.map((x) => x.slot),
+    ['Off-hand', 'Ring 1', 'Ring 2'],
+  );
+  assert.equal(parsed.rows[0].stats[1].greater, true);
+  assert.equal(parsed.rows[1].itemName, 'Crushing Aspect');
+  assert.equal(parsed.rows[2].itemName, 'Envenomed Aspect');
+});
+void test('InfinityBuilds honors linked variants and separates transfiguration from actual drops', () => {
+  Object.assign(globalThis, { DOMParser: TestDOMParser });
+  const gear = [
+    {
+      slot: 'helm',
+      kind: 'legendary',
+      affixes: [
+        { affixId: 'affix-s04-corestat-intelligence', greater: true },
+        {
+          affixId: 'affix-x2-transfiguration-damagetypepercent-fire',
+          transfigured: true,
+        },
+      ],
+    },
+  ];
+  const flight = JSON.stringify({
+    classId: 'sorcerer',
+    variants: [
+      { id: 'v-a', gear },
+      { id: 'v-b', gear },
+    ],
+  });
+  const html =
+    '<html><head><title>Firewall</title></head><body><script>self.__next_f.push(' +
+    JSON.stringify([1, flight]) +
+    ')</script></body></html>';
+  const result = importWithVariants(
+    html,
+    'https://infinitybuilds.gg/en/builds/firewall?v=b',
+  );
+  assert.equal(result.build.variants?.activeId, 'v-b');
+  const helm = result.build.equipment.find((x) => x.slot === 'Helm')!;
+  assert.deepEqual(helm.unresolved, []);
+  assert.equal(helm.affixes.length, 1);
+  assert.ok(helm.notes?.some((n) => n.startsWith('Transfiguration')));
+});
+
+void test('requested Mythic Seal and each of its affixes highlight before the fallback', () => {
+  const b = normalize(maxroll.parse(freshMaxroll, ''), '');
+  for (const policy of ['show', 'dim', 'hide'] as const) {
+    const current = applyStage(b, 'starter', policy);
+    const seal = current.equipment.find((s) => s.slot === 'Seal')!;
+    const c = compile(current);
+    assert.deepEqual(c.errors, []);
+    const rules = decode(validatedCode(c.filter)).rules;
+    const d = targetSample(seal);
+    assert.equal(d.rarity, 32);
+    assert.equal(previewDrop(rules, d).appearance, 'Highlighted');
+    for (const affix of seal.affixes) {
+      assert.equal(
+        previewDrop(rules, { ...d, affixes: [affix.id], greater: [] })
+          .appearance,
+        'Highlighted',
+      );
+    }
+    const other = previewDrop(rules, { ...d, uniqueId: 1 });
+    assert.notEqual(other.appearance, 'Hidden');
+    assert.notEqual(other.appearance, 'Highlighted');
+  }
+});
+void test('Maxroll only marks a verified forced power on its own item', () => {
+  const row = (id: string) =>
+    maxroll.parse(
+      {
+        data: {
+          profiles: [{ class: 1, items: { gloves: 'a' } }],
+          items: { a: { id, explicits: [{ nid: 2570632 }, { nid: 1829592 }] } },
+        },
+      },
+      '',
+    ).rows[0];
+  assert.equal(row('Gloves_Unique_Druid_01_x2').stats[0].kind, 'Item power');
+  assert.equal(row('Gloves_Unique_Druid_01_x2').stats[1].kind, undefined);
+  assert.equal(row('Gloves_Unique_Druid_100').stats[0].kind, undefined);
+});
+void test('D4Builds preserves explicit weapon bases, charm identities and cooldown wording', () => {
+  Object.assign(globalThis, { DOMParser: TestDOMParser });
+  const stat = (name: string) =>
+    '<div class="builder__stat"><div class="stat__dropdown filled druid"><button class="dropdown__button"><span>' +
+    name +
+    '</span></button></div></div>';
+  const slot = (name: string, stats: string) =>
+    '<div class="builder__stats__group"><span class="builder__stats__slot">' +
+    name +
+    '</span>' +
+    stats +
+    '</div>';
+  const parsed = d4builds.parse(
+    slot('Weapon', stat('1h Axe') + stat('Willpower')) +
+      slot('Boots', stat("Attacks Reduce Evade's Cooldown")) +
+      '<div class="builder__charm active"><img alt="Hellfire Torch"></div>',
+    'https://d4builds.gg/builds/test/',
+  );
+  const b = normalize(parsed, '');
+  assert.deepEqual(
+    b.equipment.flatMap((s) => s.unresolved),
+    [],
+  );
+  assert.deepEqual(
+    b.equipment.find((s) => s.slot === 'Weapon')?.typeIds,
+    [446801],
+  );
+  assert.equal(
+    b.equipment.find((s) => s.slot === 'Boots')?.affixes[0].id,
+    2540908,
+  );
+  assert.deepEqual(
+    b.equipment.find((s) => s.slot === 'Charm 1')?.specificIds,
+    [2684195],
+  );
+  assert.equal(findAspect('Aspect of Siphoning Strikes', 'Rogue')?.id, 2152208);
+});
+
+void test('Maxroll Annihilus occupies a seal slot even though its internal name contains Charm', () => {
+  const x = maxroll.parse(
+    {
+      data: {
+        profiles: [{ class: 2, items: { 20: 1, 21: 2 } }],
+        items: {
+          1: {
+            id: 'S15_Charm_Unique_Annihilus',
+            explicits: [{ nid: 2684356 }],
+          },
+          2: { id: 'S15_Charm_Unique_HellfireTorch' },
+        },
+      },
+    },
+    '',
+  );
+  assert.deepEqual(
+    x.rows.map((r) => r.slot),
+    ['Seal', 'Charm 1'],
+  );
+  const seal = normalize(x, '').equipment.find((s) => s.slot === 'Seal')!;
+  assert.deepEqual(seal.specificIds, [2684354]);
+  assert.deepEqual(
+    seal.affixes.map((a) => a.id),
+    [2684356],
+  );
+});
+void test('Seal damage and its multiplier retain distinct native IDs', () => {
+  assert.equal(
+    findAffix('Talisman_SealAffix_Set_Generic_01_AllDamage', 'Seal')?.id,
+    2561284,
+  );
+  assert.equal(
+    findAffix('Talisman_SealAffix_Set_Generic_06_AllDamage', 'Seal')?.id,
+    2565012,
+  );
+});
+
+void test('an empty Maxroll profile stays editable without borrowing gear or the wrapper class', () => {
+  const data = {
+    profiles: [
+      { class: 1, name: 'Hulk', items: {} },
+      { class: 2, name: 'Variant 1', items: { helm: 1 } },
+    ],
+    activeProfile: 1,
+    items: { 1: { id: 'Helm_Legendary', explicits: [{ nid: 1829592 }] } },
+  };
+  const { build } = importWithVariants(
+    { class: 'Barbarian', data },
+    'https://maxroll.gg/d4/planner/example#1',
+  );
+  assert.equal(build.class, 'Druid');
+  assert.equal(
+    build.equipment.some((s) => s.enabled),
+    false,
+  );
+  const other = switchVariant(build, '1');
+  assert.equal(other.class, 'Barbarian');
+  assert.equal(other.equipment.filter((s) => s.enabled).length, 1);
+  const report = verifyBuild(other);
+  assert.equal(report.excluded, 18);
+  assert.equal(report.total, 18);
+  assert.equal(report.passed, 18);
+  assert.throws(
+    () =>
+      importWithVariants(
+        {
+          class: 'Druid',
+          data: {
+            ...data,
+            activeProfile: 0,
+            profiles: data.profiles.slice(0, 1),
+          },
+        },
+        'https://maxroll.gg/d4/planner/example',
+      ),
+    /No equipment/,
+  );
+});
+void test('talisman-only setups skip only unsafe Hide simulations and preserve the dagger charm power', () => {
+  const data = {
+    profiles: [{ class: 7, items: { 26: 1 } }],
+    items: {
+      1: {
+        id: 'Talisman_Charm_Unique_1HDagger_Unique_Generic_001',
+        explicits: [{ nid: 2538879 }, { nid: 2545972 }],
+      },
+    },
+  };
+  const b = importWithVariants(
+    { data },
+    'https://maxroll.gg/d4/planner/test',
+  ).build;
+  const s = b.equipment.find((s) => s.enabled)!;
+  assert.deepEqual(s.specificIds, [2583985]);
+  assert.deepEqual(s.unresolved, []);
+  assert.deepEqual(
+    s.affixes.map((x) => x.id),
+    [2545972],
+  );
+  assert.ok(s.notes?.includes('Item power: 2538879'));
+  const report = verifyBuild(b);
+  assert.equal(report.excluded, 6);
+  assert.equal(report.passed, 12);
+  assert.match(
+    compile(applyStage(b, 'starter', 'hide')).errors.join(),
+    /equipment target/,
+  );
+});
+void test('Barbarian Martial ranks resolve to the skill-tag charm, retaining the old alias', () => {
+  for (const name of ['ranks-to-martial-skills', 'ranks-to-dual-wield-skills'])
+    assert.equal(findAffix(name, 'Charm 2', 'Barbarian', 64)?.id, 2619776);
+  assert.equal(nativeAffix('2619776')?.attributes[0][1], 116596264);
+  assert.equal(
+    findAffix('ranks-to-martial-skills', 'Charm 2', 'Druid', 64),
+    undefined,
+  );
+});
+void test('Maxroll quest seal preserves fixed bonuses separately from planner rolls', () => {
+  const rolls = [2546431, 2605350, 2609197];
+  const data = {
+    profiles: [{ class: 6, items: { 20: 1 } }],
+    items: {
+      1: {
+        id: 'Talisman_Seal_QST_Skovos_Atanos_Mephisto',
+        explicits: rolls.map((nid) => ({ nid })),
+        aspects: [{ nid: 2620512 }, { nid: 2620503 }],
+      },
+    },
+  };
+  const b = importWithVariants(
+    { data },
+    'https://maxroll.gg/d4/planner/test',
+  ).build;
+  const seal = b.equipment.find((s) => s.slot === 'Seal')!;
+  assert.deepEqual(seal.notes, [
+    'Fixed seal bonus: Movement Speed',
+    'Fixed seal bonus: Bonus Experience',
+  ]);
+  const result = compile(applyStage(b, 'starter'));
+  assert.deepEqual(result.errors, []);
+  const rules = decode(validatedCode(result.filter)).rules;
+  const targets = rules.flatMap((rule) =>
+    rule.conditions.filter((c) => c.type === 6).flatMap((c) => c.ids),
+  );
+  assert.deepEqual(new Set(targets), new Set(rolls));
+});
+
+void test('D4Builds distinguishes same-name aspects by the equipped Codex icon', () => {
+  const read = (icon: string) =>
+    d4builds.parse(
+      '<div class="builder__gear__item"><button class="builder__gear__icon"><img src="/Codex/1/' +
+        icon +
+        '.png"></button><div><div class="builder__gear__name">Aspect of Apogeic Furor</div>' +
+        '<div class="builder__gear__slot">Ring 2</div></div></div>' +
+        '<div class="builder__stats__group"><span class="builder__stats__slot">Ring 2</span></div>',
+      'https://d4builds.gg/builds/test/',
+    ).rows[0].aspectId;
+  assert.equal(read('resource'), 2616416);
+  assert.equal(read('offensive'), 2164685);
+  assert.equal(read('unknown'), undefined);
+});
+
+void test('Necromancer set labels agree with the charm families', async () => {
+  const { talismanSets } = await import('../data/index');
+  assert.equal(
+    talismanSets.find((s) => s.aliases.includes('Mlor of the Waking Touch'))
+      ?.name,
+    "Rathma's Waking Touch",
+  );
+  assert.equal(
+    talismanSets.find((s) => s.aliases.includes('Mlor of Desecration'))?.name,
+    "Radament's Desecration",
+  );
+});
+
+void test('D4Builds keeps tooltip rolls separate from the seal power and catches stale charms', () => {
+  const html = `<div class="stat__dropdown necromancer"></div>
+ <div class="builder__stats__group"><span class="builder__stats__slot">Helm</span></div>
+ <div class="builder__seal active"><div class="seal__tooltip__name">Seal of the Diamond Mind</div>
+ <div class="seal__tooltip__value"><b class="seal__tooltip__value__bold">Rathma's Waking Touch:</b><span class="seal__tooltip__value__text">Minion Damage</span></div>
+ <div class="seal__tooltip__value seal__tooltip__value--mythic">Set bonus</div></div>
+ <div class="builder__charm active"><img alt="Mlor of the Waking Touch">
+ <div class="charm__tooltip"><span class="charm__tooltip__name">Mlor of the Waking Touch</span><span class="charm__tooltip__value">Fire Resistance</span></div></div>`;
+  const read = (text: string) =>
+    d4builds.parse(text, 'https://d4builds.gg/builds/test/');
+  const { rows } = read(html);
+  assert.deepEqual(
+    rows.map((r) => r.stats.map((s) => s.name)),
+    [
+      ['Talisman_SealAffix_Set_Necromancer_01_MinionDamage'],
+      ['Fire Resistance'],
+    ],
+  );
+  assert.throws(
+    () => read(html.replace('>Mlor of the Waking Touch<', '>Another charm<')),
+    /Charm details changed/,
+  );
+});
+
+void test('Berserker’s Crucible targets Elite Damage on the seal, never the generic set bonus', async () => {
+  const html = `<div class="stat__dropdown barbarian"></div><div class="builder__stats__group"></div>
+ <div class="builder__seal active"><div class="seal__tooltip__name">Seal of the Diamond Mind</div>
+ <div class="seal__tooltip__value"><b class="seal__tooltip__value__bold">Berserker's Crucible:</b><span class="seal__tooltip__value__text">Elite Damage</span></div></div>`;
+  const { build } = importWithVariants(
+    html,
+    'https://d4builds.gg/builds/test/',
+  );
+  const seal = build.equipment.find((s) => s.slot === 'Seal')!;
+  assert.deepEqual(seal.unresolved, []);
+  assert.deepEqual(
+    seal.affixes.map((x) => x.id),
+    [2568397],
+  );
+  const { nativeAffix } = await import('../data/native-affix-lookup');
+  assert.deepEqual(nativeAffix('2568397')?.attributes, [
+    ['Multiplicative_Damage_Percent_Bonus_Vs_Elites', -1],
+  ]);
+});
+
+void test('gear names and aliases preserve active skill identity and slot scope', () => {
+  for (const [name, cls, slot, id] of [
+    ['Martial Skills', 'Barbarian', 'Amulet', 2624389],
+    ['ranks-to-dual-wield-skills', 'Barbarian', 'Amulet', 2624389],
+    ['Combat Skills', 'Barbarian', 'Amulet', 2624387],
+    ['Judicator Skills', 'Paladin', 'Amulet', 2420787],
+    ['Concussive Stomp', 'Spiritborn', 'Chest Armor', 2019418],
+    ['Justice Skills', 'Paladin', 'Boots', 2497228],
+    ['Life on Kill', 'Warlock', 'Ring 1', 2623771],
+    ['Life on Kill', 'Barbarian', 'Ring 2', 2480780],
+    ['Lucky Hit Chance', 'Druid', 'Ring 2', 1829675],
+    ['Lucky Hit Chance', 'Druid', 'Gloves', 1829596],
+  ] as const)
+    assert.equal(findAffix(name, slot, cls)?.id, id, name);
+  assert.equal(findAffix('Judicator Skills', 'Ring 2', 'Paladin'), undefined);
+  assert.equal(findAffix('1829590', 'Ring 1', 'Paladin'), undefined);
+  assert.equal(
+    nativeAffix('Affix_X2_Runeword_DamageReduction_20Percent')?.id,
+    2661973,
+  );
+  assert.equal(nativeAffix('2041556')?.secondary, 'Legacy');
 });

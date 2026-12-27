@@ -170,10 +170,10 @@ writeFileSync(
   ].join('\r\n'),
 );
 writeFileSync(
-  join(out, 'Start with Mobalytics.cmd'),
+  join(out, 'Start with browser.cmd'),
   [
     '@echo off',
-    'title Loot Forge with Mobalytics',
+    'title Loot Forge with browser',
     'echo Opening a dedicated Brave profile with the local Loot Forge companion.',
     'call "%~dp0Start Loot Forge.cmd" --mobalytics %*',
   ].join('\r\n'),

@@ -3,67 +3,77 @@ import { targetSample } from '@/filter/sample';
 import { useState } from 'react';
 import { FlaskConical } from 'lucide-react';
 import { previewDrop } from '@/filter/preview';
+import { hasTarget } from '@/data/index';
 import type { Build, Rule } from '@/types/index';
+
 export function DropPreview({ build, rules }: { build: Build; rules: Rule[] }) {
-  const [slot, setSlot] = useState(''),
-    [scenario, setScenario] = useState('target');
-  const s = build.equipment.find((s) => s.slot === slot) || build.equipment[0];
-  const target = scenario === 'target';
-  const sample = targetSample(s);
-  const d = target
-    ? sample
-    : {
-        ...sample,
-        rarity: scenario === 'mythic' ? 32 : s.slot === 'Seal' ? 4 : 8,
-        setId: undefined,
-        uniqueId: undefined,
-        affixes: [],
-        greater: scenario === 'ga' ? [1] : [],
-        ancestral: false,
-        power: 500,
-        codex: scenario === 'codex',
-      };
-  const outcome = previewDrop(rules, d);
+  const [slot, setSlot] = useState('');
+  const targets = build.equipment.filter((s) => s.enabled && hasTarget(s));
+  const item = targets.find((s) => s.slot === slot) || targets[0];
+  if (!item) return null;
+  const sample = targetSample(item);
+  const other = {
+    ...sample,
+    rarity: item.slot === 'Seal' ? 4 : 8,
+    setId: undefined,
+    uniqueId: undefined,
+    affixes: [],
+    greater: [],
+    ancestral: false,
+    power: 500,
+    codex: false,
+  };
+  const examples: [string, typeof sample][] = [
+    ['Target gear', sample],
+    ['Basic item without your stats', other],
+    ['One different Greater Affix', { ...other, greater: [-1], affixes: [-1] }],
+    ['Codex upgrade', { ...other, codex: true }],
+    ['Another Mythic', { ...other, rarity: 32 }],
+  ];
   return (
     <details className="drop-preview">
       <summary>
-        <FlaskConical size={17} /> Test a sample drop
+        <FlaskConical size={17} />
+        What will I see?
       </summary>
       <p className="fine">
-        A local rule simulation, not an in-game test. Target samples have up to
-        four desired affixes, all Greater. Ordinary samples have no desired
-        affixes.
+        Choose a slot to see how your filter treats example drops. This preview
+        won’t change your build.
       </p>
-      <div className="match-controls">
+      <label className="example-slot">
+        Equipment slot
         <select
           aria-label="Sample equipment slot"
-          value={s.slot}
+          value={item.slot}
           onChange={(e) => setSlot(e.target.value)}
         >
-          {build.equipment.map((s) => (
+          {targets.map((s) => (
             <option key={s.slot}>{s.slot}</option>
           ))}
         </select>
-        <select
-          aria-label="Sample drop scenario"
-          value={scenario}
-          onChange={(e) => setScenario(e.target.value)}
-        >
-          <option value="target">Build match · up to four affixes</option>
-          <option value="junk">Ordinary unrelated drop</option>
-          <option value="ga">Unrelated Greater Affix</option>
-          <option value="codex">Codex upgrade</option>
-          <option value="mythic">Unrelated Mythic</option>
-        </select>
-      </div>
-      <div
-        className={
-          'sample-outcome ' +
-          (outcome.appearance === 'Hidden' ? 'red' : 'valid')
-        }
-      >
-        <BehaviorBadge rule={outcome.rule} label="Sample drop" />
-        <span>{outcome.explanation}</span>
+      </label>
+      <div aria-live="polite">
+        {examples.map(([label, drop], i) => {
+          const result = previewDrop(rules, drop);
+          return (
+            <details key={item.slot + label} className="example-row">
+              <summary>
+                <span>
+                  {i === 0
+                    ? sample.greater.length
+                      ? 'Target gear with ' +
+                        sample.greater.length +
+                        ' Greater ' +
+                        (sample.greater.length === 1 ? 'Affix' : 'Affixes')
+                      : 'Target gear'
+                    : label}
+                </span>
+                <BehaviorBadge rule={result.rule} />
+              </summary>
+              <p className="fine">{result.explanation}</p>
+            </details>
+          );
+        })}
       </div>
     </details>
   );

@@ -173,21 +173,80 @@ void test('all five public guide shapes preserve archived targets through the co
   }
   assert.equal(count, 16);
 });
-
-void test('Druid Storm requirements stay scoped by class and item', () => {
-  const rank = 'ranks-to-nature-magic-storm-skills';
-  for (const [slug, scope, expected] of [
-    [rank, 'gear', '2624399'],
-    [rank, 'charm', '2619784'],
-    ['storm-damage', 'seal', '2581754'],
-    ['nature-magic-damage', 'seal', '2581760'],
-    [rank, 'seal', rank],
-    ['storm-damage', 'charm', 'storm-damage'],
-  ] as const) {
-    assert.equal(
-      mobalyticsStat(slug, scope, 'Druid', undefined).name,
-      expected,
-    );
-    assert.equal(mobalyticsStat(slug, scope, 'Sorcerer', undefined).name, slug);
-  }
+void test('Mobalytics Season 16 keeps class, scope and native Seal alternatives distinct', () => {
+  const lightning = 'ranks-to-lightning-skills';
+  assert.equal(
+    mobalyticsStat(lightning, 'gear', 'sorcerer', undefined).name,
+    '2624429',
+  );
+  assert.equal(
+    mobalyticsStat(lightning, 'charm', 'sorcerer', undefined).name,
+    '2619818',
+  );
+  assert.equal(
+    mobalyticsStat(lightning, 'charm', 'druid', undefined).name,
+    lightning,
+  );
+  assert.deepEqual(
+    mobalyticsStat('centipede-damage', 'seal', 'spiritborn', undefined),
+    { name: '2560917', equivalent: true },
+  );
+  assert.equal(
+    mobalyticsStat('essence-per-second', 'gear', 'necromancer', undefined).name,
+    '1924666',
+  );
+  assert.equal(
+    mobalyticsStat('essence-per-second', 'seal', 'necromancer', undefined).name,
+    'essence-per-second',
+  );
+});
+void test('Mobalytics keeps Barbarian weapons and excludes only typed non-equipment powers', () => {
+  const slots = ['slashing-weapon', 'bludgeoning-weapon'].map(
+    (gameSlotSlug) => ({
+      gameSlotSlug,
+      gameEntity: {
+        title: 'Weapon',
+        modifiers: { gearStats: [{ id: 'strength', isGreater: true }] },
+      },
+    }),
+  );
+  const parsed = mobalytics.parse(
+    {
+      classLink: '/diablo-4/barbarian-builds',
+      buildVariants: {
+        values: [
+          {
+            id: '1',
+            genericBuilder: {
+              slots: [
+                ...slots,
+                {
+                  gameSlotSlug: 'andariel-corrupted',
+                  gameEntity: {
+                    type: 'divineGifts',
+                    title: 'Essence of Screams',
+                  },
+                },
+                {
+                  gameSlotSlug: 'season-11-elixir',
+                  gameEntity: { type: 'elixirsAndIncenses', title: 'Elixir' },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+    url,
+  );
+  assert.equal(parsed.rows.length, 2);
+  const weapons = normalize(parsed, url).equipment.filter((s) => s.enabled);
+  assert.deepEqual(weapons.map((s) => s.slot).sort(), [
+    'Two-handed bludgeoning',
+    'Two-handed slashing',
+  ]);
+  assert.ok(
+    weapons.every((s) => s.affixes.length === 1 && s.affixes[0].greater),
+  );
+  assert.ok(parsed.warnings.some((w) => w.includes('Essence of Screams')));
 });

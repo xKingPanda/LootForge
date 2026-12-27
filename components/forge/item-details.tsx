@@ -46,10 +46,7 @@ export function ItemDetails({ name, ...props }: ItemDetailProps) {
   const entry = itemReference(name);
   if (!entry)
     return (
-      <p className="fine">
-        Full tooltip unavailable for this catalog entry. You can still target
-        its native item ID and add known affixes.
-      </p>
+      <p className="fine">No tooltip available. Item matching still works.</p>
     );
   return <ItemFacts key={entry.id} entry={entry} {...props} />;
 }

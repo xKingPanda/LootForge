@@ -37,3 +37,61 @@ if (
     port.postMessage({ url });
   });
 }
+
+if (
+  location.origin === 'http://127.0.0.1:41739' &&
+  location.pathname === '/transfer' &&
+  window === top
+) {
+  window.addEventListener(
+    'DOMContentLoaded',
+    async () => {
+      const id = location.hash.slice(1);
+      const post = (path, body) =>
+        fetch('/api/' + path, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...body, id }),
+        });
+      try {
+        const claim = await post('claim', {});
+        if (!claim.ok) throw Error();
+        const { url } = await claim.json();
+        const port = chrome.runtime.connect({ name: 'import' });
+        const tick = setInterval(() => port.postMessage({ ping: true }), 20000);
+        const check = setInterval(async () => {
+          const status = await post('claim', { check: true }).catch(() => null);
+          if (status?.ok && (await status.json()).show)
+            port.postMessage({ show: true });
+          if (status?.status === 410 || !status) {
+            clearInterval(check);
+            port.postMessage({ cancelled: true });
+          }
+        }, 2500);
+        port.onDisconnect.addListener(() => {
+          clearInterval(tick);
+          clearInterval(check);
+        });
+        chrome.runtime.onMessage.addListener((message, sender, reply) => {
+          if (sender.id === chrome.runtime.id && message.confirmTransfer)
+            reply(message.confirmTransfer === location.href);
+        });
+        port.onMessage.addListener(async (data) => {
+          clearInterval(tick);
+          clearInterval(check);
+          const result = await post('receive', data).catch(() => null);
+          document.body.textContent = result?.ok
+            ? 'Gear sent. Return to your original Loot Forge tab to review your build. You can close this window.'
+            : 'No gear sent. Return to Loot Forge to retry.';
+          if (result) port.postMessage({ received: true });
+          else port.disconnect();
+        });
+        port.postMessage({ url });
+      } catch {
+        document.body.textContent =
+          'This import is no longer active. Return to Loot Forge.';
+      }
+    },
+    { once: true },
+  );
+}

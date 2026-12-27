@@ -81,5 +81,172 @@
       "Charm 5",
       "Charm 6"
     ]
+  },
+  {
+    "id": 2404717,
+    "name": "Vitality (Charm)",
+    "scope": "charm",
+    "internal": "Talisman_Charm_Virtue_Vitality",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "Talisman_Charm_Virtue_Vitality"
+    ],
+    "slots": [
+      "Charm 1",
+      "Charm 2",
+      "Charm 3",
+      "Charm 4",
+      "Charm 5",
+      "Charm 6"
+    ]
+  },
+  {
+    "id": 2402968,
+    "name": "Bravery (Charm)",
+    "scope": "charm",
+    "internal": "Talisman_Charm_Virtue_Bravery",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "Talisman_Charm_Virtue_Bravery"
+    ],
+    "slots": [
+      "Charm 1",
+      "Charm 2",
+      "Charm 3",
+      "Charm 4",
+      "Charm 5",
+      "Charm 6"
+    ]
+  },
+  {
+    "id": 2420787,
+    "name": "Judicator Skills (Paladin)",
+    "scope": "gear",
+    "internal": "X2_SkillRankBonus_Paladin_Category_Judicator",
+    "classes": [
+      "Paladin"
+    ],
+    "keys": [
+      "X2_SkillRankBonus_Paladin_Category_Judicator",
+      "judicator-skills",
+      "ranks-to-judicator-skills"
+    ],
+    "slots": [
+      "Amulet"
+    ]
+  },
+  {
+    "id": 2623771,
+    "name": "Life On Kill",
+    "scope": "gear",
+    "internal": "S11_LifeOnKill_Warlock",
+    "classes": [
+      "Warlock"
+    ],
+    "keys": [
+      "S11_LifeOnKill_Warlock",
+      "life-on-kill"
+    ],
+    "slots": [
+      "Boots",
+      "Pants",
+      "Chest Armor",
+      "Ring 1",
+      "Ring 2"
+    ]
+  },
+  {
+    "id": 1829675,
+    "name": "Lucky Hit Chance (Rings)",
+    "scope": "gear",
+    "internal": "S04_LuckJewelry",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "S04_LuckJewelry"
+    ],
+    "slots": [
+      "Ring 1",
+      "Ring 2"
+    ]
+  },
+  {
+    "id": 1915407,
+    "name": "Resource Cost Reduction (Two-Handed)",
+    "scope": "gear",
+    "internal": "S04_Resource_Cost_Reduction_AllClasses",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "S04_Resource_Cost_Reduction_AllClasses"
+    ],
+    "slots": [
+      "Two-handed weapon",
+      "Ranged weapon",
+      "Two-handed bludgeoning",
+      "Two-handed slashing"
+    ]
+  },
+  {
+    "id": 1829578,
+    "name": "All Stats (Standard)",
+    "scope": "gear",
+    "internal": "S04_CoreStats_All",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "S04_CoreStats_All"
+    ],
+    "slots": [
+      "Helm",
+      "Chest Armor",
+      "Gloves",
+      "Pants",
+      "Boots",
+      "Amulet",
+      "Ring 1",
+      "Ring 2",
+      "Weapon",
+      "Off-hand",
+      "Two-handed weapon",
+      "Melee 1",
+      "Melee 2",
+      "Ranged weapon",
+      "Two-handed bludgeoning",
+      "Two-handed slashing"
+    ]
+  },
+  {
+    "id": 577203,
+    "name": "Lucky Hit: Heal Life",
+    "scope": "gear",
+    "internal": "Lucky_Hit_Heal_Life",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "Lucky_Hit_Heal_Life"
+    ],
+    "slots": [
+      "Gloves",
+      "Amulet",
+      "Ring 1",
+      "Ring 2",
+      "Two-handed weapon",
+      "Ranged weapon",
+      "Two-handed bludgeoning",
+      "Two-handed slashing",
+      "Weapon",
+      "Melee 1",
+      "Melee 2",
+      "Off-hand"
+    ]
   }
 ]

@@ -180,72 +180,6 @@
       ],
       "items": [
         {
-          "hash": "0x0025072A",
-          "name": "Phoba of the Den Mother"
-        },
-        {
-          "hash": "0x0025072D",
-          "name": "Fer of the Den Mother"
-        },
-        {
-          "hash": "0x00250731",
-          "name": "Mlor of the Den Mother"
-        },
-        {
-          "hash": "0x00250734",
-          "name": "Linta of the Den Mother"
-        },
-        {
-          "hash": "0x00250737",
-          "name": "Berú of the Den Mother"
-        }
-      ]
-    },
-    {
-      "hash": "0x00230380",
-      "name": "Song of the Old Mountain",
-      "internal": "Talisman_Druid_02",
-      "classes": [
-        "Druid"
-      ],
-      "keys": [
-        "song-of-the-old-mountain"
-      ],
-      "items": [
-        {
-          "hash": "0x0025073B",
-          "name": "Phoba of the Red Wolf Moon"
-        },
-        {
-          "hash": "0x0025073F",
-          "name": "Fer of the Red Wolf Moon"
-        },
-        {
-          "hash": "0x00250742",
-          "name": "Mlor of the Red Wolf Moon"
-        },
-        {
-          "hash": "0x00250749",
-          "name": "Linta of the Red Wolf Moon"
-        },
-        {
-          "hash": "0x0025074C",
-          "name": "Berú of the Red Wolf Moon"
-        }
-      ]
-    },
-    {
-      "hash": "0x00230383",
-      "name": "Might of the Den Mother",
-      "internal": "Talisman_Druid_03",
-      "classes": [
-        "Druid"
-      ],
-      "keys": [
-        "might-of-the-den-mother"
-      ],
-      "items": [
-        {
           "hash": "0x00250750",
           "name": "Phoba of the Storm Shepherd"
         },
@@ -268,14 +202,14 @@
       ]
     },
     {
-      "hash": "0x00230386",
-      "name": "Rush of the Red Wolf Moon",
-      "internal": "Talisman_Druid_04",
+      "hash": "0x00230380",
+      "name": "Song of the Old Mountain",
+      "internal": "Talisman_Druid_02",
       "classes": [
         "Druid"
       ],
       "keys": [
-        "rush-of-the-red-wolf-moon"
+        "song-of-the-old-mountain"
       ],
       "items": [
         {
@@ -297,6 +231,72 @@
         {
           "hash": "0x0025077E",
           "name": "Berú of the Old Mountain"
+        }
+      ]
+    },
+    {
+      "hash": "0x00230383",
+      "name": "Might of the Den Mother",
+      "internal": "Talisman_Druid_03",
+      "classes": [
+        "Druid"
+      ],
+      "keys": [
+        "might-of-the-den-mother"
+      ],
+      "items": [
+        {
+          "hash": "0x0025072A",
+          "name": "Phoba of the Den Mother"
+        },
+        {
+          "hash": "0x0025072D",
+          "name": "Fer of the Den Mother"
+        },
+        {
+          "hash": "0x00250731",
+          "name": "Mlor of the Den Mother"
+        },
+        {
+          "hash": "0x00250734",
+          "name": "Linta of the Den Mother"
+        },
+        {
+          "hash": "0x00250737",
+          "name": "Berú of the Den Mother"
+        }
+      ]
+    },
+    {
+      "hash": "0x00230386",
+      "name": "Rush of the Red Wolf Moon",
+      "internal": "Talisman_Druid_04",
+      "classes": [
+        "Druid"
+      ],
+      "keys": [
+        "rush-of-the-red-wolf-moon"
+      ],
+      "items": [
+        {
+          "hash": "0x0025073B",
+          "name": "Phoba of the Red Wolf Moon"
+        },
+        {
+          "hash": "0x0025073F",
+          "name": "Fer of the Red Wolf Moon"
+        },
+        {
+          "hash": "0x00250742",
+          "name": "Mlor of the Red Wolf Moon"
+        },
+        {
+          "hash": "0x00250749",
+          "name": "Linta of the Red Wolf Moon"
+        },
+        {
+          "hash": "0x0025074C",
+          "name": "Berú of the Red Wolf Moon"
         }
       ]
     },
@@ -345,24 +345,24 @@
       ],
       "items": [
         {
-          "hash": "0x00250791",
-          "name": "Phoba of the Waking Touch"
+          "hash": "0x002507DC",
+          "name": "Phoba of Desecration"
         },
         {
-          "hash": "0x00250793",
-          "name": "Fer of the Waking Touch"
+          "hash": "0x002507E0",
+          "name": "Fer of Desecration"
         },
         {
-          "hash": "0x00250796",
-          "name": "Mlor of the Waking Touch"
+          "hash": "0x002507E3",
+          "name": "Mlor of Desecration"
         },
         {
-          "hash": "0x00250799",
-          "name": "Linta of the Waking Touch"
+          "hash": "0x002507E6",
+          "name": "Linta of Desecration"
         },
         {
-          "hash": "0x0025079B",
-          "name": "Berú of the Waking Touch"
+          "hash": "0x002507EB",
+          "name": "Berú of Desecration"
         }
       ]
     },
@@ -477,24 +477,24 @@
       ],
       "items": [
         {
-          "hash": "0x002507DC",
-          "name": "Phoba of Desecration"
+          "hash": "0x00250791",
+          "name": "Phoba of the Waking Touch"
         },
         {
-          "hash": "0x002507E0",
-          "name": "Fer of Desecration"
+          "hash": "0x00250793",
+          "name": "Fer of the Waking Touch"
         },
         {
-          "hash": "0x002507E3",
-          "name": "Mlor of Desecration"
+          "hash": "0x00250796",
+          "name": "Mlor of the Waking Touch"
         },
         {
-          "hash": "0x002507E6",
-          "name": "Linta of Desecration"
+          "hash": "0x00250799",
+          "name": "Linta of the Waking Touch"
         },
         {
-          "hash": "0x002507EB",
-          "name": "Berú of Desecration"
+          "hash": "0x0025079B",
+          "name": "Berú of the Waking Touch"
         }
       ]
     },
@@ -840,15 +840,15 @@
       ],
       "items": [
         {
-          "hash": "0x002328B0",
+          "hash": "0x0027E3F7",
           "name": "Phoba of Slaughter"
         },
         {
-          "hash": "0x00255B18",
+          "hash": "0x0027E3F9",
           "name": "Fer of Slaughter"
         },
         {
-          "hash": "0x00255B1A",
+          "hash": "0x0027E3FB",
           "name": "Mlor of Slaughter"
         }
       ]
@@ -865,16 +865,16 @@
       ],
       "items": [
         {
-          "hash": "0x00233A66",
-          "name": "Phoba of Lethality"
+          "hash": "0x0027E3FD",
+          "name": "Phoba of Practiced Technique"
         },
         {
-          "hash": "0x00255B1E",
-          "name": "Fer of Lethality"
+          "hash": "0x0027E3FF",
+          "name": "Fer of Practiced Technique"
         },
         {
-          "hash": "0x00255B22",
-          "name": "Mlor of Lethality"
+          "hash": "0x0027E401",
+          "name": "Mlor of Practiced Technique"
         }
       ]
     },
@@ -890,16 +890,16 @@
       ],
       "items": [
         {
-          "hash": "0x00233C95",
-          "name": "Phoba of Cruel Fate"
+          "hash": "0x0027E403",
+          "name": "Phoba of Survival"
         },
         {
-          "hash": "0x00255B24",
-          "name": "Fer of Cruel Fate"
+          "hash": "0x0027E405",
+          "name": "Fer of Survival"
         },
         {
-          "hash": "0x00255B28",
-          "name": "Mlor of Cruel Fate"
+          "hash": "0x0027E407",
+          "name": "Mlor of Survival"
         }
       ]
     },
@@ -915,16 +915,12 @@
       ],
       "items": [
         {
-          "hash": "0x002353A6",
+          "hash": "0x0027E409",
           "name": "Phoba of Dark Pact"
         },
         {
-          "hash": "0x00255B32",
+          "hash": "0x0027E40B",
           "name": "Fer of Dark Pact"
-        },
-        {
-          "hash": "0x00255B34",
-          "name": "Mlor of Dark Pact"
         }
       ]
     },
@@ -940,11 +936,11 @@
       ],
       "items": [
         {
-          "hash": "0x0023598D",
+          "hash": "0x0027E40D",
           "name": "Phoba of Mastery"
         },
         {
-          "hash": "0x00255B3D",
+          "hash": "0x0027E40F",
           "name": "Fer of Mastery"
         }
       ]

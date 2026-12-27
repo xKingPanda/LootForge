@@ -7,35 +7,24 @@ import {
   selectedTheme,
   type ColorKey,
 } from '@/filter/colors';
-const groups: {
-  name: string;
-  rows: { key: ColorKey; name: string; sample: string }[];
-}[] = [
-  {
-    name: 'Equipment',
-    rows: [
-      { key: 'mythic', name: 'Mythic Uniques', sample: 'Mythic Helm' },
-      { key: 'unique', name: 'Uniques', sample: 'Unique Ring' },
-      {
-        key: 'legendary',
-        name: 'Legendary upgrades',
-        sample: 'Ancestral Boots',
-      },
-    ],
-  },
-  {
-    name: 'Build priorities & talismans',
-    rows: [
-      {
-        key: 'greater',
-        name: 'Greater Affixes',
-        sample: 'Greater Affix upgrade',
-      },
-      { key: 'charm', name: 'Charms', sample: 'Build Charm' },
-      { key: 'seal', name: 'Seals', sample: 'Horadric Seal' },
-    ],
-  },
+const categories: { key: ColorKey; name: string }[] = [
+  { key: 'mythic', name: 'Mythic Uniques' },
+  { key: 'unique', name: 'Uniques' },
+  { key: 'legendary', name: 'Legendary upgrades' },
+  { key: 'greater', name: 'Greater Affixes' },
+  { key: 'charm', name: 'Charms' },
+  { key: 'seal', name: 'Seals' },
 ];
+function ColorSample({ name, color }: { name: string; color: string }) {
+  return (
+    <span>
+      <span aria-hidden="true" className="loot-label-sample" style={{ color }}>
+        ◆
+      </span>{' '}
+      {name}
+    </span>
+  );
+}
 export function DropColors({
   build,
   onChange,
@@ -51,23 +40,19 @@ export function DropColors({
         <Palette size={17} /> Loot colors
       </summary>
       <fieldset className="loot-color-group progression-colors">
-        <legend>Upgrade highlights</legend>
-        <label>
-          <input
-            type="checkbox"
-            checked={build.highlighting?.enabled !== false}
-            onChange={(e) =>
+        <legend className="sr-only">Upgrade highlights</legend>
+        {build.highlighting?.enabled === false && (
+          <button
+            onClick={() =>
               onChange({
                 ...build,
-                highlighting: {
-                  ...build.highlighting,
-                  enabled: e.target.checked,
-                },
+                highlighting: { ...build.highlighting, enabled: true },
               })
             }
-          />{' '}
-          Stronger matches, stronger highlights
-        </label>
+          >
+            Enable colors for matching stats
+          </button>
+        )}
         {build.highlighting?.enabled !== false && (
           <>
             <div className="loot-color-grid progression-grid">
@@ -75,18 +60,16 @@ export function DropColors({
                 const color =
                   build.highlighting?.colors?.[n] || progressionColors[n];
                 return (
-                  <div className="loot-color-card" key={n}>
+                  <label className="loot-color-card" key={n}>
                     <span className="loot-color-heading">
-                      <span>
-                        {
-                          [
-                            'Early upgrade',
-                            'Good match',
-                            'Strong match',
-                            'Best match',
-                          ][n - 1]
+                      <ColorSample
+                        color={color}
+                        name={
+                          n === 4
+                            ? 'Best match'
+                            : n + (n === 1 ? ' affix' : ' affixes')
                         }
-                      </span>
+                      />
                       <input
                         type="color"
                         aria-label={`${n}-affix highlight color`}
@@ -105,18 +88,12 @@ export function DropColors({
                         }
                       />
                     </span>
-                    <span className="loot-label-sample" style={{ color }}>
-                      ◆{' '}
-                      {n === 4
-                        ? 'Best possible match'
-                        : `${n} matching ${n === 1 ? 'affix' : 'affixes'}`}
-                    </span>
-                  </div>
+                  </label>
                 );
               })}
             </div>
             <details className="color-advanced">
-              <summary>Match levels & reset</summary>
+              <summary>Match levels</summary>
               <div className="match-level-options">
                 {([1, 2, 3, 4] as const).map((n) => {
                   const selected = build.highlighting?.levels || levels;
@@ -146,9 +123,9 @@ export function DropColors({
               </div>
               <p className="fine">
                 {build.highlighting?.levels
-                  ? 'Custom match levels.'
-                  : 'Automatic levels adapt to the 25-rule limit.'}{' '}
-                Your minimum match requirement always stays active.
+                  ? 'Custom levels.'
+                  : 'Auto fits 25 rules.'}{' '}
+                Minimum matches still apply.
               </p>
               <button
                 type="button"
@@ -162,10 +139,10 @@ export function DropColors({
         )}
       </fieldset>
       <details className="color-advanced category-colors">
-        <summary>Equipment & talisman colors</summary>
+        <summary>Category colors</summary>
         <div className="loot-theme-bar">
           <label>
-            Category theme
+            Theme
             <select
               aria-label="Loot color theme"
               value={selectedTheme(build.colors)}
@@ -190,46 +167,37 @@ export function DropColors({
             </select>
           </label>
         </div>
-        {groups.map((group) => (
-          <fieldset className="loot-color-group" key={group.name}>
-            <legend>{group.name}</legend>
-            <div className="loot-color-grid">
-              {group.rows.map(({ key, name, sample }) => {
-                const color = build.colors?.[key] || defaultColors[key];
-                return (
-                  <label className="loot-color-card" key={key}>
-                    <span className="loot-color-heading">
-                      {name}
-                      <input
-                        type="color"
-                        aria-label={name + ' color'}
-                        value={color}
-                        onInput={(e) =>
-                          onChange({
-                            ...build,
-                            colors: {
-                              ...build.colors,
-                              [key]: e.currentTarget.value,
-                            },
-                          })
-                        }
-                      />
-                    </span>
-                    <span className="loot-label-sample" style={{ color }}>
-                      <span aria-hidden="true">◆</span> {sample}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
-        ))}
+        <div className="loot-color-grid">
+          {categories.map(({ key, name }) => {
+            const color = build.colors?.[key] || defaultColors[key];
+            return (
+              <label className="loot-color-card" key={key}>
+                <span className="loot-color-heading">
+                  <ColorSample name={name} color={color} />
+                  <input
+                    type="color"
+                    aria-label={name + ' color'}
+                    value={color}
+                    onInput={(e) =>
+                      onChange({
+                        ...build,
+                        colors: {
+                          ...build.colors,
+                          [key]: e.currentTarget.value,
+                        },
+                      })
+                    }
+                  />
+                </span>
+              </label>
+            );
+          })}
+        </div>
+        <p className="fine">
+          Applies to other highlights, including preferred Greater Affixes.
+        </p>
       </details>
-      <p className="fine">
-        Colors do not change what is hidden. Match levels use the progression
-        palette above; category colors cover other highlights and Greater Affix
-        preferences.
-      </p>
+      <p className="fine">Colors never hide items.</p>
     </details>
   );
 }

@@ -8,6 +8,7 @@ import currentUniques from './current-uniques.json';
 import seasonalUniques from './seasonal-uniques.json';
 import itemSubtypes from './item-subtypes.json';
 import supplementalAffixes from './supplemental-affixes.json';
+import nativeAffixes from './native-affixes.json';
 import nativeItems from './native-items.json';
 import sealBonuses from './seal-bonuses.json';
 import raw from './game.json';
@@ -19,7 +20,8 @@ import aliases from './affixes.json';
 import type { Build, Equipment } from '../types/index';
 export const legacyVersion = raw.source;
 export const currentSeason = 'Season 16';
-export const version = currentSeason + ' · ' + season.build;
+export const previousVersion = currentSeason + ' · ' + season.build;
+export const version = previousVersion + ' · 2';
 export function itemTypeException(
   slot: Equipment,
   cls: string,
@@ -59,10 +61,17 @@ const combinedAffixes = [
 ]
   .map((a) => ({
     scope: 'gear',
-    internal: raw.affixes.find((r) => r.hash === a.hash)?.snoName || '',
+    internal:
+      raw.affixes.find((r) => r.hash === a.hash)?.snoName ||
+      (nativeAffixes as Record<string, { internal: string }>)[parseInt(a.hash)]
+        ?.internal ||
+      '',
     id: parseInt(a.hash),
     name: a.displayName.replace(/^[+%]+/, ''),
-    classes: a.classes,
+    classes:
+      parseInt(a.hash) === 1829590
+        ? classes.filter((c) => c !== 'Paladin')
+        : a.classes,
     keys: [
       ...(aliases.affixes.find((x) => parseInt(x.hash) === parseInt(a.hash))
         ?.keys || []),
@@ -74,9 +83,7 @@ const combinedAffixes = [
   .concat(
     [
       ...talismanAffixes,
-      ...sealBonuses.filter(
-        (a) => !season.affixes.some((entry) => entry.id === a.id),
-      ),
+      ...sealBonuses,
       ...season.affixes,
       ...mobaSeasonAffixes,
       ...uniqueRollAffixes,
@@ -126,6 +133,7 @@ const affixFitsSlot = (
   rarity?: number,
 ) =>
   (specificIds === undefined || affixFitsItem(a.id, specificIds)) &&
+  !(a.id === 1829596 && /^Ring [12]$/.test(slot) && !specificIds?.length) &&
   (a.scope ===
     (/Charm/.test(slot) ? 'charm' : slot === 'Seal' ? 'seal' : 'gear') ||
     (slot === 'Seal' &&
@@ -199,7 +207,7 @@ itemTypes.push(
     name: 'Flail',
     internal: 'Flail',
     category: 'Weapons',
-    classes: ['Paladin'],
+    classes: season.itemTypes.find((t) => t.id === 2312856)!.classes,
   },
 );
 const typePrefixes: Record<string, string> = {

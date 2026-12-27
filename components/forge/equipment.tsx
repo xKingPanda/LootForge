@@ -1,4 +1,7 @@
 'use client';
+import { needsChoice } from './variant-review';
+import { ArmorFigure } from './armor-figure';
+import { aspectById } from '@/data/aspect-catalog';
 import { rollLimit } from '@/filter/roll-limit';
 import { requiresStarredGA } from '@/filter/target-policy';
 import { TargetBehavior } from './target-behavior';
@@ -24,7 +27,6 @@ import {
   Star,
   Search,
   X,
-  Check,
   AlertTriangle,
   Trash2,
   Sparkles,
@@ -117,10 +119,15 @@ export function Armory({
   onChange: (b: Build) => void;
   errors: string[];
 }) {
-  const [selected, setSelected] = useState(build.equipment[0]?.slot),
+  const [selected, setSelected] = useState(
+      () =>
+        build.equipment.find((x) => x.enabled && hasTarget(x))?.slot ??
+        build.equipment[0]?.slot,
+    ),
     [query, setQuery] = useState(''),
     [searching, setSearching] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const recentSlot = useRef(new Map<string, string>());
   useEffect(() => {
     const fn = (e: Event) => {
       setSelected((e as CustomEvent).detail);
@@ -154,7 +161,12 @@ export function Armory({
           (a, b) =>
             b.rank - a.rank ||
             Number(s.typeIds.includes(b.typeId)) -
-              Number(s.typeIds.includes(a.typeId)),
+              Number(s.typeIds.includes(a.typeId)) ||
+            (!query.trim()
+              ? Number(b.kind === 'base') - Number(a.kind === 'base') ||
+                Number(/^(Mythic )?\(DNS\)/.test(a.name)) -
+                  Number(/^(Mythic )?\(DNS\)/.test(b.name))
+              : 0),
         )
         .slice(0, query ? 35 : 10),
     [build, s, query, searching],
@@ -211,6 +223,9 @@ export function Armory({
     searchRef.current?.focus();
   }
   function slotButton(slot: Equipment) {
+    const equippedName = slot.aspectId
+      ? aspectById(slot.aspectId)?.name
+      : title(slot);
     const filled = hasTarget(slot),
       problem = errors.some((e) => e.startsWith(slot.slot + ':'));
     return (
@@ -222,10 +237,24 @@ export function Armory({
           (s.slot === slot.slot ? ' chosen' : '') +
           (problem ? ' invalid-slot' : '')
         }
-        aria-label={'Edit ' + slot.slot + (filled ? '' : ', empty')}
+        data-slot-name={slot.slot}
+        title={filled ? equippedName : slot.slot}
+        aria-label={
+          'Edit ' +
+          slot.slot +
+          (filled ? ', ' + equippedName : ', empty') +
+          (problem ? ', needs review' : '')
+        }
         aria-pressed={s.slot === slot.slot}
         onClick={() => {
           setSelected(slot.slot);
+          if (window.matchMedia?.('(max-width: 760px)').matches) {
+            requestAnimationFrame(() => {
+              const editor = document.getElementById('equipment-editor');
+              editor?.focus({ preventScroll: true });
+              editor?.scrollIntoView({ block: 'start' });
+            });
+          }
           setQuery('');
           setSearching(false);
         }}
@@ -239,78 +268,103 @@ export function Armory({
             <SlotIcon slot={slot.slot} size={44} />
           )}
         </span>
-        <span>{slot.slot === 'Helm' ? 'Helmet' : slot.slot}</span>
-        {filled && (
-          <small>
-            {slot.aspectId ? (
-              <AspectIdentity id={slot.aspectId} />
-            ) : (
-              title(slot)
-            )}
-          </small>
-        )}
-        {problem ? (
-          <AlertTriangle className="slot-badge" size={13} />
-        ) : filled ? (
-          <Check className="slot-badge" size={13} />
-        ) : null}
+        <span>
+          {filled &&
+          equippedName &&
+          (slot.aspectId || named(slot) || slot.setId)
+            ? equippedName
+            : slot.slot === 'Helm'
+              ? 'Helmet'
+              : slot.slot === 'Chest Armor'
+                ? 'Chest'
+                : slot.slot === 'Two-handed bludgeoning'
+                  ? '2H blunt'
+                  : slot.slot === 'Two-handed slashing'
+                    ? '2H slash'
+                    : slot.slot === 'Ranged weapon'
+                      ? 'Ranged'
+                      : slot.slot === 'Two-handed weapon'
+                        ? 'Two-handed'
+                        : slot.slot}
+        </span>
+        {problem ? <AlertTriangle className="slot-badge" size={13} /> : null}
       </button>
     );
   }
+
   const armor = build.equipment.filter((x) =>
-      ['Helm', 'Chest Armor', 'Gloves', 'Pants', 'Boots'].includes(x.slot),
-    ),
-    jewelry = build.equipment.filter((x) =>
-      ['Amulet', 'Ring 1', 'Ring 2'].includes(x.slot),
-    ),
-    weapons = build.equipment.filter(
-      (x) =>
-        !armor.includes(x) &&
-        !jewelry.includes(x) &&
-        !/Charm|Seal/.test(x.slot),
-    );
+    ['Helm', 'Chest Armor', 'Gloves', 'Pants', 'Boots'].includes(x.slot),
+  );
+  const jewelry = build.equipment.filter((x) =>
+    ['Amulet', 'Ring 1', 'Ring 2'].includes(x.slot),
+  );
+  const charms = build.equipment.filter((x) => /Charm|Seal/.test(x.slot));
+  const gear = build.equipment.filter((x) => !charms.includes(x));
+  const weapons = gear.filter(
+    (x) => !armor.includes(x) && !jewelry.includes(x),
+  );
+  const current = charms.includes(s) ? charms : gear;
   return (
     <div className="armory release-armory">
       <div className="loadout-layout">
-        <div className="paperdoll" aria-label="Character equipment">
-          <div className="character-loadout">
-            <fieldset className="armor-column" aria-label="Armor on the left">
-              {armor.map(slotButton)}
-            </fieldset>
-            <div className="loadout-center">
-              <Shield size={44} />
+        <fieldset className="paperdoll" aria-label="Character equipment">
+          <fieldset className="slot-groups" aria-label="Equipment type">
+            {[gear, charms].map((items, i) => {
+              const name = i ? 'Talisman' : 'Equipment';
+              const problem = items.find((x) =>
+                errors.some((e) => e.startsWith(x.slot + ':')),
+              );
+              const count = items.filter(hasTarget).length;
+              return (
+                <button
+                  key={name}
+                  aria-pressed={current === items}
+                  onClick={() => {
+                    if (current === items) return;
+                    recentSlot.current.set(
+                      current === gear ? 'Equipment' : 'Talisman',
+                      s.slot,
+                    );
+                    setSelected(
+                      problem?.slot ||
+                        items.find(
+                          (x) => x.slot === recentSlot.current.get(name),
+                        )?.slot ||
+                        items[0].slot,
+                    );
+                    setQuery('');
+                    setSearching(false);
+                  }}
+                >
+                  {name}{' '}
+                  {problem ? (
+                    <AlertTriangle aria-label="Needs review" size={14} />
+                  ) : (
+                    <span className="group-count">
+                      {count}/{items.length}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </fieldset>
+          {current === gear ? (
+            <div className="doll-layout">
+              <fieldset className="armor-slots" aria-label="Armor">
+                {armor.map(slotButton)}
+              </fieldset>
+              <ArmorFigure slot={s.slot} />
+              <fieldset className="jewelry-slots" aria-label="Jewelry">
+                {jewelry.map(slotButton)}
+              </fieldset>
+              <fieldset className="weapon-slots" aria-label="Weapons">
+                {weapons.map(slotButton)}
+              </fieldset>
             </div>
-            <fieldset
-              className="jewelry-column"
-              aria-label="Amulet and rings on the right"
-            >
-              {jewelry.map(slotButton)}
-            </fieldset>
-            <fieldset className="weapons-section" aria-label="Weapons below">
-              <div className="weapons-row">{weapons.map(slotButton)}</div>
-            </fieldset>
-          </div>
-          <section className="talisman-section" aria-label="Talisman">
-            <h3>Talisman</h3>
-            <div className="talisman-grid">
-              {build.equipment
-                .filter((x) => /Charm|Seal/.test(x.slot))
-                .map((slot) => (
-                  <div
-                    key={slot.slot}
-                    className={
-                      'talisman-position ' +
-                      (slot.slot === 'Seal'
-                        ? 'seal-center'
-                        : 'charm-' + slot.slot.split(' ')[1])
-                    }
-                  >
-                    {slotButton(slot)}
-                  </div>
-                ))}
-            </div>
-          </section>
-        </div>
+          ) : (
+            <div className="charm-ring">{charms.map(slotButton)}</div>
+          )}
+        </fieldset>
         <section
           id="equipment-editor"
           tabIndex={-1}
@@ -322,6 +376,19 @@ export function Armory({
             'focused-editor ' + (occupied ? rarity(s.rarity) : 'empty-editor')
           }
         >
+          <button
+            className="back-to-gear"
+            onClick={() => {
+              const el =
+                document.querySelector<HTMLButtonElement>('.paperdoll .chosen');
+              el?.focus({ preventScroll: true });
+              document
+                .querySelector('.paperdoll')
+                ?.scrollIntoView({ block: 'center' });
+            }}
+          >
+            ↑ {current === gear ? 'Equipment' : 'Talisman'}
+          </button>
           <div className="focus-heading">
             <h2>
               <SlotIcon slot={s.slot} size={22} />
@@ -362,7 +429,7 @@ export function Armory({
                   onClick={() => edit({ ancestral: !s.ancestral })}
                 >
                   <Sparkles size={16} />
-                  <span>{s.ancestral ? 'Ancestral' : 'Normal'}</span>
+                  <span>Ancestral only</span>
                 </button>
                 <button
                   aria-label={'Clear ' + s.slot}
@@ -416,15 +483,16 @@ export function Armory({
               }
               placeholder={
                 occupied
-                  ? 'Search to add affixes or replace item…'
+                  ? 'Add affix or replace item…'
                   : s.slot === 'Seal'
                     ? 'Search seals…'
                     : s.slot.startsWith('Charm ')
-                      ? 'Search charms or set names…'
-                      : 'Search Unique, Mythic or aspect…'
+                      ? 'Charm or set…'
+                      : 'Item or aspect…'
               }
               value={query}
               onFocus={() => setSearching(true)}
+              onClick={() => setSearching(true)}
               onChange={(e) => {
                 setQuery(e.target.value);
                 setSearching(true);
@@ -448,14 +516,12 @@ export function Armory({
               </button>
             ) : null}
           </div>
-          {!occupied && !searching && (
-            <p className="empty-hint">Search to equip this slot.</p>
-          )}
+
           {searching && (query || !occupied) && (
-            <div className="unified-results">
+            <div className="unified-results" key={s.slot + query}>
               {choices.length > 0 && (
                 <>
-                  <small className="result-label">ADD AFFIX</small>
+                  <small className="result-label">Affixes</small>
                   {choices.map((a) => (
                     <button
                       className="affix-suggestion"
@@ -472,46 +538,49 @@ export function Armory({
                   ))}
                 </>
               )}
-              {targets.length > 0 && (
-                <small className="result-label">
-                  {occupied ? 'REPLACE ITEM' : 'EQUIP'}
-                </small>
+              {targets.length > 0 && occupied && (
+                <small className="result-label">Replace item</small>
               )}
-              {targets.map((row) => (
-                <div
-                  className={'item-result ' + rarity(row.rarity)}
-                  key={row.key}
-                >
-                  <button onClick={() => selectTarget(row)}>
-                    {row.aspectId ? (
-                      <AspectIdentity id={row.aspectId} iconOnly />
-                    ) : row.kind === 'unique' ? (
-                      <ItemArt
-                        name={row.name.replace(/^Mythic /, '')}
-                        size={34}
-                      />
-                    ) : (
-                      <SlotIcon
-                        slot={
-                          row.kind === 'charm'
-                            ? 'Charm'
-                            : row.kind === 'seal'
-                              ? 'Seal'
-                              : itemTypes.find((t) => t.id === row.typeId)
-                                  ?.name || ''
-                        }
-                        size={27}
-                      />
-                    )}
-                    <span>
-                      <strong>{row.name}</strong>
-                      <small>{row.subtitle}</small>
-                    </span>
-                  </button>
-                </div>
-              ))}
+              <ItemMatches>
+                {targets.map((row) => (
+                  <div
+                    className={'item-result ' + rarity(row.rarity)}
+                    key={row.key}
+                  >
+                    <button
+                      title={row.subtitle}
+                      onClick={() => selectTarget(row)}
+                    >
+                      {row.aspectId ? (
+                        <AspectIdentity id={row.aspectId} iconOnly />
+                      ) : row.kind === 'unique' ? (
+                        <ItemArt
+                          name={row.name.replace(/^Mythic /, '')}
+                          size={34}
+                        />
+                      ) : (
+                        <SlotIcon
+                          slot={
+                            row.kind === 'charm'
+                              ? 'Charm'
+                              : row.kind === 'seal'
+                                ? 'Seal'
+                                : itemTypes.find((t) => t.id === row.typeId)
+                                    ?.name || ''
+                          }
+                          size={27}
+                        />
+                      )}
+                      <span>
+                        <strong>{row.name}</strong>
+                        <MatchDetail row={row} slot={s} />
+                      </span>
+                    </button>
+                  </div>
+                ))}
+              </ItemMatches>
               {!choices.length && !targets.length && (
-                <p>No matches. Try a shorter name.</p>
+                <output>No matches</output>
               )}
             </div>
           )}
@@ -522,7 +591,6 @@ export function Armory({
           )}
           {occupied && (
             <>
-              <TargetBehavior build={build} slot={s} onChange={edit} />
               <div className="affix-rows">
                 {s.affixes.map((a) => (
                   <div className="affix-edit" key={a.id}>
@@ -597,56 +665,60 @@ export function Armory({
                   </div>
                 ))}
               </div>
-              {s.unresolved.map((x, i) => (
-                <div className="unresolved" key={i} tabIndex={-1}>
-                  <span>
-                    <strong>{s.slot}</strong> · {x}
-                  </span>
-                  {x.startsWith(overflowPrefix) && (
-                    <span>
-                      Crafted saves a note. Use on drops adds the stat to the
-                      match list. Discard removes the source entry.
-                    </span>
-                  )}
-                  {x.startsWith(overflowPrefix) && (
-                    <>
-                      <button
-                        title="Keep in notes, not drop requirements"
-                        onClick={() => edit(classifyReviewedStat(s, i, true))}
-                      >
-                        Crafted
-                      </button>
-                      <button
-                        disabled={
-                          !reviewedAffix(s, x) ||
-                          (s.affixes.length >= 4 &&
-                            !s.affixes.some(
-                              (a) => a.id === reviewedAffix(s, x)?.id,
-                            ))
-                        }
-                        title="Move or remove an existing affix first if all four drop affixes are selected"
-                        onClick={() => edit(classifyReviewedStat(s, i, false))}
-                      >
-                        Use on drops
-                      </button>
-                    </>
-                  )}
-                  <button
-                    onClick={() =>
-                      edit({
-                        unresolved: s.unresolved.filter((_, j) => i !== j),
-                      })
-                    }
-                  >
-                    Discard
-                  </button>
-                </div>
-              ))}
+              {s.unresolved.map((x, i) =>
+                needsChoice(x) ? null : (
+                  <div className="unresolved" key={i} tabIndex={-1}>
+                    <span>{x}</span>
+                    {x.startsWith(overflowPrefix) && (
+                      <>
+                        <button
+                          title="Keep in notes, not drop requirements"
+                          onClick={() => edit(classifyReviewedStat(s, i, true))}
+                        >
+                          Save as note
+                        </button>
+                        <button
+                          disabled={
+                            !reviewedAffix(s, x) ||
+                            (s.affixes.length >= 4 &&
+                              !s.affixes.some(
+                                (a) => a.id === reviewedAffix(s, x)?.id,
+                              ))
+                          }
+                          title="Move or remove an existing affix first if all four drop affixes are selected"
+                          onClick={() =>
+                            edit(classifyReviewedStat(s, i, false))
+                          }
+                        >
+                          Use on drops
+                        </button>
+                      </>
+                    )}
+                    <button
+                      onClick={() =>
+                        edit({
+                          unresolved: s.unresolved.filter((_, j) => i !== j),
+                        })
+                      }
+                    >
+                      Discard
+                    </button>
+                  </div>
+                ),
+              )}
               <details className="slot-advanced">
-                <summary>Match requirements</summary>
+                <summary>Advanced item rules</summary>
+                <p className="fine">
+                  Your gear stage sets these rules automatically. Change them
+                  only if this item needs different requirements.
+                </p>
+                <TargetBehavior build={build} slot={s} onChange={edit} />
+
                 <div className="match-controls">
                   <label>
-                    Matching affixes
+                    Matching stats required{' '}
+                    {s.alternatives &&
+                      `(max ${Math.min(rollLimit(s), active.length)})`}
                     <input
                       aria-label="Minimum matching affixes"
                       type="number"
@@ -666,7 +738,7 @@ export function Armory({
                     />
                   </label>
                   <label>
-                    Greater affixes
+                    Greater Affixes required
                     <input
                       aria-label="Minimum Greater Affixes on item"
                       type="number"
@@ -694,7 +766,7 @@ export function Armory({
                     </label>
                   )}
                   <label>
-                    Item power ≥
+                    Minimum item power
                     <input
                       aria-label="Minimum item power"
                       type="number"
@@ -707,17 +779,16 @@ export function Armory({
                     />
                   </label>
                 </div>
-                <p className="fine">
-                  ★ marks a preferred Greater Affix.{' '}
-                  {s.alternatives && (
-                    <>Choose up to {rollLimit(s)} matches from this list. </>
-                  )}
-                  {!/Charm|Seal/.test(s.slot) &&
-                    (s.alternatives &&
-                    active.filter((a) => a.greater).length > rollLimit(s)
-                      ? 'In Final rolls, starred alternatives count only as Greater Affixes.'
-                      : 'Final rolls requires every starred stat on this item.')}
-                </p>
+                {active.length > 0 && (
+                  <p className="fine">
+                    {requiresStarredGA(build, s)
+                      ? s.alternatives &&
+                        active.filter((a) => a.greater).length > rollLimit(s)
+                        ? '★ Only Greater Affixes count for starred stats.'
+                        : '★ Greater Affix required'
+                      : '★ Greater Affix preferred'}
+                  </p>
+                )}
               </details>
               {named(s) && !/Charm|Seal/.test(s.slot) && (
                 <details className="item-reference-panel">
@@ -732,18 +803,17 @@ export function Armory({
               )}
               {s.aspectId && (
                 <p className="fine">
-                  Aspect saved as a crafting reference. The filter matches the
-                  chosen item type and affixes.
+                  Filters by type and affixes only. Aspect saved for crafting.
                 </p>
               )}
               {s.notes?.length ? (
                 <details className="imported-notes">
-                  <summary>Imported notes</summary>
-                  {s.notes.map((n, i) => (
-                    <p className="fine" key={i}>
-                      {n}
-                    </p>
-                  ))}
+                  <summary>Notes</summary>
+                  <ul>
+                    {s.notes.map((n, i) => (
+                      <li key={i}>{n}</li>
+                    ))}
+                  </ul>
                 </details>
               ) : null}
             </>
@@ -751,5 +821,41 @@ export function Armory({
         </section>
       </div>
     </div>
+  );
+}
+
+function ItemMatches({ children }: { children: React.ReactNode[] }) {
+  const preview = 5;
+  return (
+    <>
+      {children.slice(0, preview)}
+      {children.length > preview && (
+        <details>
+          <summary>{children.length - preview} more</summary>
+          {children.slice(preview)}
+        </details>
+      )}
+    </>
+  );
+}
+
+function MatchDetail({ row, slot }: { row: TargetResult; slot: Equipment }) {
+  if (row.kind === 'base') return null;
+  if (row.kind === 'charm') {
+    if (row.setId) return <small>All set pieces</small>;
+    return row.ids ? <small>Unique</small> : null;
+  }
+  if (row.kind === 'seal')
+    return <small>{row.rarity === 32 ? 'Mythic' : 'Rare or Legendary'}</small>;
+  const sameSlot = row.slot
+    ? row.slot === slot.slot
+    : slot.typeIds.includes(row.typeId);
+  const detail = sameSlot ? row.subtitle.split(' · ')[0] : row.subtitle;
+  if (sameSlot && row.kind === 'aspect')
+    return <small>{detail.replace(/ aspect$/i, '')}</small>;
+  return (
+    <small>
+      {row.kind === 'unique' ? detail.replace(/^Mythic /, '') : detail}
+    </small>
   );
 }

@@ -129,6 +129,39 @@
       9
     ]
   },
+  "577203": {
+    "internal": "Lucky_Hit_Heal_Life",
+    "attributes": [
+      [
+        "Proc_Flat_Hitpoints_On_Hit",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": [
+      28,
+      26,
+      19,
+      1,
+      10,
+      11,
+      6,
+      3,
+      7,
+      46,
+      13,
+      2,
+      12,
+      9,
+      31,
+      59,
+      47,
+      61,
+      62
+    ]
+  },
   "577210": {
     "internal": "Elite_Kill_Movement_Speed",
     "attributes": [
@@ -3318,10 +3351,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927487": {
     "internal": "S04_PassiveRankBonus_Rogue_Cunning_T3_N1_Exploit",
@@ -3333,10 +3367,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927557": {
     "internal": "S04_PassiveRankBonus_Rogue_Cunning_T4_N2_Malice",
@@ -3348,10 +3383,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927640": {
     "internal": "S04_PassiveRankBonus_Rogue_Discipline_T3_N4_UnstableElixirs",
@@ -3363,10 +3399,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927644": {
     "internal": "S04_PassiveRankBonus_Rogue_Cunning_T2_N2_DeadlyVenom",
@@ -3378,10 +3415,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927653": {
     "internal": "S04_PassiveRankBonus_Rogue_Discipline_T4_N1_AlchemicalAdvantage",
@@ -3393,10 +3431,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927657": {
     "internal": "S04_PassiveRankBonus_Rogue_Cunning_T4_N1_FrigidFinesse",
@@ -3408,10 +3447,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927659": {
     "internal": "S04_PassiveRankBonus_Rogue_Discipline_T3_N2_Impetus",
@@ -3423,10 +3463,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927681": {
     "internal": "S04_PassiveRankBonus_Rogue_Cunning_T4_N3_PrecisionImbuement",
@@ -3438,10 +3479,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1927684": {
     "internal": "S04_PassiveRankBonus_Rogue_Talent_01_TrapMastery",
@@ -3453,10 +3495,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928379": {
     "internal": "S04_PassiveRankBonus_Barb_Berserker_T3_N3_SlayingStrike",
@@ -3468,10 +3511,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928383": {
     "internal": "S04_PassiveRankBonus_Barb_Warlord_T4_N2_NoMercy",
@@ -3483,10 +3527,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928385": {
     "internal": "S04_PassiveRankBonus_Barb_Berserker_T4_N1_CuttotheBone",
@@ -3498,10 +3543,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928387": {
     "internal": "S04_PassiveRankBonus_Barb_03_Counteroffensive",
@@ -3513,10 +3559,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928389": {
     "internal": "S04_PassiveRankBonus_Barb_Berserker_T2_N4_HeavyHanded",
@@ -3528,10 +3575,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928391": {
     "internal": "S04_PassiveRankBonus_Barb_Warlord_T2_N2_BruteForce",
@@ -3543,10 +3591,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928393": {
     "internal": "S04_PassiveRankBonus_Barb_Berserker_T2_N3_Duelist",
@@ -3558,10 +3607,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928395": {
     "internal": "S04_PassiveRankBonus_Barb_Warlord_T4_N1_PitFighter",
@@ -3573,10 +3623,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928402": {
     "internal": "S04_PassiveRankBonus_Sorc_Elemental_T2_N3_ElementalDominance",
@@ -3588,10 +3639,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928404": {
     "internal": "S04_PassiveRankBonus_Sorc_Elemental_T2_N1_GlassCannon",
@@ -3603,10 +3655,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928406": {
     "internal": "S04_PassiveRankBonus_Sorc_02_ConjurationMastery",
@@ -3618,10 +3671,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928408": {
     "internal": "S04_PassiveRankBonus_Sorc_Lightning_T2_N1_ShockingImpact",
@@ -3633,10 +3687,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928410": {
     "internal": "S04_PassiveRankBonus_Sorc_Fire_T1_N2_InnerFlames",
@@ -3648,10 +3703,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928412": {
     "internal": "S04_PassiveRankBonus_Sorc_Fire_T2_N3_DevouringFlames",
@@ -3663,10 +3719,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928414": {
     "internal": "S04_PassiveRankBonus_Sorc_Cold_T2_N2_Permafrost",
@@ -3678,10 +3735,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928416": {
     "internal": "S04_PassiveRankBonus_Sorc_Cold_T2_N3_IcyTouch",
@@ -3693,10 +3751,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928418": {
     "internal": "S04_PassiveRankBonus_Sorc_01_Hoarfrost",
@@ -3708,10 +3767,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928420": {
     "internal": "S04_PassiveRankBonus_Sorc_Fire_T2_N2_EndlessPyre",
@@ -3723,10 +3783,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928423": {
     "internal": "S04_PassiveRankBonus_Necro_Caster_T3_N1_ImperfectlyBalanced",
@@ -3738,10 +3799,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928429": {
     "internal": "S04_PassiveRankBonus_Necro_Summoning_T3_N2_FueledByDeath",
@@ -3753,10 +3815,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928433": {
     "internal": "S04_PassiveRankBonus_Necro_09_DeathsEmbrace",
@@ -3768,10 +3831,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928441": {
     "internal": "S04_PassiveRankBonus_Necro_Summoning_T3_N1_AmplifyDamage",
@@ -3783,10 +3847,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928447": {
     "internal": "S04_PassiveRankBonus_Necro_Caster_T2_N2_CoalescedBlood",
@@ -3798,10 +3863,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928461": {
     "internal": "S04_PassiveRankBonus_Necro_Playstyle_T1_N2_TidesofBlood",
@@ -3813,10 +3879,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928489": {
     "internal": "S04_PassiveRankBonus_Necro_01_Gloom",
@@ -3828,10 +3895,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928500": {
     "internal": "S04_PassiveRankBonus_Necro_Caster_T2_N1_Terror",
@@ -3843,10 +3911,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928534": {
     "internal": "S04_PassiveRankBonus_Necro_Caster_T3_N2_CompoundFracture",
@@ -3858,10 +3927,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928544": {
     "internal": "S04_PassiveRankBonus_Necro_Summoning_T1_N2_Evulsion",
@@ -3873,10 +3943,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928564": {
     "internal": "S04_PassiveRankBonus_Necro_Summoning_T2_N1_HellbentCommander",
@@ -3888,10 +3959,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928580": {
     "internal": "S04_PassiveRankBonus_Necro_Talent_06_MementoMori",
@@ -3903,10 +3975,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928706": {
     "internal": "S04_PassiveRankBonus_Druid_10_WildImpulses",
@@ -3918,10 +3991,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928708": {
     "internal": "S04_PassiveRankBonus_Druid_Shapeshifting_T1_N2_PredatoryInstincts",
@@ -3933,10 +4007,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928710": {
     "internal": "S04_PassiveRankBonus_Druid_06_NaturesReach",
@@ -3948,10 +4023,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928712": {
     "internal": "S04_PassiveRankBonus_Druid_Shapeshifting_T2_N3_CalloftheWild",
@@ -3963,10 +4039,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928716": {
     "internal": "S04_PassiveRankBonus_Druid_NatureMagic_T2_N2_CrushingEarth",
@@ -3978,10 +4055,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928718": {
     "internal": "S04_PassiveRankBonus_Druid_15_Envenom",
@@ -3993,10 +4071,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928720": {
     "internal": "S04_PassiveRankBonus_Druid_Shapeshifting_T4_N3_ToxicClaws",
@@ -4008,10 +4087,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928722": {
     "internal": "S04_PassiveRankBonus_Druid_NatureMagic_T4_N2_Defiance",
@@ -4023,10 +4103,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928724": {
     "internal": "S04_PassiveRankBonus_Druid_NatureMagic_T4_N3_NaturalDisaster",
@@ -4038,10 +4119,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928726": {
     "internal": "S04_PassiveRankBonus_Druid_NatureMagic_T3_N2_Resonance",
@@ -4053,10 +4135,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928728": {
     "internal": "S04_PassiveRankBonus_Druid_Shapeshifting_T4_N1_Quickshift",
@@ -4068,10 +4151,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "1928741": {
     "internal": "S04_SkillRankBonus_Barb_Category_Brawling",
@@ -4475,10 +4559,6 @@
       [
         "Affix_Value_1",
         -1
-      ],
-      [
-        "Affix_Value_2",
-        -1
       ]
     ],
     "multiplier": false,
@@ -4849,10 +4929,11 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": [
       26
-    ]
+    ],
+    "secondary": "Legacy"
   },
   "2019418": {
     "internal": "X1_SkillRankBonus_Spiritborn_Special_ConcussiveStormp",
@@ -5040,7 +5121,8 @@
     "multiplier": false,
     "power": false,
     "tempered": false,
-    "labels": []
+    "labels": [],
+    "secondary": "Legacy"
   },
   "2066737": {
     "internal": "S04_SkillRankBonus_Necro_Core_BloodLance_Higher",
@@ -5048,6 +5130,19 @@
       [
         "Skill_Rank_Bonus",
         501629
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": []
+  },
+  "2067826": {
+    "internal": "UBERUNIQUE_ResourceGain_MeltedHeartofSelig",
+    "attributes": [
+      [
+        "Resource_Gain_And_Regen_Bonus_Percent_All_Primary",
+        -1
       ]
     ],
     "multiplier": false,
@@ -6258,6 +6353,73 @@
       30,
       19
     ]
+  },
+  "2480787": {
+    "internal": "S11_LifeOnKill_Greater",
+    "attributes": [
+      [
+        "Flat_Hitpoints_On_Kill_Unscaled_By_Player_Health",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": [
+      0
+    ]
+  },
+  "2481576": {
+    "internal": "S11_CoreStat_Dexterity_Greater",
+    "attributes": [
+      [
+        "Dexterity",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": []
+  },
+  "2481578": {
+    "internal": "S11_CoreStat_Willpower_Greater",
+    "attributes": [
+      [
+        "Willpower",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": []
+  },
+  "2481581": {
+    "internal": "S11_CoreStat_Strength_Greater",
+    "attributes": [
+      [
+        "Strength",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": []
+  },
+  "2481583": {
+    "internal": "S11_CoreStat_Intelligence_Greater",
+    "attributes": [
+      [
+        "Intelligence",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": []
   },
   "2481589": {
     "internal": "X2_Transfiguration_CoreStat_DexterityPercent",
@@ -11136,7 +11298,9 @@
     "multiplier": true,
     "power": false,
     "tempered": false,
-    "labels": []
+    "labels": [
+      70
+    ]
   },
   "2546424": {
     "internal": "Talisman_SealAffix_Normal_CritChance",
@@ -11194,7 +11358,9 @@
     "multiplier": false,
     "power": false,
     "tempered": false,
-    "labels": []
+    "labels": [
+      70
+    ]
   },
   "2546438": {
     "internal": "Talisman_SealAffix_Normal_HealingPercent",
@@ -11207,7 +11373,9 @@
     "multiplier": false,
     "power": false,
     "tempered": false,
-    "labels": []
+    "labels": [
+      70
+    ]
   },
   "2546442": {
     "internal": "Talisman_SealAffix_Normal_CC_Duration_Reduction",
@@ -11220,7 +11388,9 @@
     "multiplier": false,
     "power": false,
     "tempered": false,
-    "labels": []
+    "labels": [
+      70
+    ]
   },
   "2546444": {
     "internal": "Talisman_SealAffix_Normal_ResistancePercent",
@@ -11414,7 +11584,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2558672": {
@@ -11568,6 +11740,10 @@
       [
         "Affix_Value_1",
         -1
+      ],
+      [
+        "Affix_Value_2",
+        -1
       ]
     ],
     "multiplier": false,
@@ -11591,7 +11767,7 @@
         148317266
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": true,
     "tempered": false,
     "labels": []
@@ -11643,6 +11819,10 @@
         -1
       ],
       [
+        "Affix_Value_2",
+        -1
+      ],
+      [
         "Warlock_Pet_Potency",
         -537723398
       ],
@@ -11685,7 +11865,7 @@
         -934530247
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": true,
     "tempered": false,
     "labels": []
@@ -11742,6 +11922,10 @@
       [
         "Affix_Value_1",
         -1
+      ],
+      [
+        "Bonus_Percent_Per_Power",
+        2316249
       ]
     ],
     "multiplier": false,
@@ -11787,7 +11971,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2560849": {
@@ -11802,7 +11988,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2560855": {
@@ -11817,7 +12005,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2560873": {
@@ -11832,7 +12022,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2560917": {
@@ -11847,7 +12038,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2560934": {
@@ -11862,7 +12055,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2560966": {
@@ -11877,7 +12072,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2560987": {
@@ -11892,7 +12088,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2560989": {
@@ -11907,7 +12105,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2561003": {
@@ -11922,7 +12121,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2561077": {
@@ -11937,7 +12137,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561095": {
@@ -11952,7 +12154,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561098": {
@@ -11967,7 +12171,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561106": {
@@ -11982,7 +12188,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561108": {
@@ -11997,7 +12205,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2561130": {
@@ -12012,7 +12221,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2561140": {
@@ -12027,7 +12237,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2561153": {
@@ -12042,7 +12253,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561205": {
@@ -12057,7 +12270,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2561214": {
@@ -12072,7 +12286,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561217": {
@@ -12087,7 +12303,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561233": {
@@ -12102,7 +12320,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2561239": {
@@ -12117,7 +12336,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561242": {
@@ -12132,7 +12353,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561246": {
@@ -12147,7 +12370,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561248": {
@@ -12162,7 +12387,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2561250": {
@@ -12177,7 +12404,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      8,
+      0
     ]
   },
   "2561284": {
@@ -12483,45 +12712,51 @@
     "internal": "Talisman_SealAffix_Set_Spiritborn_02_ThornsPulseChance",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_Thorns_PulseChance",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2566574": {
     "internal": "Talisman_SealAffix_Set_Spiritborn_01_SetProcTimeReduction",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_Balazans_ProcChance",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2566639": {
     "internal": "Talisman_SealAffix_Set_Spiritborn_03_ProwessDuration",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_Prowess_Duration",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568290": {
@@ -12536,7 +12771,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568349": {
@@ -12551,7 +12787,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568353": {
@@ -12566,7 +12803,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568355": {
@@ -12581,7 +12820,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568358": {
@@ -12596,7 +12836,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568360": {
@@ -12611,7 +12853,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568370": {
@@ -12626,7 +12869,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568380": {
@@ -12641,7 +12885,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568382": {
@@ -12656,7 +12901,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568384": {
@@ -12671,7 +12918,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568386": {
@@ -12691,15 +12940,17 @@
     "internal": "Talisman_SealAffix_Set_Barbarian_02_BerserkDamage",
     "attributes": [
       [
-        "Damage_Percent_Bonus_While_Affected_By_Power",
-        213812
+        "Multiplicative_Damage_Percent_Bonus_Vs_Elites",
+        -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568399": {
@@ -12714,7 +12965,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568408": {
@@ -12729,7 +12982,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568415": {
@@ -12744,7 +12998,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568418": {
@@ -12759,7 +13014,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568420": {
@@ -12774,22 +13031,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568423": {
     "internal": "Talisman_SealAffix_Set_Barbarian_03_WeaponSwapDamage",
     "attributes": [
       [
-        "Damage_Percent_Bonus_When_Weapon_Swapping",
+        "Multiplicative_Vulnerable_Health_Damage_Bonus",
         -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568425": {
@@ -12804,7 +13064,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568430": {
@@ -12819,7 +13081,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568432": {
@@ -12834,7 +13098,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568434": {
@@ -12849,7 +13114,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568436": {
@@ -12864,7 +13130,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568438": {
@@ -12879,7 +13147,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568441": {
@@ -12894,22 +13163,26 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568452": {
     "internal": "Talisman_SealAffix_Set_Barbarian_04_SetBonusChance",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_RuptureChance",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568461": {
@@ -12924,7 +13197,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568463": {
@@ -12939,7 +13214,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568465": {
@@ -12954,7 +13230,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2568467": {
@@ -12969,7 +13246,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2568469": {
@@ -12989,15 +13268,17 @@
     "internal": "Talisman_SealAffix_Set_Barbarian_05_DamageDuringCalloftheAncients",
     "attributes": [
       [
-        "Damage_Percent_Bonus_While_Affected_By_Power",
-        309802
+        "Multiplicative_Direct_Damage_Percent_Bonus",
+        -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2571274": {
@@ -13298,7 +13579,7 @@
     "internal": "Talisman_SealAffix_Set_Druid_01_Armor_Werebear",
     "attributes": [
       [
-        "Werebear_Armor_Percent",
+        "Damage_Reduction",
         -1
       ]
     ],
@@ -13306,22 +13587,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2581732": {
     "internal": "Talisman_SealAffix_Set_Druid_01_Damage_WhileBerserking",
     "attributes": [
       [
-        "Damage_Percent_Bonus_While_Affected_By_Power",
-        213812
+        "Barb_Berserking_Multiplicative_Damage",
+        -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581734": {
@@ -13336,7 +13620,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581736": {
@@ -13351,7 +13637,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581738": {
@@ -13366,22 +13654,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581740": {
     "internal": "Talisman_SealAffix_Set_Druid_01_SetPowerBonus",
     "attributes": [
       [
-        "Affix_Value_1",
+        "Druid_Stoicism_DamageReduction",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2581742": {
@@ -13396,29 +13687,16 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581744": {
     "internal": "Talisman_SealAffix_Set_Druid_02_MovementSpeed_Werewolf",
     "attributes": [
       [
-        "Affix_Value_1",
-        -1
-      ]
-    ],
-    "multiplier": false,
-    "power": true,
-    "tempered": false,
-    "labels": [
-      70
-    ]
-  },
-  "2581746": {
-    "internal": "Talisman_SealAffix_Set_Druid_02_Armor_Werewolf",
-    "attributes": [
-      [
-        "Werewolf_Armor_Percent",
+        "SealAffix_Werewolf_MoveSpeed",
         -1
       ]
     ],
@@ -13426,7 +13704,24 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
+    ]
+  },
+  "2581746": {
+    "internal": "Talisman_SealAffix_Set_Druid_02_Armor_Werewolf",
+    "attributes": [
+      [
+        "Damage_Reduction_At_High_Health",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": [
+      70,
+      14
     ]
   },
   "2581748": {
@@ -13441,7 +13736,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581750": {
@@ -13456,22 +13753,26 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581752": {
     "internal": "Talisman_SealAffix_Set_Druid_02_SetPowerBonus",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_FeralRage_TriggerTime",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581754": {
@@ -13486,7 +13787,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581756": {
@@ -13501,7 +13804,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581758": {
@@ -13516,7 +13821,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2581760": {
@@ -13531,7 +13837,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581762": {
@@ -13546,7 +13854,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2581766": {
@@ -13561,14 +13870,16 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581768": {
     "internal": "Talisman_SealAffix_Set_Druid_04_Damage_To_CrowdControlled",
     "attributes": [
       [
-        "Multiplicative_Damage_Percent_Bonus_Vs_CC_Target",
+        "Multiplicative_Damage_Percent_Bonus_Vs_CC_All",
         -1
       ]
     ],
@@ -13576,7 +13887,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2581770": {
@@ -13591,7 +13903,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581772": {
@@ -13606,22 +13920,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581774": {
     "internal": "Talisman_SealAffix_Set_Druid_04_Damage_WhileFortified",
     "attributes": [
       [
-        "Damage_Percent_Bonus_When_Fortified",
+        "Multiplicative_Damage_Bonus_At_High_Health",
         -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2581776": {
@@ -13636,7 +13953,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581778": {
@@ -13651,29 +13970,33 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581780": {
-    "internal": "Talisman_SealAffix_Set_Druid_05_SkillRankBonus_Ravens",
+    "internal": "Talisman_SealAffix_Set_Druid_05_Bonus_Ravens",
     "attributes": [
       [
-        "Skill_Rank_Bonus",
-        281516
+        "Global_Raven_Attack_Period",
+        -1
       ]
     ],
     "multiplier": false,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581782": {
     "internal": "Talisman_SealAffix_Set_Druid_05_SkillRankBonus_Wolves",
     "attributes": [
       [
-        "Skill_Rank_Bonus",
+        "Druid_Extra_Charges",
         265663
       ]
     ],
@@ -13681,22 +14004,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581784": {
-    "internal": "Talisman_SealAffix_Set_Druid_05_SkillRankBonus_PoisonCreeper",
+    "internal": "Talisman_SealAffix_Set_Druid_05_DR_Per_Companion",
     "attributes": [
       [
-        "Skill_Rank_Bonus",
-        314601
+        "Global_DR_Per_Companion",
+        -1
       ]
     ],
     "multiplier": false,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2581786": {
@@ -13711,7 +14037,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2581788": {
@@ -13726,7 +14054,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2582790": {
@@ -13741,7 +14070,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2584885": {
@@ -15175,7 +15506,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590218": {
@@ -15190,7 +15523,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590220": {
@@ -15205,22 +15540,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590222": {
     "internal": "Talisman_SealAffix_Set_Sorcerer_01_EnemyDamageWhileBurning",
     "attributes": [
       [
-        "Damage_Percent_Bonus_Against_Dot_Type",
-        1
+        "Bucketed_Multiplicative_DoT_Damage",
+        -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590224": {
@@ -15235,7 +15573,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590226": {
@@ -15250,7 +15589,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590233": {
@@ -15265,7 +15605,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590235": {
@@ -15280,7 +15622,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590237": {
@@ -15295,7 +15639,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590239": {
@@ -15310,7 +15656,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590241": {
@@ -15325,7 +15672,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590243": {
@@ -15340,7 +15688,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590245": {
@@ -15355,7 +15704,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590248": {
@@ -15370,7 +15721,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590250": {
@@ -15385,7 +15738,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590252": {
@@ -15400,7 +15754,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590254": {
@@ -15415,7 +15770,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590256": {
@@ -15430,7 +15787,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590322": {
@@ -15445,7 +15803,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590329": {
@@ -15460,7 +15820,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590333": {
@@ -15475,7 +15837,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590339": {
@@ -15490,7 +15854,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590351": {
@@ -15505,22 +15871,24 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590357": {
     "internal": "Talisman_SealAffix_Set_Sorcerer_04_PlusManaWhenCastingMasterySkill",
     "attributes": [
       [
-        "Affix_Value_1",
-        -1
+        "SealAffix_PlusMana_ForSkillTag",
+        746476422
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590373": {
@@ -15535,7 +15903,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590379": {
@@ -15550,7 +15919,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590386": {
@@ -15565,7 +15936,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590390": {
@@ -15580,7 +15952,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2590394": {
@@ -15595,7 +15968,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590398": {
@@ -15610,7 +15985,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2590842": {
@@ -16639,10 +17016,6 @@
     "attributes": [
       [
         "Affix_Value_1",
-        -1
-      ],
-      [
-        "Affix_Value_2",
         -1
       ]
     ],
@@ -18296,7 +18669,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597333": {
@@ -18324,7 +18699,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597337": {
@@ -18339,7 +18716,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597339": {
@@ -18354,7 +18733,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597342": {
@@ -18369,7 +18749,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597345": {
@@ -18384,7 +18765,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597347": {
@@ -18399,7 +18782,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597349": {
@@ -18414,7 +18798,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597352": {
@@ -18429,7 +18814,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597354": {
@@ -18444,22 +18830,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597356": {
     "internal": "Talisman_SealAffix_Set_Necromancer_02_MovementSpeedWhileQuintessence",
     "attributes": [
       [
-        "Affix_Value_1",
+        "Necro_Set_02_MovementSpeed_Bonus",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597358": {
@@ -18474,7 +18863,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597360": {
@@ -18489,7 +18880,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597362": {
@@ -18504,7 +18896,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597364": {
@@ -18519,7 +18912,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597366": {
@@ -18534,26 +18928,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597368": {
     "internal": "Talisman_SealAffix_Set_Necromancer_03_DamageAfterBloodOrbPickUp",
     "attributes": [
       [
-        "Blood_Orb_Pickup_Damage_Percent_Bonus",
-        -1
-      ],
-      [
-        "Blood_Orb_Pickup_Damage_Bonus_Duration",
+        "Multiplicative_Damage_Bonus_At_High_Health",
         -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597370": {
@@ -18568,7 +18961,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597372": {
@@ -18583,7 +18978,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597376": {
@@ -18598,7 +18994,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597380": {
@@ -18613,7 +19011,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597384": {
@@ -18628,7 +19027,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597388": {
@@ -18643,7 +19044,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597391": {
@@ -18658,7 +19061,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597393": {
@@ -18673,7 +19078,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597395": {
@@ -18688,7 +19094,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597397": {
@@ -18703,22 +19111,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2597401": {
     "internal": "Talisman_SealAffix_Set_Necromancer_05_DamageAgainstCursed",
     "attributes": [
       [
-        "Damage_Percent_Bonus_To_Targets_Affected_By_Skill_Tag",
-        -953061437
+        "Multiplicative_Damage_Percent_Bonus_Vs_CC_All",
+        -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2597405": {
@@ -18733,7 +19144,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602155": {
@@ -18996,7 +19409,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602730": {
@@ -19011,7 +19426,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602732": {
@@ -19026,7 +19443,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602734": {
@@ -19041,7 +19459,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602736": {
@@ -19056,7 +19475,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602738": {
@@ -19071,22 +19492,26 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602742": {
     "internal": "Talisman_SealAffix_Set_Rogue_02_DamageFromBehind",
     "attributes": [
       [
-        "Damage_Bonus_To_Near",
+        "Multiplicative_Damage_Bonus_To_Near",
         -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602744": {
@@ -19101,7 +19526,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602746": {
@@ -19116,7 +19543,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602748": {
@@ -19131,22 +19560,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602750": {
     "internal": "Talisman_SealAffix_Set_Rogue_02_CriticalStrikeDamage",
     "attributes": [
       [
-        "Crit_Damage_Percent",
+        "Multiplicative_Crit_Damage_Percent",
         -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602752": {
@@ -19161,7 +19593,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602755": {
@@ -19176,7 +19610,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602757": {
@@ -19191,7 +19627,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602759": {
@@ -19206,7 +19644,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602761": {
@@ -19221,7 +19660,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602763": {
@@ -19236,7 +19676,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602766": {
@@ -19251,22 +19693,25 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602768": {
     "internal": "Talisman_SealAffix_Set_Rogue_03_ChanceToSpawnGrenades",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_Grenade_SpawnChance",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602770": {
@@ -19281,7 +19726,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602772": {
@@ -19296,7 +19743,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602774": {
@@ -19311,7 +19760,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602776": {
@@ -19326,7 +19777,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602778": {
@@ -19341,7 +19794,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602785": {
@@ -19356,7 +19810,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602787": {
@@ -19371,7 +19827,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602789": {
@@ -19386,7 +19844,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602791": {
@@ -19401,7 +19860,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2602793": {
@@ -19416,7 +19876,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2602804": {
@@ -19431,7 +19893,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2604528": {
@@ -19479,7 +19943,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605353": {
@@ -19494,7 +19960,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605356": {
@@ -19509,7 +19976,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605358": {
@@ -19524,7 +19992,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605360": {
@@ -19539,7 +20009,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605362": {
@@ -19554,7 +20025,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605366": {
@@ -19569,7 +20042,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605368": {
@@ -19584,7 +20059,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605370": {
@@ -19599,7 +20075,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605373": {
@@ -19614,22 +20092,26 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605377": {
     "internal": "Talisman_SealAffix_Set_Paladin_02_WeakenedDamage",
     "attributes": [
       [
-        "Damage_Percent_Bonus_While_Affected_By_Power",
-        2318152
+        "Multiplicative_Damage_Bonus_Percent_To_Weakened",
+        -1
       ]
     ],
-    "multiplier": false,
+    "multiplier": true,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605379": {
@@ -19644,7 +20126,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605381": {
@@ -19659,7 +20143,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605383": {
@@ -19674,7 +20159,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605385": {
@@ -19689,7 +20175,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605387": {
@@ -19704,7 +20192,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605389": {
@@ -19719,7 +20208,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605391": {
@@ -19734,7 +20225,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605395": {
@@ -19749,7 +20242,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605397": {
@@ -19764,7 +20259,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605401": {
@@ -19779,7 +20275,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605403": {
@@ -19794,7 +20292,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605405": {
@@ -19809,7 +20309,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605407": {
@@ -19824,7 +20325,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605409": {
@@ -19839,7 +20342,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605411": {
@@ -19854,7 +20358,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605413": {
@@ -19869,7 +20375,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605415": {
@@ -19884,7 +20392,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2605417": {
@@ -19899,7 +20408,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605419": {
@@ -19914,7 +20425,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605421": {
@@ -19929,7 +20442,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2605602": {
@@ -19961,7 +20476,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2607338": {
@@ -19976,7 +20493,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2607461": {
@@ -19991,7 +20510,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2607592": {
@@ -20006,7 +20527,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2607594": {
@@ -20021,29 +20544,15 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2607645": {
     "internal": "Talisman_SealAffix_Set_Warlock_01_SetBonus",
     "attributes": [
       [
-        "Affix_Value_1",
-        -1
-      ]
-    ],
-    "multiplier": false,
-    "power": true,
-    "tempered": false,
-    "labels": [
-      70
-    ]
-  },
-  "2608471": {
-    "internal": "Talisman_SealAffix_Set_Warlock_02_DemonformDamage",
-    "attributes": [
-      [
-        "Warlock_Demonform_Damage_Bonus",
+        "SealAffix_Twist_Chance",
         -1
       ]
     ],
@@ -20051,22 +20560,42 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
+    ]
+  },
+  "2608471": {
+    "internal": "Talisman_SealAffix_Set_Warlock_02_DemonformDamage",
+    "attributes": [
+      [
+        "Multiplicative_Warlock_Demonform_Damage_Bonus",
+        -1
+      ]
+    ],
+    "multiplier": true,
+    "power": false,
+    "tempered": false,
+    "labels": [
+      70,
+      0,
+      8
     ]
   },
   "2608479": {
     "internal": "Talisman_SealAffix_Set_Warlock_02_DemonformDamageReduction",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_DemonForm_DamageReduction",
         -1
       ]
     ],
     "multiplier": false,
-    "power": true,
+    "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2608578": {
@@ -20081,7 +20610,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608588": {
@@ -20096,7 +20627,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608626": {
@@ -20111,7 +20644,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2608635": {
@@ -20126,7 +20660,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608789": {
@@ -20141,37 +20677,42 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608793": {
     "internal": "Talisman_SealAffix_Set_Warlock_03_ShadowformDamageReduction",
     "attributes": [
       [
-        "Affix_Value_1",
+        "SealAffix_Shadowform_DamageReduction",
         -1
-      ]
-    ],
-    "multiplier": false,
-    "power": true,
-    "tempered": false,
-    "labels": [
-      70
-    ]
-  },
-  "2608797": {
-    "internal": "Talisman_SealAffix_Set_Warlock_03_ShadowformDamage",
-    "attributes": [
-      [
-        "Damage_Percent_Bonus_While_Affected_By_Power",
-        2217881
       ]
     ],
     "multiplier": false,
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
+    ]
+  },
+  "2608797": {
+    "internal": "Talisman_SealAffix_Set_Warlock_03_ShadowformDamage",
+    "attributes": [
+      [
+        "Multiplicative_Warlock_Shadowform_Damage_Bonus",
+        -1
+      ]
+    ],
+    "multiplier": true,
+    "power": false,
+    "tempered": false,
+    "labels": [
+      70,
+      0,
+      8
     ]
   },
   "2608804": {
@@ -20186,7 +20727,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608810": {
@@ -20201,7 +20744,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608812": {
@@ -20216,7 +20761,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2608858": {
@@ -20231,7 +20777,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608863": {
@@ -20246,7 +20794,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608867": {
@@ -20261,7 +20811,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608876": {
@@ -20276,7 +20828,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2608898": {
@@ -20291,7 +20845,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2608900": {
@@ -20306,7 +20861,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2609017": {
@@ -20321,7 +20878,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2609045": {
@@ -20336,14 +20895,15 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2609055": {
     "internal": "Talisman_SealAffix_Set_Warlock_05_DominanceGeneration",
     "attributes": [
       [
-        "Resource_Gain_Bonus_Percent",
+        "Resource_Regen_Bonus_Percent",
         11
       ]
     ],
@@ -20351,7 +20911,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2609065": {
@@ -20366,7 +20927,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2609071": {
@@ -20381,7 +20943,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2609084": {
@@ -20396,7 +20960,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2609197": {
@@ -21610,7 +22175,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620489": {
@@ -21625,7 +22191,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620491": {
@@ -21640,7 +22207,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620493": {
@@ -21655,7 +22223,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2620501": {
@@ -21670,7 +22240,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620503": {
@@ -21685,7 +22256,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620512": {
@@ -21700,7 +22272,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620514": {
@@ -21715,7 +22288,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620516": {
@@ -21730,7 +22304,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620520": {
@@ -21745,7 +22320,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620524": {
@@ -21760,7 +22336,8 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      14
     ]
   },
   "2620530": {
@@ -21775,7 +22352,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2620532": {
@@ -21790,7 +22369,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2620534": {
@@ -21805,7 +22386,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2620536": {
@@ -21820,7 +22403,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2620538": {
@@ -21835,7 +22420,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2620540": {
@@ -21850,7 +22437,9 @@
     "power": false,
     "tempered": false,
     "labels": [
-      70
+      70,
+      0,
+      8
     ]
   },
   "2620563": {
@@ -22197,6 +22786,39 @@
       26,
       30,
       15
+    ]
+  },
+  "2623771": {
+    "internal": "S11_LifeOnKill_Warlock",
+    "attributes": [
+      [
+        "Flat_Hitpoints_On_Kill_Unscaled_By_Player_Health",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": [
+      29,
+      17,
+      30,
+      19
+    ]
+  },
+  "2623773": {
+    "internal": "S11_LifeOnKill_Greater_Warlock",
+    "attributes": [
+      [
+        "Flat_Hitpoints_On_Kill_Unscaled_By_Player_Health",
+        -1
+      ]
+    ],
+    "multiplier": false,
+    "power": false,
+    "tempered": false,
+    "labels": [
+      0
     ]
   },
   "2624387": {
@@ -23093,7 +23715,7 @@
     ],
     "multiplier": false,
     "power": false,
-    "tempered": false,
+    "tempered": true,
     "labels": []
   },
   "2668752": {
@@ -24300,6 +24922,10 @@
     "internal": "HellfireTorch_Barb_01",
     "attributes": [
       [
+        "Unique_Charm_Count_Bonus",
+        -1
+      ],
+      [
         "Set_Item_Count",
         2292501
       ]
@@ -24315,6 +24941,10 @@
       [
         "Set_Item_Count",
         2292545
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24328,6 +24958,10 @@
       [
         "Set_Item_Count",
         2292969
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24341,6 +24975,10 @@
       [
         "Set_Item_Count",
         2292971
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24354,6 +24992,10 @@
       [
         "Set_Item_Count",
         2292974
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24367,6 +25009,10 @@
       [
         "Set_Item_Count",
         2294566
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24380,6 +25026,10 @@
       [
         "Set_Item_Count",
         2294656
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24393,6 +25043,10 @@
       [
         "Set_Item_Count",
         2294659
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24406,6 +25060,10 @@
       [
         "Set_Item_Count",
         2294662
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24419,6 +25077,10 @@
       [
         "Set_Item_Count",
         2294665
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24432,6 +25094,10 @@
       [
         "Set_Item_Count",
         2296426
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24445,6 +25111,10 @@
       [
         "Set_Item_Count",
         2296482
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24458,6 +25128,10 @@
       [
         "Set_Item_Count",
         2296520
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24471,6 +25145,10 @@
       [
         "Set_Item_Count",
         2296522
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24484,6 +25162,10 @@
       [
         "Set_Item_Count",
         2296524
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24497,6 +25179,10 @@
       [
         "Set_Item_Count",
         2245567
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24510,6 +25196,10 @@
       [
         "Set_Item_Count",
         2245344
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24523,6 +25213,10 @@
       [
         "Set_Item_Count",
         2248805
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24536,6 +25230,10 @@
       [
         "Set_Item_Count",
         2248932
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24549,6 +25247,10 @@
       [
         "Set_Item_Count",
         2249013
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24562,6 +25264,10 @@
       [
         "Set_Item_Count",
         2298770
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24575,6 +25281,10 @@
       [
         "Set_Item_Count",
         2299102
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24588,6 +25298,10 @@
       [
         "Set_Item_Count",
         2299104
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24601,6 +25315,10 @@
       [
         "Set_Item_Count",
         2299107
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24614,6 +25332,10 @@
       [
         "Set_Item_Count",
         2299111
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24627,6 +25349,10 @@
       [
         "Set_Item_Count",
         2296936
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24640,6 +25366,10 @@
       [
         "Set_Item_Count",
         2297192
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24653,6 +25383,10 @@
       [
         "Set_Item_Count",
         2297194
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24666,6 +25400,10 @@
       [
         "Set_Item_Count",
         2297196
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24679,6 +25417,10 @@
       [
         "Set_Item_Count",
         2297198
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24692,6 +25434,10 @@
       [
         "Set_Item_Count",
         2340368
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24705,6 +25451,10 @@
       [
         "Set_Item_Count",
         2340371
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24718,6 +25468,10 @@
       [
         "Set_Item_Count",
         2340374
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24731,6 +25485,10 @@
       [
         "Set_Item_Count",
         2340376
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24744,6 +25502,10 @@
       [
         "Set_Item_Count",
         2340378
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24757,6 +25519,10 @@
       [
         "Set_Item_Count",
         2340043
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24770,6 +25536,10 @@
       [
         "Set_Item_Count",
         2340202
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24783,6 +25553,10 @@
       [
         "Set_Item_Count",
         2340204
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24796,6 +25570,10 @@
       [
         "Set_Item_Count",
         2340206
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
@@ -24809,6 +25587,10 @@
       [
         "Set_Item_Count",
         2340208
+      ],
+      [
+        "Unique_Charm_Count_Bonus",
+        -1
       ]
     ],
     "multiplier": false,
