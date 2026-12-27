@@ -6,7 +6,7 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 [Supported guides and limitations](docs/compatibility.md) · [Stable release checklist](docs/release.md) · [Season updates](docs/season-update.md)
 
-This branch builds an unpublished 0.9.0-rc.4 for [stat review](docs/progression.md#review-imported-stats). The [five-player study](docs/usability.md#frozen-rc3-study) uses the frozen rc.3 ZIP. The public download remains rc.1. Native game import and player testing are still pending.
+This branch builds an unpublished 0.9.0-rc.5. Choose [Set up by hand](docs/portable.md#enter-rules-manually) to try a single gear target without copying a game code. The [five-player study](docs/usability.md#frozen-rc3-study) uses the frozen rc.3 ZIP. The public download remains rc.1. Native game import and player testing are still pending.
 
 Diablo IV for PC [rejected its own export](https://github.com/xKingPanda/LootForge/issues/1#issuecomment-8113706838) on build 3.3.1.74542. Keep **Show** selected and use [Save rule list](docs/portable.md#enter-rules-manually) for manual entry. In the public preview, check skipped slots in the editor. The rc.3 text file includes them too.
 

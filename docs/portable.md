@@ -2,7 +2,7 @@
 
 1. Extract the whole ZIP into a fresh folder. Open **Loot Forge.exe**. No separate Node installation, administrator rights or GitHub account are needed. The launcher is unsigned. Windows may warn before opening it.
 2. Choose **Try an offline example** or paste a public build link. Check the variant, leave Other gear on Show and choose **Preview drops**. First filter help can be reopened from About.
-3. Choose **Copy filter** to export. If Diablo IV rejects the code, choose **Save rule list** for [manual entry](#enter-rules-manually).
+3. Choose [Set up by hand](#enter-rules-manually) to enter rules without an import code. **Copy filter** still exports a code for testing.
 4. Double-click the shield in the Windows notification area to reopen the editor. Right-click it and choose **Exit Loot Forge** to stop the server. Closing the tab leaves it running.
 
 If you get a version conflict, exit the older copy first. If files are missing, extract the entire ZIP again. The diagnostic launcher **Start Loot Forge.cmd** shows server messages. Press Enter in its terminal to stop it. The local editor address is http://127.0.0.1:41739/.
@@ -17,10 +17,15 @@ Your builds stay in the browser profile at the address above. Export a configura
 
 ## Enter rules manually
 
-1. Leave **Other gear** on **Show**. Choose **Copy filter** or, for a partial export, **Use ready slots only** and confirm.
-2. Choose **Save rule list**. For **Partial highlights**, review **Skipped slots** before continuing. Older previews show these slots only in the editor. Resolve those targets first if you need them.
-3. Keep your original Diablo IV filter. Create a new filter and enter the numbered rules in order. Include all conditions, thresholds and highlight colors. The first matching rule wins.
-4. Compare a matching item and a near miss with **Preview exact export** or **Preview exact partial export**. Stop on any mismatch. Leave experimental Hide rules disabled during play.
+1. Choose **Set up by hand** in the editor. Keep your original Diablo IV filter. Create a separate filter with unmatched items visible.
+2. Choose **One item** and pick a target. For example, **Ring 1** uses that slot's requirements for any ring that drops. This separate plan keeps the item stage and required stats. It uses default colors without bonus tiers. Some targets need several rules. Your build stays unchanged.
+3. To recreate the current export instead, choose **All rules**. If a guide needs review, **Ready rules** lists the skipped slots. Resolve those slots first if you need them. The checklist refuses filters with Hide rules. Apply a gear stage with **Show** to remove them.
+4. Enter each rule with its action, color, and conditions. The first matching rule wins. A drop must meet every condition in a rule. For a list of item types or rarities, any listed value can match. Keep separate stat groups and their individual minimums.
+5. Choose **Mark entered** after each rule. **Undo last** steps back one rule. **Save rule list** downloads the selected plan as text. Use **Compare simulated drops** to check a hit and a near miss. If the game differs, restore your original filter. Keep experimental Hide disabled during play.
+
+The browser saves the last checklist per build and variant on this device. If the code or skipped slots change, start a fresh filter. When a sample changes, the checklist shows its previous and current appearance. Completing a checklist records your progress only. Loot Forge cannot see your in-game filter or confirm a drop.
+
+In older previews, choose **Copy filter** with Show active, then **Save rule list**. In the public rc.1 preview, check skipped slots in the editor before downloading.
 
 ## Browser import for Mobalytics, D4Builds, InfinityBuilds and Icy Veins
 

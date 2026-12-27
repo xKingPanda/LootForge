@@ -5,12 +5,12 @@ import { decode, validatedCode } from '../../filter/codec';
 import { exportSamples, type Change } from '../../filter/export-check';
 import { horadricWarning } from '../../filter/seasonal';
 
-type Props = { build: Build; skipped?: string[] } & (
+type Props = { build: Build; skipped?: string[]; title?: string } & (
   | { filter: NativeFilter; code?: never }
   | { filter?: never; code: string }
 );
 
-export function ExportCheck({ build, filter, code, skipped }: Props) {
+export function ExportCheck({ build, filter, code, skipped, title }: Props) {
   const [selection, setSelection] = useState('');
   const report = useMemo(() => {
     try {
@@ -34,9 +34,10 @@ export function ExportCheck({ build, filter, code, skipped }: Props) {
     <details className="drop-preview export-check">
       <summary>
         <FlaskConical size={17} aria-hidden="true" />
-        {skipped?.length
-          ? 'Preview exact partial export'
-          : 'Preview exact export'}
+        {title ??
+          (skipped?.length
+            ? 'Preview exact partial export'
+            : 'Preview exact export')}
       </summary>
       <p className="fine">
         Simulated drops using the first matching rule in the decoded code. These

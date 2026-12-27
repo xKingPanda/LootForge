@@ -2,13 +2,11 @@ import { useEffect, useState } from 'react';
 import { release } from '@/lib/release';
 
 export function BrowserHelp({ connected }: { connected: boolean }) {
-  const [reason, setReason] = useState<string>('checking');
+  const [reason, setReason] = useState<string>(
+    release.channel === 'Portable' ? 'checking' : 'unavailable',
+  );
   useEffect(() => {
-    if (connected) return;
-    if (release.channel !== 'Portable') {
-      setReason('unavailable');
-      return;
-    }
+    if (connected || release.channel !== 'Portable') return;
     let current: AbortController | undefined;
     const check = () => {
       current?.abort();
@@ -37,7 +35,7 @@ export function BrowserHelp({ connected }: { connected: boolean }) {
     };
   }, [connected]);
   return (
-    <p className="guide-ready" role="status">
+    <p className="guide-ready" aria-live="polite">
       {connected
         ? 'Browser companion connected. Your guide will open in a background tab.'
         : reason === 'ready'
@@ -96,7 +94,7 @@ export function FirstFilter({
             : hidden
               ? 'Choose Show to keep other drops visible while testing. Review each hidden example before copying.'
               : previewed
-                ? 'Choose Copy filter when you’re ready. Save rule list on the next screen lets you enter rules manually.'
+                ? 'Choose Set up by hand to start with one item, or Copy filter for a game code.'
                 : 'Check the variant and stage, then see which drops would light up. Other gear stays visible.'}
         </p>
       </div>

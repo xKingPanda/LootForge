@@ -26,6 +26,7 @@ import {
 import { newlyHidden } from '@/filter/export-check';
 import { archivedGuide, examples } from '@/data/examples';
 import { manualRules } from '@/filter/manual';
+import { ManualSetup } from '@/components/forge/manual-setup';
 import { explain } from '@/filter/explain';
 import { Armory } from '@/components/forge/equipment';
 import { LootPolicy } from '@/components/forge/loot-policy';
@@ -43,6 +44,7 @@ import {
   Check,
   Link2,
   BookOpen,
+  ListChecks,
 } from 'lucide-react';
 import {
   Select,
@@ -299,6 +301,7 @@ export default function Home() {
     }
   }
   const [guidance, setGuidance] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
   const dismissGuide = () => {
     setGuidance(false);
     try {
@@ -314,11 +317,11 @@ export default function Home() {
   }, [build, view, mode, storageConflict]);
   const companionAbort = useRef<AbortController | null>(null);
   const [guideTicket, setGuideTicket] = useState('');
-  const [canShowGuide, setCanShowGuide] = useState(false);
+  const [delayedTicket, setDelayedTicket] = useState('');
+  const canShowGuide = delayedTicket === guideTicket;
   useEffect(() => {
-    setCanShowGuide(false);
     if (!busy || !guideTicket) return;
-    const timeout = setTimeout(() => setCanShowGuide(true), 8000);
+    const timeout = setTimeout(() => setDelayedTicket(guideTicket), 8000);
     return () => clearTimeout(timeout);
   }, [busy, guideTicket]);
   const [connected, setConnected] = useState(false);
@@ -502,6 +505,7 @@ export default function Home() {
         view === 'editor' &&
         mode !== 'import' &&
         !confirm &&
+        !setupOpen &&
         e.key.toLowerCase() === 'z' &&
         !(e.target instanceof HTMLInputElement) &&
         !(e.target instanceof HTMLTextAreaElement)
@@ -513,7 +517,7 @@ export default function Home() {
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
-  }, [undo, redo, view, confirm, mode]);
+  }, [undo, redo, view, confirm, mode, setupOpen]);
   const behavior = useMemo(
     () => (build ? reviewBehavior(build) : null),
     [build],
@@ -957,6 +961,18 @@ export default function Home() {
   const configured = build.equipment.filter(
     (s) => s.enabled && hasTarget(s),
   ).length;
+  const setupFilter = partial?.filter ?? compiled.filter;
+  const setupButton =
+    configured && (!compiled.errors.length || partial) ? (
+      <button
+        className="manual-trigger"
+        aria-haspopup="dialog"
+        onClick={() => setSetupOpen(true)}
+        disabled={busy || storageConflict}
+      >
+        <ListChecks size={18} aria-hidden="true" /> Set up by hand
+      </button>
+    ) : null;
 
   const keepSlots = build.equipment
     .filter((s) => s.behavior === 'highlight')
@@ -1643,7 +1659,7 @@ export default function Home() {
                       {build.stage &&
                         build.source?.startsWith('https://') &&
                         (busy ? (
-                          <span role="status">
+                          <span aria-live="polite">
                             Fetching guide…{' '}
                             {canShowGuide && guideTicket && (
                               <button
@@ -1925,6 +1941,7 @@ export default function Home() {
                               ? 'Review & copy'
                               : 'Copy filter'}
                       </button>
+                      {setupButton}
                     </div>
                     {build.stage && (
                       <details className="protection">
@@ -2036,9 +2053,8 @@ export default function Home() {
               skipped={result.partial?.skipped}
             />
             <p className="game-advice">
-              Diablo IV may reject import codes. Use{' '}
-              <strong>Save rule list</strong> to enter the rules manually in a
-              new filter. Keep your original filter.
+              If Diablo IV rejects the code, choose{' '}
+              <strong>Set up by hand</strong>. Keep your original filter.
             </p>
             <div className="result-tools">
               <button
@@ -2071,6 +2087,7 @@ export default function Home() {
               >
                 <Download size={17} /> Save rule list
               </button>
+              {setupButton}
               <button
                 onClick={() => download(build.name + '.txt', result.code)}
               >
@@ -2449,6 +2466,15 @@ export default function Home() {
         )}
       </div>
 
+      {setupOpen && (
+        <ManualSetup
+          build={build}
+          source={setupFilter}
+          partial={!!partial}
+          preferFull={view === 'result'}
+          onClose={() => setSetupOpen(false)}
+        />
+      )}
       <AlertDialog
         open={!!confirm}
         onOpenChange={(o) => !o && setConfirm(null)}

@@ -1,5 +1,16 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.5
+
+This local candidate tests manual setup. Keep its results separate from the [RC3 study](usability.md#frozen-rc3-study) and the [game pilot](game-pilot.md).
+
+1. In a fresh browser profile, open the offline Paladin example. Choose **Set up by hand** without copying a code. Choose **Ring 1**. Check the name, color, stat count, and specific item against **Save rule list**. Mark the rule entered and reopen the editor. The checklist should resume.
+2. Move the build from Season start to Fill gaps. Reopen setup. Check that the new list starts at zero. A simulated one-stat ring should lose its highlight and remain visible. Return to the previous stage without marking a new rule to recover the old checklist.
+3. Try **All rules**. Confirm the order, actions, and conditions against the decoded export. Mark a rule, reload, undo it, and press Escape. Check that focus returns to the setup button. Repeat at 375 pixels.
+4. In the editor only, select Hide. Confirm the checklist blocks **All rules**. A single target must have no Hide rules and leave the editor unchanged. Restore Show. With an unresolved Helm, check the skipped slot in both the partial checklist and its text file.
+
+Run `pnpm test` to exercise the archived profiles. The single-item regression covers 3,210 targets across 33 profiles and six stages. It checks decoded highlights and the absence of Hide. Extra simulated Greater Affixes can satisfy an overall minimum without increasing the listed stat count. These examples do not establish that a roll exists in the game.
+
 ## 0.9.0-rc.4
 
 This test build is separate from the [RC3 player study](usability.md#frozen-rc3-study). Compare the imported Amulet with a replacement and with a note. Changing the selection must leave the saved build untouched. After confirmation, inspect the copied code for the expected one or two matching stats. Verify that another unresolved requirement still blocks full copy. Check a pinned item stage independently of the build stage.

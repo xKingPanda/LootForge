@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-rc.5 (unpublished)
+
+- [Set up a filter by hand](docs/portable.md#enter-rules-manually) without copying a code. Start with a single item or follow the ordered rules for a full or partial filter. The checklist excludes Hide and leaves your build intact.
+- Resume the last checklist for a build variant. When the rules change, the checklist starts over and shows a simulated change when it can find one.
+- Fix misleading target examples when a stage requires more Greater Affixes than the guide lists. Extra rolls count toward the overall minimum only. The game export stays the same.
+
 ## 0.9.0-rc.4 (unpublished)
 
 - [Preview a guide stat](docs/progression.md#review-imported-stats) before applying a replacement. Compare the simulated drop against keeping a crafting note. Resolving an affix now respects the item’s pinned stage. [#3](https://github.com/xKingPanda/LootForge/issues/3)

@@ -288,6 +288,21 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
       /Preview exact/,
     );
     assert.ok(document.querySelector('.export-sample'));
+    const beforeSetup = storage.get('sanctum.current');
+    await click('Set up by hand');
+    const setup = () => document.querySelector('.manual-setup');
+    assert.ok(setup()?.textContent?.includes('No Hide rules'));
+    await click('All rules');
+    await click('Mark entered');
+    assert.match(setup()?.textContent || '', /1 of \d+ entered/);
+    await click('Close setup');
+    assert.equal(setup(), null);
+    await click('Set up by hand');
+    assert.match(setup()?.textContent || '', /1 of \d+ entered/);
+    await click('Undo last');
+    assert.match(setup()?.textContent || '', /0 of \d+ entered/);
+    await click('Close setup');
+    assert.equal(storage.get('sanctum.current'), beforeSetup);
     await click('Dim');
     assert.equal(
       JSON.parse(storage.get('sanctum.current')!).build.unmatched,
