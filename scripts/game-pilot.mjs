@@ -128,7 +128,7 @@ const protectedSamples = [
 ];
 const escape = (s) =>
   s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-function card(id, title, filter, samples, highlights) {
+function card(id, title, filter, samples, highlights, skipped = []) {
   const code = validatedCode(filter);
   const { name, rules } = decode(code);
   assert.equal(
@@ -161,7 +161,7 @@ function card(id, title, filter, samples, highlights) {
     <button data-copy="code${id}">Copy ${id} code</button> ${pick(id + ' import', 'Import')}
     <textarea aria-label="Code ${id}" id="code${id}" readonly rows="2">${code}</textarea>
     <table><thead><tr><th>Drop</th><th>Predicted</th><th>Observed</th></tr></thead><tbody>${rows}</tbody></table>
-    <details><summary>Ordered rules for inspection or manual entry</summary><pre>${escape(manualRules(name, rules, id === 'C'))}</pre></details>
+    <details><summary>Ordered rules for inspection or manual entry</summary><pre>${escape(manualRules(name, rules, skipped))}</pre></details>
     </section>`;
 }
 function pick(name, label = '') {
@@ -189,6 +189,7 @@ const cards = [
     partial.filter,
     [boots, hit, miss, ...protectedSamples],
     [hit[0]],
+    partial.skipped,
   ),
 ].join('');
 const optional = card(

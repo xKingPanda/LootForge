@@ -420,7 +420,7 @@ void test('manual partial export names skipped slots and keeps the decoded ring 
   const partial = partialHighlights(build);
   assert.ok(partial);
   const rules = decode(validatedCode(partial.filter)).rules;
-  const list = manualRules(build.name, rules, !!partial);
+  const list = manualRules(build.name, rules, partial.skipped);
   assert.match(list, /Partial highlights/);
   assert.match(list, /^Skipped slots · Helm, Boots$/m);
   assert.match(list, /Match at least 2 of: Intelligence, Maximum Life/);
@@ -452,7 +452,7 @@ void test('manual setup preserves order, highlight colors, Greater stats and Hid
       },
       { name: 'Other', enabled: true, visibility: 3, conditions: [] },
     ],
-    false,
+    [],
   );
   assert.doesNotMatch(list, /Partial highlights|Skipped slots/);
   assert.match(list, /First match wins/);
