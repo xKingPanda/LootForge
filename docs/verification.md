@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.3
+
+For [manual entry](https://github.com/xKingPanda/LootForge/issues/15), compare the saved rule list with the decoded export. Confirm the actions, colors, thresholds and rule order. With a valid ring target and an unresolved Helm, require the full export to stop. Choose the partial export and check that the text names Helm, the ring matches only at the required threshold and no rule hides gear.
+
 ## 0.9.0-rc.2
 
 [Phase 4](https://github.com/xKingPanda/LootForge/issues/13) checks the [catalog](season-update.md) against the extracted package and reports missing [release evidence](release.md) in the Windows job. Automated tests use synthetic reports to check mismatched candidates, duplicate players, assisted returns and unexpected hides. See the [compatibility matrix](compatibility.md) for the limits of provider coverage. The public rc.1 ZIP remains separate from this candidate.
