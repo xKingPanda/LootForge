@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.8.0-rc.1
+
+[Phase 2](https://github.com/xKingPanda/LootForge/issues/8) adds independent item stages, [guide refresh and change review](progression.md). The automated suite exercises the 36 combinations of item and global stages, both directions of the starred Greater Affix rule, configuration restore, target replacement and variants. It compares decoded samples for threshold and affix changes and treats missing evidence as unavailable. The refresh regression compares exact codes after save and reload across the 33 archived profiles at all six stages and all three unmatched gear settings (594 comparisons).
+
 ## 0.7.0-rc.1
 
 [Phase 1](https://github.com/xKingPanda/LootForge/issues/6) adds a decoded regression for all 30 directed gear stage changes with an explicit shared-ring exception, an unrelated miss, reset, save and reload, and variant isolation. The exact-code suite checks changed rules, hidden examples, invalid codes and partial exclusions. The Windows job builds five [game pilot](game-pilot.md) codes, checks 27 predictions and tests the extracted ZIP. Results are simulations until the relevant drops are observed in the game.

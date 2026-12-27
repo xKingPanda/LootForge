@@ -7,6 +7,7 @@ export type AffixChoice = {
 };
 export type Equipment = {
   slot: string;
+  stageOverride?: string;
   enabled: boolean;
   typeIds: number[];
   rarity: number;

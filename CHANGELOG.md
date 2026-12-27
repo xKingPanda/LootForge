@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0-rc.1
+
+- Set stages per equipment slot and keep choices across changes to the build stage, saves and reloads. Gear plan lists independent stages and missing targets.
+- Compare target changes and the first matching rule for the same simulated drops before and after a change.
+- Refresh linked guides with a review step, compatible preferences, conservative visibility defaults and a separate recovery copy. Undo and redo restore the associated guide baseline.
+- Keep the existing game pilot for client retesting. Native self-import failed on the previously tested Windows build 3.3.1.74542. [Client checks](https://github.com/xKingPanda/LootForge/issues/1) remain open.
+
 ## 0.7.0-rc.1
 
 - Keep explicit “Highlight & keep others” choices across gear stages within a variant. Review newly hidden sample drops before changing to stricter settings. Reset exceptions separately.

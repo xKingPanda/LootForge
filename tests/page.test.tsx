@@ -181,8 +181,10 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
   storage.set('sanctum.saved', JSON.stringify([other]));
   const root = createRoot(document.getElementById('root')!);
   const click = async (text: string) => {
-    const button = [...document.querySelectorAll('button')].find((b) =>
-      b.textContent?.trim().startsWith(text),
+    const button = [...document.querySelectorAll('button')].find(
+      (b) =>
+        !b.closest('.gear-plan:not([open])') &&
+        b.textContent?.trim().startsWith(text),
     );
     assert.ok(button, 'Missing button: ' + text);
     await act(async () => {
@@ -222,6 +224,7 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     assert.equal(document.querySelectorAll('.armor-slots button').length, 5);
     assert.equal(document.querySelectorAll('.jewelry-slots button').length, 3);
     assert.equal(document.querySelectorAll('.weapon-slots button').length, 4);
+    assert.ok(document.querySelector('.gear-plan'));
     await click('Ring 2');
     await click('Talisman');
     assert.equal(document.querySelectorAll('.equipment-slot').length, 7);

@@ -1,3 +1,6 @@
+import './slot-stage.test';
+import './comparison.test';
+import './refresh.test';
 import './export-check.test';
 import { verifyBuild } from '../filter/verify-build';
 import './infinity-live.test';

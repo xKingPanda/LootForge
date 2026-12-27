@@ -11,6 +11,7 @@ import { optimize } from './optimizer';
 import type { Build, Condition, Rule, NativeFilter } from '../types/index';
 import {
   validTargetAffix,
+  validSlotStage,
   itemTypeException,
   stages,
   itemTypes,
@@ -78,6 +79,8 @@ export function validateBuild(b: Build) {
   for (const s of b.equipment) {
     if (seen.has(s.slot)) errors.push('Duplicate equipment slot: ' + s.slot);
     seen.add(s.slot);
+    if (!validSlotStage(b, s))
+      errors.push(s.slot + ': choose a valid equipment stage.');
     if (!s.enabled || !hasTarget(s)) continue;
     if (s.behavior !== undefined && !['highlight', 'only'].includes(s.behavior))
       errors.push(s.slot + ': choose a supported match behavior.');
