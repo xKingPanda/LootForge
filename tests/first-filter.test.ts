@@ -93,7 +93,7 @@ void test('partial plans distinguish skipped targets, absent gear and ready tali
   assert.ok(!missing.some((name) => /Charm|Seal|Helm|Ring 1/.test(name)));
 });
 
-void test('no active equipment, unavailable stats, Dim and Hide cannot enable a quick copy', () => {
+void test('no active equipment, unavailable stats and Hide cannot enable a quick copy', () => {
   const empty = applyStage(newBuild(), 'starter');
   const talismans = structuredClone(empty);
   slot(talismans, 'Charm 1').baseSelected = true;
@@ -108,11 +108,34 @@ void test('no active equipment, unavailable stats, Dim and Hide cannot enable a 
     partial,
     newBuild(),
     { ...rings(), protectCodex: false },
-    applyStage(rings(), 'starter', 'dim'),
     applyStage(rings(), 'starter', 'hide'),
     applyStage(partial, 'starter', 'hide'),
   ])
     assert.ok('error' in firstFilter(b));
+});
+
+void test('Dim in quick view describes the exact copied miss and preserves protections', () => {
+  const build = applyStage(rings(), 'starter', 'dim');
+  const check = ready(build);
+  assert.equal(check.plan.code, validatedCode(compile(build).filter));
+  assert.equal(check.example?.miss.result.appearance, 'Dimmed');
+  assert.equal(check.example?.miss.result.color, 0xff777777);
+  const rules = decode(check.plan.code).rules;
+  const item = targetSample(slot(build, 'Ring 1'));
+  for (const extra of [
+    { codex: true },
+    { greater: [-1], ancestral: true },
+    { rarity: 16 },
+    { rarity: 32 },
+  ]) {
+    const hit = outcome(rules, {
+      ...item,
+      greater: [],
+      affixes: [-1],
+      ...extra,
+    });
+    assert.ok(!['Dimmed', 'Hidden'].includes(hit.appearance));
+  }
 });
 
 void test('an overlapping ring fallback cannot be presented as a visible near miss', () => {

@@ -63,7 +63,15 @@ export function lastUpgrade(build: Build) {
             JSON.stringify({ ...build, variants: undefined, equipment }),
           );
           // The saved code alone cannot prove the previous item requirements.
-          const replay = planUpgrades(prior, names);
+          const chasing = saved.items
+            .filter(
+              (s) =>
+                s.watch &&
+                !build.equipment.find((current) => current.slot === s.slot)
+                  ?.watch,
+            )
+            .map((s) => s.slot);
+          const replay = planUpgrades(prior, names, chasing);
           if (
             !('next' in replay) ||
             JSON.stringify(replay.next.equipment) !==

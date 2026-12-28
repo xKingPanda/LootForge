@@ -1,5 +1,17 @@
 # Character progression
 
+## Start a season from a linked build
+
+Choose **Starting fresh** on a new import when offered. With a compatible Starter or Leveling profile, the early gear provides the ordinary stat targets. The linked setup supplies named goals such as Penitent Greaves. If you prefer to hunt the linked gear immediately, choose **Use linked setup**.
+
+If the guide lacks a clear early setup, review each suggested base and its stats. Choose **Use selected gear** to create a separate starting profile. Suggestions come from Loot Forge. The guide author’s profiles remain selectable.
+
+## Tighten one slot
+
+In a starting setup, open **Found an upgrade?** and choose a slot. **Still looking** keeps its current requirements. **Good for now** previews the next stricter match. Where a named goal is available, **Only chasing** drops the temporary stat target for that slot. Review the examples before applying. Another ring or weapon can still match a shared base.
+
+Copy the changed filter and import it again in Diablo IV. The app depends on the upgrades you report. **Dim for salvage** lowers the visibility of other gear. It never salvages items for you. A highlight means the drop matched the filter. Compare the rolls with your equipped item before replacing it.
+
 ## Return to a guide
 
 **Load build** resumes the latest edits, including gear upgrades made since your last save. In **Saved builds**, **Open last save as a copy** gives you the earlier version under a separate identity. Save again to replace your snapshot. If browser storage fills up or another tab changes the library, resolve the conflict or export your configuration before switching.

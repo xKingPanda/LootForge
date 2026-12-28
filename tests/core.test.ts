@@ -1,5 +1,8 @@
 import './slot-stage.test';
 import './preferred-ga.test';
+import './budget.test';
+import './season-start.test';
+import './slot-goals.test';
 import './upgrade.test';
 import './upgrade-plan.test';
 import './upgrade-draft.test';
@@ -10,6 +13,7 @@ import './manual-setup.test';
 import './manual-progress.test';
 import './comparison.test';
 import './refresh.test';
+import './journey-refresh.test';
 import './resume-guide.test';
 import './paste-link.test';
 import './first-filter.test';

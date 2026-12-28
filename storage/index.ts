@@ -1,6 +1,10 @@
 import { legacyAspectById } from '../data/aspect-catalog';
 import type { Build, AffixChoice, Equipment } from '../types/index';
-import { validProgression } from '../filter/progression';
+import {
+  validJourney,
+  validProgression,
+  validWatch,
+} from '../filter/progression';
 import {
   legacyVersion,
   previousVersion,
@@ -25,6 +29,7 @@ export function parseConfig(raw: string): Build {
     typeof b.preset !== 'string' ||
     (b.source !== undefined && typeof b.source !== 'string') ||
     (b.variant !== undefined && typeof b.variant !== 'string') ||
+    !validJourney(b.journey) ||
     !classes.includes(b.class) ||
     typeof b.weaponMode !== 'string' ||
     !['show', 'hide', 'dim'].includes(b.unmatched) ||
@@ -102,6 +107,7 @@ export function parseConfig(raw: string): Build {
     if (
       !s ||
       typeof s.slot !== 'string' ||
+      !validWatch(b, s) ||
       !validSlotStage(b, s) ||
       (s.baseSelected !== undefined && typeof s.baseSelected !== 'boolean') ||
       (s.setId !== undefined && !Number.isInteger(s.setId)) ||

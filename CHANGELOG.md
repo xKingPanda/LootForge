@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-rc.11 (unpublished)
+
+- Start with a guide’s early gear and keep looking for its named endgame drops. If the guide lacks a clear starting setup, review suggestions separately.
+- Tighten one slot at a time as you find upgrades. Preview the change, copy it and undo it if needed.
+- See the colors from the exported rules on example drops. Use spare rules for stronger matches and choose **Dim for salvage** in Quick view.
+- Keep the starting setup and named goals together across a compatible guide refresh. Copy a supported talisman-only setup directly from Quick view.
+
 ## 0.9.0-rc.10 (unpublished)
 
 - Resume your latest gear choices after switching saved builds or guide profiles. Open the last explicit save as a separate copy when you need it.

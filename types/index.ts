@@ -7,6 +7,11 @@ export type AffixChoice = {
 };
 export type Equipment = {
   slot: string;
+  watch?: {
+    typeIds: number[];
+    rarity: number;
+    specificIds: number[];
+  };
   stageOverride?: string;
   enabled: boolean;
   typeIds: number[];
@@ -43,6 +48,10 @@ export type Build = {
   equipment: Equipment[];
   source?: string;
   variant?: string;
+  journey?: {
+    linked: string;
+    starter?: string;
+  };
   variants?: {
     activeId: string;
     entries: { id: string; name: string; build?: Build; error?: string }[];

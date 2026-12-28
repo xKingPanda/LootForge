@@ -620,7 +620,9 @@ export const talismanSets = raw.talismanSets.map((s) => ({
       .map((i) => i.internal),
   ],
 }));
-export const hasTarget = (s: Equipment) =>
+export const hasTarget = (s: Equipment) => !!s.watch || hasBaseTarget(s);
+
+export const hasBaseTarget = (s: Equipment) =>
   !!(
     s.baseSelected ||
     s.aspectId ||

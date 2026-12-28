@@ -3,11 +3,15 @@ import type { Build, Equipment } from '../types/index';
 import { comparisonSamples, outcome } from './export-check';
 import { manualSetup, setupTargets } from './manual-setup';
 import type { Drop } from './preview';
+import { targetSample } from './sample';
+import { namedOnly } from './upgrade';
 
 type Plan = ReturnType<typeof manualSetup>;
 type Example = { label: string; result: ReturnType<typeof outcome> };
 type FirstFilter = {
   plan: Plan;
+  named: NamedPick[];
+  rareSlots: string[];
   gear: string[];
   missing: string[];
   talismans: string[];
@@ -44,6 +48,93 @@ function label(drop: Drop, item: Equipment) {
     .join(' · ');
 }
 
+export type NamedPick = {
+  slot: string;
+  name: string;
+  rarities: string;
+  source: string;
+  condition: string;
+  sample: string;
+  result: ReturnType<typeof outcome>;
+};
+
+function namedPicks(plan: Plan, targets: Equipment[]) {
+  const picks: NamedPick[] = [];
+  const build = plan.preview;
+  for (const item of targets.toSorted(
+    (a, b) => (b.priority ?? 0) - (a.priority ?? 0),
+  )) {
+    for (const target of [item.watch, item]) {
+      if (!target?.specificIds.length) continue;
+      for (const uniqueId of target.specificIds) {
+        const unique = uniques.find((u) => u.ids.includes(uniqueId));
+        const name = unique?.name;
+        if (!name || picks.some((p) => p.slot === item.slot && p.name === name))
+          continue;
+        const typeId =
+          target.typeIds.find((id) => id === unique.typeId) ??
+          target.typeIds[0];
+        const watched = target === item.watch;
+        const base = { ...targetSample(item), typeId, uniqueId };
+        const probe = (rarity: number) => {
+          const empty = {
+            ...base,
+            rarity,
+            affixes: [],
+            greater: [],
+            ancestral: rarity === 32,
+            codex: false,
+            power: 1,
+          };
+          const plain = outcome(plan.filter.rules, empty);
+          if (plain.appearance === 'Highlighted')
+            return { result: plain, sample: 'Any roll', rarity };
+          if (watched) return;
+          for (const drop of comparisonSamples(item, typeId).map((c) => ({
+            ...c.drop,
+            uniqueId,
+            rarity,
+          }))) {
+            if (drop.affixes.some((id) => id < 0)) continue;
+            const legal = {
+              ...drop,
+              ancestral:
+                rarity === 32 || drop.ancestral || drop.greater.length > 0,
+            };
+            const result = outcome(plan.filter.rules, legal);
+            const text = label(legal, item);
+            if (text && result.appearance === 'Highlighted')
+              return { result, sample: text, rarity };
+          }
+        };
+        const hits = [16, 32]
+          .filter((r) => target.rarity & r)
+          .map(probe)
+          .filter((h) => h !== undefined);
+        const first = hits[0];
+        if (!first) continue;
+        const source =
+          watched || (build.journey && namedOnly(item))
+            ? build.journey?.linked
+            : build.journey && !build.journey.starter
+              ? 'Loot Forge'
+              : build.variant;
+        picks.push({
+          name,
+          slot: item.slot,
+          source: source || 'Guide',
+          rarities: hits.map((h) => rarities[h.rarity]).join(' or '),
+          condition:
+            first.sample === 'Any roll' ? 'Any roll' : 'Matches guide stats',
+          sample: first.sample,
+          result: first.result,
+        });
+      }
+    }
+  }
+  return picks;
+}
+
 function exampleFor(plan: Plan, targets: Equipment[], recent: string[]) {
   const candidates = targets.flatMap((item) =>
     item.typeIds.flatMap((id) =>
@@ -62,6 +153,8 @@ function exampleFor(plan: Plan, targets: Equipment[], recent: string[]) {
       Number(recent.includes(b.item.slot)) -
         Number(recent.includes(a.item.slot)) ||
       Number(!!b.item.stageOverride) - Number(!!a.item.stageOverride) ||
+      Number(!!b.item.watch) - Number(!!a.item.watch) ||
+      (b.item.priority ?? 0) - (a.item.priority ?? 0) ||
       Number(b.drop.rarity === 8) - Number(a.drop.rarity === 8) ||
       a.drop.greater.length - b.drop.greater.length ||
       a.drop.affixes.length - b.drop.affixes.length,
@@ -81,7 +174,8 @@ function exampleFor(plan: Plan, targets: Equipment[], recent: string[]) {
         greater: drop.greater.filter((n) => n !== id),
       };
       const miss = outcome(plan.filter.rules, near);
-      if (!['Shown', 'Show normally'].includes(miss.appearance)) continue;
+      if (!['Shown', 'Show normally', 'Dimmed'].includes(miss.appearance))
+        continue;
       const hitLabel = label(drop, item);
       const missLabel = label(near, item);
       if (!hitLabel || !missLabel) continue;
@@ -108,8 +202,10 @@ export function firstFilter(
   build: Build,
   recent: string[] = [],
 ): FirstFilter | { error: string } {
-  if (!build.stage || build.unmatched !== 'show')
-    return { error: 'Choose a gear stage and set other gear to Show first.' };
+  if (!build.stage || build.unmatched === 'hide')
+    return {
+      error: 'Choose a gear stage and set other gear to Show or Dim first.',
+    };
   try {
     const plan = manualSetup(build, null);
     const ready = setupTargets(plan.preview);
@@ -119,7 +215,17 @@ export function firstFilter(
         s.behavior !== 'only' &&
         (s.action === 2 || s.behavior === 'highlight'),
     );
-    if (!regular.length)
+    const talismanOnly =
+      !regular.length &&
+      !plan.partial &&
+      ready.some(
+        (s) =>
+          /Charm|Seal/.test(s.slot) &&
+          (s.specificIds.length ||
+            s.setId ||
+            s.affixes.some((a) => a.mode !== 'ignored')),
+      );
+    if (!regular.length && !talismanOnly)
       return {
         error: 'No gear targets are ready. Review this profile in the editor.',
       };
@@ -136,7 +242,26 @@ export function firstFilter(
           !plan.skipped.includes(slot),
       );
     const example = exampleFor(plan, regular, recent);
-    return { plan, gear, talismans, missing, ...(example && { example }) };
+    const named = namedPicks(plan, regular);
+    const rareSlots = regular
+      .filter(
+        (s) =>
+          (s.rarity & 4) !== 0 &&
+          !s.specificIds.length &&
+          !s.ancestral &&
+          !s.minGreater &&
+          !s.greater,
+      )
+      .map((s) => s.slot);
+    return {
+      plan,
+      gear,
+      talismans,
+      missing,
+      named,
+      rareSlots,
+      ...(example && { example }),
+    };
   } catch (error) {
     return { error: (error as Error).message };
   }

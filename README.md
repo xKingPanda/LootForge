@@ -6,7 +6,7 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 [Supported guides and limitations](docs/compatibility.md) · [Stable release checklist](docs/release.md) · [Season updates](docs/season-update.md)
 
-This branch builds an unpublished 0.9.0-rc.10. Paste a public guide link, check the sample drops and choose **Copy filter** or [Set up by hand](docs/portable.md#enter-rules-manually).
+This branch builds an unpublished 0.9.0-rc.11. Paste a public guide link, check the sample drops and choose **Copy filter** or [Set up by hand](docs/portable.md#enter-rules-manually).
 
 After a farming run, choose **Found an upgrade?** and [select everything you improved](docs/progression.md#update-several-items). Loot Forge checks which targets it can tighten together. Close to finish later, or approve the changes and copy one updated filter. You can [continue a saved build](docs/progression.md#return-to-a-guide) by pasting its guide link again.
 
@@ -45,9 +45,10 @@ To try progression, open an example and choose **Gear plan**. After a client upd
 <img align="right" width="242" src="docs/stages.png" alt="A Paladin build with six stages and separate visibility controls">
 
 1. Paste one link in the build field. Try [Shield of Retribution](https://maxroll.gg/d4/build-guides/shield-of-retribution-paladin-guide) or open an offline example. The nine archived guides have 33 variants. Live guides can change.
-2. The **Guide profile** selects the gear. **Drop strictness** sets the match threshold. **Broad** uses the editor's Season start stage with **Show**. Quick view simulates a highlighted drop and one missing a matching stat when it can verify both against your export.
-3. Check any skipped items. Choose **Open editor** to resolve missing stats or customize the filter. Choose **Quick view** to return with your edits.
-4. Choose **Copy filter** to test the code in a separate Diablo IV filter. Keep your original filter. If the game rejects the code, choose **Set up by hand**. When available, **Fewer rules** skips bonus color tiers to shorten the checklist. **All rules** follows the exact export.
+2. If you’re starting a season from a late build, choose **Starting fresh** to highlight starter gear and keep named goals from the linked setup. Review any Loot Forge suggestions before selecting them. **Use linked setup** keeps the guide as linked.
+3. The **Guide profile** selects the gear. **Drop strictness** sets the match threshold. **Broad** uses the editor's Season start stage with **Show**. Quick view simulates a highlighted drop and one missing a matching stat when it can verify both against your export.
+4. Check any skipped items. Choose **Open editor** to resolve missing stats or customize the filter. Choose **Quick view** to return with your edits.
+5. Choose **Copy filter** to test the code in a separate Diablo IV filter. Keep your original filter. If the game rejects the code, choose **Set up by hand**. When available, **Fewer rules** skips bonus color tiers to shorten the checklist. **All rules** follows the exact export.
 
 | Stage | Ordinary gear to highlight |
 | --- | --- |

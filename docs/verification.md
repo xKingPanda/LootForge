@@ -1,5 +1,12 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.11
+
+1. Use fresh public guide links. Copy both the linked and starting profiles. Decode the clipboard and simulate each eligible Starter target without a Greater Affix. Check each named goal separately with no matching stats.
+2. Compare weak and strong rolls against the preview. Change Boots to **Good for now**, then **Only chasing** the named goal. Check other slots, reload and undo. Check Dim and verify the named goal survives.
+3. Review a guide without a Starter. Choose a suggested base, verify the original profile is still selectable and confirm the saved choice on reload. Verify guide refresh preserves a valid pairing and blocks an incompatible change.
+4. Repeat the previous checks on the packaged desktop app. Record game-client acceptance and observed loot separately from simulation.
+
 ## 0.9.0-rc.10
 
 1. Save a Starter Paladin and duplicate it. Upgrade Helm and copy the filter. Load the duplicate and reload. Return to the original. Check the upgraded code, the previous snapshot as a copy and Undo. Repeat with a full storage quota and separate saved profiles.

@@ -313,18 +313,15 @@ export default function Home() {
   const libraryVersion = useRef<string | null>(null);
   const savedNow =
     !!build && savedVersion === build && saved.some((x) => x.id === build.id);
+  const [startChoice, setStartChoice] = useState<string | null>(null);
   const copySequence = useRef(0);
   const successfulCopies = useRef(new Map<string, number>());
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined,
-  );
   useEffect(
     () => () => {
       clearTimeout(saveTimer.current);
-      clearTimeout(copyTimer.current);
       copySequence.current++;
     },
     [],
@@ -346,7 +343,6 @@ export default function Home() {
     skipped: string[] = [],
   ) {
     const request = ++copySequence.current;
-    clearTimeout(copyTimer.current);
     setCopyState('idle');
     try {
       await navigator.clipboard.writeText(code);
@@ -358,7 +354,6 @@ export default function Home() {
       window.dispatchEvent(new CustomEvent('forge:copied'));
       if (request !== copySequence.current) return;
       setCopyState('copied');
-      copyTimer.current = setTimeout(() => setCopyState('idle'), 2400);
     } catch {
       if (request === copySequence.current) setCopyState('failed');
     }
@@ -464,7 +459,8 @@ export default function Home() {
           else if (
             parsed.quick === true &&
             restored.stage &&
-            restored.unmatched === 'show'
+            restored.unmatched !== 'hide' &&
+            !compile(restored).filter.rules.some((r) => r.visibility === 3)
           )
             setMode('quick');
           setBaseline(parseConfig(JSON.stringify(parsed.baseline)));
@@ -551,6 +547,7 @@ export default function Home() {
   }, []);
   const edit = (next: Build) => {
     if (!build) return;
+    setStartChoice(null);
     setPast((p) => [...p.slice(-79), { build, baseline }]);
     setFuture([]);
     setBuild(
@@ -626,6 +623,7 @@ export default function Home() {
   const presentExport = (source: Build, output: NonNullable<typeof result>) => {
     if (guidance) dismissGuide();
     setError('');
+    setStartChoice(null);
     setResult(output);
     setView('result');
     void copyCode(source, output.code, output.partial?.skipped);
@@ -796,6 +794,7 @@ export default function Home() {
       variants: undefined,
       source: '',
       variant: '',
+      journey: undefined,
     };
     edit(build.stage ? applyStage(next, build.stage) : next);
     setLoadedFile('');
@@ -938,6 +937,7 @@ export default function Home() {
       setTimeout(() =>
         document.querySelector<HTMLElement>('.stage-options summary')?.focus(),
       );
+    if (startQuick) setStartChoice(imported.id);
     setMode(startQuick ? 'quick' : 'manual');
     if (startQuick && guidance) dismissGuide();
     setError('');
@@ -1125,7 +1125,7 @@ export default function Home() {
         compile(next).filter.rules.some((r) => r.enabled && r.visibility === 3);
       const apply = () => {
         if (!preserveCurrent(true)) return;
-        if (quick && (hides || next.unmatched !== 'show')) setMode('manual');
+        if (quick && hides) setMode('manual');
         edit(next);
         if (!hides && build.unmatched === 'hide' && next.unmatched === 'show')
           toast(
@@ -1288,7 +1288,7 @@ export default function Home() {
       if (
         quick &&
         candidate.stage &&
-        candidate.unmatched === 'show' &&
+        candidate.unmatched !== 'hide' &&
         !compile(candidate).filter.rules.some((r) => r.visibility === 3)
       )
         setMode('quick');
@@ -1375,7 +1375,7 @@ export default function Home() {
       <Toaster theme="dark" richColors />
       <header>
         <button className="brand bare" onClick={() => setView('editor')}>
-          <Shield /> SANCTUM <small>LOOT FORGE</small>
+          <Shield /> LOOT FORGE
         </button>
         <nav>
           {[
@@ -1836,7 +1836,21 @@ export default function Home() {
                 returning={!!lastCopy || !!draft.length || !!rollback}
                 recent={rollback?.names}
                 onProfile={changeVariant}
-                onStage={(id) => reviewChange(applyStage(build, id, 'show'))}
+                offerStart={startChoice === build.id && !lastCopy}
+                onChoose={(next) => {
+                  if (next !== build) {
+                    if (!preserveCurrent(true)) return;
+                    edit(next);
+                    setBaseline(next);
+                  }
+                  setStartChoice(null);
+                }}
+                onVisibility={(unmatched) =>
+                  reviewChange({ ...build, unmatched })
+                }
+                onStage={(id) =>
+                  reviewChange(applyStage(build, id, build.unmatched))
+                }
                 onEditor={() => openEditor()}
                 onReview={() => openEditor(compiled.errors[0])}
                 onCopy={partial ? confirmPartial : () => generate()}
@@ -2103,7 +2117,7 @@ export default function Home() {
                     <div className="plan-tools">
                       {!!configured &&
                         build.stage &&
-                        build.unmatched === 'show' &&
+                        build.unmatched !== 'hide' &&
                         !hideCount && (
                           <button
                             disabled={busy}
@@ -2477,7 +2491,15 @@ export default function Home() {
               </button>
             </div>
             <div className="result-title">
-              <h1>{result.partial ? 'Partial highlights' : 'Filter ready'}</h1>
+              <h1 aria-live="polite">
+                {copyState === 'copied'
+                  ? result.partial
+                    ? 'Partial code copied'
+                    : 'Code copied'
+                  : copyState === 'failed'
+                    ? 'Copy the code manually'
+                    : 'Copying code…'}
+              </h1>
             </div>
             <p className="result-build">
               {quick ? guideTitle(build) : build.name}
@@ -2532,33 +2554,14 @@ export default function Home() {
                   {copyState === 'copied' ? 'Copied' : 'Copy import code'}
                 </span>
               </button>
-              <button
-                onClick={() =>
-                  download(
-                    build.name + '-rules.txt',
-                    manualRules(
-                      build.name,
-                      result.rules,
-                      result.partial?.skipped ?? [],
-                    ),
-                  )
-                }
-              >
-                <Download size={17} /> Save rule list
-              </button>
               {setupButton}
-              <button
-                onClick={() => download(build.name + '.txt', result.code)}
-              >
-                <Download size={17} /> Save code
-              </button>
             </div>
             <details
               className="raw-code"
               key={copyState === 'failed' ? 'manual' : 'auto'}
               open={copyState === 'failed'}
             >
-              <summary>View import code</summary>
+              <summary>View code and downloads</summary>
               {copyState === 'failed' && (
                 <p role="alert">
                   Clipboard unavailable. Select the code below and copy it
@@ -2572,6 +2575,27 @@ export default function Home() {
                 spellCheck={false}
                 value={result.code}
               />
+              <div className="code-downloads">
+                <button
+                  onClick={() =>
+                    download(
+                      build.name + '-rules.txt',
+                      manualRules(
+                        build.name,
+                        result.rules,
+                        result.partial?.skipped ?? [],
+                      ),
+                    )
+                  }
+                >
+                  <Download size={17} /> Save rule list
+                </button>
+                <button
+                  onClick={() => download(build.name + '.txt', result.code)}
+                >
+                  <Download size={17} /> Save code
+                </button>
+              </div>
             </details>
             {upgradeBar}
             <ExportCheck
@@ -2951,9 +2975,9 @@ export default function Home() {
           previous={!matchesCopy ? lastCopy : null}
           hasCopy={!!lastCopy}
           onClose={() => setUpgradeOpen(false)}
-          apply={(plan, action, remaining) => {
+          apply={(plan, action, remaining, chasing) => {
             const { next, exportPlan } = plan;
-            if (!saveUpgradeDraft(next, remaining) && remaining.length)
+            if (!saveUpgradeDraft(next, remaining, chasing) && remaining.length)
               toast.error('Could not save the items left for review.');
             if (!saveLastUpgrade(build, plan))
               toast.error(

@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import './forge.css';
+import '../components/forge/season-start.css';
+import '../components/forge/slot-goals.css';
+import './season.css';
 
 export const metadata: Metadata = {
-  title: 'Sanctum | Diablo IV Loot Forge',
+  title: 'Loot Forge | Diablo IV',
 };
 
 export default function RootLayout({

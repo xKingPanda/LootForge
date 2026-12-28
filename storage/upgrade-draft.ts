@@ -17,9 +17,13 @@ export function draftKey(build: Build) {
 
 // A different item can change which rule wins. Check the whole active
 // profile without storing a second copy of its gear or private guide data.
-export function revision(build: Build, slots: string[]) {
+export function revision(
+  build: Build,
+  slots: string[],
+  chasing: string[] = [],
+) {
   const { variants, name: _name, warnings: _warnings, ...active } = build;
-  const text = JSON.stringify([variants?.activeId, active, slots]);
+  const text = JSON.stringify([variants?.activeId, active, slots, ...chasing]);
   let a = 0x811c9dc5;
   let b = 5381;
   for (let i = 0; i < text.length; i++) {
@@ -30,10 +34,17 @@ export function revision(build: Build, slots: string[]) {
   return (a >>> 0).toString(36) + '.' + (b >>> 0).toString(36);
 }
 
-function validSlots(build: Build, slots: unknown): slots is string[] {
+function validSlots(
+  build: Build,
+  slots: unknown,
+  chasing: string[],
+): slots is string[] {
   if (
     !Array.isArray(slots) ||
     !slots.length ||
+    !Array.isArray(chasing) ||
+    new Set(chasing).size !== chasing.length ||
+    !chasing.every((slot) => slots.includes(slot)) ||
     slots.length > build.equipment.length ||
     new Set(slots).size !== slots.length ||
     !build.stage ||
@@ -51,38 +62,57 @@ function validSlots(build: Build, slots: unknown): slots is string[] {
       item.enabled &&
       hasTarget(item) &&
       !item.unresolved.length &&
-      stages.some(
-        (s) => s.id === (item.stageOverride ?? build.stage) && s.id !== 'final',
-      )
+      (chasing.includes(slot)
+        ? !!item.watch
+        : stages.some(
+            (s) =>
+              s.id === (item.stageOverride ?? build.stage) && s.id !== 'final',
+          ))
     );
   });
 }
 
-export function readUpgradeDraft(build: Build): string[] {
+export function readUpgradeSelection(build: Build): {
+  slots: string[];
+  chasing: string[];
+} {
   try {
     const raw = localStorage.getItem(draftKey(build));
-    if (!raw) return [];
-    const saved = JSON.parse(raw);
-    if (
-      validSlots(build, saved.slots) &&
-      saved.revision === revision(build, saved.slots)
-    )
-      return saved.slots;
+    if (raw) {
+      const { slots, chasing = [], revision: stamp } = JSON.parse(raw);
+      if (
+        validSlots(build, slots, chasing) &&
+        stamp === revision(build, slots, chasing)
+      )
+        return { slots, chasing };
+    }
   } catch {}
-  return [];
+  return { slots: [], chasing: [] };
 }
 
-export function saveUpgradeDraft(build: Build, slots: string[]): boolean {
+export function readUpgradeDraft(build: Build) {
+  return readUpgradeSelection(build).slots;
+}
+
+export function saveUpgradeDraft(
+  build: Build,
+  slots: string[],
+  chasing: string[] = [],
+): boolean {
   const key = draftKey(build);
   try {
     if (!slots.length) {
       localStorage.removeItem(key);
       return true;
     }
-    if (validSlots(build, slots)) {
+    if (validSlots(build, slots, chasing)) {
       localStorage.setItem(
         key,
-        JSON.stringify({ slots, revision: revision(build, slots) }),
+        JSON.stringify({
+          slots,
+          chasing,
+          revision: revision(build, slots, chasing),
+        }),
       );
       return true;
     }

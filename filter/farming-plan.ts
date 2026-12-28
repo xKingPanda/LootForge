@@ -14,7 +14,11 @@ function blocked(reason: string): FarmingPlan {
   return { offer: null, held: [], reason };
 }
 
-export function farmingPlan(build: Build, slots: string[]): FarmingPlan {
+export function farmingPlan(
+  build: Build,
+  slots: string[],
+  chasing: string[] = [],
+): FarmingPlan {
   if (!build?.stage) return blocked('Choose a gear stage first.');
   if (
     !['show', 'dim'].includes(build.unmatched) ||
@@ -30,6 +34,9 @@ export function farmingPlan(build: Build, slots: string[]): FarmingPlan {
     if (
       !Array.isArray(slots) ||
       !slots.length ||
+      !Array.isArray(chasing) ||
+      new Set(chasing).size !== chasing.length ||
+      chasing.some((s) => !slots.includes(s)) ||
       !Array.isArray(build.equipment) ||
       slots.length > build.equipment.length ||
       build.equipment.length > names.size ||
@@ -50,7 +57,12 @@ export function farmingPlan(build: Build, slots: string[]): FarmingPlan {
     while (pending.length) {
       const group = pending.pop()!;
       const additions = group.map((s) => s.slot);
-      const trial = planUpgrades(build, [...accepted, ...additions]);
+      const all = [...accepted, ...additions];
+      const trial = planUpgrades(
+        build,
+        all,
+        chasing.filter((s) => all.includes(s)),
+      );
       if ('next' in trial) {
         result.offer = trial;
         accepted.push(...additions);
@@ -85,7 +97,11 @@ export function farmingPlan(build: Build, slots: string[]): FarmingPlan {
     if (result.offer) {
       for (const h of result.held) {
         if (!h.overlap) continue;
-        const check = planUpgrades(result.offer.next, [h.slot]);
+        const check = planUpgrades(
+          result.offer.next,
+          [h.slot],
+          chasing.includes(h.slot) ? [h.slot] : [],
+        );
         if ('reason' in check) {
           h.reason = check.reason;
           h.overlap = check.overlap;

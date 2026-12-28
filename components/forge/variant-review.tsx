@@ -153,10 +153,9 @@ export function VariantReview({
         const action = aspect ? 'Use aspect' : 'Use on drops';
         const targets = slots.map((s) => s.slot).join(', ');
         return (
-          <div
+          <fieldset
             key={field}
             className="resolve-line"
-            role="group"
             aria-label={targets + ' · ' + labels[field]}
           >
             <div>
@@ -189,7 +188,7 @@ export function VariantReview({
             )}
             {match && <button onClick={() => apply(match)}>{action}</button>}
             <button onClick={() => apply(note)}>Keep as note</button>
-            <div className="stat-impact" role="status">
+            <output className="stat-impact">
               {aspect ? (
                 'Aspects are crafting references. Drops match by item type and stats.'
               ) : choice ? (
@@ -210,8 +209,8 @@ export function VariantReview({
                   action={action}
                 />
               )}
-            </div>
-          </div>
+            </output>
+          </fieldset>
         );
       })}
     </section>

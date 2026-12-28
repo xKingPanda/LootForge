@@ -9,7 +9,12 @@ export function partialHighlights(build: Build) {
     .filter((s) => s.unresolved.length > 0)
     .map((s) => s.slot);
   const equipment = targets.filter((s) => !s.unresolved.length);
-  if (!skipped.length || !equipment.length) return null;
+  if (
+    !skipped.length ||
+    !equipment.length ||
+    targets.some((s) => s.watch && s.unresolved.length)
+  )
+    return null;
   const preview: Build = {
     ...build,
     name: 'Partial - ' + Array.from(build.name).slice(0, 20).join(''),

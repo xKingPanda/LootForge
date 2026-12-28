@@ -1,6 +1,8 @@
 import { applyStage, hasTarget } from '../data/index';
 import type { Build, Equipment } from '../types/index';
-import { variantSnapshot } from './variants';
+import { namedOnly } from '../filter/upgrade';
+import { seasonStart, suggestSeasonStart } from '../filter/season-start';
+import { switchVariant, variantSnapshot } from './variants';
 
 function source(link?: string) {
   if (!link || !URL.canParse(link)) return;
@@ -117,6 +119,13 @@ function mergeProfile(
     const item = input.equipment.find((s) => s.slot === prior.slot);
     const original = baseline?.equipment.find((s) => s.slot === prior.slot);
     const label = prior.slot + ' · ';
+    if (JSON.stringify(prior.watch) !== JSON.stringify(item?.watch))
+      changed(
+        label +
+          (item?.watch
+            ? 'Linked target changed. Check its new item.'
+            : 'Linked target no longer available.'),
+      );
     if (!item || !item.enabled || !hasTarget(item)) {
       if (prior.enabled && hasTarget(prior))
         changed(
@@ -141,6 +150,8 @@ function mergeProfile(
       old.season === fresh.season
     ) {
       const edited = structuredClone(prior);
+      if (item.watch) edited.watch = item.watch;
+      else delete edited.watch;
       const notes = new Set([
         ...(item.notes || []),
         ...(prior.notes || []).filter((n) => !original.notes?.includes(n)),
@@ -202,6 +213,82 @@ function mergeProfile(
   return merged;
 }
 
+function rebuildSeasonProfiles(previous: Build, fresh: Build) {
+  let updated = fresh;
+  for (const { build: prior } of profiles(previous)) {
+    if (!prior?.journey) continue;
+    const { linked, starter } = prior.journey;
+    const index = indexOfProfile(profiles(fresh), linked);
+    const entry = fresh.variants?.entries[index];
+    const conflict =
+      'The guide changed its starting or linked gear. Import a separate copy to review it. Your current targets are unchanged.';
+    if (fresh.variants && (!entry?.build || index < 0)) throw Error(conflict);
+    const linkedBuild = applyStage(
+      entry ? switchVariant(fresh, entry.id) : fresh,
+      'starter',
+    );
+    if (
+      prior.class !== linkedBuild.class ||
+      linkedBuild.season !== prior.season
+    )
+      throw Error(conflict);
+    const only = prior.equipment.filter(namedOnly);
+    let active: Build;
+    if (starter) {
+      const plan = seasonStart(linkedBuild);
+      if (plan?.kind !== 'guide' || nameKey(plan.starter) !== nameKey(starter))
+        throw Error(conflict);
+      active = plan.next;
+    } else {
+      const slots = prior.equipment
+        .filter((s) => s.watch || only.includes(s))
+        .map((s) => s.slot);
+      if (!slots.length) throw Error(conflict);
+      active = suggestSeasonStart(linkedBuild, slots);
+    }
+    const next = variantSnapshot(active);
+    for (const goal of only) {
+      const i = next.equipment.findIndex((s) => s.slot === goal.slot);
+      const target = next.equipment[i]?.watch;
+      if (
+        !target ||
+        !sameIds(target.specificIds, goal.specificIds) ||
+        !sameIds(target.typeIds, goal.typeIds) ||
+        target.rarity !== goal.rarity
+      )
+        throw Error(conflict);
+      next.equipment[i] = structuredClone(goal);
+    }
+    if (!starter) {
+      const choices = active.variants!;
+      updated = {
+        ...active,
+        variants: {
+          ...choices,
+          entries: choices.entries.map((e) =>
+            e.id === choices.activeId ? { ...e, build: next } : e,
+          ),
+        },
+        ...next,
+      };
+    } else {
+      const choices = updated.variants!;
+      updated = {
+        ...updated,
+        variants: {
+          ...choices,
+          entries: choices.entries.map((e) =>
+            e.id === active.variants!.activeId ? { ...e, build: next } : e,
+          ),
+        },
+      };
+      if (choices.activeId === active.variants!.activeId)
+        updated = { ...updated, ...next };
+    }
+  }
+  return updated;
+}
+
 export function refreshBuild(
   previous: Build,
   fresh: Build,
@@ -212,6 +299,7 @@ export function refreshBuild(
     throw Error('Refresh requires the same public guide link.');
   if (!previous.stage)
     throw Error('Choose a gear stage before refreshing this guide.');
+  fresh = rebuildSeasonProfiles(previous, fresh);
   const before = profiles(previous),
     after = profiles(fresh);
   const original =

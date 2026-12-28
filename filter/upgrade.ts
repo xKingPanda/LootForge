@@ -180,9 +180,53 @@ function diagnoseOverlap(
   }
 }
 
+export function namedOnly(item: Equipment) {
+  return (
+    !!item.specificIds.length &&
+    !item.watch &&
+    !item.affixes.length &&
+    !item.ancestral &&
+    !item.minPower &&
+    item.action === 2 &&
+    !item.minGreater &&
+    item.stageOverride === 'starter'
+  );
+}
+
+function chaseTarget(build: Build, item: Equipment): Build {
+  const watch = item.watch!;
+  const named: Equipment = {
+    slot: item.slot,
+    enabled: true,
+    stageOverride: 'starter',
+    typeIds: watch.typeIds,
+    specificIds: watch.specificIds,
+    rarity: watch.rarity,
+    quality:
+      watch.rarity === 48
+        ? 'either'
+        : watch.rarity === 32
+          ? 'mythic'
+          : 'unique',
+    affixes: [],
+    minimum: 0,
+    greater: 0,
+    ancestral: false,
+    unresolved: [],
+    action: 2,
+    ...(item.priority === undefined ? {} : { priority: item.priority }),
+    ...(item.behavior ? { behavior: item.behavior } : {}),
+  };
+  return {
+    ...build,
+    equipment: build.equipment.map((s) => (s === item ? named : s)),
+  };
+}
+
 export function nextUpgrade(
   build: Build,
   slot: string,
+  goal: 'improve' | 'chase' = 'improve',
 ): Upgrade | { reason: string; overlap?: Overlap } {
   const item = build.equipment.find((s) => s.slot === slot);
   if (!build.stage) return { reason: 'Choose a gear stage first.' };
@@ -196,7 +240,10 @@ export function nextUpgrade(
     (s) => s.id === (item.stageOverride ?? build.stage),
   );
   if (index < 0) return { reason: 'Choose a valid item stage first.' };
-  if (index === stages.length - 1)
+  const chase = goal === 'chase';
+  if (chase && !item.watch)
+    return { reason: 'Choose an item with a linked named goal.' };
+  if (!chase && index === stages.length - 1)
     return { reason: 'This item is already at Final rolls.' };
   try {
     const left = manualSetup(build, null);
@@ -210,16 +257,22 @@ export function nextUpgrade(
           a.affixes.length - b.affixes.length,
       );
     let overlap: Overlap | undefined;
-    for (const stage of stages.slice(index + 1)) {
-      const next = setSlotStage(build, slot, stage.id);
+    const candidates = chase
+      ? [{ id: 'named', label: 'Named item only' }]
+      : stages.slice(index + 1);
+    for (const stage of candidates) {
+      const next = chase
+        ? chaseTarget(build, item)
+        : setSlotStage(build, slot, stage.id);
       const target = next.equipment.find((s) => s.slot === slot)!;
       if (
         target.action !== item.action ||
-        (target.rarity & item.rarity) !== target.rarity ||
-        target.minimum < item.minimum ||
-        target.greater < item.greater ||
-        (target.minGreater ?? 0) < (item.minGreater ?? 0) ||
-        (!target.ancestral && item.ancestral) ||
+        (!chase &&
+          ((target.rarity & item.rarity) !== target.rarity ||
+            target.minimum < item.minimum ||
+            target.greater < item.greater ||
+            (target.minGreater ?? 0) < (item.minGreater ?? 0) ||
+            (!target.ancestral && item.ancestral))) ||
         item.affixes.some((a) => a.mode === 'required')
       )
         return {
@@ -237,6 +290,32 @@ export function nextUpgrade(
       const stricter = manualSetup(next, slot).filter.rules;
       const hit = targetSample(target);
       const result = outcome(proposed, hit);
+      if (item.watch) {
+        for (const rarity of [16, 32].filter((q) => item.watch!.rarity & q)) {
+          for (const typeId of item.watch.typeIds) {
+            for (const uniqueId of item.watch.specificIds) {
+              const goalDrop = {
+                ...hit,
+                typeId,
+                uniqueId,
+                rarity,
+                ancestral: rarity === 32,
+                affixes: [],
+                greater: [],
+              };
+              if (
+                [isolated, original, stricter, proposed].some(
+                  (rules) => highlight(rules, goalDrop) === undefined,
+                )
+              )
+                return {
+                  reason:
+                    'The linked item would lose its highlight. Keep this slot unchanged.',
+                };
+            }
+          }
+        }
+      }
       if (
         !unchanged &&
         (highlight(stricter, hit) === undefined ||
@@ -261,12 +340,13 @@ export function nextUpgrade(
           );
           continue;
         }
-        const example =
-          nearbyHits(drop, target).find(
-            (candidate) =>
-              highlight(stricter, candidate) !== undefined &&
-              outcome(proposed, candidate).appearance === 'Highlighted',
-          ) ?? hit;
+        const example = chase
+          ? hit
+          : (nearbyHits(drop, target).find(
+              (candidate) =>
+                highlight(stricter, candidate) !== undefined &&
+                outcome(proposed, candidate).appearance === 'Highlighted',
+            ) ?? hit);
         return {
           next,
           exportPlan: right,
@@ -288,7 +368,7 @@ export function nextUpgrade(
       ? { reason: overlap.slot + ' still highlights this drop.', overlap }
       : {
           reason:
-            'No later stage changed these examples from highlighted to visible or dimmed.',
+            'Keep playing. Your current filter already covers these drops. No new code needed.',
         };
   } catch (error) {
     return { reason: (error as Error).message };

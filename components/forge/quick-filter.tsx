@@ -3,13 +3,16 @@ import {
   ArrowLeftRight,
   Copy,
   Eye,
+  Gem,
+  Moon,
   ListChecks,
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
 import { stages } from '@/data/index';
-import { firstFilter } from '@/filter/first-filter';
+import { SeasonStart } from './season-start';
+import { firstFilter, type NamedPick } from '@/filter/first-filter';
 import { checklistStatus } from '@/storage/manual-progress';
 import type { Build } from '@/types/index';
 import { SlotIcon } from './equipment';
@@ -22,6 +25,9 @@ type Props = {
   saving: string;
   profileName: (profile: Profile) => string;
   onProfile: (id: string) => void;
+  offerStart: boolean;
+  onChoose: (next: Build) => void;
+  onVisibility: (value: 'show' | 'dim') => void;
   onStage: (id: string) => void;
   onImport: () => void;
   onEditor: () => void;
@@ -34,6 +40,36 @@ type Props = {
   recent?: string[];
 };
 
+function ink(color?: number) {
+  if (color === undefined) return;
+  const channel = (n: number) => {
+    const v = ((color >>> n) & 255) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const dark =
+    0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0) < 0.25;
+  return {
+    color: '#' + (color & 0xffffff).toString(16).padStart(6, '0'),
+    backgroundColor: dark ? '#fcfaf3' : '#151617',
+  };
+}
+
+function Goal({ pick }: { pick: NamedPick }) {
+  return (
+    <div className="goal-row">
+      <Gem size={17} aria-hidden="true" />
+      <div>
+        <strong style={ink(pick.result.color)}>{pick.name}</strong>
+        <span>
+          {pick.rarities} · {pick.slot} · {pick.source}
+        </span>
+        {pick.condition !== 'Any roll' && <span>Example · {pick.sample}</span>}
+      </div>
+      {pick.condition === 'Any roll' && <small>Any roll</small>}
+    </div>
+  );
+}
+
 export function QuickFilter({
   build,
   disabled,
@@ -41,6 +77,9 @@ export function QuickFilter({
   profileName,
   onProfile,
   onStage,
+  offerStart,
+  onChoose,
+  onVisibility,
   onImport,
   onEditor,
   onReview,
@@ -57,6 +96,11 @@ export function QuickFilter({
     title.current?.scrollIntoView?.({ block: 'nearest' });
   }, []);
   const check = useMemo(() => firstFilter(build, recent), [build, recent]);
+  const firstPick =
+    'plan' in check
+      ? (check.named.find((p) => p.slot === check.example?.slot) ??
+        check.named[0])
+      : undefined;
   const sampleStage =
     'example' in check
       ? stages.find(
@@ -76,7 +120,13 @@ export function QuickFilter({
     <section className="quick-filter" aria-labelledby="quick-title">
       <div className="quick-kicker">
         <span>
-          {[source, build.class, build.season].filter(Boolean).join(' · ')}
+          {[
+            source,
+            build.class,
+            build.season === 'Season unknown' ? undefined : build.season,
+          ]
+            .filter(Boolean)
+            .join(' · ')}
         </span>
         <button className="bare" disabled={disabled} onClick={onImport}>
           <ArrowLeftRight size={15} />
@@ -86,7 +136,11 @@ export function QuickFilter({
       <h1 ref={title} tabIndex={-1} id="quick-title">
         {guideTitle(build)}
       </h1>
+      {offerStart && (
+        <SeasonStart build={build} onChoose={onChoose} disabled={disabled} />
+      )}
       {(returning ||
+        build.journey ||
         checklist ||
         build.equipment.some((s) => s.stageOverride)) &&
         'plan' in check &&
@@ -115,8 +169,45 @@ export function QuickFilter({
           ) : (
             <strong id="quick-profile">{build.variant || 'Main build'}</strong>
           )}
-          <p>Sets the items and stats to look for.</p>
         </div>
+        <div>
+          <span className="quick-label" id="visibility-label">
+            Other gear
+          </span>
+          <fieldset
+            className="quick-visibility"
+            aria-labelledby="visibility-label"
+          >
+            {(['show', 'dim'] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                disabled={
+                  disabled ||
+                  (value === 'dim' && 'plan' in check && !!check.plan.partial)
+                }
+                aria-pressed={build.unmatched === value}
+                onClick={() => {
+                  if (build.unmatched !== value) onVisibility(value);
+                }}
+              >
+                {value === 'show' ? <Eye size={16} /> : <Moon size={15} />}
+                {value === 'show' ? 'Show' : 'Dim for salvage'}
+              </button>
+            ))}
+          </fieldset>
+        </div>
+      </div>
+      <details className="quick-stage-settings">
+        <summary>
+          Gear stage{' '}
+          <b>{strictness(build.stage, stage?.label ?? build.preset)}</b>
+          {'plan' in check && check.gear.length > 0 && (
+            <span>
+              {check.rareSlots.length ? 'Includes Rares' : 'Excludes Rares'}
+            </span>
+          )}
+        </summary>
         <div>
           <label htmlFor="quick-stage">
             {build.equipment.some((s) => s.stageOverride)
@@ -135,9 +226,15 @@ export function QuickFilter({
               </option>
             ))}
           </select>
-          <p>{stage?.description}</p>
+          <p>
+            {stage?.description}. Named items keep their rarity. Individual slot
+            choices stay in place.
+          </p>
+          {'plan' in check && !!check.rareSlots.length && (
+            <p>Rare targets · {check.rareSlots.join(', ')}</p>
+          )}
         </div>
-      </div>
+      </details>
       {'error' in check ? (
         <div className="quick-warning" role="alert">
           {check.error} <button onClick={onReview}>Review in editor</button>
@@ -145,48 +242,77 @@ export function QuickFilter({
       ) : (
         <>
           <div aria-live="polite">
-            {check.example && (
-              <div className="quick-sample">
-                <h2>
-                  Simulated drops
-                  {sampleStage &&
-                    ' · ' +
-                      check.example.slot +
+            <div className="quick-examples">
+              {firstPick && (
+                <div className="guide-goals">
+                  <h2>Named targets</h2>
+                  <Goal pick={firstPick} />
+                  {check.named.length > 1 && (
+                    <details>
+                      <summary>
+                        See {check.named.length - 1} more{' '}
+                        {check.named.length === 2 ? 'target' : 'targets'}
+                      </summary>
+                      {check.named
+                        .filter((g) => g !== firstPick)
+                        .map((g) => (
+                          <Goal key={g.slot + g.name} pick={g} />
+                        ))}
+                    </details>
+                  )}
+                </div>
+              )}
+              {check.example && (
+                <div className="quick-sample">
+                  <h2>
+                    Simulated drops{' '}
+                    <span>
+                      ·{' '}
+                      {build.journey && !build.journey.starter
+                        ? 'Loot Forge suggestions'
+                        : build.variant || 'Current gear'}
+                    </span>
+                    {sampleStage &&
                       ' · ' +
-                      strictness(sampleStage.id, sampleStage.label)}
-                </h2>
-                {([check.example.hit, check.example.miss] as const).map(
-                  ({ label, result }, i) => (
-                    <div className="quick-drop" key={i} data-match={i === 0}>
-                      <SlotIcon slot={check.example!.slot} size={30} />
-                      <span>{label}</span>
-                      <strong>
-                        {i === 0 ? (
-                          <>
-                            <Sparkles
-                              size={16}
-                              color={
-                                result.color === undefined
-                                  ? undefined
-                                  : '#' +
-                                    (result.color & 0xffffff)
-                                      .toString(16)
-                                      .padStart(6, '0')
-                              }
-                            />{' '}
-                            Highlighted
-                          </>
-                        ) : (
-                          <>
-                            <Eye size={16} /> Visible
-                          </>
-                        )}
-                      </strong>
-                    </div>
-                  ),
-                )}
-              </div>
-            )}
+                        check.example.slot +
+                        ' · ' +
+                        strictness(sampleStage.id, sampleStage.label)}
+                  </h2>
+                  {([check.example.hit, check.example.miss] as const).map(
+                    ({ label, result }, i) => (
+                      <div
+                        className="quick-drop"
+                        key={i}
+                        data-match={i === 0}
+                        data-dim={result.appearance === 'Dimmed'}
+                      >
+                        <SlotIcon slot={check.example!.slot} size={30} />
+                        <span style={ink(result.color)}>{label}</span>
+                        <strong>
+                          {i === 0 ? (
+                            <>
+                              <Sparkles size={16} /> Highlighted
+                            </>
+                          ) : (
+                            <>
+                              {result.appearance === 'Dimmed' ? (
+                                <>
+                                  <Moon size={16} /> Dimmed
+                                </>
+                              ) : (
+                                <>
+                                  <Eye size={16} /> Visible
+                                </>
+                              )}
+                            </>
+                          )}
+                        </strong>
+                      </div>
+                    ),
+                  )}
+                </div>
+              )}
+            </div>
             {!!check.plan.skipped.length && (
               <div className="quick-warning">
                 Left out of this filter · {check.plan.skipped.join(', ')}.{' '}
@@ -195,14 +321,19 @@ export function QuickFilter({
             )}
             {!!check.missing.length && (
               <p className="quick-missing">
-                No highlight targets for {check.missing.join(', ')}. These drops
-                stay visible.
+                {check.gear.length ? (
+                  <>No targets for {check.missing.join(', ')}.</>
+                ) : (
+                  'Talismans only. This profile has no regular gear targets.'
+                )}
               </p>
             )}
             <div className="quick-summary">
               <span>
                 <ShieldCheck size={18} />
-                Other drops stay visible
+                {check.plan.preview.unmatched === 'dim'
+                  ? 'Dimmed gear stays visible for pickup'
+                  : 'Other drops stay visible'}
               </span>
               <span>
                 {check.gear.length} gear{' '}
@@ -212,8 +343,6 @@ export function QuickFilter({
                     check.talismans.length +
                     ' talisman' +
                     (check.talismans.length === 1 ? '' : 's')}{' '}
-                · {check.plan.filter.rules.length}{' '}
-                {check.plan.filter.rules.length === 1 ? 'rule' : 'rules'}
               </span>
             </div>
           </div>
@@ -236,8 +365,8 @@ export function QuickFilter({
             </button>
           </div>
           <p className="quick-hint">
-            In-game import is unverified. If Diablo IV rejects the code, use the
-            manual steps.
+            In-game import is unverified. Use the manual steps if Diablo IV
+            rejects the code.
           </p>
           {checklist && (
             <p className="quick-resume" aria-live="polite">
@@ -263,7 +392,10 @@ export function QuickFilter({
           <summary>Filter details</summary>
           {'plan' in check && (
             <>
-              <p>{check.gear.concat(check.talismans).join(' · ')}</p>
+              <p>
+                {check.plan.filter.rules.length} of 25 rules ·{' '}
+                {check.gear.concat(check.talismans).join(' · ')}
+              </p>
               {check.example && (
                 <p>First matching rule · {check.example.hit.result.first}</p>
               )}

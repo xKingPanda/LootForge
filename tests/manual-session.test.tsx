@@ -14,7 +14,11 @@ import {
 } from '../storage/manual-progress';
 import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
 
-async function openSetup(t: TestContext, preferCompact = false) {
+async function openSetup(
+  t: TestContext,
+  preferCompact = false,
+  reserveTail = false,
+) {
   const { window } = parseHTML(
     '<html><body><div id="app"></div></body></html>',
   );
@@ -49,7 +53,13 @@ async function openSetup(t: TestContext, preferCompact = false) {
     importWithVariants(shield, 'https://maxroll.gg/d4/planner/example').build,
     'starter',
   );
+  if (reserveTail) build.highlighting = { levels: [1] };
   const { code, skipped, filter } = manualSetup(build, null);
+  if (reserveTail)
+    assert.ok(
+      filter.rules.length <= 23,
+      'The previous checklist needs room for two extra rules',
+    );
   let session = 0;
   const reopen = () =>
     act(async () =>
@@ -90,7 +100,11 @@ for (const append of [true, false]) {
     (append ? 'adding' : 'removing') +
       ' tail rules requires explicit confirmation and resumes the intermediate list',
     async (t) => {
-      const { build, other, click, reopen } = await openSetup(t);
+      const { build, other, click, reopen } = await openSetup(
+        t,
+        false,
+        !append,
+      );
       const old = decode(other.code);
       old.rules[0].name = 'Old first rule';
       if (append) old.rules.splice(-2);
@@ -159,7 +173,7 @@ for (const append of [true, false]) {
 }
 
 void test('a stale tail removal keeps the newer checklist intact', async (t) => {
-  const { build, other, click, reopen } = await openSetup(t);
+  const { build, other, click, reopen } = await openSetup(t, false, true);
   const old = decode(other.code);
   old.rules.push({ ...old.rules[0], name: 'Old final rule' });
   assert.ok(

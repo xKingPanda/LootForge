@@ -3478,6 +3478,7 @@ body:has(.hide-review) [data-sonner-toaster] {
   color: #efc387;
 }
 .resolve-line {
+  min-width: 0;
   flex-wrap: wrap;
   margin-top: 10px;
 }

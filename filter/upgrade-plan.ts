@@ -33,13 +33,22 @@ function evidence(
 export function planUpgrades(
   build: Build,
   slots: string[],
+  chasing: string[] = [],
 ): UpgradePlan | Blocked {
+  if (
+    !Array.isArray(chasing) ||
+    new Set(chasing).size !== chasing.length ||
+    chasing.some((s) => !slots.includes(s))
+  )
+    return { slot: '', reason: 'Choose a linked goal for each selected item.' };
+  const stepFor = (base: Build, name: string) =>
+    nextUpgrade(base, name, chasing.includes(name) ? 'chase' : 'improve');
   const selected = build.equipment.filter((s) => slots.includes(s.slot));
   if (!slots.length || slots.length !== selected.length)
     return { slot: '', reason: 'Select each gear slot once.' };
   if (selected.length === 1) {
     const [item] = selected;
-    const step = nextUpgrade(build, item.slot);
+    const step = stepFor(build, item.slot);
     if ('reason' in step) return { slot: item.slot, ...step };
     const { next, previousCount, exportPlan, recolored } = step;
     const target = next.equipment.find((s) => s.slot === item.slot)!;
@@ -71,7 +80,7 @@ export function planUpgrades(
             equipment: build.equipment.filter((s) => !competitors.includes(s)),
           }
         : build;
-      const step = nextUpgrade(preview, item.slot);
+      const step = stepFor(preview, item.slot);
       if ('reason' in step) return { slot: item.slot, ...step };
       targets.set(
         item.slot,
@@ -94,7 +103,7 @@ export function planUpgrades(
         ...next,
         equipment: next.equipment.map((s) => (s.slot === item.slot ? item : s)),
       };
-      const proof = nextUpgrade(without, item.slot);
+      const proof = stepFor(without, item.slot);
       if ('reason' in proof) return { slot: item.slot, ...proof };
       const before = outcome(original.filter.rules, proof.missDrop);
       if (

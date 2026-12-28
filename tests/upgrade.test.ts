@@ -232,18 +232,32 @@ function profile(slug: string, name: string) {
 void test('gear upgrades report automatic recolors and stop at a fixed 25-rule budget', () => {
   const guide = profile('blazing-scream-warlock', 'Endgame');
   const proposal = offer(guide, 'Helm');
-  assert.ok(proposal.recolored.includes('Chest Armor'));
-  assert.deepEqual(
-    recoloredSlots(manualSetup(guide, null), proposal.exportPlan, [
-      'Helm',
-      'Chest Armor',
-    ]),
-    proposal.recolored.filter((name) => name !== 'Chest Armor'),
+  const original = manualSetup(guide, null);
+  const before = decode(original.code).rules;
+  const after = decode(proposal.exportPlan.code).rules;
+  const affected = guide.equipment.filter((s) => {
+    if (!s.enabled || s.slot === 'Helm') return false;
+    const drop = targetSample(s);
+    const left = outcome(before, drop);
+    const right = outcome(after, drop);
+    return (
+      left.appearance === 'Highlighted' &&
+      right.appearance === 'Highlighted' &&
+      left.color !== right.color
+    );
+  });
+  assert.ok(
+    affected.length,
+    'The test guide must exercise a real color change.',
   );
-  assert.deepEqual(
-    slot(proposal.next, 'Chest Armor'),
-    slot(guide, 'Chest Armor'),
-  );
+  for (const item of affected) {
+    assert.ok(proposal.recolored.includes(item.slot), item.slot);
+    assert.deepEqual(slot(proposal.next, item.slot), item);
+    assert.deepEqual(
+      recoloredSlots(original, proposal.exportPlan, ['Helm', item.slot]),
+      proposal.recolored.filter((name) => name !== item.slot),
+    );
+  }
   const b = profile('shield-of-retribution-paladin', 'Starter');
   b.highlighting = { enabled: true, levels: [1, 2, 3, 4] };
   assert.equal(rules(b).length, 25);

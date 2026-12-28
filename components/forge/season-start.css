@@ -1,0 +1,108 @@
+.season-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 0;
+  margin: 0 0 18px;
+  border-block: 1px solid #423b30;
+  line-height: 1.4;
+}
+.season-start strong {
+  display: block;
+  color: #f7e3be;
+  font-size: 16px;
+  font-weight: 600;
+}
+.season-start p {
+  color: #ccc9c2;
+  font-size: 14px;
+  margin: 3px 0 0;
+}
+.season-start .season-tradeoff,
+.season-start [role='alert'] {
+  color: #f2c589;
+  margin-top: 6px;
+}
+.season-buttons {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.season-start button {
+  min-height: 42px;
+  font-size: 14px;
+  padding: 8px 12px;
+}
+.season-buttons button:first-child {
+  border-color: #876638;
+  background: #33281b;
+  color: #ffe1aa;
+}
+.season-buttons button:first-child:hover:not(:disabled) {
+  background: #47351f;
+  border-color: #bf9459;
+}
+.season-slots {
+  display: grid;
+}
+.season-slots fieldset {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  gap: 6px 16px;
+}
+.season-slots legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.season-slots label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid #3c3c3e;
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #ddd8ce;
+  font-size: 14px;
+}
+.season-slots label:has(input:checked) {
+  border-color: #947443;
+  background: #2a241b;
+}
+.season-slots input {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex: none;
+  accent-color: #e8c48d;
+}
+.season-slots small {
+  display: block;
+  font-size: 13px;
+  color: #bdbab4;
+  margin-top: 4px;
+}
+@media (max-width: 740px) {
+  .season-start {
+    display: grid;
+    justify-content: stretch;
+  }
+  .season-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .season-start button {
+    padding: 7px;
+  }
+  .season-slots fieldset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

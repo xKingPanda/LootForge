@@ -82,7 +82,15 @@ const [client, server, styles] = await Promise.all([
   ),
 ]);
 const css = await transform(
-  styles.css + '\n' + readFileSync('app/forge.css', 'utf8'),
+  [
+    styles.css,
+    ...[
+      'app/forge.css',
+      'components/forge/season-start.css',
+      'components/forge/slot-goals.css',
+      'app/season.css',
+    ].map((file) => readFileSync(file, 'utf8')),
+  ].join('\n'),
   {
     loader: 'css',
     minify: true,
@@ -155,7 +163,7 @@ writeFileSync(
   [
     '<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<title>Sanctum | Diablo IV Loot Forge</title><link rel="icon" href="/favicon.svg">',
+    '<title>Loot Forge | Diablo IV</title><link rel="icon" href="/favicon.svg">',
     '<link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>',
     '</head><body class="antialiased"><div id="root"></div></body></html>',
   ].join(''),
