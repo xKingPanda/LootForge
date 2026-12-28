@@ -14,12 +14,7 @@ import {
   TriangleAlert,
   X,
 } from 'lucide-react';
-import {
-  farmPlan,
-  farmSeason,
-  unavailableItem,
-  type FarmGroup,
-} from '@/filter/farm-routes';
+import { farmPlan, farmSeason, type FarmGroup } from '@/filter/farm-routes';
 import type { SeasonTarget } from '@/filter/season-targets';
 import { goalStats, progressLabel } from '@/filter/slot-goals';
 import {
@@ -76,10 +71,8 @@ function FarmRow({
   next: boolean;
   onSlot: Props['onSlot'];
 }) {
-  const inactive = t.ids.some(unavailableItem);
-  const actionable =
-    !next && t.canUpdate && (!inactive || t.state === 'paused');
-  const detail = !inactive && roll(build, t, next);
+  const actionable = !next && t.canUpdate;
+  const detail = roll(build, t, next);
   const contents = (
     <>
       <EtchedGear slot={t.slot} size={36} />
@@ -343,7 +336,7 @@ export function FarmPanel({
   const found = plan.now
     .flatMap((g) => g.targets)
     .concat(plan.paused)
-    .filter((t) => t.obtained && !t.ids.some(unavailableItem)).length;
+    .filter((t) => t.obtained).length;
   const rows = (targets: SeasonTarget[]) =>
     targets.map((t) => (
       <FarmRow

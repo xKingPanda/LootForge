@@ -15,6 +15,7 @@ import {
   validWatch,
 } from './progression';
 import { goalOptions } from './slot-goals';
+import { seasonalBuild } from './seasonal';
 
 export type SeasonTarget = {
   slot: string;
@@ -204,10 +205,11 @@ function destination(build: Build) {
 }
 
 export function seasonTargets(build: Build) {
-  const { targets, skipped } = targetsFor(build);
+  const { targets, skipped } = targetsFor(seasonalBuild(build));
   const next: SeasonTarget[] = [];
   const linked = destination(build);
-  const destinationTargets = linked?.build && targetsFor(linked.build);
+  const destinationTargets =
+    linked?.build && targetsFor(seasonalBuild(linked.build));
   if (destinationTargets && linked) {
     const owned = matchingFinds(build, destinationTargets.targets, linked.id);
     for (const goal of destinationTargets.targets) {

@@ -24,6 +24,7 @@ import { decode, validatedCode } from '../filter/codec';
 import { compile } from '../filter/compiler';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
+import { unavailableItem } from '../filter/seasonal';
 import { parseConfig } from '../storage/index';
 import type { Build } from '../types/index';
 
@@ -314,6 +315,7 @@ void test('saved planner variants keep valuable drops visible at every stage and
   const folder = 'tests/fixtures/requested-builds/';
   let completed = 0,
     highlights = 0,
+    retired = 0,
     protectedDrops = 0;
   for (const file of readdirSync(folder).filter((name) =>
     name.endsWith('.json'),
@@ -348,7 +350,10 @@ void test('saved planner variants keep valuable drops visible at every stage and
             assert.ok(drop.greater.length >= (s.minGreater ?? 0), where);
             assert.ok(drop.affixes.length <= rollLimit(s), where);
             const hit = previewDrop(rules, drop).rule;
-            if (s.slot === 'Seal' && !hasSealRequirements(s)) {
+            if (s.specificIds.some(unavailableItem)) {
+              assert.equal(hit?.visibility ?? 0, 0, where);
+              retired++;
+            } else if (s.slot === 'Seal' && !hasSealRequirements(s)) {
               assert.equal(hit?.visibility ?? 0, 0, where);
             } else {
               assert.equal(hit?.visibility, 2, where);
@@ -381,7 +386,8 @@ void test('saved planner variants keep valuable drops visible at every stage and
     }
   }
   assert.equal(completed, 594);
-  assert.equal(highlights, 9378);
+  assert.equal(retired, 32 * stages.length * 3);
+  assert.equal(highlights + retired, 9378);
   assert.equal(protectedDrops, 38808);
 });
 

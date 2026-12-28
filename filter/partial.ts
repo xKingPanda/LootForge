@@ -1,8 +1,9 @@
 import { hasTarget } from '../data/index';
 import type { Build } from '../types/index';
 import { compile } from './compiler';
+import { seasonalBuild } from './seasonal';
 
-export function partialHighlights(build: Build) {
+export function partialTargets(build: Build) {
   if (!build.stage) return null;
   const targets = build.equipment.filter((s) => s.enabled && hasTarget(s));
   const skipped = targets
@@ -22,6 +23,13 @@ export function partialHighlights(build: Build) {
     unmatched: 'show',
     categories: {},
   };
+  return { preview, skipped };
+}
+
+export function partialHighlights(build: Build) {
+  const selection = partialTargets(seasonalBuild(build));
+  if (!selection) return null;
+  const { preview, skipped } = selection;
   const { filter, errors, warnings } = compile(preview);
   if (
     errors.length ||

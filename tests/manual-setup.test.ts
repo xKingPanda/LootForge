@@ -23,6 +23,7 @@ import { pickupColors } from '../filter/pickup';
 import { partialHighlights } from '../filter/partial';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
+import { unavailableItem } from '../filter/seasonal';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import type { Build } from '../types/index';
 
@@ -181,6 +182,7 @@ void test('compact setup refuses Hide, Show-only targets, reserved gray, and pla
 
 void test('every archived starter profile offers fewer rules and preserves highlighted targets and near misses', () => {
   let count = 0,
+    retired = 0,
     targets = 0;
   for (const example of examples) {
     const data: unknown = JSON.parse(
@@ -205,6 +207,17 @@ void test('every archived starter profile offers fewer rules and preserves highl
       assert.ok(short.filter.rules.length < full.filter.rules.length);
       const rules = decode(short.code).rules;
       assert.ok(!rules.some((r) => r.visibility === 3));
+      for (const item of active.equipment.filter(
+        (s) => s.enabled && s.specificIds.some(unavailableItem),
+      )) {
+        for (const list of [rules, full.filter.rules]) {
+          assert.match(
+            outcome(list, targetSample(item)).appearance,
+            /^(Shown|Show normally)$/,
+          );
+        }
+        retired++;
+      }
       for (const item of setupTargets(active)) {
         assert.equal(
           outcome(rules, targetSample(item)).appearance,
@@ -226,7 +239,8 @@ void test('every archived starter profile offers fewer rules and preserves highl
     }
   }
   assert.equal(count, 33);
-  assert.equal(targets, 535);
+  assert.equal(retired, 32);
+  assert.equal(targets + retired, 535);
 });
 
 void test('a maximum-length build name still fits a single-item filter without splitting a character', () => {
@@ -339,8 +353,9 @@ void test('manual setup rejects empty exports, invalid builds and unavailable ta
   }
 });
 
-void test('every archived target at every stage can be set up alone without hiding loot', () => {
-  let checked = 0;
+void test('every active archived target at every stage can be set up alone without hiding loot', () => {
+  let checked = 0,
+    retired = 0;
   for (const example of examples) {
     const source: unknown = JSON.parse(
       readFileSync(
@@ -357,6 +372,12 @@ void test('every archived target at every stage can be set up alone without hidi
       const variant = switchVariant(build, entry.id);
       for (const stage of stages) {
         const current = applyStage(variant, stage.id, 'hide');
+        for (const item of current.equipment.filter(
+          (s) => s.enabled && s.specificIds.some(unavailableItem),
+        )) {
+          assert.throws(() => manualSetup(current, item.slot), /ready item/);
+          retired++;
+        }
         for (const item of setupTargets(current)) {
           const { rules } = decode(manualSetup(current, item.slot).code);
           const where = [example.id, entry.name, stage.id, item.slot].join(
@@ -373,7 +394,8 @@ void test('every archived target at every stage can be set up alone without hidi
       }
     }
   }
-  assert.equal(checked, 3210);
+  assert.equal(retired, 32 * stages.length);
+  assert.equal(checked + retired, 3210);
 });
 
 void test('a single Seal accepts equivalent rolls but never counts both as two stats', () => {

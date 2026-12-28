@@ -7,9 +7,11 @@ import {
 } from '../data/index';
 import type { Build, Equipment, SlotGoal } from '../types/index';
 import { hasSealRequirements, trackableTalisman } from './progression';
+import { seasonalSlot } from './seasonal';
 import { namedOnly } from './upgrade';
 
-export function goalName(item: Equipment) {
+export function goalName(source: Equipment) {
+  const item = seasonalSlot(source);
   const ids = item.watch?.specificIds ?? item.specificIds;
   if (!ids.length) return;
   return uniques.find((u) => ids.every((id) => u.ids.includes(id)))?.name;
@@ -25,7 +27,8 @@ export function goalStats(item: Equipment) {
     .filter(Boolean);
 }
 
-export function goalOptions(build: Build, item: Equipment): SlotGoal[] {
+export function goalOptions(build: Build, source: Equipment): SlotGoal[] {
+  const item = seasonalSlot(source);
   if (
     !build.stage ||
     build.unmatched === 'hide' ||
@@ -66,7 +69,9 @@ export function goalOptions(build: Build, item: Equipment): SlotGoal[] {
   return options;
 }
 
-export function progressLabel(build: Build, item: Equipment) {
+export function progressLabel(build: Build, source: Equipment) {
+  const item = seasonalSlot(source);
+  if (!hasTarget(item)) return '';
   if (item.paused) return 'Done for now';
   if (item.obtained) {
     if (/Charm|Seal/.test(item.slot)) return 'Found';

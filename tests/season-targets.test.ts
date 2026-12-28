@@ -97,38 +97,52 @@ void test('Done for now preserves ownership and never awards a drop', () => {
 
 void test('a changed weapon layout shows the linked item without offering an update to the wrong slot', () => {
   const build = start(necromancer);
+  const linked = build.variants!.entries.find(
+    (e) => e.name === build.journey!.linked,
+  )!;
+  const weapon = linked.build!.equipment.find(
+    (s) => s.slot === 'Two-handed weapon',
+  )!;
+  assert.ok(!seasonTargets(build).next.some((row) => row.name === 'Insight'));
+  assert.deepEqual(weapon.specificIds, [2686149]);
+  weapon.specificIds = [1220208];
   const plan = seasonTargets(build);
-  const insight = plan.next.find((row) => row.name === 'Insight');
-  assert.equal(insight?.slot, 'Two-handed weapon');
-  assert.equal(insight.canUpdate, false);
-  assert.ok(insight.ids.length);
+  const scythe = plan.next.find((row) => row.name === 'Bloodless Scream');
+  assert.equal(scythe?.slot, 'Two-handed weapon');
+  assert.equal(scythe.canUpdate, false);
+  assert.ok(scythe.ids.length);
   assert.equal(
     plan.targets.filter((row) => row.name === "Kessime's Legacy").length,
     1,
   );
-  const linked = build.variants!.entries.find(
-    (e) => e.name === build.journey!.linked,
-  )!;
   const switched = seasonTargets(switchVariant(build, linked.id));
   assert.equal(switched.next.length, 0);
-  assert.ok(switched.targets.some((t) => t.name === 'Insight'));
+  assert.ok(switched.targets.some((t) => t.name === 'Bloodless Scream'));
   build.variants!.entries.push({ ...linked, id: 'other' });
   assert.deepEqual(seasonTargets(build).next, []);
   assert.ok(!seasonTargets(build).targets.some((t) => t.alsoNeededNext));
 });
 
 void test('a starter and a linked off-hand can be different items in one slot', () => {
-  const plan = seasonTargets(start(warlock));
+  const build = start(warlock);
+  const item = build.equipment.find((s) => s.slot === 'Off-hand')!;
+  assert.deepEqual(
+    seasonTargets(build)
+      .targets.filter((t) => t.slot === 'Off-hand')
+      .map((t) => t.name),
+    ['Infernal Homunculus'],
+  );
+  assert.deepEqual(item.specificIds, [2685416]);
+  item.typeIds = [446826];
+  item.specificIds = [2549232];
+  const plan = seasonTargets(build);
   const offHand = plan.targets.filter((row) => row.slot === 'Off-hand');
   assert.equal(offHand.length, 2);
   assert.equal(
     offHand.find((row) => row.alsoNeededNext)?.name,
     'Infernal Homunculus',
   );
-  assert.equal(
-    offHand.find((row) => !row.alsoNeededNext)?.name,
-    "Ancient's Pledge",
-  );
+  assert.equal(offHand.find((row) => !row.alsoNeededNext)?.name, 'Eye of Baal');
   assert.ok(!plan.next.some((row) => row.slot === 'Off-hand'));
   assert.equal(
     offHand.find((row) => row.canUpdate)?.name,

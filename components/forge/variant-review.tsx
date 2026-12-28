@@ -7,6 +7,7 @@ import {
   aspectTypes,
 } from '@/data/aspect-catalog';
 import { rollLimit } from '@/filter/roll-limit';
+import { seasonalSlot } from '@/filter/seasonal';
 import type { Build, Equipment } from '@/types/index';
 import { AlertTriangle } from 'lucide-react';
 
@@ -23,7 +24,7 @@ export function needsChoice(value: string) {
 }
 export function variantLabel(b: Build | undefined, name: string) {
   if (!b) return name;
-  if (!b.equipment.some((s) => s.enabled && hasTarget(s)))
+  if (!b.equipment.some((s) => s.enabled && hasTarget(seasonalSlot(s))))
     return name + ' · Empty';
   return name;
 }
@@ -57,7 +58,7 @@ export function resolveImported(
   replacement?: number,
 ): Build {
   const slots = build.equipment.filter(
-    (s) => s.enabled && s.unresolved.includes(field),
+    (s) => s.enabled && seasonalSlot(s).unresolved.includes(field),
   );
   if (!slots.length || !needsChoice(field)) return build;
   const aspect = field.startsWith('Aspect mapping');
@@ -123,7 +124,7 @@ export function VariantReview({
     ...new Set(
       build.equipment
         .filter((s) => s.enabled)
-        .flatMap((s) => s.unresolved.filter(needsChoice)),
+        .flatMap((s) => seasonalSlot(s).unresolved.filter(needsChoice)),
     ),
   ];
   if (!fields.length) return null;
@@ -138,7 +139,7 @@ export function VariantReview({
       </strong>
       {fields.map((field) => {
         const slots = build.equipment.filter(
-          (s) => s.enabled && s.unresolved.includes(field),
+          (s) => s.enabled && seasonalSlot(s).unresolved.includes(field),
         );
         const aspect = field.startsWith('Aspect mapping');
         const choices = replacements(build, slots, aspect).sort((a, b) =>

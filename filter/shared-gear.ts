@@ -1,6 +1,6 @@
 import type { Build, Equipment } from '../types/index';
 import { compile } from './compiler';
-import { unavailableItem } from './farm-routes';
+import { unavailableItem } from './seasonal';
 import { matchingFinds, targetsFor, type SeasonTarget } from './season-targets';
 import { namedOnly, obtainedTarget } from './upgrade';
 

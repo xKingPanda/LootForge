@@ -12,7 +12,13 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
-import { hasTarget, uniques, affixes, talismanSets } from '@/data/index';
+import {
+  hasBaseTarget,
+  hasTarget,
+  uniques,
+  affixes,
+  talismanSets,
+} from '@/data/index';
 import {
   goalName,
   goalOptions,
@@ -20,6 +26,7 @@ import {
   progressLabel,
 } from '@/filter/slot-goals';
 import { hasSealRequirements } from '@/filter/progression';
+import { seasonalBuild, seasonalSlot } from '@/filter/seasonal';
 import { requiresStarredGA } from '@/filter/target-policy';
 import type { ItemChange, UpgradePlan } from '@/filter/upgrade-plan';
 import { namedOnly } from '@/filter/upgrade';
@@ -199,18 +206,13 @@ function filterStatus({
 }
 
 export function UpgradeBar(props: UpgradeBarProps) {
-  const {
-    build,
-    saved,
-    matches,
-    disabled,
-    onOpen,
-    onCompare,
-    draft,
-    onRevert,
-    recent = [],
-  } = props;
-  const slots = build.equipment
+  const { build, saved, matches, disabled, onOpen, onCompare, onRevert } =
+    props;
+  const targets = seasonalBuild(build).equipment.filter(hasTarget);
+  const active = (name: string) => targets.some((s) => s.slot === name);
+  const draft = props.draft.filter(active);
+  const recent = props.recent?.filter(active) ?? [];
+  const slots = targets
     .filter(
       (item) =>
         recent.includes(item.slot) ||
@@ -295,6 +297,14 @@ function tracksFind(change: ItemChange) {
   return change.goal === 'found' && talisman(change.item);
 }
 
+function visibleChange(change: ItemChange) {
+  return {
+    ...change,
+    item: seasonalSlot(change.item),
+    target: seasonalSlot(change.target),
+  };
+}
+
 function changeSummary({ item, target, goal }: ItemChange) {
   if (goal === 'pause')
     return item.watch
@@ -370,6 +380,8 @@ function Requirements({
       <h3>{!item.paused && namedOnly(item) ? goalName(item) : label}</h3>
       {item.paused ? (
         <p>Saved for later. Other slots can still match.</p>
+      ) : item.watch && !hasBaseTarget(item) ? (
+        <p>{goalName(item)}</p>
       ) : (
         <>
           <p>{requirements.join(' · ')}</p>
@@ -514,7 +526,7 @@ export function GearUpdate({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [checklist] = useState(() => readManualProgress(build));
-  const gear = build.equipment.filter(
+  const gear = seasonalBuild(build).equipment.filter(
     (s) =>
       (s.enabled || s.paused) &&
       hasTarget(s) &&
@@ -866,7 +878,7 @@ export function GearUpdate({
               {offer && (
                 <>
                   <div className="combined-updates">
-                    {offer.changes.map((change) =>
+                    {offer.changes.map(visibleChange).map((change) =>
                       tracksFind(change) ? (
                         <p key={change.item.slot} className="recorded-find">
                           <CircleCheck size={17} aria-hidden="true" />
@@ -932,7 +944,11 @@ export function GearUpdate({
                         Also includes earlier edits. Review all changes since
                         copy
                       </summary>
-                      <Comparison before={previous.build} after={offer.next} />
+                      <Comparison
+                        before={previous.build}
+                        after={offer.next}
+                        copy={previous}
+                      />
                     </details>
                   )}
                   {edits && (

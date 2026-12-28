@@ -4,6 +4,7 @@ import './budget.test';
 import './allocation.test';
 import './pickup-key.test';
 import './season-start.test';
+import './seasonal-exports.test';
 import './season-targets.test';
 import './farm-routes.test';
 import './slot-goals.test';
@@ -49,6 +50,7 @@ import { requiresStarredGA } from '../filter/target-policy';
 import { d4builds } from '../importers/d4builds';
 import type { Rule } from '../types/index';
 import { targetSample } from '../filter/sample';
+import { unavailableItem } from '../filter/seasonal';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { DOMParser as TestDOMParser } from 'linkedom';
 import maxrollFixture from './fixtures/maxroll-cataclysm.json';
@@ -3533,12 +3535,12 @@ void test('Validated Mobalytics progression variants highlight targets and prese
         validatedCode(result.filter);
         for (const s of configured.equipment.filter(
           (s) => s.enabled && s.slot !== 'Seal',
-        ))
-          assert.equal(
-            previewDrop(result.filter.rules, targetSample(s)).rule?.visibility,
-            2,
-            s.slot,
-          );
+        )) {
+          const hit = previewDrop(result.filter.rules, targetSample(s)).rule;
+          if (s.specificIds.some(unavailableItem)) {
+            assert.notEqual(hit?.visibility, 2, s.slot);
+          } else assert.equal(hit?.visibility, 2, s.slot);
+        }
         const drop = {
           typeId: 446830,
           rarity: 1,

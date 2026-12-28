@@ -2,11 +2,20 @@ import type { Build, Equipment, SlotGoals } from '../types/index';
 import { planUpgrades, type UpgradePlan } from '../filter/upgrade-plan';
 import { classicColors, isPickupMode } from '../filter/pickup';
 import { manualSetup } from '../filter/manual-setup';
+import { matchesPreviousCode } from '../filter/compiler';
+import { partialTargets } from '../filter/partial';
 import { draftKey, revision } from './upgrade-draft';
 import { parseConfig } from './index';
 
 function key(build: Build) {
   return draftKey(build) + '.last';
+}
+
+function matchesUndo(build: Build, code: string) {
+  return (
+    code === manualSetup(build, null).code ||
+    matchesPreviousCode(build, code, partialTargets(build)?.preview)
+  );
 }
 
 export function saveLastUpgrade(before: Build, plan: UpgradePlan) {
@@ -94,9 +103,9 @@ export function lastUpgrade(build: Build) {
           });
           if (
             JSON.stringify(expected) !== JSON.stringify(build.equipment) ||
-            (saved.code !== manualSetup(prior, null).code &&
+            (!matchesUndo(prior, saved.code) &&
               (!isPickupMode(prior) ||
-                saved.code !== manualSetup(classicColors(prior), null).code))
+                !matchesUndo(classicColors(prior), saved.code)))
           )
             return null;
           return { ...build, equipment: prior.equipment };

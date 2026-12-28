@@ -17,7 +17,8 @@ import {
   type SlotBonuses,
 } from './progression';
 import { optimize } from './optimizer';
-import { horadricWarning } from './seasonal';
+import { horadricWarning, seasonalBuild } from './seasonal';
+import { validatedCode } from './codec';
 import type { Build, Condition, Rule, NativeFilter } from '../types/index';
 import {
   validTargetAffix,
@@ -45,6 +46,9 @@ export const condition = (
   ...(value1 === undefined ? {} : { value1 }),
 });
 export function hasGearTarget(b: Build) {
+  return hasEquipmentTarget(seasonalBuild(b));
+}
+function hasEquipmentTarget(b: Build) {
   return b.equipment.some(
     (s) => s.enabled && hasTarget(s) && !/Charm|Seal/.test(s.slot),
   );
@@ -61,7 +65,7 @@ export function validateBuild(b: Build) {
       b.equipment.some((s) => s.behavior === 'only')
     )
       errors.push('Reapply a progression stage to restore its safety rules.');
-    if (b.unmatched === 'hide' && !hasGearTarget(b))
+    if (b.unmatched === 'hide' && !hasEquipmentTarget(b))
       errors.push('Add an equipment target before hiding unmatched gear.');
   }
   if (!validProgression(b.highlighting))
@@ -541,7 +545,7 @@ function compileRules(
   for (const s of b.equipment.filter(
     (s) =>
       s.enabled &&
-      hasBaseTarget(s) &&
+      (hasBaseTarget(s) || s.behavior === 'highlight') &&
       s.behavior &&
       (s.slot !== 'Seal' || hasSealRequirements(s)),
   ))
@@ -774,6 +778,7 @@ function compileRules(
 }
 
 export function compileBasicHighlights(b: Build) {
+  b = seasonalBuild(b);
   return compileRules(b, validateBuild(b), {
     preferredHighlights: false,
     levels: [],
@@ -835,6 +840,26 @@ function bonusCandidates(
 }
 
 export function compile(b: Build, options?: { optimize?: boolean }) {
+  return compileTargets(seasonalBuild(b), options);
+}
+
+// A pre-RC19 copy may still be in game. Only accept its exact old encoding.
+export function matchesPreviousCode(b: Build, code: string, partial?: Build) {
+  if (seasonalBuild(b) === b) return false;
+  const prior = compileTargets(b);
+  if (!partial)
+    return !prior.errors.length && validatedCode(prior.filter) === code;
+  if (!prior.errors.length) return false;
+  const { errors, filter } = compileTargets(partial);
+  return (
+    !errors.length &&
+    !filter.rules.some((r) => r.visibility === 3) &&
+    filter.rules.some((r) => r.visibility === 2) &&
+    validatedCode(filter) === code
+  );
+}
+
+function compileTargets(b: Build, options?: { optimize?: boolean }) {
   const validation = validateBuild(b);
   if (isPickupMode(b)) {
     const result = compileRules(b, validation, options);

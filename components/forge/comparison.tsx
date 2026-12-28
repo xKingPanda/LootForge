@@ -1,11 +1,20 @@
 import { useMemo } from 'react';
 import { compareBuilds } from '../../filter/comparison';
 import type { Build } from '../../types/index';
+import type { CopiedFilter } from '../../storage/copied-filter';
 
-export function Comparison({ before, after }: { before: Build; after: Build }) {
+export function Comparison({
+  before,
+  after,
+  copy,
+}: {
+  before: Build;
+  after: Build;
+  copy?: CopiedFilter;
+}) {
   const { left, right, slots } = useMemo(
-    () => compareBuilds(before, after),
-    [before, after],
+    () => compareBuilds(before, after, copy),
+    [before, after, copy],
   );
   const hidden = slots.filter((s) => s.hidden);
   return (
