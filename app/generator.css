@@ -1,0 +1,429 @@
+main.forge-flow {
+  --line: #716049;
+  --field: #171719f2;
+  background: #0e0e10;
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.forge-flow::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #0e0e10e8, #0e0e10a8 41%, transparent 73%),
+    linear-gradient(0deg, #0e0e10b3, transparent 42%, #0e0e1033),
+    url('/armory.webp') 62% 40% / cover no-repeat;
+}
+main.forge-flow > header {
+  min-height: 76px;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  padding: 16px clamp(15px, 3.5vw, 60px);
+  border: 0;
+  background: linear-gradient(#0e0e106b, transparent);
+}
+.forge-flow nav {
+  width: auto;
+  flex: none;
+  filter: drop-shadow(0 1px 3px #000);
+  margin-left: auto;
+  gap: 5px;
+}
+main.forge-flow nav .nav-button,
+main .flow-icon,
+.more-imports > summary {
+  display: inline-grid;
+  place-items: center;
+  border: none;
+  border-radius: 6px;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  color: #ddd2c0;
+  background: transparent;
+  cursor: pointer;
+  list-style: none;
+}
+main.forge-flow nav .nav-button:hover,
+main .flow-icon:hover,
+.more-imports > summary:hover,
+.more-imports[open] > summary {
+  color: #ffe1af;
+  background: #ccaa771f;
+}
+.forge-flow :is(button, summary):focus-visible {
+  outline: 2px solid #ffe2ac;
+  outline-offset: 3px;
+}
+main.forge-flow .workspace {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  margin: 0 0 0 clamp(40px, 9vw, 195px);
+  width: min(43vw, 590px);
+  min-width: 0;
+  padding: 40px 0 max(95px, 16vh);
+  text-align: center;
+}
+.forge-flow .import-panel {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.flow-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 auto 18px;
+}
+.flow-crest::before,
+.flow-crest::after {
+  content: '';
+  width: min(20%, 98px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #cca46b);
+}
+.flow-crest::after {
+  transform: rotate(180deg);
+}
+.flow-crest .forge-sigil {
+  width: 42px;
+  height: 47px;
+  filter: drop-shadow(0 3px 9px #0009);
+}
+main.forge-flow h1 {
+  color: var(--paper);
+  font: 400 clamp(30px, 3.3vw, 50px)/1.09 var(--display);
+  letter-spacing: -0.02em;
+  text-shadow: 0 3px 22px #000;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin: 0 0 32px;
+}
+main.forge-flow .import-panel h1 {
+  font-size: clamp(32px, 4vw, 64px);
+  letter-spacing: 0.115em;
+  padding-left: 0.115em;
+  text-transform: uppercase;
+}
+.link-field {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 7px 7px 7px 20px;
+  border-radius: 9px;
+  background: #161618f5;
+  border: 1px solid #90744f;
+  color: #d2b07d;
+  box-shadow: 0 12px 36px #0005;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.link-field:focus-within,
+.link-field[aria-busy='true'] {
+  border-color: #e8c28d;
+  box-shadow:
+    0 0 0 3px #d1a46515,
+    0 4px 28px #0006;
+}
+.link-field > svg {
+  flex-shrink: 0;
+}
+main .link-field input {
+  flex: 1;
+  min-width: 0;
+  color: #fff5e6;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: 10px 0;
+  font-size: 17px;
+}
+.link-field input::placeholder {
+  color: #c9c4bb;
+}
+.link-field button {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  flex-shrink: 0;
+}
+main .more-imports {
+  margin: 10px auto 0;
+  text-align: center;
+}
+.more-imports > summary::-webkit-details-marker {
+  display: none;
+}
+.more-imports .library,
+.more-imports .import-options {
+  background: #161618f7;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid #403c36;
+  border-radius: 7px;
+  margin-top: 8px;
+}
+.more-imports .import-options {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.more-imports .library summary {
+  margin: 0;
+  cursor: pointer;
+}
+.more-imports .library .examples-list {
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+}
+.more-imports .library button {
+  overflow-wrap: anywhere;
+}
+.forge-flow .guide-help:not(:has(button)) {
+  display: none;
+}
+.forge-flow .error {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.forge-flow .generator {
+  outline: none;
+}
+.flow-variants {
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 5px;
+  margin: -5px -5px 0;
+  max-height: max(160px, 32svh);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ac8e5f #151518;
+}
+.flow-variants button {
+  flex: 1 1 auto;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  color: #dbd6cd;
+  border: 1px solid #554e44;
+  background: var(--field);
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+.flow-variants button:enabled:hover,
+.flow-tool:hover {
+  border-color: #c3a877;
+  background: #252220;
+}
+.flow-variants button[aria-pressed='true'] {
+  background: #382b1aed;
+  border-color: #e4b975;
+  color: #ffdb9e;
+}
+.flow-marker {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid #817769;
+  border-radius: 50%;
+}
+[aria-pressed='true'] .flow-marker {
+  background: #e7bd7b;
+  color: #251b0e;
+  border-color: transparent;
+}
+.flow-actions {
+  display: flex;
+  gap: 10px;
+}
+.flow-actions > button {
+  min-height: 54px;
+}
+.flow-actions .flow-tool {
+  background-color: var(--field);
+  color: #e5c797;
+  border-color: #635540;
+  padding: 0;
+  width: 54px;
+}
+.flow-actions .flow-generate {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+}
+main .flow-generate[data-state='copied'],
+main .flow-generate[data-state='copied']:hover {
+  background: #23382f;
+  color: #baf5ce;
+  border-color: #80c59a;
+  box-shadow: none;
+}
+.flow-notes {
+  min-height: 40px;
+  display: grid;
+  place-content: center;
+}
+.flow-notes .flow-note {
+  margin: 4px auto;
+}
+.flow-note {
+  color: #e4c79e;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 auto 14px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.flow-note button {
+  background: transparent;
+  text-decoration: underline;
+  border: 0;
+  padding: 6px;
+}
+.flow-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  min-height: 44px;
+  margin: 7px auto 0;
+  color: #c5bfb6;
+}
+.flow-fallback {
+  margin-top: 18px;
+  color: var(--gold-ink);
+}
+.flow-fallback textarea {
+  width: 100%;
+  height: 88px;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  font: 14px/1.4 monospace;
+  color: #f1ece1;
+  resize: vertical;
+}
+.back-generator {
+  margin-bottom: 16px;
+}
+@media (max-width: 1270px) {
+  .flow-variants:has(> :nth-child(4)) button {
+    flex-basis: calc(50% - 4px);
+  }
+}
+@media (max-width: 1000px) {
+  main.forge-flow .workspace {
+    width: min(53vw, 510px);
+    margin-left: 5vw;
+  }
+}
+@media (max-width: 720px) {
+  .forge-flow::before {
+    background-position: 72% 30%;
+  }
+  .forge-flow::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: #0c0b0c8f;
+    z-index: -1;
+  }
+  main.forge-flow .workspace {
+    width: min(90vw, 510px);
+    margin: 0 auto;
+    padding-block: 30px max(70px, 14vh);
+  }
+  main.forge-flow .import-panel h1 {
+    font-size: clamp(28px, 8.5vw, 44px);
+  }
+  .flow-variants button {
+    font-size: 15px;
+    padding-inline: 11px;
+  }
+  .link-field {
+    padding-left: 14px;
+    gap: 10px;
+  }
+  main .link-field input {
+    font-size: 16px;
+  }
+  main.forge-flow h1 {
+    margin-bottom: 24px;
+  }
+}
+.flow-variants[data-long='true'] button {
+  flex-basis: 100%;
+}
+@media (max-height: 640px) {
+  main.forge-flow .workspace {
+    padding-block: 10px 24px;
+  }
+  .flow-crest {
+    margin-bottom: 10px;
+  }
+  .flow-crest .forge-sigil {
+    width: 32px;
+    height: 36px;
+  }
+  main.forge-flow h1 {
+    margin-bottom: 18px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forge-flow .generator,
+  .forge-flow .flow-input {
+    animation: forge-in 0.29s ease-out;
+  }
+  .flow-spin {
+    animation: forge-spin 1s linear infinite;
+  }
+  .flow-marker svg,
+  .flow-generate[data-state='copied'] svg {
+    animation: forge-check 0.25s ease-out;
+  }
+  .flow-generate:active,
+  .link-field button:active {
+    transform: scale(0.98);
+  }
+}
+@keyframes forge-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@keyframes forge-check {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  70% {
+    transform: scale(1.16);
+  }
+}
+@keyframes forge-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
