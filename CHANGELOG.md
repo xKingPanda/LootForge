@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0-rc.18 (unpublished)
+
+- **Where to farm** recommends one run for your difficulty and keys. Items you also need in the next profile take priority.
+- Mark Charms and Seals **Found** without changing their highlights.
+
 ## 0.9.0-rc.17 (unpublished)
 
 - Confirmed Unique and Mythic finds carry across profiles in the same build. Each profile keeps its own stat and Greater Affix targets.

@@ -20,7 +20,13 @@ For a repeatable check, save the [OP.GG HTML](https://op.gg/diablo4/boss-loot-ta
 
 ## How to read the list
 
-The first bosses cover the most pending named targets. Ties favor items needed for the linked profile. The list uses your recorded upgrades. It cannot see your inventory or predict which run will drop an item. A paused goal is still missing if the linked setup requires it and you have not recorded a suitable drop.
+Choose **Difficulty** and check what you have under **Keys & access**. **Next run** favors bosses with the most missing items needed in both profiles, then the most missing items overall. The Pit can fill in when no boss qualifies. Unknown access leaves the requirements visible. Shared pools and random encounters stay in the list. Reset clears your selections.
+
+Access stays on this device across profiles of the same build. The app cannot read your inventory. Mark a Charm or Seal **Found** to track it without changing the filter. Matching named finds carry across profiles at the same rarity. Set and stat targets count per slot.
+
+[Lair boss requirements](https://d4guides.gg/en/guides/endgame/lair-bosses-keys-hoards-and-boss-order) start at Torment I. [Urivar and the Harbinger](https://www.icy-veins.com/d4/guides/lair-boss-system-guide/) require Vessel of Hatred. Mephisto requires Lord of Hatred and Torment X. The [Council](https://d4guides.gg/en/guides/endgame/uber-tristram-in-season-16-how-to-farm-the-prime-evil-council) also starts at Torment X.
+
+[Astaroth](https://d4guides.gg/en/guides/endgame/nightmare-dungeons-how-to-get-sigils-and-escalate-to-astaroth) and [Bartuc](https://d4guides.gg/en/guides/endgame/infernal-hordes-compass-aether-bartuc-which-spoils-pay-off) require Torment I. Earn Bartuc’s Aether during the run. [The Pit](https://d4guides.gg/en/guides/endgame/the-pit-in-diablo-4-unlock-torment-tiers-and-rewards) costs three Artificer’s Stones. Loot Forge suggests it from Torment I for [Charms and Seals](https://www.duskforge.gg/d4/guides/farming/charm-seal-farming).
 
 **Now** follows the active profile. Select a row with an arrow to review an upgrade. The linked profile shows missing named items at the quality it asks for. Switching profiles uses the existing saved settings and Hide review. Refresh only runs on request.
 
