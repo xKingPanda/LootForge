@@ -49,46 +49,6 @@ main .gold:enabled:hover {
   background: #f9ddab;
   border-color: #ffdfaa;
 }
-main.forge-home {
-  position: relative;
-  isolation: isolate;
-  background: #101112;
-}
-.forge-home::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: 66px 0 auto;
-  height: clamp(530px, 42vw, 830px);
-  background:
-    linear-gradient(to top, #101112 0%, #10111270 14%, transparent 45%),
-    linear-gradient(
-      to right,
-      #101112 0%,
-      #101112df 20%,
-      #10111273 51%,
-      transparent 77%
-    ),
-    url('/armory.webp') 64% 30% / cover no-repeat;
-}
-main.forge-home .workspace {
-  display: block;
-  padding: 0;
-  max-width: none;
-  min-height: auto;
-}
-.forge-home .import-layout {
-  width: min(85vw, 1320px);
-  padding: clamp(85px, 12vh, 158px) 0 0;
-  margin: auto;
-}
-main.forge-home .import-panel {
-  width: min(64%, 736px);
-  text-align: left;
-  padding: 0 0 76px;
-  margin: 0;
-}
 .forge-quick .quick-kicker > span {
   display: flex;
   gap: 12px;
@@ -100,94 +60,6 @@ main.forge-home .import-panel {
   text-transform: uppercase;
   letter-spacing: 0.16em;
   margin: 0;
-}
-main.forge-home .import-panel .forge-intro h1 {
-  color: var(--paper);
-  font: normal clamp(48px, 5vw, 79px)/1.02 var(--display);
-  letter-spacing: -0.043em;
-  text-wrap: balance;
-  margin: 10px 0 34px;
-}
-.forge-intro h1 em {
-  color: #efc88d;
-  display: block;
-  font-weight: normal;
-}
-main.forge-home .url-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid #806541;
-  border-radius: 7px;
-  padding: 6px 6px 6px 18px;
-  margin: 0;
-  background: #121414f7;
-  box-shadow: 0 4px 20px #0005;
-}
-.forge-home .url-row:focus-within {
-  outline: 2px solid #efc887;
-  outline-offset: 2px;
-}
-.forge-home .url-row input {
-  min-width: 0;
-  flex: 1;
-  color: var(--paper);
-}
-.forge-home .url-row input::placeholder {
-  color: #aaa79e;
-}
-.forge-home .url-row > svg {
-  color: var(--gold-ink);
-  flex-shrink: 0;
-}
-.forge-home .url-row .gold {
-  display: inline-flex;
-  justify-content: center;
-  gap: 10px;
-  align-items: center;
-  padding: 12px 20px;
-  border-radius: 4px;
-  font-size: 16px;
-}
-.forge-home .import-panel .providers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 12px 0 0;
-  justify-content: start;
-  color: var(--fine-ink);
-  font-size: 14px;
-}
-.forge-home .alternate {
-  justify-content: start;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin: 22px 0 0;
-}
-.forge-home .alternate button {
-  padding: 8px 0;
-  color: #c8c6bf;
-}
-.forge-home .alternate button:hover {
-  color: var(--paper);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.forge-home .library {
-  width: 100%;
-  border-block-start: 1px solid var(--etched);
-}
-.forge-home .library summary {
-  color: #d6d3ca;
-  padding: 16px 0;
-  font-size: 15px;
-}
-.forge-home .workspace .site-footer {
-  width: min(85vw, 1320px);
-  max-width: none;
-  padding: 18px 0 26px;
-  border-top: 1px solid var(--etched);
-  margin: 0 auto;
 }
 main.forge-quick .workspace {
   padding-top: 18px;
@@ -296,18 +168,6 @@ main .result .result-nav {
 .result .result-tools button {
   min-height: 44px;
 }
-@media (max-width: 980px) {
-  .forge-home .import-layout,
-  .forge-home .workspace .site-footer {
-    width: 91vw;
-  }
-  main.forge-home .import-panel {
-    width: min(69%, 650px);
-  }
-  .forge-home::before {
-    background-position: 55% 0;
-  }
-}
 @media (max-width: 760px) {
   main > header {
     gap: 6px;
@@ -331,28 +191,6 @@ main .result .result-nav {
   .forge-sigil {
     width: 24px;
     height: 29px;
-  }
-  main.forge-home .import-panel {
-    width: 100%;
-    padding-bottom: 20px;
-  }
-  .forge-home .import-layout {
-    padding-top: 36px;
-  }
-  .forge-home::before {
-    height: 340px;
-    background-position: 62% 0;
-    background-image:
-      linear-gradient(to top, #101112 0%, #101112d9 28%, transparent 75%),
-      linear-gradient(to right, #101112 0%, #101112c2 33%, #10111222 72%),
-      url('/armory.webp');
-  }
-  main.forge-home .import-panel .forge-intro h1 {
-    font-size: clamp(38px, 7vw, 50px);
-    margin: 14px 0;
-  }
-  .forge-home .url-row .gold {
-    font-size: 15px;
   }
   .forge-quick .quick-filter h1 {
     margin-top: 5px;
@@ -382,40 +220,6 @@ main .result .result-nav {
   }
   main.forge-quick .workspace {
     padding: 10px 16px 26px;
-  }
-  .forge-home::before {
-    top: 82px;
-    height: 260px;
-    background-position: 71% top;
-  }
-  .forge-home .import-layout,
-  main.forge-home .workspace .site-footer {
-    width: calc(100% - 36px);
-  }
-  .forge-home .import-layout {
-    padding-top: 26px;
-  }
-  main.forge-home .import-panel .forge-intro h1 {
-    font-size: clamp(34px, 8.8vw, 43px);
-    line-height: 1.05;
-    margin-bottom: 40px;
-  }
-  main.forge-home .url-row {
-    display: grid;
-    grid-template-columns: min-content minmax(0, 1fr);
-    gap: 6px 10px;
-    padding: 6px;
-  }
-  .forge-home .url-row > svg {
-    margin-left: 10px;
-  }
-  main.forge-home .url-row .gold {
-    width: 100%;
-    grid-column: 1/-1;
-  }
-  .forge-home .import-panel .providers {
-    font-size: 13px;
-    gap: 4px 12px;
   }
 
   .forge-quick .quick-kicker {
@@ -616,12 +420,6 @@ main.forge-quick {
   }
 }
 @media (max-width: 365px) {
-  .forge-home::before {
-    background-position: 68% 0;
-  }
-  .forge-home .import-panel .providers {
-    gap: 4px 10px;
-  }
   .forge-quick .quick-sample h2 {
     display: grid;
     grid-template-columns: 1fr;

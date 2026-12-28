@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0-rc.20 (unpublished)
+
+- Paste a guide, select a variant and choose **Generate filter**. The button confirms the copy in place. If the browser blocks copying, the code appears below the button.
+- Open the sliders for gear settings and previews. Use the three dots below the link for local imports, saved HTML and offline examples.
+
 ## 0.9.0-rc.19 (unpublished)
 
 - New filters, item searches and farm plans skip disabled runewords. Live items sharing a rule or gear slot keep their highlights.

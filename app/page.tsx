@@ -27,6 +27,7 @@ import { matchingBuilds } from '@/importers/resume-guide';
 import { parseBuildLink } from '@/importers/paste-link';
 import { FarmPanel } from '@/components/forge/farm-panel';
 import { carryFarmAccess } from '@/storage/farm-access';
+import { Generator, Crest } from '@/components/forge/generator';
 import { QuickFilter } from '@/components/forge/quick-filter';
 import {
   copyLabel,
@@ -86,6 +87,14 @@ import {
   Trash2,
   Check,
   Link2,
+  ClipboardPaste,
+  FolderOpen,
+  Info,
+  SquarePen,
+  LoaderCircle,
+  X,
+  Ellipsis,
+  ArrowLeft,
   BookOpen,
   ListChecks,
 } from 'lucide-react';
@@ -423,7 +432,8 @@ export default function Home() {
   }, []);
   const slug = browserBuildKey(url);
   const [localGuides, setLocalGuides] = useState<GuideInfo[]>([]);
-  const quick = mode === 'quick' || mode === 'quickImport';
+  const quick =
+    mode === 'quick' || mode === 'quickImport' || mode === 'settings';
   const importing = mode === 'import' || mode === 'quickImport';
   useEffect(() => {
     if (
@@ -657,7 +667,7 @@ export default function Home() {
     setError('');
     setStartChoice(null);
     setResult(output);
-    setView('result');
+    if (mode !== 'quick') setView('result');
     void copyCode(source, output.code, output.partial?.skipped);
   };
   const reviewIssue = (message: string) => {
@@ -1002,7 +1012,6 @@ export default function Home() {
       if (local) {
         applyImport(local.payload, local.variant, url);
         setLoadedFile('');
-        toast.success('Opened the local copy.');
         return;
       }
       if (
@@ -1342,9 +1351,7 @@ export default function Home() {
   const resumeBuild = (candidate: Build) => {
     if (storageConflict || busy) return;
     if (candidate === build) return cancelImport();
-    if (load(candidate, quick || !switching)) {
-      toast.success('Continued your saved build.');
-    }
+    load(candidate, quick || !switching);
   };
   const openLink = (text = url, pasted = false) => {
     if (busy || storageConflict) return;
@@ -1358,18 +1365,38 @@ export default function Home() {
     setUrl(link);
     setError('');
     const existing = matchingBuilds(link, build, saved);
-    if (
-      pasted &&
-      (switching ||
-        existing.length ||
-        localGuides.some((g) => matchesGuide(g, link)))
-    )
-      return;
     if (!existing.length) return void importBuild(undefined, 'local', link);
     if (existing.length === 1) return resumeBuild(existing[0]);
-    document
-      .querySelector<HTMLButtonElement>('.resume-choices button')
-      ?.focus();
+    setTimeout(() =>
+      document
+        .querySelector<HTMLButtonElement>('.resume-choices button')
+        ?.focus(),
+    );
+  };
+  const pasteLink = async () => {
+    const input = document.querySelector<HTMLInputElement>('#build-url');
+    try {
+      const text = await navigator.clipboard.readText();
+      if (input?.isConnected && !input.value && !input.disabled)
+        openLink(text, true);
+    } catch {
+      if (input?.isConnected && !input.value && !input.disabled) {
+        setError('Paste the link directly into the field.');
+        input.focus();
+      }
+    }
+  };
+  const changeBuild = () => {
+    setResult(null);
+    setError('');
+    setMode('quickImport');
+    setUrl('');
+    setTimeout(() => document.getElementById('build-url')?.focus());
+  };
+  const stopImport = () => {
+    importRequest.current++;
+    companionAbort.current?.abort();
+    setBusy(false);
   };
   const openEditor = (issue?: string) => {
     setMode('manual');
@@ -1403,13 +1430,21 @@ export default function Home() {
       },
     });
   };
-  const home = view === 'editor' && mode === 'import' && !switching;
+  const linkAction = busy
+    ? 'Stop import'
+    : url
+      ? 'Import build'
+      : 'Paste build link';
+  const home =
+    view === 'editor' && importing && (!switching || mode === 'quickImport');
+  const flow = home || (view === 'editor' && mode === 'quick');
   const quickReady =
     !!configured && !!build.stage && build.unmatched !== 'hide' && !hideCount;
   const openCurrent = () => {
     if (busy) return;
+    setResult(null);
     if (!switching) setMode('import');
-    else if (quickReady) setMode('quick');
+    else if (quickReady || mode === 'settings') setMode('quick');
     setView('editor');
   };
   const refreshGuide =
@@ -1462,15 +1497,11 @@ export default function Home() {
         <Compass size={17} aria-hidden="true" /> Where to farm
       </button>
     ) : null;
-  const ImportContainer = switching ? 'dialog' : 'div';
+  const ImportContainer = switching && !home ? 'dialog' : 'div';
   return (
     <main
       className={
-        home
-          ? 'landing forge-home'
-          : quick && view === 'editor'
-            ? 'forge-quick'
-            : ''
+        flow ? 'forge-flow' : quick && view === 'editor' ? 'forge-quick' : ''
       }
       ref={mainRef}
       tabIndex={-1}
@@ -1478,23 +1509,38 @@ export default function Home() {
         view === 'result'
           ? 'Generated filter'
           : view === 'editor'
-            ? quick
-              ? 'Quick start'
-              : 'Build editor'
+            ? flow
+              ? 'Loot filter generator'
+              : quick
+                ? 'Quick start'
+                : 'Build editor'
             : view === 'saved'
               ? 'Saved builds'
               : 'About Loot Forge'
       }
     >
       <header>
-        <button
-          className="brand bare"
-          onClick={openCurrent}
-          disabled={busy}
-          aria-label="Loot Forge"
-        >
-          <span className="forge-sigil" aria-hidden="true" /> Loot Forge
-        </button>
+        {flow ? (
+          switching && (
+            <button
+              className="flow-icon"
+              aria-label={home ? 'Cancel' : 'Change build'}
+              title={home ? 'Cancel' : 'Change build'}
+              onClick={home ? cancelImport : changeBuild}
+            >
+              <ArrowLeft size={21} />
+            </button>
+          )
+        ) : (
+          <button
+            className="brand bare"
+            onClick={openCurrent}
+            disabled={busy}
+            aria-label="Loot Forge"
+          >
+            <span className="forge-sigil" aria-hidden="true" /> Loot Forge
+          </button>
+        )}
         <nav aria-label="Main">
           {[
             ['editor', 'Build editor'],
@@ -1514,14 +1560,29 @@ export default function Home() {
                   : '')
               }
               key={v}
+              title={flow ? label : undefined}
+              aria-label={flow ? label : undefined}
               onClick={() => {
-                if (busy) clearImportedFile();
+                if (busy) stopImport();
                 if (v === 'editor' && (quick || home)) setMode('manual');
                 setView(v);
               }}
             >
-              {label}
-              {v === 'saved' && saved.length > 0 && (
+              {flow ? (
+                <>
+                  {v === 'editor' ? (
+                    <SquarePen size={19} />
+                  ) : v === 'saved' ? (
+                    <FolderOpen size={21} />
+                  ) : (
+                    <Info size={19} />
+                  )}
+                  <span className="sr-only">{label}</span>
+                </>
+              ) : (
+                label
+              )}
+              {!flow && v === 'saved' && saved.length > 0 && (
                 <span className="count">{saved.length}</span>
               )}
             </button>
@@ -1550,13 +1611,17 @@ export default function Home() {
           <>
             {importing && (
               <ImportContainer
-                className={
-                  switching ? 'import-layout landing' : 'import-layout'
-                }
+                className={home ? 'flow-input' : 'import-layout landing'}
                 aria-label="Import a build"
                 ref={(node: HTMLDialogElement | HTMLDivElement | null) => {
                   if (node && 'showModal' in node && !node.open)
                     node.showModal();
+                }}
+                onKeyDown={(e) => {
+                  if (home && e.key === 'Escape') {
+                    if (busy) stopImport();
+                    else if (switching) cancelImport();
+                  }
                 }}
                 onCancel={() => {
                   cancelImport();
@@ -1588,20 +1653,24 @@ export default function Home() {
                   {dragging && (
                     <output className="drop-overlay">Drop saved HTML</output>
                   )}
-                  {switching ? (
-                    <h1>Import another build</h1>
+                  {home ? (
+                    <>
+                      <Crest />
+                      <h1>Loot Forge</h1>
+                    </>
                   ) : (
-                    <div className="forge-intro">
-                      <h1>
-                        Diablo IV <em>Loot filter</em>
-                      </h1>
-                    </div>
+                    <h1>Import another build</h1>
                   )}
-                  {switching && (
-                    <p className="fine">Your current build will be saved.</p>
-                  )}
-                  <div className="url-row">
-                    <Link2 size={18} />
+                  <div className="link-field" aria-busy={busy}>
+                    {busy ? (
+                      <LoaderCircle
+                        className="flow-spin"
+                        size={20}
+                        aria-label="Reading build"
+                      />
+                    ) : (
+                      <Link2 size={20} />
+                    )}
                     <input
                       id="build-url"
                       aria-label="Build link"
@@ -1632,32 +1701,28 @@ export default function Home() {
                       placeholder="Paste a build link"
                     />
                     <button
-                      className="gold"
-                      disabled={busy || storageConflict}
-                      onClick={() => openLink()}
+                      className={busy ? 'flow-icon' : 'gold'}
+                      disabled={!busy && storageConflict}
+                      onClick={
+                        busy ? stopImport : url ? () => openLink() : pasteLink
+                      }
+                      aria-label={linkAction}
+                      title={linkAction}
                     >
-                      {busy
-                        ? 'Reading build…'
-                        : resumes.length > 1
-                          ? 'Choose build'
-                          : resumes.length === 1
-                            ? 'Continue build'
-                            : recentGuide
-                              ? 'Open local copy'
-                              : 'Import build'}
-                      {!busy && <ArrowRight size={18} aria-hidden="true" />}
+                      {busy ? (
+                        <X size={20} />
+                      ) : url ? (
+                        <ArrowRight size={20} />
+                      ) : (
+                        <ClipboardPaste size={20} />
+                      )}
                     </button>
                   </div>
-                  {!!resumes.length && !busy && (
+                  {resumes.length > 0 && !busy && (
                     <section
                       className="resume-guide"
                       aria-label="Continue a build"
                     >
-                      <strong>
-                        {resumes.length === 1
-                          ? 'Pick up where you left off'
-                          : 'Choose the version to continue'}
-                      </strong>
                       <div className="resume-choices">
                         {resumes.map((candidate) => {
                           const pins = candidate.equipment.filter(
@@ -1697,7 +1762,6 @@ export default function Home() {
                           );
                         })}
                       </div>
-                      <p>Continues with your local edits.</p>
                       <button
                         disabled={storageConflict}
                         onClick={() => void importBuild(undefined, 'fresh')}
@@ -1740,14 +1804,8 @@ export default function Home() {
                             Get latest from site
                           </button>
                         </div>
-                      ) : busy && !slug ? (
-                        <output>Getting the latest build…</output>
                       ) : busy ? (
                         <div>
-                          <output>
-                            Reading gear in the background. If Brave asks for
-                            verification, complete it there.
-                          </output>{' '}
                           {canShowGuide && guideTicket && (
                             <button
                               onClick={() =>
@@ -1767,74 +1825,15 @@ export default function Home() {
                               Show guide
                             </button>
                           )}
-                          <button
-                            onClick={() => {
-                              importRequest.current++;
-                              companionAbort.current?.abort();
-                              setBusy(false);
-                            }}
-                          >
-                            Stop import
-                          </button>
                         </div>
-                      ) : (
+                      ) : error ? (
                         <BrowserHelp connected={connected} />
-                      )}
+                      ) : null}
                     </div>
                   )}
-                  <p className="providers" id="build-providers">
-                    {(() => {
-                      let recognized: string | undefined;
-                      if (url) {
-                        try {
-                          recognized = provider(url);
-                        } catch {
-                          // Incomplete links are validated on submit.
-                        }
-                      }
-                      return [
-                        'Maxroll',
-                        'D4Builds',
-                        'Mobalytics',
-                        'Icy Veins',
-                        'InfinityBuilds',
-                      ]
-                        .filter(
-                          (name) =>
-                            !recognized ||
-                            recognized === name.toLowerCase().replace(' ', '-'),
-                        )
-                        .map((name) => (
-                          <span
-                            key={name}
-                            data-match={
-                              recognized ===
-                                name.toLowerCase().replace(' ', '-') ||
-                              undefined
-                            }
-                          >
-                            {name}
-                          </span>
-                        ));
-                    })()}
-                  </p>
-                  <div className="alternate">
-                    <button
-                      disabled={busy}
-                      onClick={() =>
-                        document.getElementById('html-file')?.click()
-                      }
-                    >
-                      Open saved HTML
-                    </button>
-                    <button
-                      onClick={() => {
-                        cancelImport();
-                      }}
-                    >
-                      {switching ? 'Cancel' : 'Build manually'}
-                    </button>
-                  </div>
+                  <span id="build-providers" className="sr-only">
+                    Maxroll, D4Builds, Mobalytics, Icy Veins, InfinityBuilds
+                  </span>
                   <input
                     hidden
                     id="html-file"
@@ -1847,62 +1846,76 @@ export default function Home() {
                       e.target.value = '';
                     }}
                   />
-
-                  {busy && (
-                    <div
-                      className="import-skeleton"
-                      aria-label="Importing equipment"
-                    />
-                  )}
                 </section>
-                {localGuides.length > 0 && (
+                <details className="more-imports">
+                  <summary
+                    aria-label="More import options"
+                    title="More import options"
+                  >
+                    <Ellipsis size={24} />
+                  </summary>
+                  <div className="import-options">
+                    <button
+                      disabled={busy}
+                      onClick={() =>
+                        document.getElementById('html-file')?.click()
+                      }
+                    >
+                      Open saved HTML
+                    </button>
+                    <button onClick={cancelImport}>
+                      {switching ? 'Cancel' : 'Build manually'}
+                    </button>
+                  </div>
+                  {localGuides.length > 0 && (
+                    <details className="library">
+                      <summary>
+                        Local imports <span>{localGuides.length} saved</span>
+                      </summary>
+                      <p className="fine">
+                        Original guides. For your edits, open Saved builds.
+                      </p>
+                      <div className="examples-list">
+                        {localGuides.map((g) => (
+                          <button
+                            key={g.key}
+                            disabled={busy}
+                            onClick={(e) => {
+                              setError('');
+                              setUrl(g.url);
+                              e.currentTarget
+                                .closest('details')
+                                ?.removeAttribute('open');
+                              document.getElementById('build-url')?.focus();
+                            }}
+                          >
+                            <strong>{g.name}</strong>
+                            <small>{new URL(g.url).hostname}</small>
+                            <span>{new Date(g.time).toLocaleDateString()}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </details>
+                  )}
                   <details className="library">
                     <summary>
-                      Local imports <span>{localGuides.length} saved</span>
+                      Offline examples <span>{examples.length}</span>
                     </summary>
-                    <p className="fine">
-                      Original guides. For your edits, open Saved builds.
-                    </p>
                     <div className="examples-list">
-                      {localGuides.map((g) => (
+                      {examples.map((e) => (
                         <button
-                          key={g.key}
+                          key={e.id}
                           disabled={busy}
-                          onClick={(e) => {
-                            setError('');
-                            setUrl(g.url);
-                            e.currentTarget
-                              .closest('details')
-                              ?.removeAttribute('open');
-                            document.getElementById('build-url')?.focus();
-                          }}
+                          onClick={() => void importBuild(e)}
                         >
-                          <strong>{g.name}</strong>
-                          <small>{new URL(g.url).hostname}</small>
-                          <span>{new Date(g.time).toLocaleDateString()}</span>
+                          <strong>{e.name}</strong>
+                          <small>{e.hero}</small>
+                          <small>{e.provider}</small>
+                          <span>{e.variants} variants</span>
                         </button>
                       ))}
                     </div>
                   </details>
-                )}
-                <details className="library">
-                  <summary>
-                    Offline examples <span>{examples.length}</span>
-                  </summary>
-                  <div className="examples-list">
-                    {examples.map((e) => (
-                      <button
-                        key={e.id}
-                        disabled={busy}
-                        onClick={() => void importBuild(e)}
-                      >
-                        <strong>{e.name}</strong>
-                        <small>{e.hero}</small>
-                        <small>{e.provider}</small>
-                        <span>{e.variants} variants</span>
-                      </button>
-                    ))}
-                  </div>
                 </details>
               </ImportContainer>
             )}
@@ -1919,54 +1932,72 @@ export default function Home() {
             {quick && busy && !importing && (
               <div className="quick-refresh">{refreshGuide}</div>
             )}
-            {quick && (
-              <QuickFilter
-                farmButton={farmButton}
+            {mode === 'quick' && (
+              <Generator
                 build={build}
                 disabled={busy || storageConflict}
                 saving={saving}
+                state={result ? copyState : 'ready'}
+                code={result?.code}
                 profileName={variantTitle}
-                progress={upgradeBar}
-                onPersonalize={() => setGearDialog({})}
-                returning={!!lastCopy || !!draft.length || !!rollback}
-                recent={rollback?.names}
                 onProfile={changeVariant}
-                offerStart={startChoice === build.id && !lastCopy}
-                onChoose={(next) => {
-                  if (next.journey?.starter && next.variants) {
-                    changeVariant(next.variants.activeId, next);
-                    return;
-                  }
-                  if (next !== build) {
-                    if (!preserveCurrent(true)) return;
-                    edit(next);
-                    setBaseline(next);
-                  }
-                  setStartChoice(null);
+                onGenerate={partial ? confirmPartial : () => generate()}
+                onSettings={() => {
+                  setResult(null);
+                  setMode('settings');
                 }}
-                onVisibility={(unmatched) =>
-                  reviewChange({ ...build, unmatched })
-                }
-                onStage={(id) =>
-                  reviewChange(applyStage(build, id, build.unmatched))
-                }
-                onEditor={() => openEditor()}
                 onReview={() => openEditor(compiled.errors[0])}
-                onCopy={partial ? confirmPartial : () => generate()}
+                onDetails={() => setView('result')}
                 onSetup={() => setSetupOpen(true)}
-                onImport={() => {
-                  setMode('quickImport');
-                  setUrl('');
-                  setTimeout(() =>
-                    document.getElementById('build-url')?.focus(),
-                  );
-                }}
-                notes={
-                  <ImportNotes
-                    notes={[...build.warnings, ...compiled.warnings]}
-                  />
-                }
               />
+            )}
+            {mode === 'settings' && (
+              <>
+                <button className="back-generator" onClick={openCurrent}>
+                  <ArrowLeft size={16} /> Generator
+                </button>
+                <QuickFilter
+                  farmButton={farmButton}
+                  build={build}
+                  disabled={busy || storageConflict}
+                  saving={saving}
+                  profileName={variantTitle}
+                  progress={upgradeBar}
+                  onPersonalize={() => setGearDialog({})}
+                  returning={!!lastCopy || !!draft.length || !!rollback}
+                  recent={rollback?.names}
+                  onProfile={changeVariant}
+                  offerStart={startChoice === build.id && !lastCopy}
+                  onChoose={(next) => {
+                    if (next.journey?.starter && next.variants) {
+                      changeVariant(next.variants.activeId, next);
+                      return;
+                    }
+                    if (next !== build) {
+                      if (!preserveCurrent(true)) return;
+                      edit(next);
+                      setBaseline(next);
+                    }
+                    setStartChoice(null);
+                  }}
+                  onVisibility={(unmatched) =>
+                    reviewChange({ ...build, unmatched })
+                  }
+                  onStage={(id) =>
+                    reviewChange(applyStage(build, id, build.unmatched))
+                  }
+                  onEditor={() => openEditor()}
+                  onReview={() => openEditor(compiled.errors[0])}
+                  onCopy={partial ? confirmPartial : () => generate()}
+                  onSetup={() => setSetupOpen(true)}
+                  onImport={changeBuild}
+                  notes={
+                    <ImportNotes
+                      notes={[...build.warnings, ...compiled.warnings]}
+                    />
+                  }
+                />
+              </>
             )}
             {!quick && (mode !== 'import' || switching) && (
               <>
@@ -2217,11 +2248,8 @@ export default function Home() {
                     </div>
                     <div className="plan-tools">
                       {quickReady && (
-                        <button
-                          disabled={busy}
-                          onClick={() => setMode('quick')}
-                        >
-                          Quick view
+                        <button disabled={busy} onClick={openCurrent}>
+                          Generator
                         </button>
                       )}
                       {farmButton}
@@ -2637,7 +2665,7 @@ export default function Home() {
             <details
               className="raw-code"
               key={copyState === 'failed' ? 'manual' : 'auto'}
-              open={copyState === 'failed'}
+              open={mode === 'quick' || copyState === 'failed'}
             >
               <summary>View code and downloads</summary>
               {copyState === 'failed' && (
@@ -2855,7 +2883,13 @@ export default function Home() {
                       </p>
                       <div className="saved-actions">
                         <button
-                          onClick={() => load(b, quick && !!b.source)}
+                          onClick={() =>
+                            load(
+                              b,
+                              (quick || (mode === 'import' && !switching)) &&
+                                !!b.source,
+                            )
+                          }
                           disabled={storageConflict}
                           aria-label={'Load build ' + b.name}
                         >
@@ -2952,6 +2986,7 @@ export default function Home() {
               <button
                 onClick={() => {
                   setGuidance(true);
+                  setMode('manual');
                   setView('editor');
                 }}
               >
@@ -3042,7 +3077,7 @@ export default function Home() {
           </section>
         )}
 
-        {(view !== 'editor' || importing) && (
+        {!flow && (view !== 'editor' || importing) && (
           <div className="site-footer">
             {view !== 'about' && <ReleaseLabel />}
             <span title={version}>Season 16 · Tyrael’s Gambit</span>

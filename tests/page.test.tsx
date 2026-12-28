@@ -160,12 +160,76 @@ function homeFixture() {
   return { window, storage };
 }
 
+void test('Generator copies only on request, offers a manual fallback and clears success on variant change', async () => {
+  const { storage } = homeFixture();
+  const build = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test').build,
+    'starter',
+  );
+  storage.set(
+    'sanctum.current',
+    JSON.stringify({ build, baseline: build, quick: true }),
+  );
+  const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+  const writes: string[] = [];
+  let blocked = true;
+  Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: {
+      writeText: async (value: string) => {
+        if (blocked) throw Error('Blocked');
+        writes.push(value);
+      },
+    },
+  });
+  const root = createRoot(document.getElementById('root')!);
+  const generate = () =>
+    document.querySelector<HTMLButtonElement>('.flow-generate')!;
+  try {
+    await act(async () => root.render(<Home />));
+    assert.deepEqual(writes, []);
+    const expected = validatedCode(compile(build).filter);
+    await act(async () => generate().click());
+    const fallback =
+      document.querySelector<HTMLTextAreaElement>('#manual-copy');
+    assert.ok(fallback);
+    assert.equal(fallback.value || fallback.defaultValue, expected);
+    assert.equal(generate().textContent?.trim(), 'Retry copy');
+    assert.deepEqual(writes, []);
+    blocked = false;
+    await act(async () => generate().click());
+    assert.deepEqual(writes, [expected]);
+    assert.equal(generate().textContent?.trim(), 'Copied');
+    assert.equal(document.querySelector('#manual-copy'), null);
+    await act(async () =>
+      document
+        .querySelector<HTMLButtonElement>(
+          '.flow-variants [aria-pressed=false]',
+        )!
+        .click(),
+    );
+    assert.equal(generate().textContent?.trim(), 'Generate filter');
+    assert.deepEqual(writes, [expected]);
+    await act(async () => generate().click());
+    const selected = JSON.parse(storage.get('sanctum.current')!).build;
+    assert.notEqual(selected.variant, build.variant);
+    assert.deepEqual(writes, [
+      expected,
+      validatedCode(compile(selected).filter),
+    ]);
+  } finally {
+    await act(async () => root.unmount());
+    if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
+    else Reflect.deleteProperty(navigator, 'clipboard');
+  }
+});
+
 void test('Starter keeps the same linked drops through quick setup, Profile and the editor', async () => {
   const original = applyStage(
     importWithVariants(shield, 'https://maxroll.gg/d4/planner/test').build,
     'starter',
   );
-  const routes = ['Starting fresh', 'Profile', 'Editor'];
+  const routes = ['Generator', 'Starting fresh', 'Profile', 'Editor'];
   const exports = [];
   for (const route of routes) {
     const { window, storage } = homeFixture();
@@ -181,7 +245,24 @@ void test('Starter keeps the same linked drops through quick setup, Profile and 
     const root = createRoot(document.getElementById('root')!);
     try {
       await act(async () => root.render(<Home />));
-      if (route === 'Starting fresh') {
+      if (route === 'Starting fresh' || route === 'Profile') {
+        await act(async () => {
+          document
+            .querySelector<HTMLButtonElement>('[aria-label="Filter settings"]')!
+            .click();
+        });
+      }
+      if (route === 'Generator') {
+        await act(async () => {
+          Array.from(
+            document.querySelectorAll<HTMLButtonElement>(
+              '.flow-variants button',
+            ),
+          )
+            .find((b) => b.textContent?.trim() === 'Starter')!
+            .click();
+        });
+      } else if (route === 'Starting fresh') {
         await act(async () => {
           document
             .querySelector<HTMLButtonElement>('[aria-label="Starting fresh"]')!
@@ -214,9 +295,11 @@ void test('Starter keeps the same linked drops through quick setup, Profile and 
       assert.equal(current.journey?.linked, 'Endgame', route);
       assert.equal(
         document
-          .querySelector('.quick-actions .gold, .compact-summary .primary')
+          .querySelector(
+            '.flow-generate, .quick-actions .gold, .compact-summary .primary',
+          )
           ?.textContent?.trim(),
-        'Copy Starter filter',
+        route === 'Generator' ? 'Generate filter' : 'Copy Starter filter',
       );
       const result = compile(current);
       assert.deepEqual(result.errors, []);
@@ -249,6 +332,11 @@ void test('Found Mythic survives profile switches and reload without promoting a
     const root = createRoot(document.getElementById('root')!);
     try {
       await act(async () => root.render(<Home />));
+      await act(async () => {
+        document
+          .querySelector<HTMLButtonElement>('[aria-label="Filter settings"]')!
+          .click();
+      });
       const select =
         document.querySelector<HTMLSelectElement>('#quick-profile')!;
       await act(async () => {
@@ -406,9 +494,11 @@ void test('Saved builds preserves independent upgrades when leaving through anot
   };
   const choose = async (name: string) =>
     click(
-      [...document.querySelectorAll('.variant-controls button')].find((b) =>
-        b.textContent?.trim().startsWith(name),
-      ),
+      [
+        ...document.querySelectorAll(
+          '.variant-controls button, .flow-variants button',
+        ),
+      ].find((b) => b.textContent?.trim().startsWith(name)),
     );
   const openSaved = async (name: string) => {
     await click(document.querySelector('nav button:nth-child(2)'));
@@ -520,6 +610,24 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
           ]);
           assert.deepEqual(errors, []);
           assert.equal(document.querySelector('#validation-summary'), null);
+          assert.equal(document.querySelector('.quick-filter'), null);
+          assert.equal(
+            document
+              .querySelector('.flow-variants [aria-pressed=true]')
+              ?.textContent?.trim(),
+            'Midgame',
+          );
+          assert.equal(
+            document.querySelector('.flow-generate')?.textContent?.trim(),
+            'Generate filter',
+          );
+          await act(async () => {
+            document
+              .querySelector<HTMLButtonElement>(
+                '[aria-label="Filter settings"]',
+              )!
+              .click();
+          });
           const quick = document.querySelector('.quick-filter');
           assert.ok(quick);
           assert.equal(

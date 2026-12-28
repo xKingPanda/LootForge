@@ -469,26 +469,6 @@ aside .choice {
   font-size: 14px;
   color: #ded8ce;
 }
-.url-row {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  margin-top: 12px;
-}
-.url-row svg {
-  color: #a99574;
-  flex-shrink: 0;
-}
-.url-row input {
-  min-width: 0;
-  flex: 1;
-  background: #111214;
-  color: #eee;
-  border: 1px solid #45413b;
-  border-radius: 7px;
-  padding: 13px;
-  font-size: 14px;
-}
 .gold {
   background: #c7a36b;
   color: #17140f;
@@ -501,13 +481,6 @@ aside .choice {
   font-size: 13px;
   color: #aaa;
   margin-top: 15px;
-}
-.import-skeleton {
-  height: 8px;
-  background: linear-gradient(90deg, #333, #9b815d, #333);
-  animation: pulse 1.5s infinite;
-  margin-top: 20px;
-  border-radius: 8px;
 }
 @keyframes pulse {
   50% {
@@ -770,18 +743,6 @@ a:hover {
   }
   .nav-button {
     padding: 8px 0;
-  }
-  .url-row {
-    flex-wrap: wrap;
-  }
-  .url-row > svg {
-    display: none;
-  }
-  .url-row input {
-    flex-basis: 100%;
-  }
-  .url-row button {
-    width: 100%;
   }
   .result h1,
   .about h1,

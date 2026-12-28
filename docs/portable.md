@@ -1,17 +1,17 @@
 # Loot Forge for Windows x64
 
 1. Extract the whole ZIP into a fresh folder. Open **Loot Forge.exe**. No separate Node installation, administrator rights or GitHub account are needed. The launcher is unsigned. Windows may warn before opening it.
-2. Choose **Try an offline example** or paste one public HTTPS build link. A new link in the empty workspace loads on paste. You can paste a message containing one link. Only the link goes to the importer. If you type it, press Enter. If you have a saved version or are changing builds, choose how to continue.
-3. Choose [Set up by hand](#enter-rules-manually) to enter rules without an import code. **Copy filter** still exports a code for testing.
+2. Paste a public HTTPS build link. If you type the link, press Enter. Open the three dots below the field for saved HTML or offline examples.
+3. Select a variant and choose **Generate filter**. Wait for **Copied**. Paste the code into a new filter in Diablo IV. Keep your original filter. In-game import remains unverified. If the game rejects the code, use the checklist icon to [enter rules manually](#enter-rules-manually).
 4. Double-click the shield in the Windows notification area to reopen the editor. Right-click it and choose **Exit Loot Forge** to stop the server. Closing the tab leaves it running.
 
 If you get a version conflict, exit the older copy first. If files are missing, extract the entire ZIP again. The diagnostic launcher **Start Loot Forge.cmd** shows server messages. Press Enter in its terminal to stop it. The local editor address is http://127.0.0.1:41739/.
 
-## Quick view
+## Filter settings
 
-Check the guide profile. A linked profile such as Maxroll planner `#2` selects its own gear. **Broad** is the editor's Season start stage. It starts with one matching stat on ordinary Legendary gear. Changing the strictness updates the simulated drops before you copy. Unmatched items stay visible. Check **Filter details** for the slots, first matching rule and guide notes.
+Open the sliders beside **Generate filter** to review gear settings. A linked profile such as Maxroll planner `#2` selects its own gear. **Broad** is the editor's Season start stage. It starts with one matching stat on ordinary Legendary gear. Changing the strictness updates the simulated drops before you copy. Unmatched items stay visible. Check **Filter details** for the slots, first matching rule and guide notes.
 
-When data is missing, review the named slots before copying partial highlights. Opening the editor preserves your work. Choose **Quick view** on a staged Show build to return. **Copy filter** writes to the clipboard only when requested. If clipboard access fails, select the code under **View import code**.
+When data is missing, review the named slots before copying partial highlights. Opening the editor preserves your work. Choose **Generator** to return. If clipboard access fails, copy the selected code or choose **Retry copy**.
 
 ## After finding an upgrade
 
