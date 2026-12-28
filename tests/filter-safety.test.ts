@@ -4,6 +4,8 @@ import { applyStage, newBuild, preset, stages } from '../data/index';
 import { decode, validatedCode } from '../filter/codec';
 import { compile, compileBasicHighlights } from '../filter/compiler';
 import { validatedExport } from '../filter/export-check';
+import { parseConfig } from '../storage/index';
+import { manualSetup } from '../filter/manual-setup';
 import { manualRules } from '../filter/manual';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
@@ -125,6 +127,52 @@ void test('an earlier Show cannot silently swallow an ordinary counterpart highl
   );
   assert.throws(
     () => validatedExport(b, { ...filter, rules: [show] }),
+    /ordinary Unique/,
+  );
+});
+
+void test('a conditional Show on a shared ring cannot suppress the ordinary goal on a better roll', () => {
+  const draft = applyStage(newBuild('Druid'), 'starter');
+  const [left, right] = draft.equipment.filter((s) =>
+    s.slot.startsWith('Ring'),
+  );
+  Object.assign(left, {
+    enabled: true,
+    rarity: 16,
+    baseSelected: true,
+    action: 0,
+    minGreater: 1,
+  });
+  Object.assign(right, {
+    enabled: true,
+    rarity: 32,
+    specificIds: [1706651],
+    action: 2,
+  });
+  const b = parseConfig(JSON.stringify(draft));
+  const filter = manualSetup(b, null).filter;
+  const sample = { ...targetSample(right), rarity: 16, uniqueId: 1706651 };
+  for (const greater of [[], [1], [1, 2]]) {
+    const hit = previewDrop(filter.rules, {
+      ...sample,
+      greater,
+      affixes: greater,
+    });
+    assert.equal(hit.appearance, 'Highlighted');
+    assert.ok(
+      hit.rule?.conditions.some(
+        (c) => c.type === 8 && c.ids.includes(sample.uniqueId),
+      ),
+    );
+  }
+  const blocker: Rule = {
+    name: 'Show any GA',
+    enabled: true,
+    visibility: 0,
+    conditions: [{ type: 4, ids: [], greater: [], value1: 1, value3: 1 }],
+  };
+  assert.throws(
+    () => validatedExport(b, { ...filter, rules: [blocker, ...filter.rules] }),
     /ordinary Unique/,
   );
 });

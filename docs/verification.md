@@ -4,7 +4,7 @@
 
 Run `pnpm test`. The bundled planner matrix exercises 33 profiles across six stages and three stored visibility choices. It checks all 594 decoded exports and 2,142 ordinary counterpart samples. The generator tests inject an unsafe encoded result after a successful copy and require a blocked export followed by a working retry.
 
-The offline Windows baseline at `842d6db` passed 426 tests. RC21 passed 441. The focused Maxroll case uses the recorded Shield Charge Endgame glove row. The Mobalytics case uses the saved Lazy Shadow Reapers page. Neither test establishes live client behavior.
+The offline Windows baseline at `842d6db` passed 426 tests. RC21 passed 442. The focused Maxroll case uses the recorded Shield Charge Endgame glove row. The Mobalytics case uses the saved Lazy Shadow Reapers page. Neither test establishes live client behavior.
 
 A separate offline replay of 91 captured files covered 74 builds and 154 profiles. One empty profile offered no filter. Across 153 usable profiles, all 2,754 stage exports and 882 generated legacy exports had zero Hide rules. The remaining 36 legacy attempts stopped at Best-in-Slot Charm validation. All 918 stage exports with saved Hide matched Show byte for byte. Raw captures stay outside Git.
 

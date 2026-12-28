@@ -5,7 +5,7 @@ import { compile } from './compiler';
 import { previewDrop, type Drop } from './preview';
 import { targetSample } from './sample';
 import { seasonalBuild } from './seasonal';
-import { ordinaryTargetIds } from './target-policy';
+import { ordinaryFallbackIndex, ordinaryTargetIds } from './target-policy';
 
 export function validatedExport(build: Build, filter: NativeFilter) {
   const code = validatedCode(filter);
@@ -14,24 +14,7 @@ export function validatedExport(build: Build, filter: NativeFilter) {
   const { rules } = decode(code);
   for (const uniqueId of ids) {
     const item = uniques.find((u) => u.ids.includes(uniqueId));
-    const first =
-      item?.typeId &&
-      previewDrop(rules, {
-        typeId: item.typeId,
-        uniqueId,
-        rarity: 16,
-        ancestral: false,
-        power: 0,
-        affixes: [],
-        greater: [],
-        codex: false,
-      }).rule;
-    if (
-      !first ||
-      first.visibility !== 2 ||
-      first.color === 0xff777777 ||
-      !first.conditions.some((c) => c.type === 8 && c.ids.includes(uniqueId))
-    )
+    if (ordinaryFallbackIndex(rules, uniqueId) !== undefined)
       throw Error(
         'Export blocked. The ordinary Unique highlight for ' +
           (item?.name ?? uniqueId) +

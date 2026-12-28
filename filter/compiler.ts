@@ -7,7 +7,11 @@ import {
 } from './allocation';
 import { isPickupMode, pickupColors } from './pickup';
 import { mobaEquivalents } from '../data/moba-season';
-import { ordinaryTargetIds, requiresStarredGA } from './target-policy';
+import {
+  ordinaryFallbackIndex,
+  ordinaryTargetIds,
+  requiresStarredGA,
+} from './target-policy';
 import {
   expandHighlights,
   hasSealRequirements,
@@ -509,17 +513,14 @@ function compileRules(
           options?.extra,
         )),
   );
-  const ordinary = ordinaryTargetIds(b).filter(
-    (id) =>
-      !rules.some(
-        (r) =>
-          r.visibility === 2 &&
-          r.conditions.some((c) => c.type === 8 && c.ids.includes(id)) &&
-          r.conditions.every((c) =>
-            c.type === 1 ? (c.value1 ?? 0) & 16 : c.type === 5 || c.type === 8,
-          ),
-      ),
-  );
+  const ordinary: number[] = [];
+  let position = rules.length;
+  for (const id of ordinaryTargetIds(b)) {
+    const index = ordinaryFallbackIndex(rules, id);
+    if (index === undefined) continue;
+    position = Math.min(position, index);
+    ordinary.push(id);
+  }
   if (ordinary.length) {
     const types = uniques
       .filter((u) => u.ids.some((id) => ordinary.includes(id)))
@@ -534,6 +535,7 @@ function compileRules(
       2,
       pickup ? pickupColors.possible : colorFor(b, 'unique'),
     );
+    if (position < rules.length - 1) rules.splice(position, 0, rules.pop()!);
   }
   const sealType = itemTypes.find((t) => t.name === 'Horadric Seal')!.id;
   const sealHighlights = rules.filter(

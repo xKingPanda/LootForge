@@ -139,7 +139,6 @@ void test('no active equipment and unavailable stats cannot enable a quick copy'
     partial,
     newBuild(),
     { ...rings(), protectCodex: false },
-
     applyStage(partial, 'starter', 'hide'),
   ])
     assert.ok('error' in firstFilter(b));
