@@ -1,4 +1,5 @@
 import { blankSlot, itemTypes, slotsFor, isTwoHandedType } from '@/data/index';
+import { liveIds } from '@/filter/seasonal';
 import type { Build } from '@/types/index';
 export function equipItem(
   build: Build,
@@ -8,6 +9,8 @@ export function equipItem(
 ) {
   const type = itemTypes.find((t) => t.id === typeId);
   if (!type) throw Error('Unknown equipment type');
+  const specificIds = unique ? [...liveIds(unique.ids)] : [];
+  if (unique && !specificIds.length) throw Error('Item disabled this season.');
   let mode = build.weaponMode;
   if (
     (type.category === 'Weapons' || type.name === 'Shield') &&
@@ -38,7 +41,7 @@ export function equipItem(
       : build.preset === 'Loose'
         ? 12
         : 8,
-    specificIds: unique?.ids || [],
+    specificIds,
     ancestral:
       !/Charm|Seal/.test(target.slot) &&
       (build.preset === 'Best-in-Slot' || build.preset === 'Endgame'),
