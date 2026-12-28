@@ -1,6 +1,6 @@
 {
   "name": "sanctum-loot-forge",
-  "version": "0.8.0-rc.1",
+  "version": "0.9.0-rc.1",
   "private": true,
   "engines": {
     "node": ">=22.13.0"
@@ -11,7 +11,7 @@
     "start": "vinext start --hostname 127.0.0.1",
     "lint": "oxlint",
     "format": "oxfmt",
-    "test": "node tests/bundle.mjs && node --test tests/.core.test.mjs tests/.page.test.mjs",
+    "test": "node tests/bundle.mjs && node --test tests/.core.test.mjs tests/.page.test.mjs tests/browser-setup.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

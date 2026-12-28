@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.1
+
+[Phase 3](https://github.com/xKingPanda/LootForge/issues/10) tests helper readiness, startup failure and cancellation, existing-save behavior and the first-filter preview. The Windows job exercises the GUI executable in smoke mode, checks repeat launches and shutdown, tests missing files and a conflicting server and checks the extracted moderator sheet. Smoke mode suppresses actual browser opening and tray interaction. A separate runner checks the downloaded archive hash and source commit. [Human evaluation](usability.md) and game acceptance are separate.
+
 ## 0.8.0-rc.1
 
 [Phase 2](https://github.com/xKingPanda/LootForge/issues/8) adds independent item stages, [guide refresh and change review](progression.md). The automated suite exercises the 36 combinations of item and global stages, both directions of the starred Greater Affix rule, configuration restore, target replacement and variants. It compares decoded samples for threshold and affix changes and treats missing evidence as unavailable. The refresh regression compares exact codes after save and reload across the 33 archived profiles at all six stages and all three unmatched gear settings (594 comparisons).

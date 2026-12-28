@@ -4,11 +4,15 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 [Windows setup](docs/portable.md) · [Development](docs/development.md) · [Test results](docs/verification.md) · [Report a problem](https://github.com/xKingPanda/LootForge/issues)
 
-![The link importer with options for saved HTML and manual builds](docs/import.png)
+## Windows x64 preview · 0.9.0-rc.1
 
-## Windows preview · 0.8.0-rc.1
+[Download the Windows ZIP](https://github.com/xKingPanda/LootForge/releases/download/v0.9.0-rc.1/LootForge-0.9.0-rc.1-Windows-x64.zip) · [Release notes and checksum](https://github.com/xKingPanda/LootForge/releases/tag/v0.9.0-rc.1)
 
-Download **LootForge-Windows-x64** from the artifacts of a successful [Checks run](https://github.com/xKingPanda/LootForge/actions/workflows/checks.yml). Sign in to GitHub to download artifacts. Extract the whole ZIP and double-click **Start Loot Forge.cmd**. Keep the terminal open while you play. Press Enter there to stop the app.
+1. Extract the entire ZIP into a new folder and open **Loot Forge.exe**. The launcher is unsigned. Check the release checksum before running.
+2. Choose **Try an offline example**, then **Preview drops**. To use a guide, paste its public URL instead.
+3. Use the shield in the Windows notification area to reopen or exit Loot Forge. Closing a browser tab leaves the editor running.
+
+![First launch with a guide link and an offline Paladin example](docs/first-launch.png)
 
 The editor runs in your browser on this PC. Links and artwork require internet access. The [Season 16 update](data/current-season.md) uses patch 3.3.1 metadata. Older tooltips and artwork remain for reference. [In-game verification is open](https://github.com/xKingPanda/LootForge/issues/1).
 
@@ -17,6 +21,10 @@ The editor runs in your browser on this PC. Links and artwork require internet a
 Paste a public Mobalytics, D4Builds, Icy Veins or InfinityBuilds guide in the local editor. The Windows preview can open a dedicated Brave helper. See [browser setup and privacy](docs/portable.md). For local examples you only need the regular launcher.
 
 Check the source season. A live link can still point to last season’s gear. The importer checks the guide, season tags and variant selection. It never applies the author’s existing Hide rules.
+
+## First-time player study
+
+The [moderator guide](docs/usability.md) separates five real player sessions from simulations and in-game testing. No results are uploaded automatically.
 
 ## Test this candidate
 

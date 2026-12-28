@@ -214,6 +214,7 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     });
     const original = JSON.parse(storage.get('sanctum.current')!).build.id;
     assert.ok(document.querySelector('#build-url'));
+    assert.ok(document.body.textContent?.includes('Try an offline example'));
     let resolve!: (text: string) => void;
     const pending = new Promise<string>((r) => {
       resolve = r;
@@ -259,6 +260,23 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     assert.ok(document.body.textContent?.includes('lightning.html'));
     const imported = JSON.parse(storage.get('sanctum.current')!).build;
     assert.equal(imported.stage, 'starter');
+    assert.equal(
+      document.querySelector('.first-filter'),
+      null,
+      'Existing saves skip onboarding',
+    );
+    await click('About');
+    await click('Show first filter help');
+    assert.ok(document.querySelector('.first-filter'));
+    await click('Preview drops');
+    assert.ok(
+      document.querySelector<HTMLDetailsElement>(
+        '.editor-utilities .export-check',
+      )?.open,
+    );
+    await click('Dismiss');
+    assert.equal(document.querySelector('.first-filter'), null);
+    assert.equal(storage.get('sanctum.firstFilter.v1'), 'done');
     assert.equal(imported.unmatched, 'show');
     assert.equal(document.querySelectorAll('input[name=stage]').length, 6);
     assert.match(

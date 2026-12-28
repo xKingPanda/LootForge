@@ -8,6 +8,7 @@ import {
 } from '@/importers/recent-guide';
 import { browserBuildKey } from '@/importers/guide-link';
 import { companionReady, readGuide } from '@/importers/browser-guide';
+import { FirstFilter, BrowserHelp } from '@/components/forge/first-filter';
 import { GearPlan } from '@/components/forge/gear-plan';
 import { Comparison } from '@/components/forge/comparison';
 import { refreshBuild } from '@/importers/refresh';
@@ -297,6 +298,15 @@ export default function Home() {
       if (request === copySequence.current) setCopyState('failed');
     }
   }
+  const [guidance, setGuidance] = useState(false);
+  const dismissGuide = () => {
+    setGuidance(false);
+    try {
+      localStorage.setItem('sanctum.firstFilter.v1', 'done');
+    } catch {
+      /* Keep editing without storage. */
+    }
+  };
   const importRequest = useRef(0);
   const latest = useRef({ build, view, mode, storageConflict });
   useEffect(() => {
@@ -362,6 +372,11 @@ export default function Home() {
       if (!active) return;
       try {
         const c = localStorage.getItem('sanctum.current');
+        setGuidance(
+          !c &&
+            !localStorage.getItem('sanctum.firstFilter.v1') &&
+            !localStorage.getItem('sanctum.saved'),
+        );
         if (c) {
           const parsed = JSON.parse(c);
           const restored = parseConfig(JSON.stringify(parsed.build));
@@ -558,6 +573,8 @@ export default function Home() {
         });
         return;
       }
+      if (guidance) dismissGuide();
+      setError('');
       setResult({ code, rules });
       setView('result');
       void copyCode(code);
@@ -784,7 +801,7 @@ export default function Home() {
     const request = ++importRequest.current;
     setError('');
     try {
-      if (!example) setBusy(true);
+      setBusy(true);
       const local =
         !example && !refresh && (await cachedGuide(url).catch(() => undefined));
       if (request !== importRequest.current) return;
@@ -1098,6 +1115,12 @@ export default function Home() {
                       ? 'Import another build'
                       : 'Diablo IV loot filter'}
                   </h1>
+                  {!switching && (
+                    <p className="start-intro">
+                      Paste a public build link, preview the drops and copy your
+                      filter.
+                    </p>
+                  )}
                   {switching && (
                     <p className="fine">
                       Your current build will be saved in Saved builds before
@@ -1213,11 +1236,7 @@ export default function Home() {
                           </button>
                         </div>
                       ) : (
-                        <p className="guide-ready">
-                          {connected
-                            ? 'Reads gear in a background tab.'
-                            : 'Brave will only open in front if verification is needed.'}
-                        </p>
+                        <BrowserHelp connected={connected} />
                       )}
                     </div>
                   )}
@@ -1257,6 +1276,25 @@ export default function Home() {
                         ));
                     })()}
                   </p>
+                  {!switching && (
+                    <div className="example-start">
+                      <button
+                        disabled={busy}
+                        onClick={() =>
+                          void importBuild(
+                            examples.find(
+                              (e) =>
+                                e.id ===
+                                'maxroll-shield-of-retribution-paladin-guide',
+                            )!,
+                          )
+                        }
+                      >
+                        Try an offline example
+                      </button>
+                      <span>Shield of Retribution · Paladin</span>
+                    </div>
+                  )}
                   <div className="alternate">
                     <button
                       disabled={busy}
@@ -1447,6 +1485,16 @@ export default function Home() {
                           />
                         )}
                       </section>
+                    )}
+                    {guidance && !!configured && build.stage && (
+                      <FirstFilter
+                        key={build.id}
+                        blocked={!!compiled.errors.length}
+                        partial={!!partial}
+                        hidden={hideCount > 0}
+                        review={() => reviewIssue(compiled.errors[0])}
+                        dismiss={dismissGuide}
+                      />
                     )}
                     <VariantReview build={build} onChange={reviewChange} />
                     {build.variants && !configured && (
@@ -2021,6 +2069,11 @@ export default function Home() {
                 <Download size={17} /> Save rule list
               </button>
             </div>
+            <p className="game-advice">
+              If Diablo IV rejects the code, use <strong>Save rule list</strong>{' '}
+              and enter the rules in order. Keep your original filter while
+              testing.
+            </p>
             <div className="import-path">
               <ol aria-label="Import in Diablo IV">
                 <li>Diablo IV</li>
@@ -2292,6 +2345,14 @@ export default function Home() {
           <section className="about">
             <h1>About Loot Forge</h1>
             <div className="about-release">
+              <button
+                onClick={() => {
+                  setGuidance(true);
+                  setView('editor');
+                }}
+              >
+                Show first filter help
+              </button>
               <ReleaseLabel />
               <a
                 href="https://github.com/xKingPanda/LootForge/issues"

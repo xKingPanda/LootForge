@@ -8,9 +8,21 @@ if (
     document.dispatchEvent(new Event('loot-guide-ready')),
   );
   document.addEventListener('loot-guide-request', (e) => {
-    if (!navigator.userActivation.isActive || current || !e.detail?.id) return;
+    if (!e.detail?.id) return;
     const { id, url } = e.detail;
-    const port = chrome.runtime.connect({ name: 'import' });
+    const report = (error) =>
+      document.dispatchEvent(
+        new CustomEvent('loot-guide-result', { detail: { id, error } }),
+      );
+    if (!navigator.userActivation.isActive)
+      return report('Click Import again to open the guide in Brave.');
+    if (current) return report('Finish the current guide import first.');
+    let port;
+    try {
+      port = chrome.runtime.connect({ name: 'import' });
+    } catch {
+      return report('Reload the editor to reconnect the browser helper.');
+    }
     current = port;
     const tick = setInterval(() => port.postMessage({ ping: true }), 20000);
     const stop = () => {
@@ -53,32 +65,48 @@ if (
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...body, id }),
         });
+      let claimed = false;
+      let tick, check;
+      const stop = () => {
+        clearInterval(tick);
+        clearInterval(check);
+      };
       try {
         const claim = await post('claim', {});
         if (!claim.ok) throw Error();
+        claimed = true;
         const { url } = await claim.json();
         const port = chrome.runtime.connect({ name: 'import' });
-        const tick = setInterval(() => port.postMessage({ ping: true }), 20000);
-        const check = setInterval(async () => {
+        let finished = false;
+        tick = setInterval(() => port.postMessage({ ping: true }), 20000);
+        check = setInterval(async () => {
           const status = await post('claim', { check: true }).catch(() => null);
-          if (status?.ok && (await status.json()).show)
-            port.postMessage({ show: true });
-          if (status?.status === 410 || !status) {
-            clearInterval(check);
+          const state = status?.ok
+            ? await status.json().catch(() => null)
+            : null;
+          if (finished) return;
+          if (state?.show) port.postMessage({ show: true });
+          if (!state) {
+            finished = true;
+            stop();
             port.postMessage({ cancelled: true });
           }
         }, 2500);
         port.onDisconnect.addListener(() => {
-          clearInterval(tick);
-          clearInterval(check);
+          stop();
+          if (!finished) {
+            finished = true;
+            void post('receive', { helperUnavailable: true }).catch(() => {});
+          }
         });
         chrome.runtime.onMessage.addListener((message, sender, reply) => {
           if (sender.id === chrome.runtime.id && message.confirmTransfer)
             reply(message.confirmTransfer === location.href);
         });
         port.onMessage.addListener(async (data) => {
-          clearInterval(tick);
-          clearInterval(check);
+          if (finished) return;
+          finished = true;
+          stop();
           const result = await post('receive', data).catch(() => null);
           document.body.textContent = result?.ok
             ? 'Gear sent. Return to your original Loot Forge tab to review your build. You can close this window.'
@@ -88,6 +116,9 @@ if (
         });
         port.postMessage({ url });
       } catch {
+        stop();
+        if (claimed)
+          await post('receive', { helperUnavailable: true }).catch(() => {});
         document.body.textContent =
           'This import is no longer active. Return to Loot Forge.';
       }

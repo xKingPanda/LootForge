@@ -15,6 +15,10 @@ export function readGuide(
   signal: AbortSignal,
 ): Promise<unknown> {
   return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(Error('Guide import stopped.'));
+      return;
+    }
     const id = crypto.randomUUID();
     const cleanup = () => {
       clearTimeout(timer);

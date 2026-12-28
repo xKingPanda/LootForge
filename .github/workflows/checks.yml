@@ -3,6 +3,7 @@ name: Checks
 on:
   push:
     branches: [main]
+    tags: ['v0.9.0-rc.1']
   pull_request:
   workflow_dispatch:
 
@@ -28,6 +29,9 @@ jobs:
       - run: pnpm build
 
   portable:
+    outputs:
+      checksum: ${{ steps.package.outputs.checksum }}
+      filename: ${{ steps.package.outputs.filename }}
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -50,19 +54,86 @@ jobs:
           }
           Expand-Archive -LiteralPath $archive -DestinationPath ..
       - run: node scripts/portable.mjs
-      - name: Test the extracted Windows archive
-        shell: pwsh
-        run: |
-          Compress-Archive -Path ../Portable/* -DestinationPath ../LootForge.zip
-          Expand-Archive -LiteralPath ../LootForge.zip -DestinationPath ../Extracted
-          node scripts/portable-test.mjs ../Extracted
-      - name: Locate the tested package
+      - name: Verify the exact Windows ZIP
         id: package
         shell: pwsh
-        run: '"folder=$((Resolve-Path -LiteralPath ../Extracted).Path)" >> $env:GITHUB_OUTPUT'
+        run: |
+          $version = (Get-Content ../Portable/release.json -Raw | ConvertFrom-Json).version
+          $filename = "LootForge-$version-Windows-x64.zip"
+          Compress-Archive -Path ../Portable/* -DestinationPath "../$filename"
+          Expand-Archive -LiteralPath "../$filename" -DestinationPath "../Test package"
+          foreach ($script in 'scripts/portable-test.mjs','scripts/launcher/test.mjs','scripts/usability-test.mjs') {
+            node $script "../Test package"
+            if ($LASTEXITCODE) { throw "$script failed" }
+          }
+          $checksum = (Get-FileHash "../$filename").Hash.ToLowerInvariant()
+          "filename=$filename" >> $env:GITHUB_OUTPUT
+          "archive=$((Resolve-Path -LiteralPath "../$filename").Path)" >> $env:GITHUB_OUTPUT
+          "checksum=$checksum" >> $env:GITHUB_OUTPUT
+          "$filename SHA-256 $checksum" >> $env:GITHUB_STEP_SUMMARY
       - uses: actions/upload-artifact@v7
         with:
-          name: LootForge-Windows-x64
-          path: ${{ steps.package.outputs.folder }}
+          path: ${{ steps.package.outputs.archive }}
+          archive: false
           if-no-files-found: error
           retention-days: 14
+
+  download:
+    needs: portable
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.portable.outputs.filename }}
+          path: incoming
+          skip-decompress: true
+      - name: Check downloaded ZIP and record its source
+        env:
+          EXPECTED: ${{ needs.portable.outputs.checksum }}
+        run: |
+          set -euo pipefail
+          test "$(find incoming -type f | wc -l)" -eq 1
+          file="$(find incoming -type f)"
+          printf '%s  %s\n' "$EXPECTED" "$file" | sha256sum -c -
+          unzip -p "$file" release.json | jq -e --arg sha "$GITHUB_SHA" '.commit == $sha'
+
+  preview:
+    if: github.event_name == 'push' && github.ref == 'refs/tags/v0.9.0-rc.1' && github.repository == 'xKingPanda/LootForge'
+    needs: [verify, portable, download]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.portable.outputs.filename }}
+          path: incoming
+          skip-decompress: true
+      - name: Publish the tested preview without marking it latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ needs.portable.outputs.checksum }}
+          FILE: ${{ needs.portable.outputs.filename }}
+        run: |
+          set -euo pipefail
+          test "$FILE" = "LootForge-0.9.0-rc.1-Windows-x64.zip"
+          test "$(find incoming -type f | wc -l)" -eq 1
+          cp "$(find incoming -type f)" "$FILE"
+          printf '%s  %s\n' "$EXPECTED" "$FILE" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          unzip -p "$FILE" release.json | jq -e --arg sha "$GITHUB_SHA" '.commit == $sha and .version == "0.9.0-rc.1"'
+          cat > notes.md <<'NOTES'
+          **Windows x64 preview · Unsigned**
+
+          Download **LootForge-0.9.0-rc.1-Windows-x64.zip** from Assets. Extract the whole ZIP into a fresh folder and open **Loot Forge.exe**. No separate Node installation is needed. Windows may warn about the unsigned application. Check SHA256SUMS.txt before running.
+
+          Choose **Try an offline example**, then **Preview drops**. Public guide links and artwork need internet access. Exit from the shield icon in the Windows notification area. Keep the whole folder together.
+
+          **In-game imports remain unverified.** Diablo IV build 3.3.1.74542 rejected a code exported by the game itself. Keep your usual filter and use **Save rule list** for manual entry. Hide is experimental. See [client verification](https://github.com/xKingPanda/LootForge/issues/1).
+
+          This preview includes independent item stages, guided setup, a native launcher, browser readiness checks and a five-player moderator sheet. [Report problems](https://github.com/xKingPanda/LootForge/issues).
+          NOTES
+          gh release create "$GITHUB_REF_NAME" "$FILE" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Loot Forge 0.9.0 RC1 for Windows" --notes-file notes.md

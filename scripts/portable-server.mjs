@@ -1,5 +1,5 @@
 import { execFile, spawn } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -10,20 +10,10 @@ import { GET as example } from '../app/api/examples/route.ts';
 
 import { browserBuildKey, guideTimeout } from '../importers/guide-link';
 import { randomUUID } from 'node:crypto';
+import { browserSetup, waitForTransfer } from './browser-setup.mjs';
 function launchGuide(address) {
-  const local = process.env.LOCALAPPDATA;
-  const brave = [
-    process.env['ProgramFiles(x86)'],
-    process.env.ProgramFiles,
-    local,
-  ]
-    .filter(Boolean)
-    .map((dir) =>
-      join(dir, 'BraveSoftware', 'Brave-Browser', 'Application', 'brave.exe'),
-    )
-    .find((file) => existsSync(file));
-  const companion = join(import.meta.dirname, '..', 'Mobalytics');
-  if (brave && local && existsSync(join(companion, 'manifest.json'))) {
+  const { brave, local, companion } = browserSetup(import.meta.dirname);
+  if (brave) {
     const args = [
       '--user-data-dir=' +
         join(
@@ -84,7 +74,14 @@ async function transfer(req, path) {
     return fail('Invalid transfer size.', 413);
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
-  const data = JSON.parse(Buffer.concat(chunks).toString());
+  let data;
+  try {
+    data = JSON.parse(Buffer.concat(chunks).toString());
+  } catch {
+    return fail('Invalid transfer data.', 400);
+  }
+  if (!data || typeof data !== 'object')
+    return fail('Invalid transfer data.', 400);
   if (path === '/api/show-guide') {
     const job =
       typeof data.ticket === 'string' &&
@@ -100,37 +97,25 @@ async function transfer(req, path) {
     if (transfers.size >= 4)
       return fail('Finish the other imports first.', 429);
     const id = randomUUID();
-    const browser = launchGuide(origin + '/transfer#' + id);
-    if (!browser) return fail('Brave is unavailable.', 503);
-    browser.unref();
-    return new Promise((resolve) => {
-      const cancel = () => finish(fail('Cancelled', 409));
-      const finish = (result) => {
-        req.socket.off('close', cancel);
-        clearTimeout(transfers.get(id)?.timer);
-        transfers.delete(id);
-        resolve(result);
-      };
-      const timer = setTimeout(
-        () =>
-          finish(
-            fail(
-              'Brave did not connect. Close the Loot Forge helper window and try again.',
-              503,
-            ),
-          ),
-        16000,
+    let browser;
+    try {
+      browser = launchGuide(origin + '/transfer#' + id);
+    } catch {
+      return fail('Could not start Brave. Try saved HTML or an example.', 503);
+    }
+    if (!browser)
+      return fail(
+        'Browser helper unavailable. Try saved HTML or an example.',
+        503,
       );
-      transfers.set(id, {
-        key,
-        ticket: data.ticket,
-        url: data.url,
-        finish,
-        timer,
-      });
-      browser.once('error', () => finish(fail('Could not open Brave.', 503)));
-      req.socket.once('close', cancel);
-    });
+    browser.unref();
+    return waitForTransfer(
+      transfers,
+      id,
+      { key, ticket: data.ticket, url: data.url },
+      browser,
+      req.socket,
+    );
   }
   const job = transfers.get(data.id);
   if (!job) return fail('This import has expired.', 410);
@@ -157,6 +142,12 @@ async function transfer(req, path) {
   if (path !== '/api/receive' || !job.claimed)
     return fail('Invalid transfer.', 409);
   clearTimeout(job.timer);
+  if (data.helperUnavailable === true) {
+    job.finish(
+      fail('Browser helper disconnected. Try saved HTML or an example.', 503),
+    );
+    return fail('Browser helper disconnected.', 503);
+  }
   if (data.payload?.guideSlug !== job.key) {
     job.finish(fail(data.error || 'Wrong guide received.', 422));
     return fail('Import failed.', 422);
@@ -203,6 +194,8 @@ async function route(req) {
         '<!doctype html><meta charset="utf-8"><title>Loot Forge</title><body style="background:#161719;color:#eee;font:18px system-ui;padding:10vw">Opening your build in Brave…</body>',
         { headers: { 'Content-Type': 'text/html' } },
       );
+    if (url.pathname === '/api/browser-status')
+      return Response.json(browserSetup(import.meta.dirname).status);
     if (url.pathname === '/api/version') return version();
     if (url.pathname === '/api/examples') return example(new Request(url));
     if (url.pathname === '/api/item') return item(new Request(url));
@@ -257,20 +250,18 @@ function openBrowser() {
   if (process.argv.includes('--mobalytics')) {
     const browser = launchGuide(origin);
     if (browser) {
-      browser.on('error', () =>
-        console.log(
-          'Could not open Brave. Use Start Loot Forge.cmd and load the companion manually.',
-        ),
-      );
+      browser.once('error', openDefaultBrowser);
       browser.unref();
       return;
     }
     console.log(
-      'Brave or companion missing. Use the standard launcher or open the local address.',
+      'Brave helper unavailable. Opening the editor in your default browser.',
     );
-    return;
   }
+  openDefaultBrowser();
+}
 
+function openDefaultBrowser() {
   execFile(
     join(process.env.SystemRoot, 'System32', 'rundll32.exe'),
     [
@@ -304,6 +295,8 @@ server.on('error', async (error) => {
 server.listen(port, host, () => {
   openBrowser();
   const stop = () => {
+    for (const job of transfers.values())
+      job.finish(fail('Editor closed.', 503));
     server.close();
     server.closeAllConnections();
   };

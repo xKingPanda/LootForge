@@ -3606,37 +3606,210 @@ dialog.import-layout .url-row {
   padding-block: 8px;
   color: #e4cf9c;
 }
-.kept-slots button { text-decoration: underline; }
-.export-check, .export-sample { min-width: 0; overflow-wrap: anywhere; }
-.stage-changes { display:block; max-height:min(35vh,18rem); overflow:auto; margin:10px 0; }
-.stage-changes strong { flex-shrink: 0; }
-.export-sample > summary { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.kept-slots button {
+  text-decoration: underline;
+}
+.export-check,
+.export-sample {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stage-changes {
+  display: block;
+  max-height: min(35vh, 18rem);
+  overflow: auto;
+  margin: 10px 0;
+}
+.stage-changes strong {
+  flex-shrink: 0;
+}
+.export-sample > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
-.plan-tools, .slot-stage, .plan-list button {
-  display:flex;
-  align-items:center;
-  gap:8px 14px;
-  flex-wrap:wrap;
-  min-width:0;
+.plan-tools,
+.slot-stage,
+.plan-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
-.plan-tools { margin: 10px 0; font-size:14px; }
-.plan-tools button,.gear-plan summary,.comparison-slot summary {cursor:pointer; color:#ecd6ac;}
-.plan-tools > button, .plan-tools > span button {
-  padding:6px 10px;
-  border:1px solid #514736;
-  border-radius:5px;
+.plan-tools {
+  margin: 10px 0;
+  font-size: 14px;
 }
-.gear-plan[open] {width:100%;}
-.gear-plan p {margin:8px 0;}
-.plan-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px;}
-.plan-list button {justify-content:space-between;padding:9px;text-align:left;background:#212122;border:1px solid #49423a;border-radius:5px;}
-.plan-list span {color:#c8c6c3;}
-.slot-stage { margin:12px 0; font-size:14px; color:#e8d6b5; }
-.slot-stage select { max-width:100%;min-width:0; background:#1a1a1b; color:#efe8dd; border:1px solid #61543e; border-radius:5px; padding:7px; }
-.slot-stage small {color:#ccc8bf;font-size:13px;}
-.compare-popup.popup[data-slot='alert-dialog-content'] { width:min(94vw,640px);max-width:94vw;grid-template-columns:minmax(0,1fr); }
-.filter-comparison,.comparison-change {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:14px;line-height:1.45;text-align:left;overflow-wrap:anywhere;}
-.comparison-slot {border-top:1px solid #443f38;padding:8px 0;}
-.comparison-change {padding:10px;background:#242426;margin-top:6px;}
-.refresh-note {display:block;text-align:left;margin-top:6px;color:#e2c995;}
-.plan-tools button:hover,.comparison-slot summary:hover,.gear-plan summary:hover {color:#fff1cd;background:#36312b;}
+.plan-tools button,
+.gear-plan summary,
+.comparison-slot summary {
+  cursor: pointer;
+  color: #ecd6ac;
+}
+.plan-tools > button,
+.plan-tools > span button {
+  padding: 6px 10px;
+  border: 1px solid #514736;
+  border-radius: 5px;
+}
+.gear-plan[open] {
+  width: 100%;
+}
+.gear-plan p {
+  margin: 8px 0;
+}
+.plan-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 6px;
+}
+.plan-list button {
+  justify-content: space-between;
+  padding: 9px;
+  text-align: left;
+  background: #212122;
+  border: 1px solid #49423a;
+  border-radius: 5px;
+}
+.plan-list span {
+  color: #c8c6c3;
+}
+.slot-stage {
+  margin: 12px 0;
+  font-size: 14px;
+  color: #e8d6b5;
+}
+.slot-stage select {
+  max-width: 100%;
+  min-width: 0;
+  background: #1a1a1b;
+  color: #efe8dd;
+  border: 1px solid #61543e;
+  border-radius: 5px;
+  padding: 7px;
+}
+.slot-stage small {
+  color: #ccc8bf;
+  font-size: 13px;
+}
+.compare-popup.popup[data-slot='alert-dialog-content'] {
+  width: min(94vw, 640px);
+  max-width: 94vw;
+  grid-template-columns: minmax(0, 1fr);
+}
+.filter-comparison,
+.comparison-change {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.comparison-slot {
+  border-top: 1px solid #443f38;
+  padding: 8px 0;
+}
+.comparison-change {
+  padding: 10px;
+  background: #242426;
+  margin-top: 6px;
+}
+.refresh-note {
+  display: block;
+  text-align: left;
+  margin-top: 6px;
+  color: #e2c995;
+}
+.plan-tools button:hover,
+.comparison-slot summary:hover,
+.gear-plan summary:hover {
+  color: #fff1cd;
+  background: #36312b;
+}
+
+.landing .import-panel:has(.start-intro) h1 {
+  margin-bottom: 8px;
+}
+.start-intro,
+.game-advice {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #c5beb1;
+  text-align: center;
+  margin: 0 auto 24px;
+}
+.game-advice {
+  max-width: 60ch;
+  margin: 14px auto;
+}
+.example-start,
+.first-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.example-start {
+  justify-content: center;
+  padding: 18px 0 12px;
+  font-size: 14px;
+  color: #beb6a9;
+}
+.example-start button,
+.first-filter button,
+.about-release button {
+  cursor: pointer;
+  color: #ecd09c;
+  font-weight: 600;
+  padding: 8px 12px;
+  border: 1px solid #685331;
+  border-radius: 5px;
+  background: #29241c;
+}
+.example-start button:hover,
+.first-filter button:hover,
+.about-release button:hover {
+  background: #393024;
+  color: #fff0cb;
+}
+.first-filter {
+  padding: 14px 16px;
+  border-left: 3px solid #a8864c;
+  background: #24211e;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  margin: 10px 0;
+}
+.first-filter > div {
+  flex: 1 1 280px;
+}
+.first-filter strong {
+  color: #f0d4a1;
+}
+.first-filter p {
+  margin: 2px 0 0;
+  color: #d1ccc4;
+}
+.first-filter .quiet-help {
+  background: none;
+  border-color: transparent;
+  color: #d0c9bb;
+  font-weight: 400;
+}
+@media (max-width: 560px) {
+  .example-start {
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 10px;
+  }
+  .start-intro {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+}
