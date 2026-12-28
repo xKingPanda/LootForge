@@ -17,7 +17,25 @@ Use the same player number and candidate. Keep names, contact details, links and
 
 The JSON report retains the original fields. Each record includes `followUp` with eligibility, elapsed days, visit, export status, preview safety and game status. The aggregate `followUp` counts eligible players, pending visits, nonresponses, players without gear changes, confirmed nonreturns, returns, observed exports and incidents. A pending visit can mean a missing day count or conflicting responses. An independent repeat export requires an unprompted return and an observed unaided export. That count alone does not confirm preview safety or game acceptance. Report the raw counts and missing observations. Five players cannot establish a general retention rate.
 
-## Use the public RC1 archive
+## Frozen RC3 study
+
+[Issue 12](https://github.com/xKingPanda/LootForge/issues/12) uses one private Windows x64 archive from [7afcc4e](https://github.com/xKingPanda/LootForge/commit/7afcc4ef33e9c00848ee431116549d77af01cc29). Its source fingerprint is `fbae4b7f23a8` and its ZIP SHA-256 is `ca54f5fd2dc02715f56098c7698f7f1756b712edfe9861cc7ea3039f2c3a8552`. A rebuild, a CI download and a repack are separate candidates. Use the updated preparation scripts below with the original archive. Keep game testing separate.
+
+```powershell
+node scripts/evidence.mjs ../Extracted ../LootForge-0.9.0-rc.3-Windows-x64.zip ../Study
+node scripts/usability-test.mjs ../Study
+```
+
+1. On the moderator’s computer, open **Usability study.html** in Edge from a fixed, extracted folder. Select the original Windows ZIP to unlock the records. Check that **RC3 · MODERATOR ONLY** appears. Only this ZIP generates the two text files for the exercise. Older sheets and the copy inside the app are unsuitable for this study.
+2. Privately rehearse the [Shield of Retribution Paladin guide](https://maxroll.gg/d4/build-guides/shield-of-retribution-paladin-guide) on a clean profile before each session. Confirm Season 16, Endgame, five resolved Legendary Ring 1 stats and the baseline in the observer key. Pause if the guide changes. Keep each participant’s existing work intact.
+3. Obtain consent to record anonymous observations. Choose the session type **before** timing. Give the participant **Player brief.txt** and access to the unchanged ZIP. Time download to editor, guide to first copy, then the change to second copy. Let them stop. Never coach through a security warning. Record setup failures and mark subsequent tasks Not reached.
+4. Score the first exercise before discussing alternatives. Verify a distinct second full export, a stricter stage and an explicit Ring 1 exception carried through the change. Show alone leaves a miss visible. Confirm the choice in Gear stage or Advanced item rules and inspect the decoded preview. Without both, mark the update Failed. Count every hint as help. Keep separate game fields pending.
+5. Ask the fallback question on the sheet, then show **Example after scoring.txt** separately. Count actual unaided rule-list downloads, explanations of first-match priority and recognition of the omitted Helm. Report attempts and missing observations. This exercise never changes the editor score.
+6. Download **study.json** after each participant. Keep dated private backups. A later safety incident also stops the study. Report only aggregate counts, observed obstacles, severity and proposed fixes in issue 12. Avoid raw reports, codes, recordings and personal information.
+
+The sheet uses a separate browser record for `rc3-endgame-v1`. Changing a session type clears that player’s observations after confirmation. Records from generic sheets cannot clear this ZIP’s readiness check. Missing sessions, a different guide or an altered archive require a new review.
+
+## Historical public RC1 archive
 
 With Node 24 and the dependencies installed, run these commands from the checkout. Use a fresh moderator folder and the original public ZIP.
 

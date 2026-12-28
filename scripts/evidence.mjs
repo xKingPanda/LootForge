@@ -9,6 +9,7 @@ import {
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { unzipSync } from 'fflate';
 import { studyHtml } from './usability.mjs';
+import { studyZip, brief, sample } from './rc3-study.mjs';
 
 export function checkedArchive(directory, zip) {
   const bytes = readFileSync(zip);
@@ -84,5 +85,11 @@ if (import.meta.main) {
   mkdirSync(resolve(out));
   writeFileSync(join(out, 'Game pilot.html'), bound, { flag: 'wx' });
   writeFileSync(join(out, 'Usability study.html'), study, { flag: 'wx' });
+  if (sha256 === studyZip) {
+    writeFileSync(join(out, 'Player brief.txt'), brief, { flag: 'wx' });
+    writeFileSync(join(out, 'Example after scoring.txt'), sample, {
+      flag: 'wx',
+    });
+  }
   console.log(identity);
 }

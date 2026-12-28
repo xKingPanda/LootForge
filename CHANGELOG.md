@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Prepare the [five-player RC3 study](docs/usability.md#frozen-rc3-study) against one verified ZIP. Separate practice, explicit ring choices and the manual fallback exercise. The frozen app stays unchanged. [#12](https://github.com/xKingPanda/LootForge/issues/12)
+
 ## 0.9.0-rc.3 (unpublished)
 
 - Prepare offline game and player forms for one exact Windows ZIP. Release review checks the extracted files, ZIP checksum and both reports. Keep earlier reports for reference. [#17](https://github.com/xKingPanda/LootForge/issues/17)

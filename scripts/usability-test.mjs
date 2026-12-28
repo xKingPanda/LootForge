@@ -76,21 +76,100 @@ function open(localStorage = storage) {
   };
 }
 
+const fixed = html.includes(
+  'ca54f5fd2dc02715f56098c7698f7f1756b712edfe9861cc7ea3039f2c3a8552',
+);
+test('practice cannot be relabeled as a real visit, even after a reload', () => {
+  const ui = open();
+  ui.pick('P1-participant', 2);
+  for (const field of [
+    'setup',
+    'export',
+    'update',
+    'safety',
+    'blocker',
+    'returnVisit',
+  ])
+    ui.pick('P1-' + field, 1);
+  ui.byId('P1-days').value = '2';
+  ui.byId('P1-export-seconds').value = '22';
+  ui.pick('P1-client', 1);
+  const again = open();
+  again.pick('P1-participant', 1);
+  assert.equal(again.report().completed, 0);
+  assert.equal(again.report().records[0].seconds.export, null);
+  assert.equal(again.report().records[0].followUp.visit, 'Pending');
+  assert.equal(again.report().records[0].followUp.elapsedDays, null);
+  again.pick('P1-setup', 1);
+  again.decline();
+  again.pick('P1-participant', 0);
+  assert.equal(again.report().records[0].setup, 'Independent');
+  open().byId('reset').onclick();
+});
+
+test(
+  'the frozen sheet requires an explicit exception, then scores fallback separately',
+  { skip: !fixed },
+  () => {
+    data.set(
+      'loot-forge-study-v2:' + open().report().sha256,
+      JSON.stringify({ 'P1-participant': 'First-time guide follower' }),
+    );
+    const ui = open();
+    assert.equal(ui.report().records.length, 0);
+    assert.equal(ui.report().protocol, 'rc3-endgame-v1');
+    for (const field of [
+      'participant',
+      'setup',
+      'export',
+      'update',
+      'safety',
+      'blocker',
+    ])
+      ui.pick('P1-' + field, 1);
+    assert.equal(ui.report().completed, 0);
+    ui.pick('P1-ring', 2);
+    assert.equal(ui.report().independent, 0);
+    ui.pick('P1-ring', 1);
+    assert.equal(ui.report().independent, 1);
+    assert.equal(ui.report().manual.attempted, 0);
+    for (const k of ['found', 'order', 'omission']) ui.pick('P1-' + k, 1);
+    assert.deepEqual(ui.report().manual, {
+      attempted: 1,
+      unaided: 1,
+      order: 1,
+      omission: 1,
+    });
+    ui.pick('P1-found', 2);
+    assert.equal(ui.report().manual.unaided, 0);
+    assert.equal(ui.report().independent, 1);
+    assert.deepEqual(open().report(), ui.report());
+    ui.pick('P1-repeatSafety', 2);
+    assert.match(ui.report().verdict, /Stop/);
+    ui.byId('reset').onclick();
+    data.clear();
+  },
+);
+
 test('offline moderator sheet excludes simulations and keeps client evidence separate', async () => {
   const ui = open();
-  assert.equal(ui.document.querySelectorAll('select').length, 55);
+  assert.equal(ui.document.querySelectorAll('select').length, fixed ? 75 : 55);
   assert.equal(ui.document.querySelectorAll('[src],[href]').length, 0);
   assert.equal(ui.report().records.length, 0);
   for (let n = 1; n <= 5; n++) {
+    ui.pick('P' + n + '-participant', n === 5 ? 2 : 1);
     for (const k of ['setup', 'export', 'update', 'safety', 'blocker'])
       ui.pick('P' + n + '-' + k, 1);
-    ui.pick('P' + n + '-participant', n === 5 ? 2 : 1);
+    if (fixed) ui.pick('P' + n + '-ring', 1);
   }
   assert.equal(ui.report().completed, 4);
   assert.equal(ui.report().independent, 4);
   assert.match(ui.report().verdict, /Waiting/);
-  ui.pick('P5-setup', 2);
   ui.pick('P5-participant', 1);
+  ui.pick('P5-setup', 2);
+  for (const k of ['export', 'update', 'safety', 'blocker'])
+    ui.pick('P5-' + k, 1);
+  if (fixed) ui.pick('P5-ring', 1);
   ui.pick('P1-client', 1);
   assert.equal(ui.report().completed, 5);
   assert.equal(ui.report().independent, 4);
@@ -120,7 +199,7 @@ test('offline moderator sheet excludes simulations and keeps client evidence sep
   await ui.byId('copy').onclick();
   assert.deepEqual(JSON.parse(ui.copied()), ui.report());
   ui.byId('download').onclick();
-  assert.equal(ui.download(), 'loot-forge-study.json');
+  assert.equal(ui.download(), fixed ? 'study.json' : 'loot-forge-study.json');
   const again = open();
   assert.deepEqual(again.report(), ui.report());
   ui.decline();
@@ -142,6 +221,7 @@ test('return evidence separates reminders, assistance, missing data and observed
   for (let i = 1; i <= 5; i++) {
     const id = 'P' + i + '-';
     ui.pick(id + 'participant', i === 5 ? 2 : 1);
+    if (fixed) ui.pick(id + 'ring', 1);
     for (const task of ['setup', 'export', 'update', 'safety', 'blocker'])
       ui.pick(id + task, 1);
   }

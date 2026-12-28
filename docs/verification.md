@@ -2,6 +2,20 @@
 
 ## 0.9.0-rc.3
 
+### Study rehearsal on 27 December 2026
+
+The [frozen study ZIP](usability.md#frozen-rc3-study) matched all 20 extracted files. A fresh Maxroll import in isolated Edge exposed four Season 16 profiles. The Endgame baseline used Show and Season start. A Ring 1 exception carried into Fill gaps. The two full exports had 22 and 23 rules. Both simulated clipboard copies matched the generated codes. Both saved lists matched the decoded order, conditions and colors. None of 118 first and 128 updated example drops hid or dimmed. A Legendary ring with no listed stats stayed visible **before and after** the choice. Verify the explicit exception separately.
+
+With network requests blocked, the moderator sheet rejected the wrong file and unlocked for the original ZIP. At 1280 and 375 pixels, synthetic records exercised keyboard navigation, practice isolation, assisted completions, return visits, safety stops, download, reload and reset. Strict readiness returned HOLD (exit 2). No player or game observations were collected.
+
+### Upgrade and catalog checks
+
+In a temporary Edge profile, open the public RC1, the frozen RC3 and RC1 again from separate extractions. With the launcher in smoke mode, two synthetic builds, reset states, a pinned stage, a ring exception and exact codes survived the round trip. Restoring the RC3 backup in an empty RC1 profile reproduced the JSON and code. Both builds use the same catalog. This leaves clean-machine startup, tray behavior and migrations across catalogs untested.
+
+A fresh run of `node scripts/season-audit.mjs` matched the pinned reports across 193 native definitions, 30 Charm variants and 13 set items. The check does not resolve the Horadric mapping or verify game behavior.
+
+### Archive and filter checks
+
 The [release checklist](release.md#check-a-candidate) verifies the entire extraction before preparing the two observation forms. The regression suite packages identical files twice with different compression. It checks separate browser records, unchanged pilot codes and a strict hold when the archive and review change without matching observations. All test records are synthetic.
 
 For [Horadric equipment](season-update.md#horadric-gear-and-seals), compare the otherwise identical Legendary samples. Both use the same rules because the seasonal property has no verified native mapping. Check the warning on the confirmation and in the saved list. A Rare-only Hide rule should leave that warning out.

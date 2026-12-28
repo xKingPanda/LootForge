@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkedArchive } from './evidence.mjs';
+import { studyZip, protocol, ringVerified } from './rc3-study.mjs';
 
 const okSafety = 'No unintended hides observed';
 const proof =
@@ -75,8 +76,12 @@ export function evaluate({
         .slice(keys.length)
         .some((line) => keys.some((k) => line.startsWith(k + ' '))),
   );
+  const fixed = archive === studyZip;
   const studyBound =
-    hasZip && study?.sha256 === archive && study.candidate === candidate;
+    hasZip &&
+    study?.sha256 === archive &&
+    study.candidate === candidate &&
+    (!fixed || study.protocol === protocol);
   check('Player study identifies the tested ZIP', studyBound);
   const players =
     studyBound && Array.isArray(study.records) ? study.records : [];
@@ -87,6 +92,7 @@ export function evaluate({
   const independent = players.filter(
     (p) =>
       p.independent === true &&
+      (!fixed || p.ring === ringVerified) &&
       p.safety === okSafety &&
       [p.setup, p.firstExport, p.update].every((x) => x === 'Independent'),
   ).length;
