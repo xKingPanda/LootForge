@@ -26,11 +26,16 @@ import { matchingBuilds } from '@/importers/resume-guide';
 import { parseBuildLink } from '@/importers/paste-link';
 import { FarmPanel } from '@/components/forge/farm-panel';
 import { QuickFilter } from '@/components/forge/quick-filter';
-import { guideTitle, strictness } from '@/components/forge/guide-labels';
+import {
+  copyLabel,
+  guideTitle,
+  strictness,
+} from '@/components/forge/guide-labels';
 import { BuildCheck } from '@/components/forge/build-check';
 import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
 import { importWithVariants, switchVariant } from '@/importers/variants';
+import { starterForProfile } from '@/filter/season-start';
 import { DropColors } from '@/components/forge/colors';
 import { reviewBehavior } from '@/filter/review';
 import {
@@ -1118,7 +1123,7 @@ export default function Home() {
       ? label + ' · ' + target.class
       : label;
   };
-  const changeVariant = (id: string) => {
+  const changeVariant = (id: string, prepared?: Build) => {
     try {
       const selected = switchVariant(build, id);
       if (selected === build) return;
@@ -1128,11 +1133,16 @@ export default function Home() {
           s.variants?.activeId === id &&
           s.variants.entries.some((v) => v.build?.id === build.id),
       );
-      const profile = savedProfile
-        ? { ...savedProfile, variants: selected.variants }
-        : selected;
+      const starter =
+        !savedProfile && build.stage
+          ? (prepared ?? starterForProfile(baseline, selected))
+          : undefined;
+      const profile = {
+        ...(savedProfile ?? starter ?? selected),
+        variants: selected.variants,
+      };
       const next =
-        build.stage && !profile.stage
+        build.stage && (!profile.stage || starter)
           ? applyStage(
               profile,
               build.stage,
@@ -1146,6 +1156,7 @@ export default function Home() {
         if (!preserveCurrent(true)) return;
         if (quick && hides) setMode('manual');
         edit(next);
+        if (starter) setBaseline(starter);
         setView('editor');
         if (!hides && build.unmatched === 'hide' && next.unmatched === 'show')
           toast(
@@ -1903,6 +1914,10 @@ export default function Home() {
                 onProfile={changeVariant}
                 offerStart={startChoice === build.id && !lastCopy}
                 onChoose={(next) => {
+                  if (next.journey?.starter && next.variants) {
+                    changeVariant(next.variants.activeId, next);
+                    return;
+                  }
                   if (next !== build) {
                     if (!preserveCurrent(true)) return;
                     edit(next);
@@ -2422,7 +2437,7 @@ export default function Home() {
                             ? 'Choose an item'
                             : hideCount
                               ? 'Review & copy'
-                              : 'Copy filter'}
+                              : copyLabel(build)}
                       </button>
                       {setupButton}
                     </div>

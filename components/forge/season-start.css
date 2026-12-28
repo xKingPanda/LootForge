@@ -55,21 +55,8 @@
 .season-paths button > svg:last-child {
   align-self: center;
 }
-.season-paths button:first-child {
-  border-color: #80633d;
-  background: #25211b;
-  color: #ded4c1;
-}
-.season-paths button:first-child strong,
-.season-paths button:first-child > svg {
-  color: #f1cc90;
-}
-.season-paths button:hover:not(:disabled) {
-  background: #292927;
-  border-color: #968671;
-}
 .season-buttons button:first-child,
-.season-paths button:first-child:hover:not(:disabled) {
+.season-paths button:hover:not(:disabled) {
   border-color: #b08b50;
   background: #342919;
   color: #ffe1aa;

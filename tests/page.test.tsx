@@ -208,6 +208,12 @@ void test('Starter keeps the same linked drops through quick setup, Profile and 
       const current = JSON.parse(storage.get('sanctum.current')!).build;
       assert.equal(current.variant, 'Starter', route);
       assert.equal(current.journey?.linked, 'Endgame', route);
+      assert.equal(
+        document
+          .querySelector('.quick-actions .gold, .compact-summary .primary')
+          ?.textContent?.trim(),
+        'Copy Starter filter',
+      );
       const result = compile(current);
       assert.deepEqual(result.errors, []);
       exports.push(validatedCode(result.filter));
@@ -462,7 +468,9 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
           );
           const actions = [...quick.querySelectorAll('button:enabled')];
           assert.ok(
-            actions.some((b) => b.textContent?.trim() === 'Copy filter'),
+            actions.some(
+              (b) => b.textContent?.trim() === 'Copy Midgame filter',
+            ),
           );
           const edit = actions.find(
             (b) => b.textContent?.trim() === 'Open editor',
@@ -665,7 +673,7 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
       },
     });
     try {
-      await click('Copy filter');
+      await click('Copy 🔰 Balanced filter');
       const first = validatedCode(compile(imported).filter);
       assert.deepEqual(writes, [first]);
       assert.equal(readCopiedFilter(imported)?.code, first);

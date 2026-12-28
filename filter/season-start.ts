@@ -194,6 +194,18 @@ export function suggestSeasonStart(linked: Build, slots: string[]): Build {
   });
 }
 
+export function starterForProfile(original: Build | null, selected: Build) {
+  if (!original || selected.stage || !starter.test(linkedName(selected).trim()))
+    return;
+  const plan = seasonStart(original);
+  if (
+    plan?.kind === 'guide' &&
+    plan.next.id === selected.id &&
+    plan.next.variants?.activeId === selected.variants?.activeId
+  )
+    return plan.next;
+}
+
 export function seasonStart(linked: Build) {
   const name = linkedName(linked);
   if (

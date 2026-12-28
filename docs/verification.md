@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.16
+
+Open the same fresh guide in two clean sessions. Choose **Starting fresh** in one and the compatible Starter profile in the other. Compare the copied codes and check both early gear and linked items. Repeat through the editor after visiting Midgame.
+
 ## 0.9.0-rc.15
 
 1. [Check the bundled sources](farm-sources.md). Test gear and Charms with the same name, disabled runewords, unresolved IDs and shared drops.
