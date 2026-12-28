@@ -37,6 +37,7 @@ type Props = {
   notes: ReactNode;
   progress: ReactNode;
   returning: boolean;
+  onPersonalize: () => void;
   recent?: string[];
 };
 
@@ -88,6 +89,7 @@ export function QuickFilter({
   notes,
   progress,
   returning,
+  onPersonalize,
   recent,
 }: Props) {
   const title = useRef<HTMLHeadingElement>(null);
@@ -111,6 +113,11 @@ export function QuickFilter({
         )
       : undefined;
   const checklist = 'plan' in check ? checklistStatus(build, check.plan) : null;
+  const showProgress =
+    returning ||
+    build.journey ||
+    checklist ||
+    build.equipment.some((s) => s.stageOverride || s.paused || s.obtained);
   const profiles = build.variants;
   const source =
     !build.season.includes('Archived') &&
@@ -139,12 +146,7 @@ export function QuickFilter({
       {offerStart && (
         <SeasonStart build={build} onChoose={onChoose} disabled={disabled} />
       )}
-      {(returning ||
-        build.journey ||
-        checklist ||
-        build.equipment.some((s) => s.stageOverride)) &&
-        'plan' in check &&
-        progress}
+      {showProgress && 'plan' in check && progress}
       <div className="quick-choices">
         <div>
           {profiles ? (
@@ -198,43 +200,56 @@ export function QuickFilter({
           </fieldset>
         </div>
       </div>
-      <details className="quick-stage-settings">
-        <summary>
-          Gear stage{' '}
-          <b>{strictness(build.stage, stage?.label ?? build.preset)}</b>
-          {'plan' in check && check.gear.length > 0 && (
-            <span>
-              {check.rareSlots.length ? 'Includes Rares' : 'Excludes Rares'}
-            </span>
-          )}
-        </summary>
-        <div>
-          <label htmlFor="quick-stage">
-            {build.equipment.some((s) => s.stageOverride)
-              ? 'Default drop strictness'
-              : 'Drop strictness'}
-          </label>
-          <select
-            id="quick-stage"
+      <div className="quick-tuning">
+        <details className="quick-stage-settings">
+          <summary>
+            Gear stage{' '}
+            <b>{strictness(build.stage, stage?.label ?? build.preset)}</b>
+            {'plan' in check && check.gear.length > 0 && (
+              <span>
+                {check.rareSlots.length ? 'Includes Rares' : 'Excludes Rares'}
+              </span>
+            )}
+          </summary>
+          <div>
+            <label htmlFor="quick-stage">
+              {build.equipment.some((s) => s.stageOverride)
+                ? 'Default drop strictness'
+                : 'Drop strictness'}
+            </label>
+            <select
+              id="quick-stage"
+              disabled={disabled}
+              value={build.stage}
+              onChange={(e) => onStage(e.target.value)}
+            >
+              {stages.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {strictness(s.id, s.label)}
+                </option>
+              ))}
+            </select>
+            <p>
+              {stage?.description}. Named items keep their rarity. Individual
+              slot choices stay in place.
+            </p>
+            {'plan' in check && !!check.rareSlots.length && (
+              <p>Rare targets · {check.rareSlots.join(', ')}</p>
+            )}
+          </div>
+        </details>
+        {!showProgress && 'plan' in check && (
+          <button
+            type="button"
+            className="bare"
             disabled={disabled}
-            value={build.stage}
-            onChange={(e) => onStage(e.target.value)}
+            aria-haspopup="dialog"
+            onClick={onPersonalize}
           >
-            {stages.map((s) => (
-              <option key={s.id} value={s.id}>
-                {strictness(s.id, s.label)}
-              </option>
-            ))}
-          </select>
-          <p>
-            {stage?.description}. Named items keep their rarity. Individual slot
-            choices stay in place.
-          </p>
-          {'plan' in check && !!check.rareSlots.length && (
-            <p>Rare targets · {check.rareSlots.join(', ')}</p>
-          )}
-        </div>
-      </details>
+            <SlidersHorizontal size={15} aria-hidden="true" /> Personalize gear
+          </button>
+        )}
+      </div>
       {'error' in check ? (
         <div className="quick-warning" role="alert">
           {check.error} <button onClick={onReview}>Review in editor</button>
@@ -256,7 +271,7 @@ export function QuickFilter({
                       {check.named
                         .filter((g) => g !== firstPick)
                         .map((g) => (
-                          <Goal key={g.slot + g.name} pick={g} />
+                          <Goal key={g.slot + g.name + g.rarities} pick={g} />
                         ))}
                     </details>
                   )}

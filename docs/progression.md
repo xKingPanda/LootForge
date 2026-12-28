@@ -6,6 +6,16 @@ Choose **Starting fresh** on a new import when offered. With a compatible Starte
 
 If the guide lacks a clear early setup, review each suggested base and its stats. Choose **Use selected gear** to create a separate starting profile. Suggestions come from Loot Forge. The guide author’s profiles remain selectable.
 
+## Personalize a profile
+
+Choose **Personalize gear** in Quick view, or **Found an upgrade?** after a copy. Select a slot to see the choices for that target. Looking at a slot keeps its current rules. You can change several slots together.
+
+- **Good for now** previews the next stricter match. **Final rolls** jumps to the final stage for just that slot. The rest of the build keeps its requirements.
+- For a named item, report the find to focus on better copies. When a starting profile watches both rarities, **Found Unique** keeps the Mythic highlighted and requires at least one Greater Affix on the Unique. **Found Mythic** drops the lower rarity and requires an improved Mythic. You can raise the Greater Affix count again as your gear improves.
+- **Done for now** pauses that entire target, including any linked item. **Resume looking** restores the slot. This also works on configured Charms and Seals. Matching rules for other slots can still highlight the same drop. Keep at least one active target.
+
+Review the example that changes and the one that still lights up. If a choice would have no effect or cannot fit, the dialog explains why. Review any held choices before applying the rest. Use **Undo upgrades** to restore the last batch on this profile. Recopy your updated filter to use the new rules in game.
+
 ## Tighten one slot
 
 In a starting setup, open **Found an upgrade?** and choose a slot. **Still looking** keeps its current requirements. **Good for now** previews the next stricter match. Where a named goal is available, **Only chasing** drops the temporary stat target for that slot. Review the examples before applying. Another ring or weapon can still match a shared base.
@@ -24,7 +34,7 @@ Check the displayed season when a guide does not specify one. Known incompatible
 
 ## Update several items
 
-Choose **Found an upgrade?** and select the items you improved. Each tile shows the current stage and, where available, a unique item or a stat that distinguishes similar slots. Select a tile again to remove it. Close to finish later or use **Clear all** to discard the selection. **Resume upgrades** reopens the draft on this device for the same build, profile and gear settings.
+Choose **Found an upgrade?** and select the items you improved. Each tile shows the current stage and, where available, a unique item or a stat that distinguishes similar slots. Choose **Still looking** or **Keep paused** to leave a slot unchanged. Close to finish later or use **Clear all** to discard the selection. **Resume upgrades** reopens the draft on this device for the same build, profile and gear settings.
 
 Loot Forge tries the whole selection first. If a target blocks the group, it checks smaller combinations in equipment order. Each offered upgrade must change a simulated match and still highlight a target in the final decoded filter. Expand a row for examples. Some other combinations may also work. Toggle the selection to try another combination.
 

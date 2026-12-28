@@ -1833,6 +1833,7 @@ export default function Home() {
                 saving={saving}
                 profileName={variantTitle}
                 progress={upgradeBar}
+                onPersonalize={() => setUpgradeOpen(true)}
                 returning={!!lastCopy || !!draft.length || !!rollback}
                 recent={rollback?.names}
                 onProfile={changeVariant}
@@ -2975,9 +2976,12 @@ export default function Home() {
           previous={!matchesCopy ? lastCopy : null}
           hasCopy={!!lastCopy}
           onClose={() => setUpgradeOpen(false)}
-          apply={(plan, action, remaining, chasing) => {
+          apply={(plan, action, remaining, chasing, goals) => {
             const { next, exportPlan } = plan;
-            if (!saveUpgradeDraft(next, remaining, chasing) && remaining.length)
+            if (
+              !saveUpgradeDraft(next, remaining, chasing, goals) &&
+              remaining.length
+            )
               toast.error('Could not save the items left for review.');
             if (!saveLastUpgrade(build, plan))
               toast.error(

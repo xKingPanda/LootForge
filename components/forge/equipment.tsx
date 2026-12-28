@@ -185,7 +185,17 @@ export function Armory({
   const draft = (patch: Partial<Equipment>): Build => ({
     ...build,
     equipment: build.equipment.map((x) =>
-      x.slot === s.slot ? { ...x, ...patch, enabled: true } : x,
+      x.slot === s.slot
+        ? {
+            ...x,
+            ...patch,
+            enabled: true,
+            paused: undefined,
+            ...(patch.rarity && x.obtained
+              ? { obtained: undefined, watch: undefined }
+              : {}),
+          }
+        : x,
     ),
   });
   const edit = (patch: Partial<Equipment>) => onChange(draft(patch));
@@ -292,6 +302,7 @@ export function Armory({
           slot.slot +
           (filled ? ', ' + equippedName : ', empty') +
           (slot.stageOverride ? ', independent stage' : '') +
+          (slot.paused ? ', done for now' : '') +
           (problem ? ', needs review' : '')
         }
         aria-pressed={s.slot === slot.slot}
@@ -336,6 +347,7 @@ export function Armory({
                         ? 'Two-handed'
                         : slot.slot}
         </span>
+        {slot.paused && <span className="slot-paused">Done</span>}
         {problem ? <AlertTriangle className="slot-badge" size={13} /> : null}
       </button>
     );
@@ -438,6 +450,11 @@ export function Armory({
           >
             ↑ {current === gear ? 'Equipment' : 'Talisman'}
           </button>
+          {s.paused && (
+            <p className="paused-note">
+              Done for now. Editing this target will resume its highlights.
+            </p>
+          )}
           <div className="focus-heading">
             <h2>
               <SlotIcon slot={s.slot} size={22} />

@@ -1,3 +1,4 @@
+import './personal-dialog.test';
 import {
   resolveImported,
   VariantReview,
@@ -553,6 +554,7 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
       await act(async () => {
         item.dispatchEvent(new window.Event('click', { bubbles: true }));
       });
+      await click('Good for now');
     };
     assert.equal(update.querySelector('.upgrade-drop'), null);
     assert.equal(update.querySelector('.gold'), null);

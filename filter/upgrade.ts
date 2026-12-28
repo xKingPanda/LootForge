@@ -6,7 +6,7 @@ import {
   stages,
   uniques,
 } from '../data/index';
-import type { Build, Equipment, Rule } from '../types/index';
+import type { Build, Equipment, Rule, SlotGoal } from '../types/index';
 import { comparisonSamples, outcome } from './export-check';
 import { manualSetup } from './manual-setup';
 import { matches, type Drop } from './preview';
@@ -14,6 +14,7 @@ import { rollLimit } from './roll-limit';
 import { targetSample } from './sample';
 
 export type Upgrade = {
+  goal: SlotGoal;
   next: Build;
   exportPlan: ReturnType<typeof manualSetup>;
   sample: string;
@@ -34,10 +35,12 @@ type Overlap = {
 };
 
 const rarities: Record<number, string> = {
+  2: 'Magic',
   4: 'Rare',
   8: 'Legendary',
   16: 'Unique',
   32: 'Mythic',
+  64: 'Set',
 };
 
 function describeDrop(drop: Drop, target: Equipment, peer?: Equipment) {
@@ -193,9 +196,10 @@ export function namedOnly(item: Equipment) {
   );
 }
 
-function chaseTarget(build: Build, item: Equipment): Build {
+function chaseTarget(item: Equipment): Equipment {
   const watch = item.watch!;
-  const named: Equipment = {
+  return {
+    linkedTarget: true,
     slot: item.slot,
     enabled: true,
     stageOverride: 'starter',
@@ -217,39 +221,226 @@ function chaseTarget(build: Build, item: Equipment): Build {
     ...(item.priority === undefined ? {} : { priority: item.priority }),
     ...(item.behavior ? { behavior: item.behavior } : {}),
   };
+}
+
+function obtainedTarget(
+  build: Build,
+  item: Equipment,
+  mythic: boolean,
+): Equipment {
+  const base =
+    item.watch && (!item.obtained || mythic) ? chaseTarget(item) : item;
+  const next = {
+    ...base,
+    stageOverride: base.stageOverride ?? build.stage,
+    obtained: true as const,
+    minGreater: (base.minGreater ?? 0) + 1,
+  };
+  if (mythic) {
+    return {
+      ...next,
+      rarity: 32,
+      quality: 'mythic',
+      ...(namedOnly(base) && build.journey ? { linkedTarget: true } : {}),
+    };
+  }
+  if (namedOnly(base)) {
+    if (base.linkedTarget || build.journey) next.linkedTarget = true;
+    if (base.rarity === 48) {
+      next.rarity = 16;
+      next.quality = 'unique';
+      next.watch = {
+        typeIds: base.typeIds,
+        specificIds: base.specificIds,
+        rarity: 32,
+      };
+    }
+  }
+  return next;
+}
+
+function replace(build: Build, item: Equipment, target: Equipment): Build {
   return {
     ...build,
-    equipment: build.equipment.map((s) => (s === item ? named : s)),
+    equipment: build.equipment.map((s) => (s === item ? target : s)),
   };
+}
+
+function watchDrops(item: Equipment) {
+  const w = item.watch;
+  if (!w) return [];
+  return w.specificIds.flatMap((uniqueId) =>
+    [16, 32]
+      .filter((q) => w.rarity & q)
+      .map((rarity) => ({
+        ...targetSample(item),
+        typeId: w.typeIds[0],
+        uniqueId,
+        rarity,
+        affixes: [],
+        greater: [],
+        ancestral: rarity === 32,
+      })),
+  );
+}
+
+export function previewActivity(
+  build: Build,
+  item: Equipment,
+  goal: 'pause' | 'resume',
+  combined?: Build,
+): Upgrade | { reason: string; overlap?: Overlap } {
+  const resume = goal === 'resume';
+  if (resume ? !item.paused || item.enabled : !item.enabled)
+    return {
+      reason: resume ? 'Choose a paused target.' : 'Choose an active target.',
+    };
+  const target = { ...item, enabled: resume };
+  if (resume) delete target.paused;
+  else target.paused = true;
+  const next = combined ?? replace(build, item, target);
+  if (
+    !next.equipment.some(
+      (s) => s.enabled && hasTarget(s) && !s.unresolved.length,
+    )
+  )
+    return { reason: 'Keep at least one active target in your filter.' };
+  const left = manualSetup(build, null);
+  const right = manualSetup(next, null);
+  if (JSON.stringify(left.skipped) !== JSON.stringify(right.skipped))
+    return { reason: 'Resolve the skipped slots before changing this item.' };
+  const active = resume ? right : left;
+  const inactive = resume ? left : right;
+  const current = resume ? target : item;
+  const isolated = manualSetup(active.preview, item.slot).filter.rules;
+  let overlap: Overlap | undefined;
+  const drops = [
+    ...probes(current, active.preview.equipment),
+    ...watchDrops(current),
+  ];
+  for (const drop of drops) {
+    if (
+      highlight(isolated, drop) === undefined ||
+      highlight(active.filter.rules, drop) === undefined
+    )
+      continue;
+    const other = outcome(inactive.filter.rules, drop);
+    if (other.appearance === 'Highlighted') {
+      overlap ??= diagnoseOverlap(
+        inactive.preview,
+        item,
+        drop,
+        other.first,
+        resume ? 'Resume' : 'Pause',
+      );
+      continue;
+    }
+    let keep: { item: Equipment; drop: Drop } | undefined;
+    if (resume) keep = { item: target, drop };
+    else
+      for (const peer of right.preview.equipment) {
+        if (!peer.enabled || !hasTarget(peer)) continue;
+        const survivor = [targetSample(peer), ...watchDrops(peer)].find(
+          (d) =>
+            highlight(left.filter.rules, d) !== undefined &&
+            highlight(right.filter.rules, d) !== undefined,
+        );
+        if (survivor) {
+          keep = { item: peer, drop: survivor };
+          break;
+        }
+      }
+    if (!keep)
+      return { reason: 'Keep an active highlight for another target.' };
+    return {
+      next,
+      goal,
+      exportPlan: right,
+      sample: describeDrop(drop, current),
+      missDrop: drop,
+      hitDrop: keep.drop,
+      before: outcome(left.filter.rules, drop),
+      after: outcome(right.filter.rules, drop),
+      hit: {
+        sample: describeDrop(keep.drop, keep.item),
+        result: outcome(right.filter.rules, keep.drop),
+      },
+      previousCount: left.filter.rules.length,
+      recolored: recoloredSlots(left, right, [item.slot]),
+    };
+  }
+  return overlap
+    ? { reason: overlap.slot + ' still highlights this drop.', overlap }
+    : {
+        reason: item.slot.startsWith('Charm')
+          ? 'Other Charm targets still cover these drops. Keep them open unless you have finished those Charms too.'
+          : 'Other rules already cover these drops. This change would leave their highlights unchanged.',
+      };
 }
 
 export function nextUpgrade(
   build: Build,
   slot: string,
-  goal: 'improve' | 'chase' = 'improve',
+  goal: SlotGoal = 'improve',
 ): Upgrade | { reason: string; overlap?: Overlap } {
   const item = build.equipment.find((s) => s.slot === slot);
   if (!build.stage) return { reason: 'Choose a gear stage first.' };
   if (build.unmatched === 'hide')
     return { reason: 'Switch to Show or Dim before tightening an item.' };
-  if (!item?.enabled || !hasTarget(item) || /Charm|Seal/.test(slot))
+  if (!item || !hasTarget(item) || item.action !== 2)
     return { reason: 'Choose an active gear target.' };
   if (item.unresolved.length)
     return { reason: 'Review the missing guide stats for this item first.' };
+  if (goal === 'pause' || goal === 'resume') {
+    try {
+      return previewActivity(build, item, goal);
+    } catch (error) {
+      return { reason: (error as Error).message };
+    }
+  }
+  if (!item.enabled || /Charm|Seal/.test(slot))
+    return { reason: 'Choose an active gear target.' };
   const index = stages.findIndex(
     (s) => s.id === (item.stageOverride ?? build.stage),
   );
   if (index < 0) return { reason: 'Choose a valid item stage first.' };
   const chase = goal === 'chase';
-  if (chase && !item.watch)
+  const mythic = goal === 'mythic';
+  const found = goal === 'found' || mythic;
+  if (
+    mythic &&
+    (item.watch?.rarity ?? item.rarity) !== 48 &&
+    !(item.obtained && item.rarity === 16 && item.watch?.rarity === 32)
+  )
+    return { reason: 'Choose a target with both Unique and Mythic versions.' };
+  if (found && !item.watch && (!item.specificIds.length || !(item.rarity & 48)))
+    return { reason: 'Choose a named Unique or Mythic target.' };
+  if (
+    found &&
+    (!item.watch || (item.obtained && !mythic)) &&
+    (item.minGreater ?? 0) >= rollLimit(item)
+  )
+    return {
+      reason:
+        'This item already requires the maximum number of Greater Affixes.',
+    };
+  if (chase && (!item.watch || item.obtained))
     return { reason: 'Choose an item with a linked named goal.' };
-  if (!chase && index === stages.length - 1)
+  if (!chase && !found && index === stages.length - 1)
     return { reason: 'This item is already at Final rolls.' };
   try {
     const left = manualSetup(build, null);
     const original = left.filter.rules;
     const isolated = manualSetup(build, slot).filter.rules;
-    const drops = probes(item, left.preview.equipment)
+    const drops = [
+      ...(found ? watchDrops(item) : []),
+      ...probes(item, left.preview.equipment),
+    ]
+      .flatMap((drop) =>
+        item.rarity === 48 && drop.uniqueId && drop.rarity === 32
+          ? [{ ...drop, rarity: 16 }, drop]
+          : [drop],
+      )
       .filter((d) => highlight(isolated, d) !== undefined)
       .sort(
         (a, b) =>
@@ -259,21 +450,35 @@ export function nextUpgrade(
     let overlap: Overlap | undefined;
     const candidates = chase
       ? [{ id: 'named', label: 'Named item only' }]
-      : stages.slice(index + 1);
+      : found
+        ? [{ id: 'found', label: 'Better named rolls' }]
+        : goal === 'final'
+          ? stages.slice(-1)
+          : stages.slice(index + 1);
     for (const stage of candidates) {
       const next = chase
-        ? chaseTarget(build, item)
-        : setSlotStage(build, slot, stage.id);
+        ? replace(build, item, chaseTarget(item))
+        : found
+          ? replace(build, item, obtainedTarget(build, item, mythic))
+          : setSlotStage(build, slot, stage.id);
       const target = next.equipment.find((s) => s.slot === slot)!;
+      if (
+        item.obtained &&
+        goal === 'improve' &&
+        (target.minGreater ?? 0) < (item.minGreater ?? 0)
+      )
+        continue;
       if (
         target.action !== item.action ||
         (!chase &&
+          !found &&
           ((target.rarity & item.rarity) !== target.rarity ||
             target.minimum < item.minimum ||
             target.greater < item.greater ||
             (target.minGreater ?? 0) < (item.minGreater ?? 0) ||
             (!target.ancestral && item.ancestral))) ||
-        item.affixes.some((a) => a.mode === 'required')
+        ((!found || (item.watch && !item.obtained)) &&
+          item.affixes.some((a) => a.mode === 'required'))
       )
         return {
           reason:
@@ -290,32 +495,23 @@ export function nextUpgrade(
       const stricter = manualSetup(next, slot).filter.rules;
       const hit = targetSample(target);
       const result = outcome(proposed, hit);
-      if (item.watch) {
-        for (const rarity of [16, 32].filter((q) => item.watch!.rarity & q)) {
-          for (const typeId of item.watch.typeIds) {
-            for (const uniqueId of item.watch.specificIds) {
-              const goalDrop = {
-                ...hit,
-                typeId,
-                uniqueId,
-                rarity,
-                ancestral: rarity === 32,
-                affixes: [],
-                greater: [],
-              };
-              if (
-                [isolated, original, stricter, proposed].some(
-                  (rules) => highlight(rules, goalDrop) === undefined,
-                )
-              )
-                return {
-                  reason:
-                    'The linked item would lose its highlight. Keep this slot unchanged.',
-                };
-            }
-          }
-        }
-      }
+      if (
+        (!found || (item.obtained && !mythic)) &&
+        watchDrops(item).some((drop) =>
+          [isolated, original, stricter, proposed].some(
+            (rules) => highlight(rules, drop) === undefined,
+          ),
+        )
+      )
+        return {
+          reason:
+            'The linked item would lose its highlight. Keep this slot unchanged.',
+        };
+      if (
+        found &&
+        watchDrops(target).some((d) => highlight(proposed, d) === undefined)
+      )
+        return { reason: 'The Mythic version would lose its highlight.' };
       if (
         !unchanged &&
         (highlight(stricter, hit) === undefined ||
@@ -340,15 +536,17 @@ export function nextUpgrade(
           );
           continue;
         }
-        const example = chase
-          ? hit
-          : (nearbyHits(drop, target).find(
-              (candidate) =>
-                highlight(stricter, candidate) !== undefined &&
-                outcome(proposed, candidate).appearance === 'Highlighted',
-            ) ?? hit);
+        const example =
+          chase || found
+            ? hit
+            : (nearbyHits(drop, target).find(
+                (candidate) =>
+                  highlight(stricter, candidate) !== undefined &&
+                  outcome(proposed, candidate).appearance === 'Highlighted',
+              ) ?? hit);
         return {
           next,
+          goal,
           exportPlan: right,
           sample: describeDrop(drop, target),
           missDrop: drop,

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-rc.12 (unpublished)
+
+- Personalize an imported profile before the first copy. Keep one slot broad while moving another straight to Final rolls.
+- Report a named find to look for better copies. A linked Unique can still lead to its Mythic version. Choose Found Mythic to focus on stronger Mythic rolls.
+- Pause finished gear, Charms or a Seal and resume the same targets later. Preview the changed drops before applying a batch.
+- Keep mixed selections, Undo and personalized targets through reloads and matching guide refreshes.
+
 ## 0.9.0-rc.11 (unpublished)
 
 - Start with a guide’s early gear and keep looking for its named endgame drops. If the guide lacks a clear starting setup, review suggestions separately.

@@ -2,13 +2,39 @@
   outline: 2px solid #c7a573;
   outline-offset: 1px;
 }
+.gear-update .upgrade-tile:focus-visible,
+.gear-update .slot-goals button:focus-visible {
+  outline: 2px solid #fff0c9;
+  outline-offset: 2px;
+}
+.gear-update .upgrade-tile[data-paused='true'][aria-pressed='false'] {
+  background: #171a1c;
+  border-style: dashed;
+}
+.gear-update .gear-talismans {
+  margin: 0 0 10px;
+  border-block: 1px solid #393937;
+}
+.gear-update .gear-talismans summary {
+  padding: 11px 4px;
+  line-height: 22px;
+  cursor: pointer;
+  color: #eed1a5;
+}
+.gear-update .gear-talismans .upgrade-tile {
+  min-height: 56px;
+}
+.gear-update .gear-choices > p {
+  color: #c6c4bf;
+  font-size: 14px;
+}
 .slot-goals {
   min-width: 0;
   padding: 0;
   border: 0;
   display: grid;
   gap: 10px;
-  margin-bottom: 16px;
+  margin: 0 0 12px;
 }
 .slot-goal-heading {
   display: flex;
@@ -17,15 +43,32 @@
   gap: 8px;
   color: #f5dab2;
 }
+.gear-update .slot-goal-heading small {
+  display: block;
+  color: #e8e5de;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
 .gear-update .slot-goal-heading button {
-  display: none;
+  min-height: 40px;
+  padding: 5px;
+  font-size: 14px;
+  color: #eac990;
+  flex-shrink: 0;
+  max-width: 48%;
+  white-space: normal;
 }
 .slot-goal-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .slot-goal-options button {
+  flex: 1 1 calc(50% - 3px);
+  min-width: 0;
   min-height: 44px;
   padding: 8px;
   white-space: normal;
@@ -34,7 +77,7 @@
   line-height: 1.3;
 }
 .slot-goal-options .named-goal {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
 }
 .slot-goal-options button[aria-pressed='true'] {
   background: #382d20;
@@ -63,6 +106,8 @@
   margin-bottom: 0;
 }
 .gear-update .upgrade-steps > div,
+.gear-update .upgrade-review,
+.gear-update .gear-choices,
 .gear-update .gear-grid > button {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -70,16 +115,27 @@
 .gear-update .upgrade-steps {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 }
-@media (max-width: 850px) {
-  .gear-update .slot-goal-heading button {
-    display: inline-flex;
-    min-height: 40px;
-    padding: 5px;
-    font-size: 14px;
-    color: #eac990;
-  }
+.gear-update .combined-updates {
+  margin-top: 12px;
+}
+.gear-update .combined-updates .upgrade-steps {
+  margin: 0 0 10px;
+}
+.gear-update .combined-updates details[open] > summary {
+  padding: 9px 0;
+}
+.gear-update .slot-goals button {
+  overflow-wrap: anywhere;
 }
 @media (max-width: 640px) {
+  .gear-update .manual-heading p {
+    max-height: 3em;
+    overflow: auto;
+  }
+  .gear-update .upgrade-actions > span {
+    overflow-y: auto;
+    max-height: 3em;
+  }
   .gear-update .upgrade-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -116,12 +116,17 @@ export function parseConfig(raw: string): Build {
       (s.quality !== undefined &&
         !['unique', 'mythic', 'either'].includes(s.quality)) ||
       typeof s.enabled !== 'boolean' ||
+      (s.paused !== undefined && (s.paused !== true || s.enabled)) ||
+      (s.obtained !== undefined && s.obtained !== true) ||
+      (s.linkedTarget !== undefined && s.linkedTarget !== true) ||
       (s.behavior !== undefined &&
         !['highlight', 'only'].includes(s.behavior)) ||
       !Array.isArray(s.typeIds) ||
       !s.typeIds.every(Number.isInteger) ||
       !Array.isArray(s.specificIds) ||
       !s.specificIds.every(Number.isInteger) ||
+      ((s.obtained || s.linkedTarget) &&
+        (!s.specificIds.length || ![16, 32, 48].includes(s.rarity))) ||
       (s.alternatives !== undefined && typeof s.alternatives !== 'boolean') ||
       !Array.isArray(s.affixes) ||
       s.affixes.length > 15 ||

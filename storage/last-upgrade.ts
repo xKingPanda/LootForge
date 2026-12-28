@@ -1,4 +1,4 @@
-import type { Build, Equipment } from '../types/index';
+import type { Build, Equipment, SlotGoals } from '../types/index';
 import { planUpgrades, type UpgradePlan } from '../filter/upgrade-plan';
 import { manualSetup } from '../filter/manual-setup';
 import { draftKey, revision } from './upgrade-draft';
@@ -12,11 +12,19 @@ export function saveLastUpgrade(before: Build, plan: UpgradePlan) {
   try {
     const items = plan.changes.map((c) => c.item);
     const names = items.map((s) => s.slot);
+    const goals: SlotGoals = {};
+    const chasing: string[] = [];
+    for (const { item, goal } of plan.changes) {
+      if (goal === 'chase') chasing.push(item.slot);
+      else if (goal && goal !== 'improve') goals[item.slot] = goal;
+    }
     localStorage.setItem(
       key(before),
       JSON.stringify({
         items,
-        revision: revision(plan.next, names),
+        chasing,
+        goals,
+        revision: revision(plan.next, names, chasing, goals),
         name: before.name,
         code: manualSetup(before, null).code,
       }),
@@ -33,6 +41,8 @@ export function lastUpgrade(build: Build) {
     if (!raw || raw.length > 500000) return null;
     const saved = JSON.parse(raw) as {
       items: Equipment[];
+      chasing?: string[];
+      goals?: SlotGoals;
       revision: string;
       code: string;
       name: string;
@@ -41,13 +51,14 @@ export function lastUpgrade(build: Build) {
     const names = saved.items.map((s) => s.slot);
     if (
       !names.length ||
+      new Set(names).size !== names.length ||
       names.length > build.equipment.length ||
       !names.every(
         (name) =>
           typeof name === 'string' &&
-          build.equipment.some((s) => s.slot === name && s.stageOverride),
+          build.equipment.some((s) => s.slot === name),
       ) ||
-      saved.revision !== revision(build, names)
+      saved.revision !== revision(build, names, saved.chasing, saved.goals)
     )
       return null;
     return {
@@ -63,19 +74,25 @@ export function lastUpgrade(build: Build) {
             JSON.stringify({ ...build, variants: undefined, equipment }),
           );
           // The saved code alone cannot prove the previous item requirements.
-          const chasing = saved.items
-            .filter(
-              (s) =>
-                s.watch &&
-                !build.equipment.find((current) => current.slot === s.slot)
-                  ?.watch,
-            )
-            .map((s) => s.slot);
-          const replay = planUpgrades(prior, names, chasing);
+          const chasing =
+            saved.chasing ??
+            saved.items
+              .filter(
+                (s) =>
+                  s.watch &&
+                  !build.equipment.find((current) => current.slot === s.slot)
+                    ?.watch,
+              )
+              .map((s) => s.slot);
+          const replay = planUpgrades(prior, names, chasing, saved.goals);
+          if (!('next' in replay)) return null;
+          const expected = replay.next.equipment.map((item) => {
+            if (saved.chasing || !chasing.includes(item.slot)) return item;
+            const { linkedTarget: _linked, ...legacy } = item;
+            return legacy;
+          });
           if (
-            !('next' in replay) ||
-            JSON.stringify(replay.next.equipment) !==
-              JSON.stringify(build.equipment) ||
+            JSON.stringify(expected) !== JSON.stringify(build.equipment) ||
             saved.code !== manualSetup(prior, null).code
           )
             return null;

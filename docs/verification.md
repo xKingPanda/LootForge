@@ -1,5 +1,12 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.12
+
+1. Import public guides into isolated sessions. Check every selectable profile. Compare the ordinary code and a personalized copy with the displayed text and Windows clipboard, then undo. Decode both versions. Check one actual changed match, a surviving target and other slots.
+2. Follow a linked dual-rarity goal on Starter. Report the Unique, require a second Greater Affix, then report the Mythic. Check ordinary and better copies of each rarity at every step.
+3. Mix a pause with Final rolls. Close, reload, resume and apply once. Reopen the profile and undo. Try a Charm and a Seal, including a shared requirement and an empty slot. Check Show, Dim, Hide review and a guide refresh.
+4. Keep the native pilot separate from clipboard and simulated-drop evidence.
+
 ## 0.9.0-rc.11
 
 1. Use fresh public guide links. Copy both the linked and starting profiles. Decode the clipboard and simulate each eligible Starter target without a Greater Affix. Check each named goal separately with no matching stats.

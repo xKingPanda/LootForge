@@ -60,17 +60,20 @@ export type NamedPick = {
 
 function namedPicks(plan: Plan, targets: Equipment[]) {
   const picks: NamedPick[] = [];
+  const seen = new Set<string>();
   const build = plan.preview;
   for (const item of targets.toSorted(
-    (a, b) => (b.priority ?? 0) - (a.priority ?? 0),
+    (a, b) =>
+      Number(!!a.obtained) - Number(!!b.obtained) ||
+      (b.priority ?? 0) - (a.priority ?? 0),
   )) {
     for (const target of [item.watch, item]) {
       if (!target?.specificIds.length) continue;
       for (const uniqueId of target.specificIds) {
         const unique = uniques.find((u) => u.ids.includes(uniqueId));
         const name = unique?.name;
-        if (!name || picks.some((p) => p.slot === item.slot && p.name === name))
-          continue;
+        const key = item.slot + ':' + name + ':' + target.rarity;
+        if (!name || seen.has(key)) continue;
         const typeId =
           target.typeIds.find((id) => id === unique.typeId) ??
           target.typeIds[0];
@@ -90,6 +93,26 @@ function namedPicks(plan: Plan, targets: Equipment[]) {
           if (plain.appearance === 'Highlighted')
             return { result: plain, sample: 'Any roll', rarity };
           if (watched) return;
+          if (
+            item.minGreater &&
+            !item.affixes.some((a) => a.mode !== 'ignored')
+          ) {
+            const result = outcome(plan.filter.rules, {
+              ...base,
+              rarity,
+              ancestral: true,
+            });
+            if (result.appearance === 'Highlighted')
+              return {
+                result,
+                rarity,
+                sample:
+                  item.minGreater +
+                  '+ Greater Affix' +
+                  (item.minGreater === 1 ? '' : 'es') +
+                  (item.minPower ? ' · Power ' + item.minPower + '+' : ''),
+              };
+          }
           for (const drop of comparisonSamples(item, typeId).map((c) => ({
             ...c.drop,
             uniqueId,
@@ -113,9 +136,13 @@ function namedPicks(plan: Plan, targets: Equipment[]) {
           .filter((h) => h !== undefined);
         const first = hits[0];
         if (!first) continue;
+        seen.add(key);
         const source =
           build.journey &&
-          (watched || !build.journey.starter || namedOnly(item))
+          (watched ||
+            item.linkedTarget ||
+            !build.journey.starter ||
+            namedOnly(item))
             ? build.journey.linked
             : build.variant;
         picks.push({
@@ -238,6 +265,7 @@ export function firstFilter(
         (slot) =>
           !/Charm|Seal/.test(slot) &&
           !gear.includes(slot) &&
+          !build.equipment.some((s) => s.slot === slot && s.paused) &&
           !plan.skipped.includes(slot),
       );
     const example = exampleFor(plan, regular, recent);

@@ -79,6 +79,20 @@ function sameItem(a: Equipment, b: Equipment) {
     a.quality === b.quality
   );
 }
+function sameWatch(a: Equipment['watch'], b: Equipment['watch']) {
+  return a && b
+    ? a.rarity === b.rarity &&
+        sameIds(a.typeIds, b.typeIds) &&
+        sameIds(a.specificIds, b.specificIds)
+    : a === b;
+}
+function supportsGoal(goal: Equipment, rarity: number) {
+  const required = goal.rarity | (goal.watch?.rarity ?? 0);
+  return (
+    rarity === required ||
+    (goal.obtained && rarity === 48 && (required === 16 || required === 32))
+  );
+}
 function fingerprint(s: Equipment) {
   return JSON.stringify([
     s.enabled,
@@ -119,7 +133,21 @@ function mergeProfile(
     const item = input.equipment.find((s) => s.slot === prior.slot);
     const original = baseline?.equipment.find((s) => s.slot === prior.slot);
     const label = prior.slot + ' · ';
-    if (JSON.stringify(prior.watch) !== JSON.stringify(item?.watch))
+    const personal = prior.paused || prior.obtained;
+    const identity: Equipment =
+      prior.obtained &&
+      !prior.linkedTarget &&
+      item &&
+      supportsGoal(prior, item.rarity)
+        ? {
+            ...prior,
+            watch: undefined,
+            rarity: item.rarity,
+            quality: item.quality,
+          }
+        : prior;
+    const watchChanged = !sameWatch(identity.watch, item?.watch);
+    if (watchChanged)
       changed(
         label +
           (item?.watch
@@ -127,14 +155,38 @@ function mergeProfile(
             : 'Linked target no longer available.'),
       );
     if (!item || !item.enabled || !hasTarget(item)) {
-      if (prior.enabled && hasTarget(prior))
+      if ((prior.enabled || prior.paused) && hasTarget(prior))
         changed(
           label + 'Target missing. Check the previous build for its settings.',
         );
       continue;
     }
-    if (!prior.enabled || !hasTarget(prior) || !sameItem(prior, item)) {
+    if (
+      (!prior.enabled && !prior.paused) ||
+      !hasTarget(prior) ||
+      !sameItem(identity, item)
+    ) {
       changed(label + 'New or different target. Using guide settings.');
+      continue;
+    }
+    const sameSource =
+      original &&
+      sameItem(original, identity) &&
+      fingerprint(original) === fingerprint(item) &&
+      old.season === fresh.season;
+    if (
+      personal &&
+      (old.season !== fresh.season ||
+        old.dataVersion !== fresh.dataVersion ||
+        watchChanged ||
+        (identity.specificIds.length && identity.rarity !== item.rarity) ||
+        (!sameSource &&
+          fingerprint({ ...identity, enabled: true }) !== fingerprint(item)))
+    ) {
+      changed(
+        label +
+          'Guide target changed. Using the new target until you review it.',
+      );
       continue;
     }
     item.stageOverride = prior.stageOverride;
@@ -143,18 +195,15 @@ function mergeProfile(
     item.priority = prior.priority;
     // Keep reviewed and manually edited stats if the source target did
     // not change. New notes still come from the fresh guide.
-    if (
-      original &&
-      sameItem(original, prior) &&
-      fingerprint(original) === fingerprint(item) &&
-      old.season === fresh.season
-    ) {
+    if (sameSource || personal) {
       const edited = structuredClone(prior);
-      if (item.watch) edited.watch = item.watch;
-      else delete edited.watch;
+      if (watchChanged) {
+        if (item.watch) edited.watch = item.watch;
+        else delete edited.watch;
+      }
       const notes = new Set([
         ...(item.notes || []),
-        ...(prior.notes || []).filter((n) => !original.notes?.includes(n)),
+        ...(prior.notes || []).filter((n) => !original?.notes?.includes(n)),
       ]);
       if (notes.size) edited.notes = [...notes];
       else delete edited.notes;
@@ -232,7 +281,7 @@ function rebuildSeasonProfiles(previous: Build, fresh: Build) {
       linkedBuild.season !== prior.season
     )
       throw Error(conflict);
-    const only = prior.equipment.filter(namedOnly);
+    const only = prior.equipment.filter((s) => s.linkedTarget || namedOnly(s));
     let active: Build;
     if (starter) {
       const plan = seasonStart(linkedBuild);
@@ -241,7 +290,7 @@ function rebuildSeasonProfiles(previous: Build, fresh: Build) {
       active = plan.next;
     } else {
       const slots = prior.equipment
-        .filter((s) => s.watch || only.includes(s))
+        .filter((s) => (s.watch && !s.obtained) || only.includes(s))
         .map((s) => s.slot);
       if (!slots.length) throw Error(conflict);
       active = suggestSeasonStart(linkedBuild, slots);
@@ -254,10 +303,13 @@ function rebuildSeasonProfiles(previous: Build, fresh: Build) {
         !target ||
         !sameIds(target.specificIds, goal.specificIds) ||
         !sameIds(target.typeIds, goal.typeIds) ||
-        target.rarity !== goal.rarity
+        !supportsGoal(goal, target.rarity)
       )
         throw Error(conflict);
-      next.equipment[i] = structuredClone(goal);
+      const restored = structuredClone(goal);
+      restored.enabled = true;
+      delete restored.paused;
+      next.equipment[i] = restored;
     }
     if (!starter) {
       const choices = active.variants!;

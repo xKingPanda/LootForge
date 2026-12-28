@@ -1,7 +1,7 @@
 import { slotsFor } from '../data/index';
-import type { Build } from '../types/index';
+import type { Build, SlotGoals } from '../types/index';
 import { manualSetup } from './manual-setup';
-import { planUpgrades, type UpgradePlan } from './upgrade-plan';
+import { planUpgrades, validGoals, type UpgradePlan } from './upgrade-plan';
 
 type Held = Exclude<ReturnType<typeof planUpgrades>, UpgradePlan>;
 export type FarmingPlan = {
@@ -18,6 +18,7 @@ export function farmingPlan(
   build: Build,
   slots: string[],
   chasing: string[] = [],
+  goals: SlotGoals = {},
 ): FarmingPlan {
   if (!build?.stage) return blocked('Choose a gear stage first.');
   if (
@@ -35,6 +36,7 @@ export function farmingPlan(
       !Array.isArray(slots) ||
       !slots.length ||
       !Array.isArray(chasing) ||
+      !validGoals(slots, chasing, goals) ||
       new Set(chasing).size !== chasing.length ||
       chasing.some((s) => !slots.includes(s)) ||
       !Array.isArray(build.equipment) ||
@@ -62,6 +64,9 @@ export function farmingPlan(
         build,
         all,
         chasing.filter((s) => all.includes(s)),
+        Object.fromEntries(
+          Object.entries(goals).filter(([slot]) => all.includes(slot)),
+        ),
       );
       if ('next' in trial) {
         result.offer = trial;
@@ -101,6 +106,7 @@ export function farmingPlan(
           result.offer.next,
           [h.slot],
           chasing.includes(h.slot) ? [h.slot] : [],
+          goals[h.slot] ? { [h.slot]: goals[h.slot] } : {},
         );
         if ('reason' in check) {
           h.reason = check.reason;

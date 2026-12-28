@@ -541,7 +541,7 @@ export function applyStage(
     categories: {},
     equipment: b.equipment.map((s) => {
       if (resetExceptions) return stageTarget(s, id);
-      if (b.stage && s.stageOverride) return structuredClone(s);
+      if (s.paused || (b.stage && s.stageOverride)) return structuredClone(s);
       return stagedSlot(s, id, s.stageOverride);
     }),
   };

@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -7,13 +7,9 @@ import {
   TrendingUp,
   X,
 } from 'lucide-react';
-import {
-  stages,
-  hasTarget,
-  hasBaseTarget,
-  uniques,
-  affixes,
-} from '@/data/index';
+import { hasTarget, uniques, affixes, talismanSets } from '@/data/index';
+import { goalName, goalOptions, progressLabel } from '@/filter/slot-goals';
+import { hasSealRequirements } from '@/filter/progression';
 import { requiresStarredGA } from '@/filter/target-policy';
 import type { ItemChange, UpgradePlan } from '@/filter/upgrade-plan';
 import { namedOnly } from '@/filter/upgrade';
@@ -22,7 +18,7 @@ import {
   readUpgradeSelection,
   saveUpgradeDraft,
 } from '@/storage/upgrade-draft';
-import { guideTitle, strictness } from './guide-labels';
+import { guideTitle } from './guide-labels';
 import type { CopiedFilter } from '@/storage/copied-filter';
 import { compactManualSetup, manualSetup } from '@/filter/manual-setup';
 import {
@@ -30,30 +26,49 @@ import {
   readManualProgress,
   type ManualProgress,
 } from '@/storage/manual-progress';
-import type { Build, Equipment } from '@/types/index';
+import type { Build, Equipment, SlotGoal, SlotGoals } from '@/types/index';
 import { Comparison } from './comparison';
 import { SlotIcon } from './equipment';
 
-function stageFor(build: Build, item: Equipment) {
-  return stages.find((s) => s.id === (item.stageOverride ?? build.stage));
-}
+const talisman = (item: Equipment) => /Charm|Seal/.test(item.slot);
 
-function watchName(item: Equipment) {
-  const id = item.watch?.specificIds[0];
-  return id && uniques.find((u) => u.ids.includes(id))?.name;
-}
+const actions: Record<SlotGoal, string> = {
+  improve: 'Good for now',
+  chase: 'Only chasing',
+  found: 'Found',
+  mythic: 'Found Mythic',
+  final: 'Final rolls',
+  pause: 'Done for now',
+  resume: 'Resume looking',
+};
 
-function stageName(build: Build, item: Equipment) {
-  if (namedOnly(item) || !hasBaseTarget(item)) return 'Named item only';
-  const stage = stageFor(build, item);
-  return strictness(stage?.id, stage?.label ?? build.preset);
+function goalLabel(goal: SlotGoal, item: Equipment, compact = false) {
+  if (goal === 'found') {
+    if (
+      item.obtained ||
+      (!item.watch && item.rarity === 48 && !namedOnly(item))
+    )
+      return (
+        'Require ' +
+        ((item.minGreater ?? 0) + 1) +
+        '+ GA on ' +
+        (item.rarity === 48
+          ? 'either'
+          : item.rarity === 32
+            ? 'Mythic'
+            : 'Unique')
+      );
+    if ((item.watch?.rarity ?? item.rarity) === 48) return 'Found Unique';
+  }
+  const name =
+    !compact && (goal === 'chase' || goal === 'found') ? goalName(item) : null;
+  return name ? actions[goal] + ' ' + name : actions[goal];
 }
 
 function itemHint(item: Equipment, gear: Equipment[]) {
-  const unique = uniques.find((u) => u.ids.includes(item.specificIds[0]));
-  if (unique) return unique.name;
-  const watched = watchName(item);
-  if (watched) return watched;
+  const named = goalName(item);
+  if (named) return named;
+  if (item.setId) return talismanSets.find((s) => s.id === item.setId)?.name;
   const others = gear.filter(
     (s) => s !== item && s.typeIds.some((id) => item.typeIds.includes(id)),
   );
@@ -93,21 +108,19 @@ export function UpgradeBar({
   draft: string[];
   onRevert?: () => void;
 }) {
-  const pins = stages.flatMap((stage) => {
-    const pinned = build.equipment.filter(
-      (s) => s.enabled && s.stageOverride === stage.id && !namedOnly(s),
-    );
-    return pinned.length
-      ? [
-          pinned.map((s) => s.slot).join(', ') +
-            ' · ' +
-            strictness(stage.id, stage.label),
-        ]
-      : [];
-  });
-  const named = build.equipment.filter((s) => s.enabled && namedOnly(s));
-  if (named.length)
-    pins.push(named.map((s) => s.slot).join(', ') + ' · Named item only');
+  const pins = build.equipment.filter(
+    (item) =>
+      item.paused || (item.enabled && (item.stageOverride || item.obtained)),
+  );
+  const paused = pins.filter((item) => item.paused).length;
+  const summary =
+    pins.length > 2
+      ? pins.length +
+        ' personalized slots' +
+        (paused ? ' · ' + paused + ' done for now' : '')
+      : pins
+          .map((item) => item.slot + ' · ' + progressLabel(build, item))
+          .join(' / ');
   return (
     <section className="upgrade-bar" aria-label="Gear progression">
       <div>
@@ -125,10 +138,9 @@ export function UpgradeBar({
         </strong>
         <span>
           {draft.length
-            ? 'Pending · ' + draft.join(', ')
-            : pins.length
-              ? pins.join(' / ')
-              : 'Update one or more targets as your gear improves.'}
+            ? 'Pending · ' +
+              (draft.length > 3 ? draft.length + ' slots' : draft.join(', '))
+            : summary || 'Update one or more targets as your gear improves.'}
         </span>
       </div>
       {onRevert && (
@@ -147,8 +159,28 @@ export function UpgradeBar({
   );
 }
 
-function changeSummary({ item, target }: ItemChange) {
-  if (namedOnly(target)) return watchName(item) + ' only';
+function changeSummary({ item, target, goal }: ItemChange) {
+  if (goal === 'pause')
+    return item.watch
+      ? 'Pause the entire slot, including ' + goalName(item)
+      : 'Stop highlighting this target';
+  if (goal === 'resume') return 'Restore the saved requirements';
+  if (namedOnly(target)) return goalName(item) + ' only';
+  if (goal === 'found' || goal === 'mythic') {
+    const count = target.minGreater ?? 1;
+    return (
+      (target.rarity === 48
+        ? 'Unique or Mythic '
+        : target.rarity === 32
+          ? 'Mythic '
+          : 'Unique ') +
+      goalName(target) +
+      ' · ' +
+      count +
+      '+ Greater Affix' +
+      (count === 1 ? '' : 'es')
+    );
+  }
   const changes = [];
   if (item.minimum !== target.minimum)
     changes.push(item.minimum + ' → ' + target.minimum + ' matching stats');
@@ -173,8 +205,10 @@ function Requirements({
   proposed?: boolean;
 }) {
   const active = item.affixes.filter((a) => a.mode !== 'ignored');
-  const label = stageName(build, item);
+  const label = progressLabel(build, item);
   const requirements = [
+    item.setId && talismanSets.find((s) => s.id === item.setId)?.name,
+    item.rarity === 4 && 'Rare',
     item.rarity === 12 && 'Rare or Legendary',
     item.rarity === 8 && 'Legendary',
     item.rarity === 16 && 'Unique',
@@ -197,12 +231,17 @@ function Requirements({
       <span className="manual-kicker">
         {proposed ? 'Next target' : 'Current target'}
       </span>
-      <h3>
-        {namedOnly(item)
-          ? uniques.find((u) => u.ids.includes(item.specificIds[0]))?.name
-          : label}
-      </h3>
-      <p>{requirements.join(' · ')}</p>
+      <h3>{!item.paused && namedOnly(item) ? goalName(item) : label}</h3>
+      {item.paused ? (
+        <p>Saved for later. Other slots can still match.</p>
+      ) : (
+        <>
+          <p>{requirements.join(' · ')}</p>
+          {item.obtained && item.watch?.rarity === 32 && (
+            <p>Any Mythic copy also qualifies.</p>
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -243,8 +282,10 @@ function PreviewChange({
   next: Build;
   change: ItemChange;
 }) {
-  const named = watchName(change.item);
-  const watch = change.item.watch;
+  const resume = change.goal === 'resume';
+  const pause = change.goal === 'pause';
+  const watch = change.target.watch;
+  const named = watch && goalName(change.target);
   return (
     <>
       <div className="upgrade-steps">
@@ -253,25 +294,36 @@ function PreviewChange({
         <Requirements item={change.target} build={next} proposed />
       </div>
       <div className="upgrade-drop">
-        <span className="manual-kicker">Loses its highlight · simulated</span>
-        <strong style={{ color: labelColor(change.before) }}>
+        <span className="manual-kicker">
+          {resume ? 'Highlight restored' : 'Loses its highlight'} · simulated
+        </span>
+        <strong
+          style={{ color: labelColor(resume ? change.after : change.before) }}
+        >
           {change.sample}
         </strong>
         <DropResult label="Before" result={change.before} />
         <DropResult label="After" result={change.after} />
-        <div className="remaining-match">
-          <span className="manual-kicker">Still highlighted · simulated</span>
-          <strong style={{ color: labelColor(change.hit.result) }}>
-            {change.hit.sample}
-          </strong>
-          {named && watch && (
-            <p>
-              {watch.rarity === 48
-                ? 'Unique and Mythic ' + named + ' stay highlighted.'
-                : named + ' stays highlighted.'}
-            </p>
-          )}
-        </div>
+        {!resume && (
+          <div className="remaining-match">
+            <span className="manual-kicker">
+              {pause ? 'Another target stays highlighted' : 'Still highlighted'}{' '}
+              · simulated
+            </span>
+            <strong style={{ color: labelColor(change.hit.result) }}>
+              {change.hit.sample}
+            </strong>
+            {named && watch && !pause && (
+              <p>
+                {watch.rarity === 48
+                  ? 'Unique and Mythic ' + named + ' stay highlighted.'
+                  : (watch.rarity === 32 ? 'Mythic ' : 'Unique ') +
+                    named +
+                    ' stays highlighted.'}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </>
   );
@@ -281,7 +333,9 @@ function checklistChanges(offer: UpgradePlan, saved: ManualProgress) {
   const slot = saved.slot;
   if (
     slot !== null &&
-    (offer.changes.length !== 1 || offer.changes[0].item.slot !== slot)
+    (offer.changes.length !== 1 ||
+      offer.changes[0].item.slot !== slot ||
+      offer.changes[0].target.paused)
   )
     return null;
   const plan = saved.compact
@@ -317,28 +371,57 @@ export function GearUpdate({
     action: Action,
     remaining: string[],
     chasing: string[],
+    goals?: SlotGoals,
   ) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [checklist] = useState(() => readManualProgress(build));
   const gear = build.equipment.filter(
-    (s) => s.enabled && hasTarget(s) && !/Charm|Seal/.test(s.slot),
+    (s) =>
+      (s.enabled || s.paused) &&
+      hasTarget(s) &&
+      (s.slot !== 'Seal' || hasSealRequirements(s)),
   );
+  const equipment = gear.filter((item) => !talisman(item));
+  const charms = gear.filter(talisman);
   const [selection, setSelection] = useState(() => readUpgradeSelection(build));
-  const { slots, chasing } = selection;
-  const chooseGoal = !!build.journey || gear.some((s) => s.watch);
-  const [focus, setFocus] = useState<string | undefined>(() => slots[0]);
-  const focused = chooseGoal ? gear.find((s) => s.slot === focus) : undefined;
-  const named = focused && watchName(focused);
+  const { slots, chasing, goals = {} } = selection;
+  const [focus, setFocus] = useState<{ slot: string } | undefined>(() =>
+    slots[0] ? { slot: slots[0] } : undefined,
+  );
+  const focused = gear.find((s) => s.slot === focus?.slot);
   const review = useRef<HTMLElement>(null);
   const choices = useRef<HTMLElement>(null);
+  const currentGoal = (slot: string) =>
+    slots.includes(slot)
+      ? chasing.includes(slot)
+        ? 'chase'
+        : (goals[slot] ?? 'improve')
+      : 'keep';
+  const activeGoal = focused && currentGoal(focused.slot);
+  const options = focused ? goalOptions(build, focused) : [];
+  const named =
+    focused &&
+    (focused.obtained || options.includes('mythic')) &&
+    goalName(focused);
+  useEffect(() => {
+    if (!focus) return;
+    const target = review.current;
+    if (!target) return;
+    target.scrollTop = 0;
+    target
+      .querySelector<HTMLButtonElement>('.slot-goals button[aria-pressed=true]')
+      ?.focus?.({ preventScroll: true });
+    if (window.matchMedia?.('(max-width: 850px)').matches)
+      target.scrollIntoView?.({ block: 'start' });
+  }, [focus]);
   const [unsaved, setUnsaved] = useState(false);
   const selected = useDeferredValue(selection);
   const pending = selected !== selection;
   const plan = useMemo(
     () =>
       selected.slots.length
-        ? farmingPlan(build, selected.slots, selected.chasing)
+        ? farmingPlan(build, selected.slots, selected.chasing, selected.goals)
         : null,
     [build, selected],
   );
@@ -352,26 +435,31 @@ export function GearUpdate({
   );
   const skipped = offer?.exportPlan.skipped ?? [];
   const manualFirst = !!edits && !hasCopy;
-  const update = (next: string[], goals: string[] = []) => {
-    setSelection({ slots: next, chasing: goals });
-    setUnsaved(!saveUpgradeDraft(build, next, goals));
+  const update = (
+    next: string[],
+    namedSlots: string[] = [],
+    overrides: SlotGoals = {},
+  ) => {
+    setSelection({ slots: next, chasing: namedSlots, goals: overrides });
+    setUnsaved(!saveUpgradeDraft(build, next, namedSlots, overrides));
   };
-  const choose = (slot: string, goal: 'keep' | 'improve' | 'chase') => {
+  const choose = (slot: string, goal: 'keep' | SlotGoal) => {
     const next = slots.filter((s) => s !== slot);
-    const goals = chasing.filter((s) => s !== slot);
+    const namedSlots = chasing.filter((s) => s !== slot);
+    const overrides = { ...goals };
+    delete overrides[slot];
     if (goal !== 'keep') next.push(slot);
-    if (goal === 'chase') goals.push(slot);
-    update(next, goals);
+    if (goal === 'chase') namedSlots.push(slot);
+    else if (goal !== 'keep' && goal !== 'improve') overrides[slot] = goal;
+    update(next, namedSlots, overrides);
   };
-  const toggle = (slot: string) => {
-    if (!chooseGoal) {
-      choose(slot, slots.includes(slot) ? 'keep' : 'improve');
-      return;
-    }
-    setFocus(slot);
-    if (review.current) review.current.scrollTop = 0;
-    if (window.matchMedia?.('(max-width: 850px)').matches)
-      review.current?.scrollIntoView?.({ block: 'start' });
+  const select = (slot: string) => setFocus({ slot });
+  const backToSlots = () => {
+    const tile = choices.current?.querySelector<HTMLButtonElement>(
+      '[data-focused=true]',
+    );
+    tile?.focus?.();
+    tile?.scrollIntoView?.({ block: 'nearest' });
   };
   const close = () => {
     dialog.current?.close?.();
@@ -380,19 +468,61 @@ export function GearUpdate({
   const commit = (action: Action) => {
     if (!offer || pending) return;
     dialog.current?.close?.();
+    const remaining = held.map((h) => h.slot);
     apply(
       offer,
       action,
-      held.map((h) => h.slot),
-      held.filter((h) => chasing.includes(h.slot)).map((h) => h.slot),
+      remaining,
+      remaining.filter((slot) => chasing.includes(slot)),
+      Object.fromEntries(
+        Object.entries(goals).filter(([slot]) => remaining.includes(slot)),
+      ),
     );
   };
-  const available = (s: Equipment) =>
-    build.unmatched !== 'hide' &&
-    !s.unresolved.length &&
-    hasBaseTarget(s) &&
-    !namedOnly(s) &&
-    (!!s.watch || stageFor(build, s)?.id !== 'final');
+  const available = (s: Equipment) => goalOptions(build, s).length > 0;
+  const tiles = (items: Equipment[]) => (
+    <div className="gear-grid">
+      {items.map((item) => {
+        const name = item.slot;
+        const choice = currentGoal(name);
+        const active = choice !== 'keep';
+        const hint = itemHint(item, gear);
+        const unchanged = !pending && held.some((h) => h.slot === name);
+        const status = progressLabel(build, item);
+        return (
+          <button
+            key={name}
+            aria-label={name}
+            className="upgrade-tile"
+            aria-pressed={active}
+            data-held={unchanged}
+            data-focused={focused === item}
+            data-paused={!!item.paused}
+            aria-describedby={'hint-' + name.replaceAll(' ', '-')}
+            title={targetName(item) + ' · ' + status}
+            disabled={!available(item)}
+            onClick={() => select(name)}
+          >
+            <SlotIcon slot={name} size={23} />
+            <span>
+              <strong>{name}</strong>
+              <span id={'hint-' + name.replaceAll(' ', '-')}>
+                {unchanged
+                  ? 'Unchanged'
+                  : item.unresolved.length
+                    ? 'Needs review'
+                    : active
+                      ? goalLabel(choice, item, true)
+                      : status}
+                {hint && <small>{hint}</small>}
+              </span>
+            </span>
+            {active && <Check size={16} aria-hidden="true" />}
+          </button>
+        );
+      })}
+    </div>
+  );
   const applyLabel = held.length
     ? 'Apply ' + count + ' of ' + slots.length
     : count > 1
@@ -431,9 +561,7 @@ export function GearUpdate({
         >
           <div className="gear-count">
             <strong>
-              {slots.length
-                ? slots.length + ' selected'
-                : 'Select the gear you upgraded'}
+              {slots.length ? slots.length + ' selected' : 'Choose a slot'}
             </strong>
             <button
               className="bare"
@@ -446,46 +574,21 @@ export function GearUpdate({
               Clear all
             </button>
           </div>
-          <div className="gear-grid">
-            {gear.map((item) => {
-              const name = item.slot;
-              const active = slots.includes(name);
-              const hint = itemHint(item, gear);
-              const unchanged = !pending && held.some((h) => h.slot === name);
-              return (
-                <button
-                  key={name}
-                  aria-label={name}
-                  className="upgrade-tile"
-                  aria-pressed={active}
-                  data-held={unchanged}
-                  data-focused={focused === item}
-                  aria-describedby={'hint-' + name.replaceAll(' ', '-')}
-                  title={targetName(item) + ' · ' + stageName(build, item)}
-                  disabled={!available(item)}
-                  onClick={() => toggle(name)}
-                >
-                  <SlotIcon slot={name} size={23} />
-                  <span>
-                    <strong>{name}</strong>
-                    <span id={'hint-' + name.replaceAll(' ', '-')}>
-                      {unchanged
-                        ? 'Unchanged'
-                        : item.unresolved.length
-                          ? 'Needs review'
-                          : active && chooseGoal
-                            ? chasing.includes(name)
-                              ? 'Named item only'
-                              : 'Good for now'
-                            : stageName(build, item)}
-                      {hint && <small>{hint}</small>}
-                    </span>
-                  </span>
-                  {active && <Check size={16} aria-hidden="true" />}
-                </button>
-              );
-            })}
-          </div>
+          {!!equipment.length && tiles(equipment)}
+          {!!charms.length && (
+            <details
+              className="gear-talismans"
+              open={
+                !equipment.length ||
+                charms.some(
+                  (item) => slots.includes(item.slot) || focused === item,
+                )
+              }
+            >
+              <summary>Talismans · {charms.length}</summary>
+              {tiles(charms)}
+            </details>
+          )}
           {unsaved ? (
             <p role="alert">Couldn’t save your selection on this device.</p>
           ) : (
@@ -509,50 +612,43 @@ export function GearUpdate({
               aria-label={focused.slot + ' goal'}
             >
               <div className="slot-goal-heading">
-                <strong>{focused.slot}</strong>
-                <button
-                  className="bare"
-                  onClick={() =>
-                    choices.current?.scrollIntoView?.({ block: 'start' })
-                  }
-                >
+                <strong>
+                  {focused.slot} · {progressLabel(build, focused)}
+                  {named && <small>{named}</small>}
+                </strong>
+                <button className="bare" onClick={backToSlots}>
                   Choose another slot
                 </button>
               </div>
               <div className="slot-goal-options">
                 <button
-                  aria-pressed={!slots.includes(focused.slot)}
+                  aria-pressed={activeGoal === 'keep'}
                   onClick={() => choose(focused.slot, 'keep')}
                 >
-                  Still looking
+                  {focused.paused ? 'Keep paused' : 'Still looking'}
                 </button>
-                {stageFor(build, focused)?.id !== 'final' && (
+                {options.map((goal) => (
                   <button
-                    aria-pressed={
-                      slots.includes(focused.slot) &&
-                      !chasing.includes(focused.slot)
+                    key={goal}
+                    aria-pressed={activeGoal === goal}
+                    className={
+                      (goal === 'found' && !named) || goal === 'chase'
+                        ? 'named-goal'
+                        : undefined
                     }
-                    onClick={() => choose(focused.slot, 'improve')}
+                    onClick={() => choose(focused.slot, goal)}
                   >
-                    Good for now
+                    {goalLabel(goal, focused)}
                   </button>
-                )}
-                {named && (
-                  <button
-                    className="named-goal"
-                    aria-pressed={chasing.includes(focused.slot)}
-                    onClick={() => choose(focused.slot, 'chase')}
-                  >
-                    Only chasing {named}
-                  </button>
-                )}
+                ))}
               </div>
-              {!slots.includes(focused.slot) && (
+              {activeGoal === 'keep' && (
                 <p>
-                  Keep the current filter for this slot.
-                  {stageFor(build, focused)?.id !== 'final'
-                    ? ' Choose Good for now to preview a stricter match.'
-                    : ''}
+                  {focused.paused
+                    ? 'Resume looking to bring back your previous rules.'
+                    : options.includes('improve')
+                      ? 'Good for now previews a stricter match. Done for now pauses this target.'
+                      : 'Done for now pauses this target. You can resume it later.'}
                 </p>
               )}
             </fieldset>
@@ -562,9 +658,11 @@ export function GearUpdate({
           ) : !plan ? (
             focused ? (
               <output className="upgrade-no-change">
-                {hasCopy && !previous
-                  ? 'Keep playing. Your filter already covers this. No new code needed.'
-                  : 'Your current targets stay in place.'}
+                {focused.paused
+                  ? 'This target stays paused.'
+                  : hasCopy && !previous
+                    ? 'Your filter already covers this. No new code needed.'
+                    : 'Your current targets stay in place.'}
               </output>
             ) : (
               <div className="upgrade-empty">
@@ -572,16 +670,14 @@ export function GearUpdate({
                 <h3>
                   {gear.some(available)
                     ? 'One filter for all your upgrades'
-                    : 'No items ready to tighten'}
+                    : 'No items ready to change'}
                 </h3>
                 <p>
                   {build.unmatched === 'hide'
-                    ? 'Switch to Show or Dim before tightening items.'
+                    ? 'Switch to Show or Dim before changing items.'
                     : gear.some(available)
-                      ? chooseGoal
-                        ? 'Choose a slot, then decide what to keep looking for. Review all changes together.'
-                        : 'Select one or more items to preview a stricter match for each.'
-                      : 'Review unresolved items in the editor. Items at Final rolls are already at the tightest stage.'}
+                      ? 'Choose a slot and set your next target. Review the drops that change before you apply.'
+                      : 'Review your targets in the editor.'}
                 </p>
                 {!!checklist?.entered && (
                   <p>We’ll also check which manual rules you can keep.</p>
@@ -609,10 +705,8 @@ export function GearUpdate({
                         {peer &&
                           available(peer) &&
                           !slots.includes(peer.slot) && (
-                            <button onClick={() => toggle(peer.slot)}>
-                              {chooseGoal
-                                ? 'Review ' + peer.slot
-                                : 'Include ' + peer.slot + ' in preview'}
+                            <button onClick={() => select(peer.slot)}>
+                              Review {peer.slot}
                             </button>
                           )}
                       </>
@@ -635,8 +729,8 @@ export function GearUpdate({
                         <summary>
                           <strong>{targetName(change.item)}</strong>
                           <span>
-                            {stageName(build, change.item)} →{' '}
-                            {stageName(offer.next, change.target)}
+                            {progressLabel(build, change.item)} →{' '}
+                            {progressLabel(offer.next, change.target)}
                           </span>
                           <span className="gear-delta">
                             {changeSummary(change)}
@@ -651,9 +745,9 @@ export function GearUpdate({
                     ))}
                   </div>
                   <p>
-                    {offer.changes.some((c) => namedOnly(c.target))
-                      ? 'Named items stay highlighted at every gear stage. Undo upgrades restores your previous targets.'
-                      : 'These items keep their new stages until you choose Follow build.'}{' '}
+                    {offer.changes.some((c) => c.target.paused)
+                      ? 'Paused targets keep their settings. Choose Resume looking to restore them.'
+                      : 'Undo upgrades restores the previous settings.'}{' '}
                     Other targets stay the same.
                   </p>
                   {!!offer.recolored.length && (

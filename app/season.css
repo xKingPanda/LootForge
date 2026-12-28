@@ -33,6 +33,34 @@
 .quick-visibility button:hover:not(:disabled) {
   border-color: #b19564;
 }
+.quick-tuning {
+  display: flex;
+  gap: 4px 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.quick-tuning > details {
+  flex: 1 1 auto;
+}
+.quick-tuning > button.bare {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 0;
+  color: #f7ddae;
+  font-size: 14px;
+  min-height: 36px;
+}
+.slot-paused {
+  color: #ead0a1;
+  font-size: 12px;
+}
+.paused-note {
+  margin: 0 0 12px;
+  color: #ead0a1;
+  font-size: 14px;
+}
 .quick-stage-settings summary,
 .guide-goals summary {
   cursor: pointer;

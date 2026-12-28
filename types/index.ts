@@ -5,7 +5,21 @@ export type AffixChoice = {
   mode?: 'required' | 'preferred' | 'ignored';
   priority?: number;
 };
+export type SlotGoal =
+  | 'improve'
+  | 'chase'
+  | 'found'
+  | 'mythic'
+  | 'final'
+  | 'pause'
+  | 'resume';
+export type SlotGoals = Partial<
+  Record<string, Exclude<SlotGoal, 'improve' | 'chase'>>
+>;
 export type Equipment = {
+  paused?: true;
+  obtained?: true;
+  linkedTarget?: true;
   slot: string;
   watch?: {
     typeIds: number[];

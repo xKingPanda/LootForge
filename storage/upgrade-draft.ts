@@ -1,5 +1,7 @@
-import { hasTarget, slotsFor, stages } from '../data/index';
-import type { Build } from '../types/index';
+import { slotsFor } from '../data/index';
+import { goalOptions } from '../filter/slot-goals';
+import { validGoals } from '../filter/upgrade-plan';
+import type { Build, SlotGoals } from '../types/index';
 
 export function draftKey(build: Build) {
   return (
@@ -21,9 +23,16 @@ export function revision(
   build: Build,
   slots: string[],
   chasing: string[] = [],
+  goals: SlotGoals = {},
 ) {
   const { variants, name: _name, warnings: _warnings, ...active } = build;
-  const text = JSON.stringify([variants?.activeId, active, slots, ...chasing]);
+  const text = JSON.stringify([
+    variants?.activeId,
+    active,
+    slots,
+    ...chasing,
+    ...(Object.keys(goals).length ? [goals] : []),
+  ]);
   let a = 0x811c9dc5;
   let b = 5381;
   for (let i = 0; i < text.length; i++) {
@@ -38,6 +47,7 @@ function validSlots(
   build: Build,
   slots: unknown,
   chasing: string[],
+  goals: SlotGoals,
 ): slots is string[] {
   if (
     !Array.isArray(slots) ||
@@ -45,6 +55,7 @@ function validSlots(
     !Array.isArray(chasing) ||
     new Set(chasing).size !== chasing.length ||
     !chasing.every((slot) => slots.includes(slot)) ||
+    !validGoals(slots, chasing, goals) ||
     slots.length > build.equipment.length ||
     new Set(slots).size !== slots.length ||
     !build.stage ||
@@ -53,21 +64,11 @@ function validSlots(
     return false;
   const allowed = slotsFor(build.class, build.weaponMode);
   return slots.every((slot) => {
-    if (!allowed.some((s) => s.slot === slot) || /Charm|Seal/.test(slot))
-      return false;
+    if (!allowed.some((s) => s.slot === slot)) return false;
     const matches = build.equipment.filter((s) => s.slot === slot);
-    const [item] = matches;
+    const goal = chasing.includes(slot) ? 'chase' : (goals[slot] ?? 'improve');
     return (
-      matches.length === 1 &&
-      item.enabled &&
-      hasTarget(item) &&
-      !item.unresolved.length &&
-      (chasing.includes(slot)
-        ? !!item.watch
-        : stages.some(
-            (s) =>
-              s.id === (item.stageOverride ?? build.stage) && s.id !== 'final',
-          ))
+      matches.length === 1 && goalOptions(build, matches[0]).includes(goal)
     );
   });
 }
@@ -75,16 +76,24 @@ function validSlots(
 export function readUpgradeSelection(build: Build): {
   slots: string[];
   chasing: string[];
+  goals?: SlotGoals;
 } {
   try {
     const raw = localStorage.getItem(draftKey(build));
     if (raw) {
-      const { slots, chasing = [], revision: stamp } = JSON.parse(raw);
+      const {
+        slots,
+        chasing = [],
+        goals = {},
+        revision: stamp,
+      } = JSON.parse(raw);
       if (
-        validSlots(build, slots, chasing) &&
-        stamp === revision(build, slots, chasing)
+        validSlots(build, slots, chasing, goals) &&
+        stamp === revision(build, slots, chasing, goals)
       )
-        return { slots, chasing };
+        return Object.keys(goals).length
+          ? { slots, chasing, goals }
+          : { slots, chasing };
     }
   } catch {}
   return { slots: [], chasing: [] };
@@ -98,6 +107,7 @@ export function saveUpgradeDraft(
   build: Build,
   slots: string[],
   chasing: string[] = [],
+  goals: SlotGoals = {},
 ): boolean {
   const key = draftKey(build);
   try {
@@ -105,13 +115,14 @@ export function saveUpgradeDraft(
       localStorage.removeItem(key);
       return true;
     }
-    if (validSlots(build, slots, chasing)) {
+    if (validSlots(build, slots, chasing, goals)) {
       localStorage.setItem(
         key,
         JSON.stringify({
           slots,
           chasing,
-          revision: revision(build, slots, chasing),
+          goals: Object.keys(goals).length ? goals : undefined,
+          revision: revision(build, slots, chasing, goals),
         }),
       );
       return true;
