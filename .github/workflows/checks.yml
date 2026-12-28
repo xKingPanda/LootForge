@@ -69,7 +69,11 @@ jobs:
           }
           node scripts/catalog-check.mjs "../Test package/release.json"
           if ($LASTEXITCODE) { throw "Package catalog mismatch" }
-          node scripts/readiness.mjs "../Test package" >> $env:GITHUB_STEP_SUMMARY
+          node scripts/evidence.mjs "../Test package" "../$filename" "../Moderator"
+          if ($LASTEXITCODE) { throw "Observation forms do not match this ZIP" }
+          node scripts/usability-test.mjs "../Moderator"
+          if ($LASTEXITCODE) { throw "Archive-specific moderator tests failed" }
+          node scripts/readiness.mjs "../Test package" "../Moderator" "../$filename" >> $env:GITHUB_STEP_SUMMARY
           if ($LASTEXITCODE) { throw "Readiness report could not be generated" }
           $checksum = (Get-FileHash "../$filename").Hash.ToLowerInvariant()
           "filename=$filename" >> $env:GITHUB_OUTPUT

@@ -30,17 +30,20 @@ function open(localStorage = storage) {
     accept = true,
     copied,
     download;
-  const create = document.createElement.bind(document);
-  document.createElement = (tag) => {
-    const el = create(tag);
-    if (tag === 'a')
-      el.click = () => {
-        download = el.download;
-      };
-    return el;
-  };
   runInNewContext(document.querySelector('script').textContent, {
-    document,
+    document: {
+      getElementById: byId,
+      querySelectorAll: (selector) => document.querySelectorAll(selector),
+      addEventListener: document.addEventListener.bind(document),
+      createElement(tag) {
+        assert.equal(tag, 'a');
+        return {
+          click() {
+            download = this.download;
+          },
+        };
+      },
+    },
     localStorage,
     navigator: {
       clipboard: {
@@ -217,7 +220,7 @@ test('return evidence separates reminders, assistance, missing data and observed
   assert.equal(data.size, 0);
 });
 
-test('existing first-run fields restore without manufacturing a second visit', () => {
+test('legacy first-run fields restore only on an unbound sheet', () => {
   const key = 'loot-forge-study-v1:' + open().byId('candidate').textContent;
   data.set(
     key,
@@ -232,6 +235,12 @@ test('existing first-run fields restore without manufacturing a second visit', (
     }),
   );
   const old = open();
+  if (old.byId('archive')) {
+    assert.equal(old.report().sha256, old.byId('archive').textContent);
+    assert.equal(old.report().records.length, 0);
+    assert.ok(data.has(key));
+    return;
+  }
   assert.equal(old.report().records[0].seconds.export, 45);
   assert.equal(old.report().independent, 1);
   assert.equal(old.report().followUp.pending, 1);

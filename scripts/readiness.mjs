@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createHash } from 'node:crypto';
+import { checkedArchive } from './evidence.mjs';
 
 const okSafety = 'No unintended hides observed';
 const proof =
@@ -39,7 +39,16 @@ export function evaluate({
   const clean = /^[0-9a-f]{40}$/.test(commit);
   check('Clean source commit', clean);
   const [name, patch, ...rows] = game.trim().split(/\r?\n/);
+  const hasZip = typeof archive === 'string' && /^[a-f0-9]{64}$/.test(archive);
+  const pilotBound =
+    hasZip &&
+    rows[keys.length] === 'ZIP SHA-256 ' + archive &&
+    !rows
+      .slice(keys.length + 1)
+      .some((line) => line.startsWith('ZIP SHA-256 '));
+  check('Game report identifies the tested ZIP', pilotBound);
   const sameGame =
+    pilotBound &&
     name === title &&
     /^Game (?:PC[ ,·-]+)?\d+\.\d+\.\d+\.\d+(?:[ ,·-]+(?:PC|Windows))?$/i.test(
       patch,
@@ -66,10 +75,11 @@ export function evaluate({
         .slice(keys.length)
         .some((line) => keys.some((k) => line.startsWith(k + ' '))),
   );
+  const studyBound =
+    hasZip && study?.sha256 === archive && study.candidate === candidate;
+  check('Player study identifies the tested ZIP', studyBound);
   const players =
-    study?.candidate === candidate && Array.isArray(study.records)
-      ? study.records
-      : [];
+    studyBound && Array.isArray(study.records) ? study.records : [];
   const sessions =
     players.length === 5 &&
     new Set(players.map((p) => p.id)).size === 5 &&
@@ -116,7 +126,7 @@ export function evaluate({
     review?.commit === commit &&
     review?.source === source &&
     review?.build === catalog.build &&
-    /^[a-f0-9]{64}$/.test(archive) &&
+    hasZip &&
     archive === review?.sha256;
   check('Tested ZIP matches the reviewed SHA-256', bound);
   for (const [key, label] of Object.entries({
@@ -161,9 +171,7 @@ if (import.meta.main) {
     study: json('study.json'),
     review: json('review.json'),
     game: optional('game.txt'),
-    archive: zip
-      ? createHash('sha256').update(readFileSync(zip)).digest('hex')
-      : undefined,
+    archive: zip ? checkedArchive(dir, zip) : undefined,
   });
   console.log(report(result));
   if (strict && !result.ready) process.exitCode = 2;

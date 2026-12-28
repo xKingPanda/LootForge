@@ -2,6 +2,8 @@
 
 ## 0.9.0-rc.3
 
+The [release checklist](release.md#check-a-candidate) verifies the entire extraction before preparing the two observation forms. The regression suite packages identical files twice with different compression. It checks separate browser records, unchanged pilot codes and a strict hold when the archive and review change without matching observations. All test records are synthetic.
+
 For [Horadric equipment](season-update.md#horadric-gear-and-seals), compare the otherwise identical Legendary samples. Both use the same rules because the seasonal property has no verified native mapping. Check the warning on the confirmation and in the saved list. A Rare-only Hide rule should leave that warning out.
 
 For [manual entry](https://github.com/xKingPanda/LootForge/issues/15), compare the saved rule list with the decoded export. Confirm the actions, colors, thresholds and rule order. With a valid ring target and an unresolved Helm, require the full export to stop. Choose the partial export and check that the text names Helm, the ring matches only at the required threshold and no rule hides gear.

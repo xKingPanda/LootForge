@@ -30,11 +30,11 @@ Check the source season. A live link can still point to last season’s gear. Th
 
 ## First-time player study
 
-The [moderator guide](docs/usability.md) separates five real player sessions from simulations and in-game testing. No results are uploaded automatically.
+Follow the [moderator guide](docs/usability.md) to prepare offline forms for the exact ZIP before observing players. The bundled forms are for practice. No results are uploaded automatically.
 
 ## Test this candidate
 
-To try progression, open an example and choose **Gear plan**. For in-game testing after the client issue is fixed, open **Game pilot.html** in the extracted ZIP. It works offline. Follow the [client test plan](docs/game-pilot.md) and record the game patch. Hide remains experimental. [Changes](CHANGELOG.md)
+To try progression, open an example and choose **Gear plan**. After a client update or credible recovery, use **Game pilot.html** in the [moderator folder](docs/release.md#check-a-candidate). Follow the [client test plan](docs/game-pilot.md) and record the game patch. Hide remains experimental. [Changes](CHANGELOG.md)
 
 ## Create your first filter
 

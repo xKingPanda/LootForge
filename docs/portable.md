@@ -9,7 +9,7 @@ If you get a version conflict, exit the older copy first. If files are missing, 
 
 Open **Gear plan** to choose a slot and set its **Item stage**. Use **Refresh guide** on a linked build to review changes. Applying an update saves a separate copy in Saved builds. Choose **Compare last change** to inspect the simulated effects.
 
-The previously tested Diablo IV build 3.3.1.74542 rejected its own exported code. Keep your usual filter. After a game update, repeat the native control in **Game pilot.html** before trying generated codes. The pilot runs offline.
+The previously tested Diablo IV build 3.3.1.74542 rejected its own exported code. Keep your usual filter. After a game update, repeat the native control in **Game pilot.html** before trying generated codes. The pilot runs offline. For release observations, use the forms prepared for your exact ZIP. The bundled copies are for practice.
 
 The server accepts connections only on this PC. Planner imports and remote artwork need internet access. If a planner blocks requests, try importing a saved page.
 
