@@ -1,7 +1,7 @@
 import { validatedCode } from '../filter/codec';
-import { compile } from '../filter/compiler';
+import { compile, matchesPreviousCode } from '../filter/compiler';
 import { classicColors, isPickupMode } from '../filter/pickup';
-import { partialHighlights } from '../filter/partial';
+import { partialHighlights, partialTargets } from '../filter/partial';
 import { matchingRefreshProfiles } from '../importers/refresh';
 import type { Build } from '../types/index';
 import { parseConfig } from './index';
@@ -58,15 +58,20 @@ function matchesCopy(
 ): CopiedFilter | null {
   const full = compile(build);
   const partial = full.errors.length ? partialHighlights(build) : null;
-  if (full.errors.length && !partial) return null;
-  const expected = partial?.skipped ?? [];
+  const sameSlots = (expected: string[]) =>
+    skipped.length === expected.length &&
+    skipped.every((slot, i) => slot === expected[i]);
   if (
-    skipped.length !== expected.length ||
-    skipped.some((slot, i) => slot !== expected[i]) ||
-    code !== validatedCode(partial?.filter ?? full.filter)
+    (!full.errors.length || partial) &&
+    sameSlots(partial?.skipped ?? []) &&
+    code === validatedCode(partial?.filter ?? full.filter)
   )
-    return null;
-  return { build, code, skipped };
+    return { build, code, skipped };
+  const previous = skipped.length ? partialTargets(build) : null;
+  return sameSlots(previous?.skipped ?? []) &&
+    matchesPreviousCode(build, code, previous?.preview)
+    ? { build, code, skipped }
+    : null;
 }
 
 export function storedCopy(key: string | null) {

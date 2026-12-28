@@ -4,6 +4,7 @@ import './budget.test';
 import './allocation.test';
 import './pickup-key.test';
 import './season-start.test';
+import './seasonal-exports.test';
 import './season-targets.test';
 import './farm-routes.test';
 import './slot-goals.test';
@@ -49,6 +50,7 @@ import { requiresStarredGA } from '../filter/target-policy';
 import { d4builds } from '../importers/d4builds';
 import type { Rule } from '../types/index';
 import { targetSample } from '../filter/sample';
+import { unavailableItem } from '../filter/seasonal';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { DOMParser as TestDOMParser } from 'linkedom';
 import maxrollFixture from './fixtures/maxroll-cataclysm.json';
@@ -462,10 +464,21 @@ void test('Native tempering IDs and internal names are notes, never extra drop r
   assert.equal(s.notes?.filter((n) => n.startsWith('Tempering:')).length, 2);
   assert.ok(s.notes?.some((n) => n.startsWith('Item power:')));
 });
-void test('Seasonal Unique identities are searchable and generate native item conditions', () => {
+void test('the picker excludes disabled runewords at both rarities but preserves guide identities', () => {
+  const disabled = new Set(
+    seasonalUniques
+      .filter((item) => item.sourceKind === 'runeword')
+      .map((item) => Number(item.snoId)),
+  );
+  for (const cls of classes) {
+    const build = newBuild(cls);
+    const rows = targetResults(build, build.equipment[0], '');
+    assert.ok(!rows.some((r) => r.ids?.some((id) => disabled.has(id))), cls);
+  }
   for (const item of seasonalUniques) {
     const id = Number(item.snoId);
     assert.ok(findUnique(item.internalName)?.ids.includes(id));
+    if (disabled.has(id)) continue;
     let checked = false;
     for (const cls of classes) {
       const b = preset(newBuild(cls), 'Loose');
@@ -482,6 +495,35 @@ void test('Seasonal Unique identities are searchable and generate native item co
     }
     assert.ok(checked, item.internalName);
   }
+});
+void test('manual selection rejects stale runewords and retains active IDs without mutating the guide', () => {
+  const build = newBuild('Paladin');
+  const chest = build.equipment.find((s) => s.slot === 'Chest Armor')!;
+  const rows = targetResults(build, chest, 'Godly Plate of the Whale');
+  const active = rows.find((r) => r.rarity === 16)!;
+  assert.ok(active.ids?.length);
+  const enigma = findUnique('Runeword_Enigma')!;
+  for (const q of [
+    'Enigma',
+    'Mythic Enigma',
+    "Ancient's Pledge",
+    'Ancient’s Pledge',
+  ])
+    assert.deepEqual(targetResults(build, chest, q), []);
+  assert.ok(
+    targetResults(build, chest, 'Spirit').some((r) => r.kind === 'aspect'),
+  );
+  const before = structuredClone(build);
+  const stale = { ...active, ids: enigma.ids };
+  assert.throws(() => applyTarget(build, stale, chest.slot), /disabled/i);
+  const mixed = { ...active, ids: [...enigma.ids, ...active.ids] };
+  const applied = applyTarget(build, mixed, chest.slot).build;
+  assert.deepEqual(
+    applied.equipment.find((s) => s.slot === chest.slot)?.specificIds,
+    active.ids,
+  );
+  assert.deepEqual(build, before);
+  assert.ok(mixed.ids.length > active.ids.length);
 });
 void test('Maxroll recognizes known Uniques without Unique in their internal name', () => {
   for (const [internal, slot] of [
@@ -3493,12 +3535,12 @@ void test('Validated Mobalytics progression variants highlight targets and prese
         validatedCode(result.filter);
         for (const s of configured.equipment.filter(
           (s) => s.enabled && s.slot !== 'Seal',
-        ))
-          assert.equal(
-            previewDrop(result.filter.rules, targetSample(s)).rule?.visibility,
-            2,
-            s.slot,
-          );
+        )) {
+          const hit = previewDrop(result.filter.rules, targetSample(s)).rule;
+          if (s.specificIds.some(unavailableItem)) {
+            assert.notEqual(hit?.visibility, 2, s.slot);
+          } else assert.equal(hit?.visibility, 2, s.slot);
+        }
         const drop = {
           typeId: 446830,
           rarity: 1,

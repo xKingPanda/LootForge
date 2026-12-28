@@ -3,7 +3,8 @@ import test from 'node:test';
 import { applyStage } from '../data/index';
 import tables from '../data/farm-sources.json';
 import { seasonStart } from '../filter/season-start';
-import { farmPlan, routeFor, unavailableItem } from '../filter/farm-routes';
+import { farmPlan, routeFor } from '../filter/farm-routes';
+import { unavailableItem } from '../filter/seasonal';
 import { gateFor, selectRun, supplies } from '../filter/farm-run';
 import { carryFarmAccess, farmKey, readAccess } from '../storage/farm-access';
 import { refreshBuild } from '../importers/refresh';
@@ -230,7 +231,11 @@ void test('planning leaves the export unchanged and distinguishes the next quali
   assert.ok(plan.next.some((g) => g.route.id === 'council'));
   assert.ok(plan.next.some((g) => g.route.id === 'mephisto'));
   assert.ok(!plan.now.some((g) => g.route.id === 'council'));
-  assert.equal(plan.now.at(-1)?.route.id, 'disabled');
+  assert.ok(
+    ![...plan.now, ...plan.next]
+      .flatMap((g) => g.targets)
+      .some((t) => t.ids.some(unavailableItem)),
+  );
   assert.deepEqual(b, before);
   assert.equal(validatedCode(compile(b).filter), code);
   const upgraded = nextUpgrade(b, 'Boots', 'found');

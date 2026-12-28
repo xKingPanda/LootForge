@@ -16,10 +16,23 @@ import {
 } from '@/data/aspect-catalog';
 import uniqueCharms from '@/data/unique-charms.json';
 import mythicSeals from '@/data/mythic-seals.json';
-import seasonalUniques from '@/data/seasonal-uniques.json';
+import { liveIds } from '@/filter/seasonal';
 import itemSubtypes from '@/data/item-subtypes.json';
 import type { Build, Equipment } from '@/types/index';
 import { score, relevantMatches } from './search';
+const selectableUniques = uniques.map((u) => ({ ...u, ids: liveIds(u.ids) }));
+const searchKey = (name: string) =>
+  name
+    .trim()
+    .toLowerCase()
+    .replace(/^mythic\s+/, '')
+    .replaceAll('’', "'");
+const disabledNames = new Set(
+  selectableUniques.filter((u) => !u.ids.length).map((u) => searchKey(u.name)),
+);
+export function disabledSearch(slot: Equipment, query: string) {
+  return !/Charm|Seal/.test(slot.slot) && disabledNames.has(searchKey(query));
+}
 export type TargetResult = {
   key: string;
   name: string;
@@ -113,7 +126,7 @@ export function targetResults(
     });
   } else {
     const allowed = new Set(allowedTypes(build.class).map((t) => t.id));
-    for (const u of uniques.filter(
+    for (const u of selectableUniques.filter(
       (u) =>
         allowed.has(u.typeId!) &&
         u.ids.some((id) => {
@@ -134,17 +147,7 @@ export function targetResults(
           rarity,
           ids: u.ids,
           subtitle:
-            (seasonalUniques.some(
-              (item) =>
-                item.sourceKind === 'runeword' &&
-                u.ids.includes(Number(item.snoId)),
-            )
-              ? rarity === 32
-                ? 'Mythic Runeword'
-                : 'Runeword'
-              : rarity === 32
-                ? 'Mythic Unique'
-                : 'Unique') +
+            (rarity === 32 ? 'Mythic Unique' : 'Unique') +
             ' · ' +
             itemTypes.find((t) => t.id === u.typeId)?.name,
           rank: Math.max(
@@ -191,7 +194,10 @@ export function targetResults(
         });
     }
   }
-  return relevantMatches(result).sort(
+  const matches = disabledSearch(slot, query)
+    ? result.filter((r) => r.rank >= 80)
+    : relevantMatches(result);
+  return matches.sort(
     (a, b) => b.rank - a.rank || a.name.localeCompare(b.name),
   );
 }

@@ -3,7 +3,7 @@ import tables from '../data/farm-sources.json';
 import seals from '../data/mythic-seals.json';
 import charms from '../data/unique-charms.json';
 import legacy from '../data/current-uniques.json';
-import seasonal from '../data/seasonal-uniques.json';
+import { unavailableItem } from './seasonal';
 import type { Build } from '../types/index';
 import { seasonTargets, type SeasonTarget } from './season-targets';
 
@@ -93,19 +93,14 @@ for (const { items, kind, ...info } of tables.sources) {
   for (const id of items) byItem.set(id, route);
 }
 for (const u of legacy) byItem.set(Number(u.snoId), random);
-for (const item of seasonal)
-  if (item.sourceKind === 'runeword') byItem.set(Number(item.snoId), disabled);
 for (const item of seals) for (const id of item.ids) byItem.set(id, seal);
 byItem.set(2684354, annihilus);
 const charmIds = new Set(charms.flatMap((c) => c.ids));
 const torchId = 2684195;
 
-export function unavailableItem(id: number) {
-  return byItem.get(id) === disabled;
-}
-
 export function routeFor(target: SeasonTarget): FarmRoute {
   const ids = target.ids;
+  if (ids.length && ids.every(unavailableItem)) return disabled;
   if (!ids.length)
     return /^(Charm( |$)|Seal$)/.test(target.slot) ? talisman : ordinary;
   if (

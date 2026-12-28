@@ -18,6 +18,7 @@ import { decode, validatedCode } from './codec';
 import { previewDrop } from './preview';
 import { validWatch } from './progression';
 import { targetSample } from './sample';
+import { seasonalSlot } from './seasonal';
 
 const rolls: Record<
   number,
@@ -28,7 +29,7 @@ const starter =
 const midgame = /^mid[ -]?game$/i;
 const gear = (s: Equipment) => !/Charm|Seal/.test(s.slot);
 const usable = (s: Equipment) =>
-  s.enabled && gear(s) && !s.unresolved.length && hasTarget(s);
+  s.enabled && gear(s) && !s.unresolved.length && hasTarget(seasonalSlot(s));
 const linkedName = (b: Build) =>
   b.variants?.entries.find((v) => v.id === b.variants?.activeId)?.name ||
   b.variant ||
@@ -48,6 +49,7 @@ const compatible = (linked: Build, other?: Build): other is Build =>
   !other.journey;
 
 function namedGoal(linked: Build, slot: Equipment) {
+  slot = seasonalSlot(slot);
   if (
     !usable(slot) ||
     !slot.specificIds.length ||
@@ -87,7 +89,7 @@ function verify(next: Build) {
   const result = compile(next);
   if (result.errors.length) throw Error(result.errors[0]);
   const rules = decode(validatedCode(result.filter)).rules;
-  for (const item of next.equipment) {
+  for (const item of next.equipment.map(seasonalSlot)) {
     const { slot, watch } = item;
     if (!watch) continue;
     if (item.specificIds.length === 0 && item.affixes.length) {
@@ -237,14 +239,14 @@ export function seasonStart(linked: Build) {
   next.journey = { linked: name, starter: entry.name };
   const skipped: string[] = [];
   const watching: string[] = [];
-  for (const item of linked.equipment) {
+  for (const item of linked.equipment.map(seasonalSlot)) {
     if (!item.enabled || !gear(item) || !item.specificIds.length) continue;
     const goal = namedGoal(linked, item);
     const slot = next.equipment.find((s) => s.slot === item.slot);
     if (
       !goal ||
       !slot?.enabled ||
-      slot.unresolved.length ||
+      seasonalSlot(slot).unresolved.length ||
       !validWatch(next, { ...slot, watch: goal.watch })
     ) {
       skipped.push(goal?.name ?? item.slot);

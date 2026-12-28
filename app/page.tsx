@@ -15,6 +15,7 @@ import { readUpgradeDraft, saveUpgradeDraft } from '@/storage/upgrade-draft';
 import { lastUpgrade, saveLastUpgrade } from '@/storage/last-upgrade';
 import {
   carryCopiedFilters,
+  type CopiedFilter,
   copyKey,
   parseCopy,
   storedCopy,
@@ -124,6 +125,7 @@ import {
   needsChoice,
 } from '@/components/forge/variant-review';
 import { compile, hasGearTarget } from '@/filter/compiler';
+import { seasonalBuild, seasonalSlot } from '@/filter/seasonal';
 import { validatedCode, decode } from '@/filter/codec';
 import { parseConfig, download, saveCurrent } from '@/storage/index';
 import {
@@ -322,7 +324,7 @@ export default function Home() {
       label: string;
       body: React.ReactNode;
       action: () => void;
-      comparison?: { before: Build; after: Build };
+      comparison?: { before: Build; after: Build; copy?: CopiedFilter };
       collapseComparison?: boolean;
     } | null>(null),
     [result, setResult] = useState<{
@@ -768,7 +770,9 @@ export default function Home() {
       return false;
     const entry = library.find((s) => s.snapshot.id === build.id);
     if (!entry)
-      return savedOnly || !(configured || build.source || loadedFile) || save();
+      return (
+        savedOnly || !(originalSlots || build.source || loadedFile) || save()
+      );
     const current = JSON.stringify(build);
     if (current === JSON.stringify(entry.draft ?? entry.snapshot)) return true;
     const draft =
@@ -1122,7 +1126,7 @@ export default function Home() {
     const label =
       target &&
       !hasGearTarget(target) &&
-      target.equipment.some((s) => s.enabled && hasTarget(s))
+      seasonalBuild(target).equipment.some((s) => s.enabled && hasTarget(s))
         ? v.name + ' · Talismans only'
         : variantLabel(target, v.name);
     return target &&
@@ -1196,7 +1200,11 @@ export default function Home() {
   const hideCount = compiled.filter.rules.filter(
     (r) => r.visibility === 3,
   ).length;
-  const configured = build.equipment.filter(
+  const originalSlots = build.equipment.filter(
+    (s) => s.enabled && hasTarget(s),
+  ).length;
+  const active = seasonalBuild(build);
+  const configured = active.equipment.filter(
     (s) => s.enabled && hasTarget(s),
   ).length;
   const setupFilter = partial?.filter ?? compiled.filter;
@@ -1242,7 +1250,11 @@ export default function Home() {
             title: 'Changes since copy',
             body: 'Last successful copy → current filter',
             label: 'Done',
-            comparison: { before: lastCopy.build, after: build },
+            comparison: {
+              before: lastCopy.build,
+              after: build,
+              copy: lastCopy,
+            },
             action: () => {},
           })
         }
@@ -1325,7 +1337,7 @@ export default function Home() {
     setUrl(build.source || '');
     setMode(quick ? 'quick' : 'manual');
   };
-  const switching = !!(configured || build.source || loadedFile);
+  const switching = !!(originalSlots || build.source || loadedFile);
   const resumes = importing && url ? matchingBuilds(url, build, saved) : [];
   const resumeBuild = (candidate: Build) => {
     if (storageConflict || busy) return;
@@ -1437,7 +1449,9 @@ export default function Home() {
       </button>
     ));
   const farmButton =
-    build.stage && (configured > 0 || build.equipment.some((s) => s.paused)) ? (
+    build.stage &&
+    (configured > 0 ||
+      active.equipment.some((s) => s.paused && hasTarget(s))) ? (
       <button
         type="button"
         className="farm-trigger"
@@ -2018,7 +2032,9 @@ export default function Home() {
                                 )}
                                 {variantTitle(v)}
                                 {variantBuild(v)?.equipment.some(
-                                  (s) => s.enabled && s.unresolved.length > 0,
+                                  (s) =>
+                                    s.enabled &&
+                                    seasonalSlot(s).unresolved.length > 0,
                                 ) && (
                                   <span
                                     className="review-mark"
@@ -2079,7 +2095,7 @@ export default function Home() {
                         value={build.class}
                         options={options(classes)}
                         onChange={(cls) =>
-                          configured && cls !== build.class
+                          originalSlots && cls !== build.class
                             ? setConfirm({
                                 title: 'Replace this loadout?',
                                 label: 'Replace loadout',
@@ -2209,7 +2225,7 @@ export default function Home() {
                         </button>
                       )}
                       {farmButton}
-                      {build.stage && <GearPlan build={build} />}
+                      {build.stage && <GearPlan build={active} />}
                       {!lastCopy &&
                         !draft.length &&
                         !rollback &&
@@ -2329,7 +2345,7 @@ export default function Home() {
                             </p>
                           )}
                           <p className="source-stats">
-                            <span>{configured} slots</span>
+                            <span>{originalSlots} slots</span>
                             <span>
                               {build.equipment.reduce(
                                 (count, slot) =>

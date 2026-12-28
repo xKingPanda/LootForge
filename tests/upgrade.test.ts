@@ -14,7 +14,9 @@ import { outcome } from '../filter/export-check';
 import { manualSetup } from '../filter/manual-setup';
 import { partialHighlights } from '../filter/partial';
 import { targetSample } from '../filter/sample';
+import { goalName, goalOptions } from '../filter/slot-goals';
 import { nextUpgrade, recoloredSlots } from '../filter/upgrade';
+import { planUpgrades } from '../filter/upgrade-plan';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import type { Build } from '../types/index';
 
@@ -228,6 +230,72 @@ function profile(slug: string, name: string) {
   const entry = build.variants!.entries.find((e) => e.name === name)!;
   return applyStage(switchVariant(build, entry.id), 'greater', 'show');
 }
+
+function enigmaGuide() {
+  const build = applyStage(
+    profile('shield-of-retribution-paladin', 'Endgame'),
+    'starter',
+  );
+  const chest = slot(build, 'Chest Armor');
+  assert.deepEqual(chest.specificIds, [2676290]);
+  return { build, chest };
+}
+
+void test('disabled gear cannot be updated, resumed or counted as the last active target', () => {
+  const { build, chest } = enigmaGuide();
+  assert.deepEqual(goalOptions(build, chest), []);
+  assert.equal(goalName(chest), undefined);
+  assert.ok('reason' in nextUpgrade(build, chest.slot, 'found'));
+  assert.deepEqual(slot(offer(build, 'Gloves').next, chest.slot), chest);
+  build.equipment = [chest, slot(build, 'Gloves')];
+  assert.deepEqual(nextUpgrade(build, 'Gloves', 'pause'), {
+    reason: 'Keep at least one active target in your filter.',
+  });
+  Object.assign(chest, { enabled: false, paused: true });
+  assert.deepEqual(goalOptions(build, chest), []);
+  assert.ok('reason' in nextUpgrade(build, chest.slot, 'resume'));
+});
+
+void test('a disabled watch leaves ordinary upgrades and pause available on the base', () => {
+  const { build, chest } = enigmaGuide();
+  chest.watch = {
+    specificIds: chest.specificIds,
+    typeIds: chest.typeIds,
+    rarity: 32,
+  };
+  chest.specificIds = [];
+  chest.rarity = 8;
+  assert.deepEqual(goalOptions(build, chest), ['improve', 'final', 'pause']);
+  assert.ok('reason' in nextUpgrade(build, chest.slot, 'chase'));
+  const { next, hitDrop, exportPlan } = offer(build, chest.slot);
+  assert.deepEqual(slot(next, chest.slot).watch, chest.watch);
+  assert.equal(slot(exportPlan.preview, chest.slot).watch, undefined);
+  assert.equal(
+    outcome(decode(exportPlan.code).rules, hitDrop).appearance,
+    'Highlighted',
+  );
+});
+
+void test('a surviving watch can be found without losing the original item for Undo', () => {
+  const { build, chest } = enigmaGuide();
+  const live = uniques.find(
+    (u) => u.typeId === chest.typeIds[0] && u.name === "Tyrael's Might",
+  )!;
+  chest.watch = { specificIds: live.ids, typeIds: chest.typeIds, rarity: 32 };
+  assert.equal(goalName(chest), live.name);
+  assert.deepEqual(goalOptions(build, chest), ['found', 'pause']);
+  assert.ok('reason' in nextUpgrade(build, chest.slot, 'improve'));
+  const original = structuredClone(chest);
+  const plan = planUpgrades(build, [chest.slot], [], { [chest.slot]: 'found' });
+  if ('reason' in plan) assert.fail(plan.reason);
+  const [change] = plan.changes;
+  assert.deepEqual(change.item, original);
+  assert.deepEqual(change.target.specificIds, live.ids);
+  assert.equal(change.target.minGreater, 1);
+  const copied = decode(plan.exportPlan.code).rules;
+  assert.equal(outcome(copied, change.hitDrop).appearance, 'Highlighted');
+  assert.notEqual(outcome(copied, change.missDrop).appearance, 'Highlighted');
+});
 
 void test('gear upgrades report automatic recolors and stop at a fixed 25-rule budget', () => {
   const guide = profile('blazing-scream-warlock', 'Endgame');

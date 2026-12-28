@@ -8,8 +8,8 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
-import { stages } from '@/data/index';
-import { unavailableItem } from '@/filter/farm-routes';
+import { hasTarget, stages } from '@/data/index';
+import { disabledNames, seasonalSlot } from '@/filter/seasonal';
 import { Cue, PickupKey } from './pickup-key';
 import { SeasonStart } from './season-start';
 import {
@@ -71,15 +71,11 @@ function Goal({ pick }: { pick: NamedPick }) {
         <span>
           {pick.rarities} · {pick.slot}
         </span>
-        {!unavailableItem(pick.itemId) && pick.condition !== 'Any roll' && (
+        {pick.condition !== 'Any roll' && (
           <span>{pick.sample.split(' · ' + pick.name + ' · ').at(-1)}</span>
         )}
       </div>
-      {unavailableItem(pick.itemId) ? (
-        <small>Disabled · S16</small>
-      ) : (
-        pick.condition === 'Any roll' && <small>Any roll</small>
-      )}
+      {pick.condition === 'Any roll' && <small>Any roll</small>}
     </div>
   );
 }
@@ -137,17 +133,9 @@ export function QuickFilter({
   const kind = rows[0]?.label.split(' · ')[0];
   const sameType =
     kind && rows.every(({ label }) => label.startsWith(kind + ' · '));
-  const picks =
-    'plan' in check
-      ? check.named.toSorted(
-          (a, b) =>
-            Number(unavailableItem(a.itemId)) -
-            Number(unavailableItem(b.itemId)),
-        )
-      : [];
-  const firstPick =
-    picks.find((p) => p.slot === example?.slot && !unavailableItem(p.itemId)) ??
-    picks[0];
+  const picks = 'plan' in check ? check.named : [];
+  const excluded = disabledNames(build);
+  const firstPick = picks.find((p) => p.slot === example?.slot) ?? picks[0];
   const otherPicks = picks.filter((p) => p !== firstPick);
   const sampleStage =
     'example' in check
@@ -259,7 +247,7 @@ export function QuickFilter({
                     }}
                   >
                     {value === 'show' ? <Eye size={16} /> : <Moon size={15} />}
-                    {value === 'show' ? 'Show' : 'Dim for salvage'}
+                    {value === 'show' ? 'Show' : 'Dim others'}
                   </button>
                 ))}
               </fieldset>
@@ -318,7 +306,13 @@ export function QuickFilter({
           </div>
           {'error' in check ? (
             <div className="quick-warning" role="alert">
-              {check.error} <button onClick={onReview}>Review in editor</button>
+              {excluded.length &&
+              !build.equipment.some(
+                (s) => s.enabled && hasTarget(seasonalSlot(s)),
+              )
+                ? 'Disabled · ' + excluded.join(', ')
+                : check.error}{' '}
+              <button onClick={onReview}>Review in editor</button>
             </div>
           ) : (
             <>
@@ -428,6 +422,11 @@ export function QuickFilter({
                     Left out of this filter · {check.plan.skipped.join(', ')}.{' '}
                     <button onClick={onReview}>Review skipped items</button>
                   </div>
+                )}
+                {!!excluded.length && (
+                  <p className="quick-missing">
+                    Disabled · {excluded.join(', ')}
+                  </p>
                 )}
                 {!!check.missing.length && (
                   <p className="quick-missing">

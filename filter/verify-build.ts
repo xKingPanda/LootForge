@@ -6,6 +6,7 @@ import { targetSample } from './sample';
 import { matches, type Drop } from './preview';
 import { hasSealRequirements } from './progression';
 import { rollLimit } from './roll-limit';
+import { seasonalBuild } from './seasonal';
 
 const visibility = ['show', 'dim', 'hide'] as const;
 export function verifyBuild(build: Build) {
@@ -19,12 +20,13 @@ export function verifyBuild(build: Build) {
     protections = 0,
     targets = 0;
   for (const v of variants) {
-    const b = v.id === build.variants?.activeId ? build : v.build;
+    const profile = v.id === build.variants?.activeId ? build : v.build;
     const fail = (message: string) => errors.add(v.name + ' · ' + message);
-    if (!b) {
+    if (!profile) {
       fail(v.error || 'Missing variant');
       continue;
     }
+    const b = seasonalBuild(profile);
     if (!b.equipment.some((s) => s.enabled && hasTarget(s))) {
       skipped.push(v.name + ' · No gear supplied');
       excluded += stages.length * visibility.length;

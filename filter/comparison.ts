@@ -12,9 +12,12 @@ import { decode, validatedCode } from './codec';
 import { compile } from './compiler';
 import { comparisonSamples, outcome } from './export-check';
 import { partialHighlights } from './partial';
+import { seasonalBuild, unavailableItem } from './seasonal';
 
-function snapshot(build: Build) {
+type PreviousCopy = { code: string; skipped: string[] };
+function snapshot(build: Build, copy?: PreviousCopy) {
   try {
+    if (copy) return { rules: decode(copy.code).rules, skipped: copy.skipped };
     const full = compile(build);
     const partial = full.errors.length ? partialHighlights(build) : null;
     if (full.errors.length && !partial) return { error: full.errors[0] };
@@ -133,9 +136,21 @@ export function firstSetupChange(
   }
 }
 
-export function compareBuilds(before: Build, after: Build) {
-  const left = snapshot(before);
+export function compareBuilds(
+  before: Build,
+  after: Build,
+  copy?: PreviousCopy,
+) {
+  const left = snapshot(before, copy);
   const right = snapshot(after);
+  if (
+    !copy ||
+    !left.rules?.some((rule) =>
+      rule.conditions.some((c) => c.type === 8 && c.ids.some(unavailableItem)),
+    )
+  )
+    before = seasonalBuild(before);
+  after = seasonalBuild(after);
   const names = new Set(
     [...before.equipment, ...after.equipment].map((s) => s.slot),
   );

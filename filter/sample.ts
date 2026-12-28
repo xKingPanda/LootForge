@@ -1,8 +1,10 @@
 import { rollLimit } from '../filter/roll-limit';
+import { hasBaseTarget } from '../data/index';
 import type { Equipment } from '../types/index';
 import type { Drop } from './preview';
 // Samples represent one drop, rather than a rarity mask or an unlimited affix pool.
 export function targetSample(slot: Equipment): Drop {
+  if (slot.watch && !hasBaseTarget(slot)) slot = { ...slot, ...slot.watch };
   const active = slot.affixes
     .filter((a) => a.mode !== 'ignored')
     .sort(

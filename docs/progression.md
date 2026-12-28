@@ -40,7 +40,7 @@ Review the example that changes and the one that still lights up. If a choice wo
 
 In a starting setup, open **Found an upgrade?** and choose a slot. **Still looking** keeps its current requirements. **Good for now** previews the next stricter match. Where a named goal is available, **Only chasing** drops the temporary stat target for that slot. Review the examples before applying. Another ring or weapon can still match a shared base.
 
-Copy the changed filter and import it again in Diablo IV. The app depends on the upgrades you report. **Dim for salvage** lowers the visibility of other gear. It never salvages items for you. A highlight means the drop matched the filter. Compare the rolls with your equipped item before replacing it.
+Copy the changed filter and import it again in Diablo IV. **Dim others** lowers the visibility of other gear. It never salvages items for you. Compare highlighted drops with your equipped item before replacing it.
 
 ## Return to a guide
 

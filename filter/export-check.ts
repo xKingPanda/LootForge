@@ -1,12 +1,17 @@
-import { hasTarget, itemTypes } from '../data/index';
+import { hasBaseTarget, hasTarget, itemTypes } from '../data/index';
 import type { Build, Equipment, Rule } from '../types/index';
 import { decode, validatedCode } from './codec';
 import { compile } from './compiler';
 import { previewDrop, type Drop } from './preview';
 import { targetSample } from './sample';
+import { seasonalBuild } from './seasonal';
 
 function sampleSlots(build: Build) {
-  const slots = build.equipment.filter((s) => s.enabled && s.typeIds.length);
+  const slots = seasonalBuild(build)
+    .equipment.map((s) =>
+      s.watch && !hasBaseTarget(s) ? { ...s, typeIds: s.watch.typeIds } : s,
+    )
+    .filter((s) => s.enabled && s.typeIds.length);
   return [...slots.filter(hasTarget), ...slots.filter((s) => !hasTarget(s))];
 }
 

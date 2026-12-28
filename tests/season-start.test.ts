@@ -6,6 +6,7 @@ import { compile } from '../filter/compiler';
 import { firstFilter } from '../filter/first-filter';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
+import { disabledNames, unavailableItem } from '../filter/seasonal';
 import { seasonStart, suggestSeasonStart } from '../filter/season-start';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { parseConfig } from '../storage/index';
@@ -20,7 +21,7 @@ function linked(payload: unknown = paladin) {
     'starter',
   );
 }
-void test('Starting fresh carries the linked destination and every author Starter match through the actual export', () => {
+void test('Starting fresh carries the linked destination and every active Starter match through the actual export', () => {
   for (const payload of [paladin, necromancer, warlock, druid]) {
     const original = linked(payload);
     const before = structuredClone(original);
@@ -45,7 +46,7 @@ void test('Starting fresh carries the linked destination and every author Starte
     )) {
       assert.equal(
         previewDrop(rules, { ...targetSample(s), greater: [] }).appearance,
-        'Highlighted',
+        s.specificIds.some(unavailableItem) ? 'Show normally' : 'Highlighted',
         original.name + ' ' + s.slot,
       );
     }
@@ -65,7 +66,12 @@ void test('Starting fresh carries the linked destination and every author Starte
     }
     if (payload === necromancer) {
       assert.notEqual(next.weaponMode, original.weaponMode);
-      assert.ok(plan.skipped.some((item) => item.includes('Insight')));
+      assert.ok(disabledNames(original).includes('Insight'));
+      assert.ok(
+        ![...plan.skipped, ...plan.watching].some((item) =>
+          item.includes('Insight'),
+        ),
+      );
     }
   }
 });

@@ -8,9 +8,10 @@ import { partialHighlights } from './partial';
 import { matches, type Drop } from './preview';
 import { hasSealRequirements } from './progression';
 import { targetSample } from './sample';
+import { seasonalBuild } from './seasonal';
 
 export function setupTargets(build: Build) {
-  return build.equipment.filter(
+  return seasonalBuild(build).equipment.filter(
     (item) =>
       item.enabled &&
       hasTarget(item) &&
@@ -23,7 +24,7 @@ export function manualSetup(build: Build, slot: string | null) {
   const full = compile(build);
   const partial = full.errors.length ? partialHighlights(build) : null;
   if (full.errors.length && !partial) throw Error(full.errors[0]);
-  let preview = partial?.preview ?? build;
+  let preview = partial?.preview ?? seasonalBuild(build);
   let source = partial?.filter ?? full.filter;
   const targets = setupTargets(preview);
   if (!targets.length) throw Error('Choose an item or stat first.');

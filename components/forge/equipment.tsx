@@ -4,6 +4,8 @@ import { StatImpact } from './stat-impact';
 import { ArmorFigure } from './armor-figure';
 import { aspectById } from '@/data/aspect-catalog';
 import { rollLimit } from '@/filter/roll-limit';
+import { disabledBase, seasonalSlot } from '@/filter/seasonal';
+import { goalStats } from '@/filter/slot-goals';
 import { requiresStarredGA } from '@/filter/target-policy';
 import { TargetBehavior } from './target-behavior';
 import { clearTarget } from './equipment-model';
@@ -35,7 +37,12 @@ import {
 } from 'lucide-react';
 import { ItemArt, ItemDetails } from './item-details';
 import { AspectIdentity } from './aspects';
-import { targetResults, applyTarget, type TargetResult } from './target-search';
+import {
+  targetResults,
+  applyTarget,
+  disabledSearch,
+  type TargetResult,
+} from './target-search';
 import {
   affixes,
   affixesForSlot,
@@ -180,6 +187,9 @@ export function Armory({
   const s =
     build.equipment.find((s) => s.slot === selected) || build.equipment[0];
   const occupied = hasTarget(s),
+    disabled = disabledBase(s),
+    disabledQuery = disabledSearch(s, query),
+    editable = occupied && !disabled,
     active = s.affixes.filter((a) => a.mode !== 'ignored'),
     slotErrors = errors.filter((e) => e.startsWith(s.slot + ':'));
   const draft = (patch: Partial<Equipment>): Build => ({
@@ -230,7 +240,7 @@ export function Armory({
   );
   const choices = useMemo(
     () =>
-      !occupied || !query
+      !editable || !query
         ? []
         : relevantMatches(
             affixesForSlot(s.slot, s.specificIds, s.rarity)
@@ -243,9 +253,19 @@ export function Armory({
               )
               .map((a) => ({ ...a, rank: score(query, a.name, a.keys) })),
           )
+            .filter((a) => !disabledQuery || a.rank >= 80)
             .sort((a, b) => b.rank - a.rank)
             .slice(0, 8),
-    [query, occupied, s.slot, s.affixes, s.specificIds, s.rarity, build.class],
+    [
+      query,
+      disabledQuery,
+      editable,
+      s.slot,
+      s.affixes,
+      s.specificIds,
+      s.rarity,
+      build.class,
+    ],
   );
   function selectTarget(row: TargetResult) {
     const result = applyTarget(build, row, s.slot);
@@ -284,6 +304,7 @@ export function Armory({
       ? aspectById(slot.aspectId)?.name
       : title(slot);
     const filled = hasTarget(slot),
+      disabled = disabledBase(slot),
       problem = errors.some((e) => e.startsWith(slot.slot + ':'));
     return (
       <button
@@ -309,7 +330,7 @@ export function Armory({
           slot.slot +
           (filled ? ', ' + equippedName : ', empty') +
           (slot.stageOverride ? ', independent stage' : '') +
-          (slot.paused ? ', done for now' : '') +
+          (disabled ? ', disabled' : slot.paused ? ', done for now' : '') +
           (problem ? ', needs review' : '')
         }
         aria-pressed={s.slot === slot.slot}
@@ -354,7 +375,9 @@ export function Armory({
                         ? 'Two-handed'
                         : slot.slot}
         </span>
-        {slot.paused && <span className="slot-paused">Done</span>}
+        {(disabled || slot.paused) && (
+          <span className="slot-paused">{disabled ? 'Disabled' : 'Done'}</span>
+        )}
         {problem ? <AlertTriangle className="slot-badge" size={13} /> : null}
       </button>
     );
@@ -382,7 +405,9 @@ export function Armory({
               const problem = items.find((x) =>
                 errors.some((e) => e.startsWith(x.slot + ':')),
               );
-              const count = items.filter(hasTarget).length;
+              const count = items.filter((x) =>
+                hasTarget(seasonalSlot(x)),
+              ).length;
               return (
                 <button
                   key={name}
@@ -457,7 +482,7 @@ export function Armory({
           >
             ↑ {current === gear ? 'Equipment' : 'Talisman'}
           </button>
-          {s.paused && (
+          {s.paused && !disabled && (
             <p className="paused-note">
               Done for now. Editing this target will resume its highlights.
             </p>
@@ -469,7 +494,8 @@ export function Armory({
             </h2>
             {occupied && (
               <div className="item-actions">
-                {!/Charm|Seal/.test(s.slot) &&
+                {!disabled &&
+                  !/Charm|Seal/.test(s.slot) &&
                   s.specificIds.length > 0 &&
                   uniques.some(
                     (u) =>
@@ -492,18 +518,22 @@ export function Armory({
                       <Gem size={16} /> Mythic
                     </button>
                   )}
-                <button
-                  className={
-                    'ancestral-button ' + (s.ancestral ? 'active' : '')
-                  }
-                  aria-label="Ancestral only"
-                  aria-pressed={s.ancestral}
-                  title={s.ancestral ? 'Ancestral only' : 'Normal or Ancestral'}
-                  onClick={() => edit({ ancestral: !s.ancestral })}
-                >
-                  <Sparkles size={16} />
-                  <span>Ancestral only</span>
-                </button>
+                {!disabled && (
+                  <button
+                    className={
+                      'ancestral-button ' + (s.ancestral ? 'active' : '')
+                    }
+                    aria-label="Ancestral only"
+                    aria-pressed={s.ancestral}
+                    title={
+                      s.ancestral ? 'Ancestral only' : 'Normal or Ancestral'
+                    }
+                    onClick={() => edit({ ancestral: !s.ancestral })}
+                  >
+                    <Sparkles size={16} />
+                    <span>Ancestral only</span>
+                  </button>
+                )}
                 <button
                   aria-label={'Clear ' + s.slot}
                   title="Clear slot"
@@ -528,22 +558,24 @@ export function Armory({
                   {s.aspectId ? <AspectIdentity id={s.aspectId} /> : title(s)}
                 </strong>
                 <p>
-                  {s.rarity === 32
-                    ? 'Mythic Unique'
-                    : s.rarity === 16
-                      ? 'Unique'
-                      : s.setId
-                        ? 'Set charm'
-                        : s.aspectId
-                          ? 'Legendary · aspect reference'
-                          : s.rarity === 12
-                            ? 'Rare or Legendary'
-                            : rarity(s.rarity)}
+                  {disabled
+                    ? 'Disabled · S16'
+                    : s.rarity === 32
+                      ? 'Mythic Unique'
+                      : s.rarity === 16
+                        ? 'Unique'
+                        : s.setId
+                          ? 'Set charm'
+                          : s.aspectId
+                            ? 'Legendary · aspect reference'
+                            : s.rarity === 12
+                              ? 'Rare or Legendary'
+                              : rarity(s.rarity)}
                 </p>
               </div>
             </div>
           )}
-          {build.stage && occupied && s.enabled && current === gear && (
+          {build.stage && editable && s.enabled && current === gear && (
             <label className="slot-stage">
               Item stage
               <select
@@ -586,20 +618,24 @@ export function Armory({
             <input
               ref={searchRef}
               aria-label={
-                s.slot === 'Seal'
-                  ? 'Search seals'
-                  : s.slot.startsWith('Charm ')
-                    ? 'Search charms'
-                    : 'Search items, aspects or affixes'
+                disabled
+                  ? 'Replace item'
+                  : s.slot === 'Seal'
+                    ? 'Search seals'
+                    : s.slot.startsWith('Charm ')
+                      ? 'Search charms'
+                      : 'Search items, aspects or affixes'
               }
               placeholder={
-                occupied
-                  ? 'Add affix or replace item…'
-                  : s.slot === 'Seal'
-                    ? 'Search seals…'
-                    : s.slot.startsWith('Charm ')
-                      ? 'Charm or set…'
-                      : 'Item or aspect…'
+                disabled
+                  ? 'Replace item…'
+                  : occupied
+                    ? 'Add affix or replace item…'
+                    : s.slot === 'Seal'
+                      ? 'Search seals…'
+                      : s.slot.startsWith('Charm ')
+                        ? 'Charm or set…'
+                        : 'Item or aspect…'
               }
               value={query}
               onFocus={() => setSearching(true)}
@@ -628,7 +664,7 @@ export function Armory({
             ) : null}
           </div>
 
-          {searching && (query || !occupied) && (
+          {searching && (query || !editable) && (
             <div className="unified-results" key={s.slot + query}>
               {choices.length > 0 && (
                 <>
@@ -691,7 +727,9 @@ export function Armory({
                 ))}
               </ItemMatches>
               {!choices.length && !targets.length && (
-                <output>No matches</output>
+                <output>
+                  {disabledQuery ? 'Disabled · S16' : 'No matches'}
+                </output>
               )}
             </div>
           )}
@@ -700,7 +738,7 @@ export function Armory({
               {slotErrors.join(' ')}
             </p>
           )}
-          {occupied && (
+          {editable && (
             <>
               <div className="affix-rows">
                 {s.affixes.map((a) => (
@@ -907,18 +945,20 @@ export function Armory({
                   Filters by type and affixes only. Aspect saved for crafting.
                 </p>
               )}
-              {s.notes?.length ? (
-                <details className="imported-notes">
-                  <summary>Notes</summary>
-                  <ul>
-                    {s.notes.map((n, i) => (
-                      <li key={i}>{n}</li>
-                    ))}
-                  </ul>
-                </details>
-              ) : null}
             </>
           )}
+          {occupied && (s.notes?.length || (disabled && s.affixes.length)) ? (
+            <details className="imported-notes">
+              <summary>Notes</summary>
+              <ul>
+                {disabled &&
+                  goalStats(s).map((stat, i) => <li key={i}>{stat}</li>)}
+                {s.notes?.map((n, i) => (
+                  <li key={i}>{n}</li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
         </section>
       </div>
     </div>

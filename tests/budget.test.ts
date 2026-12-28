@@ -9,6 +9,7 @@ import { pickupColors } from '../filter/pickup';
 import { manualSetup } from '../filter/manual-setup';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
+import { unavailableItem } from '../filter/seasonal';
 import { importWithVariants } from '../importers/variants';
 import { parseConfig } from '../storage/index';
 import type { Build, Equipment } from '../types/index';
@@ -80,6 +81,19 @@ void test('Starter gains named watches and stronger boot highlights without weak
         rarity,
         uniqueId: s.watch!.specificIds[0],
       };
+      if (unavailableItem(sample.uniqueId)) {
+        assert.equal(
+          previewDrop(rules, sample).appearance,
+          'Show normally',
+          s.slot,
+        );
+        assert.equal(
+          previewDrop(rules, targetSample(s)).appearance,
+          'Highlighted',
+          s.slot,
+        );
+        continue;
+      }
       assert.equal(
         previewDrop(rules, sample).appearance,
         'Highlighted',
@@ -125,6 +139,15 @@ void test('Starter gains named watches and stronger boot highlights without weak
 
 void test('a two-rule GA group cannot displace protection or block a one-rule pinned upgrade', () => {
   const b = starter();
+  const chest = b
+    .variants!.entries.find((e) => e.name === 'Push')!
+    .build!.equipment.find((s) => s.slot === 'Chest Armor')!;
+  assert.deepEqual(chest.specificIds, [2479144]);
+  b.equipment.find((s) => s.slot === 'Chest Armor')!.watch = {
+    specificIds: chest.specificIds,
+    typeIds: chest.typeIds,
+    rarity: chest.rarity,
+  };
   b.unmatched = 'dim';
   // Distinct power thresholds prevent the optimizer combining different slots.
   b.equipment.forEach((s, i) => (s.minPower = 100 + i));

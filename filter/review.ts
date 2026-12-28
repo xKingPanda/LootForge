@@ -1,6 +1,7 @@
 import type { Build } from '../types/index';
+import { seasonalBuild } from './seasonal';
 export function reviewBehavior(b: Build) {
-  const targets = b.equipment.filter(
+  const targets = seasonalBuild(b).equipment.filter(
     (s) =>
       s.enabled && (s.affixes.length || s.specificIds.length || s.minPower),
   );

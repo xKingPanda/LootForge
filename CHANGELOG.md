@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0-rc.19 (unpublished)
+
+- New filters, item searches and farm plans skip disabled runewords. Live items sharing a rule or gear slot keep their highlights.
+- The editor keeps the original guide. **Changes since copy** compares against the last copied code.
+
 ## 0.9.0-rc.18 (unpublished)
 
 - **Where to farm** recommends one run for your difficulty and keys. Items you also need in the next profile take priority.

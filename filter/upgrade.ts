@@ -1,5 +1,6 @@
 import {
   affixes,
+  hasBaseTarget,
   hasTarget,
   itemTypes,
   setSlotStage,
@@ -13,6 +14,7 @@ import { matches, type Drop } from './preview';
 import { trackableTalisman } from './progression';
 import { rollLimit } from './roll-limit';
 import { targetSample } from './sample';
+import { seasonalBuild, seasonalSlot } from './seasonal';
 
 export type Upgrade = {
   goal: SlotGoal;
@@ -287,21 +289,25 @@ function watchDrops(item: Equipment) {
 
 export function previewActivity(
   build: Build,
-  item: Equipment,
+  source: Equipment,
   goal: 'pause' | 'resume',
   combined?: Build,
 ): Upgrade | { reason: string; overlap?: Overlap } {
+  const item = seasonalSlot(source);
   const resume = goal === 'resume';
-  if (resume ? !item.paused || item.enabled : !item.enabled)
+  if (
+    !hasTarget(item) ||
+    (resume ? !item.paused || item.enabled : !item.enabled)
+  )
     return {
       reason: resume ? 'Choose a paused target.' : 'Choose an active target.',
     };
-  const target = { ...item, enabled: resume };
+  const target = { ...source, enabled: resume };
   if (resume) delete target.paused;
   else target.paused = true;
-  const next = combined ?? replace(build, item, target);
+  const next = combined ?? replace(build, source, target);
   if (
-    !next.equipment.some(
+    !seasonalBuild(next).equipment.some(
       (s) => s.enabled && hasTarget(s) && !s.unresolved.length,
     )
   )
@@ -312,7 +318,7 @@ export function previewActivity(
     return { reason: 'Resolve the skipped slots before changing this item.' };
   const active = resume ? right : left;
   const inactive = resume ? left : right;
-  const current = resume ? target : item;
+  const current = resume ? seasonalSlot(target) : item;
   const isolated = manualSetup(active.preview, item.slot).filter.rules;
   let overlap: Overlap | undefined;
   const drops = [
@@ -337,7 +343,7 @@ export function previewActivity(
       continue;
     }
     let keep: { item: Equipment; drop: Drop } | undefined;
-    if (resume) keep = { item: target, drop };
+    if (resume) keep = { item: current, drop };
     else
       for (const peer of right.preview.equipment) {
         if (!peer.enabled || !hasTarget(peer)) continue;
@@ -413,17 +419,20 @@ export function nextUpgrade(
   slot: string,
   goal: SlotGoal = 'improve',
 ): Upgrade | { reason: string; overlap?: Overlap } {
-  const item = build.equipment.find((s) => s.slot === slot);
+  // Prove the live target while keeping the saved item intact for edits and Undo.
+  const source = build.equipment.find((s) => s.slot === slot);
   if (!build.stage) return { reason: 'Choose a gear stage first.' };
   if (build.unmatched === 'hide')
     return { reason: 'Switch to Show or Dim before tightening an item.' };
-  if (!item || !hasTarget(item) || item.action !== 2)
+  if (!source) return { reason: 'Choose an active gear target.' };
+  const item = seasonalSlot(source);
+  if (!hasTarget(item) || item.action !== 2)
     return { reason: 'Choose an active gear target.' };
   if (item.unresolved.length)
     return { reason: 'Review the missing guide stats for this item first.' };
   try {
     if (goal === 'pause' || goal === 'resume')
-      return previewActivity(build, item, goal);
+      return previewActivity(build, source, goal);
     if (
       goal === 'found' &&
       item.enabled &&
@@ -431,7 +440,7 @@ export function nextUpgrade(
       item.behavior !== 'only' &&
       trackableTalisman(item)
     )
-      return recordTalisman(build, item);
+      return recordTalisman(build, source);
   } catch (error) {
     return { reason: (error as Error).message };
   }
@@ -444,6 +453,8 @@ export function nextUpgrade(
   const chase = goal === 'chase';
   const mythic = goal === 'mythic';
   const found = goal === 'found' || mythic;
+  if (!found && !hasBaseTarget(item))
+    return { reason: 'Choose an active gear target.' };
   if (
     mythic &&
     (item.watch?.rarity ?? item.rarity) !== 48 &&
@@ -494,11 +505,11 @@ export function nextUpgrade(
           : stages.slice(index + 1);
     for (const stage of candidates) {
       const next = chase
-        ? replace(build, item, chaseTarget(item))
+        ? replace(build, source, chaseTarget(item))
         : found
-          ? replace(build, item, obtainedTarget(build, item, mythic))
+          ? replace(build, source, obtainedTarget(build, item, mythic))
           : setSlotStage(build, slot, stage.id);
-      const target = next.equipment.find((s) => s.slot === slot)!;
+      const target = seasonalSlot(next.equipment.find((s) => s.slot === slot)!);
       if (
         item.obtained &&
         goal === 'improve' &&
