@@ -135,6 +135,53 @@ void test('wrong guides, private drafts and ambiguous or stale variant selection
   }
 });
 
+function compareGuide(
+  html: string,
+  slug: string,
+  cls: string,
+  season: string,
+  ids: readonly string[],
+) {
+  const state: unknown = JSON.parse(
+    jsonSlice(html, html.indexOf('{', html.indexOf('__PRELOADED_STATE__'))),
+  );
+  const guideUrl = 'https://mobalytics.gg/diablo-4/builds/' + slug;
+  const clean = publicGuideState(state, guideUrl);
+  assert.deepEqual(
+    clean.buildVariants.values.map((v) => v.id),
+    ids,
+  );
+  assert.deepEqual(
+    clean.childrenVariants.map((v) => v.id),
+    ids,
+  );
+  for (const v of clean.childrenVariants) {
+    const link = guideUrl + '#' + v.childrenIds[0] + '-equipment-0';
+    const parsed = mobalytics.parse(html, link);
+    assert.equal(parsed.className, cls);
+    assert.equal(parsed.season, season);
+    assert.equal(parsed.activeVariantId, v.id);
+    assert.equal(parsed.variant, v.title);
+    assert.deepEqual(
+      mobalytics.parse(JSON.parse(JSON.stringify(clean)), link),
+      parsed,
+    );
+  }
+}
+
+for (const [fixture, slug, cls, ids] of [
+  ['mobalytics-single', 'single', 'necromancer', ['2']],
+  ['mobalytics', 'variants', 'druid', ['7', '4', '2', '8']],
+] as const) {
+  void test('saved Mobalytics HTML and public export agree for ' + cls, () => {
+    const html = readFileSync(
+      'tests/fixtures/planners/' + fixture + '.html',
+      'utf8',
+    );
+    compareGuide(html, slug, cls, 'Season 16', ids);
+  });
+}
+
 for (const [file, slug, cls, ids] of [
   [
     '../moba-current-payload.json',
@@ -149,32 +196,12 @@ for (const [file, slug, cls, ids] of [
     ['7', '4', '2', '8'],
   ],
 ] as const) {
+  if (!existsSync(file)) continue;
   void test(
-    'full saved Mobalytics document and public export agree for ' + slug,
-    { skip: !existsSync(file) },
+    'supplemental Mobalytics capture and public export agree for ' + cls,
     () => {
       const html: string = JSON.parse(readFileSync(file, 'utf8')).payload;
-      const state: unknown = JSON.parse(
-        jsonSlice(html, html.indexOf('{', html.indexOf('__PRELOADED_STATE__'))),
-      );
-      const guideUrl = 'https://mobalytics.gg/diablo-4/builds/' + slug;
-      const clean = publicGuideState(state, guideUrl);
-      assert.deepEqual(
-        clean.buildVariants.values.map((v) => v.id),
-        ids,
-      );
-      for (const v of clean.childrenVariants) {
-        const link = guideUrl + '#' + v.childrenIds[0] + '-equipment-0';
-        const parsed = mobalytics.parse(html, link);
-        assert.equal(parsed.className, cls);
-        assert.equal(parsed.season, 'Season 14');
-        assert.equal(parsed.activeVariantId, v.id);
-        assert.equal(parsed.variant, v.title);
-        assert.deepEqual(
-          mobalytics.parse(JSON.parse(JSON.stringify(clean)), link),
-          parsed,
-        );
-      }
+      compareGuide(html, slug, cls, 'Season 14', ids);
     },
   );
 }

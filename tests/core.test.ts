@@ -10,6 +10,7 @@ import { browserBuildKey } from '../importers/guide-link';
 import './moba-live.test';
 import './stages.test';
 import './import.test';
+import './planner-html.test';
 import './maxroll-season.test';
 import './mobalytics-season.test';
 import { rollLimit } from '../filter/roll-limit';
