@@ -3,6 +3,7 @@ import type { Build, Rule } from '../types/index';
 import { decode, validatedCode } from './codec';
 import { compile, compileBasicHighlights } from './compiler';
 import { comparisonSamples } from './export-check';
+import { isPickupMode } from './pickup';
 import { partialHighlights } from './partial';
 import { matches, type Drop } from './preview';
 import { hasSealRequirements } from './progression';
@@ -39,7 +40,7 @@ export function manualSetup(build: Build, slot: string | null) {
       unmatched: 'show',
       categories: {},
       colors: undefined,
-      highlighting: { enabled: false },
+      highlighting: isPickupMode(preview) ? undefined : { enabled: false },
     };
     const basic = compileBasicHighlights(preview);
     if (basic.errors.length) throw Error(basic.errors[0]);
@@ -88,7 +89,9 @@ export function compactManualSetup(full: ReturnType<typeof manualSetup>) {
     ].some((color) => color === '#777777')
   )
     return null;
-  const preview = { ...original, highlighting: { enabled: false } };
+  const preview = isPickupMode(original)
+    ? original
+    : { ...original, highlighting: { enabled: false } };
   const basic = compileBasicHighlights(preview);
   if (
     basic.errors.length ||

@@ -89,6 +89,7 @@ const css = await transform(
       'components/forge/season-start.css',
       'components/forge/slot-goals.css',
       'app/season.css',
+      'components/forge/pickup-key.css',
     ].map((file) => readFileSync(file, 'utf8')),
   ].join('\n'),
   {

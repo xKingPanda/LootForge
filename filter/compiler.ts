@@ -1,5 +1,11 @@
 import { rollLimit } from '../filter/roll-limit';
 import { colorFor } from './colors';
+import {
+  allocatePickups,
+  pickupHighlights,
+  type PickupBonuses,
+} from './allocation';
+import { isPickupMode, pickupColors } from './pickup';
 import { mobaEquivalents } from '../data/moba-season';
 import { requiresStarredGA } from './target-policy';
 import {
@@ -302,6 +308,8 @@ function compileRules(
       conditions,
     });
   const targets: Parameters<typeof expandHighlights>[1] = [];
+  const pickup = isPickupMode(b);
+  const bonuses: PickupBonuses = new Map();
 
   // Keep all Mythic Seals visible. Only an explicit Mythic Seal highlight can precede this guard.
   add(
@@ -323,7 +331,9 @@ function compileRules(
         condition(8, watch.specificIds),
       ],
       2,
-      colorFor(b, watch.rarity === 32 ? 'mythic' : 'unique'),
+      pickup
+        ? pickupColors.named
+        : colorFor(b, watch.rarity === 32 ? 'mythic' : 'unique'),
     );
   }
   const targetStart = rules.length;
@@ -335,8 +345,13 @@ function compileRules(
     if (s.slot === 'Seal' && !hasSealRequirements(s)) continue;
     const starred = active.filter((a) => a.greater).map((a) => a.id);
     const requireStarred = requiresStarredGA(b, s);
+    const namedHighlight =
+      pickup &&
+      s.specificIds.length &&
+      (s.behavior === 'highlight' || s.action === 2);
     for (const prefer of (options?.preferredHighlights !== false ||
       options.extra?.get(s.slot)?.preferred) &&
+    !namedHighlight &&
     !requireStarred &&
     starred.length &&
     s.behavior !== 'only'
@@ -491,12 +506,17 @@ function compileRules(
   rules.splice(
     targetStart,
     targets.length,
-    ...expandHighlights(
-      b,
-      targets.flatMap(equivalentTargets),
-      options?.levels || [1, 2, 3, 4],
-      options?.extra,
-    ),
+    ...(pickup
+      ? pickupHighlights(
+          targets.flatMap(equivalentTargets),
+          options?.levels?.length === 0 ? undefined : bonuses,
+        )
+      : expandHighlights(
+          b,
+          targets.flatMap(equivalentTargets),
+          options?.levels || [1, 2, 3, 4],
+          options?.extra,
+        )),
   );
   const sealType = itemTypes.find((t) => t.name === 'Horadric Seal')!.id;
   const sealHighlights = rules.filter(
@@ -707,11 +727,16 @@ function compileRules(
       conditions: [condition(5, gear), condition(1, [], 15)],
     });
   }
-  const pre = rules.length;
-  const uniqueRules = options?.optimize === false ? rules : optimize(rules);
+  const allocation = pickup
+    ? allocatePickups(rules, bonuses, options?.optimize === false)
+    : undefined;
+  if (allocation) warnings.push(...allocation.warnings);
+  const uniqueRules =
+    allocation?.rules ??
+    (options?.optimize === false ? rules : optimize(rules));
   const seasonal = horadricWarning(uniqueRules);
   if (seasonal) warnings.push(seasonal);
-  const merged = pre - uniqueRules.length;
+  const merged = allocation?.merged ?? rules.length - uniqueRules.length;
   if (uniqueRules.length > 25)
     errors.push(
       `Your filter needs ${uniqueRules.length} rules. Diablo IV allows 25. ` +
@@ -811,6 +836,13 @@ function bonusCandidates(
 
 export function compile(b: Build, options?: { optimize?: boolean }) {
   const validation = validateBuild(b);
+  if (isPickupMode(b)) {
+    const result = compileRules(b, validation, options);
+    const hasStrong = result.filter.rules.some(
+      (rule) => rule.visibility === 2 && rule.color === pickupColors.strong,
+    );
+    return { ...result, highlightLevels: hasStrong ? [1, 2] : [1] };
+  }
   const automatic =
     b.highlighting?.enabled !== false && !b.highlighting?.levels;
   const choices = automatic

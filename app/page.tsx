@@ -2235,7 +2235,7 @@ export default function Home() {
                     <div className="editor-utilities">
                       <DropColors
                         build={build}
-                        onChange={edit}
+                        onChange={reviewChange}
                         levels={compiled?.highlightLevels}
                       />
                       {!build.stage && (

@@ -6,6 +6,7 @@ import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-pa
 import { planUpgrades } from '../filter/upgrade-plan';
 import { parseConfig } from '../storage/index';
 import { lastUpgrade, saveLastUpgrade } from '../storage/last-upgrade';
+import { classicColors } from '../filter/pickup';
 import { manualSetup } from '../filter/manual-setup';
 
 void test('undo the most recent batch after reload only for its exact active profile and gear', (t) => {
@@ -45,6 +46,10 @@ void test('undo the most recent batch after reload only for its exact active pro
   assert.equal(lastUpgrade(previous), null);
   const [key] = data.keys();
   const value = JSON.parse(data.get(key)!);
+  value.code = manualSetup(classicColors(b), null).code;
+  assert.notEqual(value.code, manualSetup(b, null).code);
+  data.set(key, JSON.stringify(value));
+  assert.deepEqual(lastUpgrade(next)?.restore()?.equipment, previous.equipment);
   value.code = 'stale';
   data.set(key, JSON.stringify(value));
   assert.equal(action.restore(), null);

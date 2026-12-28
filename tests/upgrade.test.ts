@@ -231,6 +231,7 @@ function profile(slug: string, name: string) {
 
 void test('gear upgrades report automatic recolors and stop at a fixed 25-rule budget', () => {
   const guide = profile('blazing-scream-warlock', 'Endgame');
+  guide.highlighting = { style: 'classic' };
   const proposal = offer(guide, 'Helm');
   const original = manualSetup(guide, null);
   const before = decode(original.code).rules;

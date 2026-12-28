@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { stages } from '@/data/index';
+import { Cue, PickupKey } from './pickup-key';
 import { SeasonStart } from './season-start';
 import { firstFilter, type NamedPick } from '@/filter/first-filter';
 import { checklistStatus } from '@/storage/manual-progress';
@@ -257,6 +258,10 @@ export function QuickFilter({
       ) : (
         <>
           <div aria-live="polite">
+            <PickupKey
+              build={check.plan.preview}
+              rules={check.plan.filter.rules}
+            />
             <div className="quick-examples">
               {firstPick && (
                 <div className="guide-goals">
@@ -294,7 +299,7 @@ export function QuickFilter({
                         strictness(sampleStage.id, sampleStage.label)}
                   </h2>
                   {([check.example.hit, check.example.miss] as const).map(
-                    ({ label, result }, i) => (
+                    ({ label, result, cue }, i) => (
                       <div
                         className="quick-drop"
                         key={i}
@@ -304,7 +309,9 @@ export function QuickFilter({
                         <SlotIcon slot={check.example!.slot} size={30} />
                         <span style={ink(result.color)}>{label}</span>
                         <strong>
-                          {i === 0 ? (
+                          {cue ? (
+                            <Cue label={cue} />
+                          ) : i === 0 ? (
                             <>
                               <Sparkles size={16} /> Highlighted
                             </>

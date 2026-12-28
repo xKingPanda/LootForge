@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-rc.13 (unpublished)
+
+- Read the new Drop colors key in Quick view. Named targets stay gold across both rarities. Preferred Greater Affixes, stronger rolls and other matches have separate cues.
+- Fit extra colors around the targets and protections in the filter. Check which slots can distinguish a second matching stat under the 25-rule limit.
+- Keep existing custom colors and stat levels. Use the editor to choose between pickup colors and the classic controls. Copy again to update an existing in-game filter.
+
 ## 0.9.0-rc.12 (unpublished)
 
 - Personalize an imported profile before the first copy. Keep one slot broad while moving another straight to Final rolls.

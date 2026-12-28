@@ -76,6 +76,7 @@ export type Build = {
   protectGA?: boolean;
   hideLowRarity?: boolean;
   highlighting?: {
+    style?: 'classic';
     enabled?: boolean;
     levels?: number[];
     colors?: Partial<Record<1 | 2 | 3 | 4, string>>;

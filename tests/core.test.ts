@@ -1,6 +1,8 @@
 import './slot-stage.test';
 import './preferred-ga.test';
 import './budget.test';
+import './allocation.test';
+import './pickup-key.test';
 import './season-start.test';
 import './slot-goals.test';
 import './personal-preview.test';

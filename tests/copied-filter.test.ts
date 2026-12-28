@@ -4,6 +4,7 @@ import { affixes, applyStage, newBuild, setSlotStage } from '../data/index';
 import { validatedCode } from '../filter/codec';
 import { compareBuilds } from '../filter/comparison';
 import { compile } from '../filter/compiler';
+import { classicColors, isPickupMode } from '../filter/pickup';
 import { partialHighlights } from '../filter/partial';
 import { refreshBuild } from '../importers/refresh';
 import { importWithVariants, switchVariant } from '../importers/variants';
@@ -58,6 +59,22 @@ function code(build: Build) {
   assert.deepEqual(result.errors, []);
   return validatedCode(result.filter);
 }
+
+void test('an earlier default copy is recognized only with its exact classic code', (t) => {
+  const { build, data } = setup(t);
+  const old = code(classicColors(build));
+  assert.notEqual(code(build), old);
+  const key = copyKey(build);
+  const store = (code: string) =>
+    data.set(key, JSON.stringify({ build, code, skipped: [] }));
+  store(old);
+  const prior = readCopiedFilter(build);
+  assert.equal(prior?.code, old);
+  assert.equal(prior?.build.highlighting?.style, 'classic');
+  assert.ok(isPickupMode(build));
+  store(old.slice(0, -4));
+  assert.equal(readCopiedFilter(build), null);
+});
 
 void test('the last copy stays distinct from later edits and survives profile reordering', (t) => {
   const { build, data } = setup(t);

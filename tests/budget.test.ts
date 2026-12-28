@@ -3,7 +3,9 @@ import test from 'node:test';
 import { applyStage, blankSlot } from '../data/index';
 import { decode, validatedCode } from '../filter/codec';
 import { colorFor } from '../filter/colors';
-import { compile } from '../filter/compiler';
+import { compile, compileBasicHighlights } from '../filter/compiler';
+import { comparisonSamples } from '../filter/export-check';
+import { pickupColors } from '../filter/pickup';
 import { manualSetup } from '../filter/manual-setup';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
@@ -68,10 +70,8 @@ void test('Starter gains named watches and stronger boot highlights without weak
   };
   assert.equal(previewDrop(rules, ordinary).appearance, 'Highlighted');
   assert.equal(previewDrop(rules, strong).appearance, 'Highlighted');
-  assert.notEqual(
-    previewDrop(rules, strong).rule?.color,
-    previewDrop(rules, ordinary).rule?.color,
-  );
+  assert.equal(previewDrop(rules, strong).rule?.color, pickupColors.strong);
+  assert.equal(previewDrop(rules, ordinary).rule?.color, pickupColors.possible);
   for (const s of b.equipment.filter((s) => s.watch)) {
     for (const rarity of [16, 32].filter((n) => n & s.watch!.rarity)) {
       const sample = {
@@ -85,6 +85,7 @@ void test('Starter gains named watches and stronger boot highlights without weak
         'Highlighted',
         s.slot,
       );
+      assert.equal(previewDrop(rules, sample).rule?.color, pickupColors.named);
     }
   }
   const raw = compile(b, { optimize: false }).filter.rules;
@@ -120,6 +121,85 @@ void test('Starter gains named watches and stronger boot highlights without weak
     previewDrop(explicit, strong).rule?.color,
     previewDrop(explicit, ordinary).rule?.color,
   );
+});
+
+void test('a two-rule GA group cannot displace protection or block a one-rule pinned upgrade', () => {
+  const b = starter();
+  b.unmatched = 'dim';
+  // Distinct power thresholds prevent the optimizer combining different slots.
+  b.equipment.forEach((s, i) => (s.minPower = 100 + i));
+  const gloves = b.equipment.find((s) => s.slot === 'Gloves')!;
+  const helm = b.equipment.find((s) => s.slot === 'Helm')!;
+  gloves.priority = 99;
+  gloves.minimum = 2;
+  helm.behavior = 'highlight';
+  boots(b).stageOverride = 'starter';
+  const basic = compileBasicHighlights(b);
+  assert.equal(basic.filter.rules.length, 24);
+  const full = exported(b);
+  assert.equal(full.length, 25);
+  const starred = gloves.affixes.filter((a) => a.greater).map((a) => a.id);
+  const plain = gloves.affixes.find((a) => !a.greater)!.id;
+  // Both legitimate ways to satisfy the GA preference stay blue together.
+  for (const second of [plain, starred[1]]) {
+    const pair = [starred[0], second];
+    const sample = {
+      ...targetSample(gloves),
+      affixes: pair,
+      greater: pair.filter((id) => starred.includes(id)),
+    };
+    assert.equal(previewDrop(full, sample).rule?.color, pickupColors.strong);
+  }
+  const best = (s: Equipment) =>
+    previewDrop(full, { ...targetSample(s), greater: [] }).rule?.color;
+  assert.equal(best(boots(b)), pickupColors.strong);
+  assert.equal(best(helm), pickupColors.possible);
+  assert.equal(previewDrop(full, drop).rule?.color, pickupColors.named);
+  const miss = { ...drop, rarity: 8, uniqueId: undefined };
+  assert.equal(previewDrop(full, miss).rule?.color, pickupColors.dim);
+  assert.equal(previewDrop(full, { ...miss, codex: true }).appearance, 'Shown');
+  assert.equal(
+    previewDrop(full, { ...miss, affixes: [1], greater: [1] }).appearance,
+    'Shown',
+  );
+  assert.match(compile(b).warnings.join(' '), /25-rule.*Gloves/);
+  // Once both alternatives fit, the high-priority GA preference wins.
+  helm.behavior = undefined;
+  const spare = exported(b);
+  assert.equal(
+    previewDrop(spare, targetSample(gloves)).rule?.color,
+    pickupColors.preferred,
+  );
+});
+
+void test('actual exports agree with raw budget choices and preserve baseline eligibility', () => {
+  for (const visibility of ['show', 'dim', 'hide'] as const) {
+    const b = applyStage(starter(), 'starter', visibility);
+    const full = exported(b);
+    const raw = compile(b, { optimize: false }).filter.rules;
+    const basic = decode(
+      validatedCode(
+        compileBasicHighlights({ ...b, highlighting: { enabled: false } })
+          .filter,
+      ),
+    ).rules;
+    for (const slot of b.equipment.filter((s) => s.enabled))
+      for (const type of slot.typeIds)
+        for (const { label, drop } of comparisonSamples(slot, type)) {
+          const where = [visibility, slot.slot, label].join(' / ');
+          const visible = (rules: typeof full) => {
+            const hit = previewDrop(rules, drop).rule;
+            return hit?.visibility === 2 ? hit.color : (hit?.visibility ?? 0);
+          };
+          const result = visible(full);
+          assert.equal(result, visible(raw), where);
+          const category = (value: number | undefined) =>
+            value && value > 3 && value !== pickupColors.dim
+              ? 'highlight'
+              : value;
+          assert.equal(category(result), category(visible(basic)), where);
+        }
+  }
 });
 
 void test('A watch-only slot stays exact in manual and full filters through stage and visibility changes', () => {

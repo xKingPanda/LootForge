@@ -1,5 +1,12 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.13
+
+1. Repeat the RC12 clipboard and progression checks. Match builds by input, profile and targets. Decode the actual copied text and test named IDs, stat pairs, unrelated Greater Affixes, required stats and shared item types against the first matching rule.
+2. Compare archived profiles across all stages with Show, Dim and Hide. Check protections and look for lost targets. Exercise crowded profiles with a pinned slot, a named watch and a preferred Greater Affix.
+3. Compare the Quick view key and sample labels against exported colors. Switch to a custom palette, reload, restore pickup colors and copy again. Check desktop and narrow screens.
+4. Keep Diablo IV import and rendering as separate native checks.
+
 ## 0.9.0-rc.12
 
 1. Import public guides into isolated sessions. Check every selectable profile. Compare the ordinary code and a personalized copy with the displayed text and Windows clipboard, then undo. Decode both versions. Check one actual changed match, a surviving target and other slots.

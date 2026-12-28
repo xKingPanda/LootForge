@@ -1,0 +1,69 @@
+.pickup-key {
+  margin: 4px 0 14px;
+  color: #c7c4be;
+  font-size: 14px;
+  line-height: 1.5;
+  border-block: 1px solid #383938;
+  overflow-wrap: anywhere;
+}
+.pickup-key summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 20px;
+  min-height: 44px;
+  padding: 9px 0;
+  list-style: none;
+}
+.pickup-key summary::-webkit-details-marker {
+  display: none;
+}
+.pickup-key[open] summary > svg {
+  transform: rotate(180deg);
+}
+.pickup-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.pickup-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #c7c4be;
+  font-weight: 600;
+}
+.pickup-key dl {
+  margin: 0;
+  padding: 4px 0 12px;
+}
+.pickup-key dl > div {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 8px;
+  padding: 3px 0;
+}
+.pickup-key dd {
+  margin: 0;
+}
+.pickup-pairs {
+  padding: 10px 0 14px;
+  border-top: 1px solid #383938;
+}
+.pickup-pairs p {
+  margin: 5px 0 0;
+}
+.pickup-pairs strong,
+.pickup-pairs b {
+  color: #e3ded3;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .pickup-key summary {
+    grid-template-columns: 1fr auto;
+  }
+  .pickup-scale {
+    grid-area: 2 / 1 / 3 / -1;
+    gap: 6px 12px;
+  }
+}

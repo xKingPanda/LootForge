@@ -6,6 +6,24 @@ Choose **Starting fresh** on a new import when offered. With a compatible Starte
 
 If the guide lacks a clear early setup, review each suggested base and its stats. Choose **Use selected gear** to create a separate starting profile. Suggestions come from Loot Forge. The guide author’s profiles remain selectable.
 
+## Read the drop colors
+
+Open **Drop colors** in Quick view. The key follows the rules in this profile's full filter. It changes when you choose another stage, report an upgrade or change the treatment of other drops.
+
+| Cue | What to check |
+| --- | --- |
+| Gold · Named | A named target matched its active requirements. Check the item and rarity, especially when a starter profile watches both Unique and Mythic versions. |
+| Mint · Preferred | A starred stat rolled as a Greater Affix and the item meets the rest of the rule. |
+| Blue · Strong | At least two listed stats match or the rule requires a Greater Affix. Compare the actual values with your gear. |
+| Teal · Possible | A target matched. Check for better rolls even if this slot has no separate blue tier. |
+| Gray · Dim | The item stays visible at lower priority. Review it before salvaging. |
+
+The filter reserves rules for your targets, visibility choices and protections. It tries extra colors against the 25-rule limit after combining compatible rules. Priority and pinned slots can affect which bonuses fit. Open the key to see where a second listed stat gets a stronger color. A shared base, such as a ring, can match another slot first. Loot Forge does not read equipped items or salvage anything.
+
+**Set up by hand** uses the full rules by default. A single slot or **Fewer rules** can skip bonus colors. Follow the colors in that checklist.
+
+Your custom colors and match levels stay in effect. In **Open editor** under **Loot colors**, choose **Customize by stat count** for classic controls. **Use pickup colors** resets both category colors and custom match levels. A previous default filter keeps its old colors in Diablo IV until you copy and import again.
+
 ## Personalize a profile
 
 Choose **Personalize gear** in Quick view, or **Found an upgrade?** after a copy. Select a slot to see the choices for that target. Looking at a slot keeps its current rules. You can change several slots together.

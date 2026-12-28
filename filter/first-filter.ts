@@ -2,12 +2,17 @@ import { affixes, itemTypes, slotsFor, uniques } from '../data/index';
 import type { Build, Equipment } from '../types/index';
 import { comparisonSamples, outcome } from './export-check';
 import { manualSetup, setupTargets } from './manual-setup';
-import type { Drop } from './preview';
+import { previewDrop, type Drop } from './preview';
+import { pickupCue } from './pickup-key';
 import { targetSample } from './sample';
 import { namedOnly } from './upgrade';
 
 type Plan = ReturnType<typeof manualSetup>;
-type Example = { label: string; result: ReturnType<typeof outcome> };
+type Example = {
+  label: string;
+  result: ReturnType<typeof outcome>;
+  cue?: ReturnType<typeof pickupCue>;
+};
 type FirstFilter = {
   plan: Plan;
   named: NamedPick[];
@@ -217,7 +222,14 @@ function exampleFor(plan: Plan, targets: Equipment[], recent: string[]) {
       }
       return {
         slot: item.slot,
-        hit: { label: hitLabel, result: hit },
+        hit: {
+          label: hitLabel,
+          result: hit,
+          cue: pickupCue(
+            plan.preview,
+            previewDrop(plan.filter.rules, drop).rule,
+          ),
+        },
         miss: { label: missLabel, result: miss },
       };
     }

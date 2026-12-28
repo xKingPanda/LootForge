@@ -35,6 +35,21 @@
 .progression-colors input[type='checkbox'] {
   accent-color: #c9a66e;
 }
+.pickup-mode {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.pickup-mode .fine {
+  margin: 0;
+  line-height: 1.5;
+}
+.pickup-mode button {
+  padding: 8px 12px;
+  font-size: 13px;
+}
 .progression-colors .progression-reset {
   margin-top: 8px;
   font-size: 12px;
@@ -538,8 +553,13 @@ aside .choice {
   gap: 5px;
   flex-wrap: wrap;
 }
-.unresolved > span { flex-basis: 100%; overflow-wrap: anywhere; }
-.unresolved button { white-space: nowrap; }
+.unresolved > span {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+.unresolved button {
+  white-space: nowrap;
+}
 .unresolved button {
   padding: 3px;
   background: transparent;

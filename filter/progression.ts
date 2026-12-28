@@ -57,6 +57,7 @@ export function validProgression(value: unknown): boolean {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const p = value as Build['highlighting'];
   return (
+    (p!.style === undefined || p!.style === 'classic') &&
     (p!.enabled === undefined || typeof p!.enabled === 'boolean') &&
     (p!.levels === undefined ||
       (Array.isArray(p!.levels) &&

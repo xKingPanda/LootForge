@@ -19,6 +19,7 @@ import {
   setupTargets,
 } from '../filter/manual-setup';
 import { comparisonSamples, outcome } from '../filter/export-check';
+import { pickupColors } from '../filter/pickup';
 import { partialHighlights } from '../filter/partial';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
@@ -45,6 +46,25 @@ function rings() {
   slot(build, 'Boots').baseSelected = true;
   return applyStage(build, 'gaps', 'hide');
 }
+
+void test('a single-slot checklist uses the color its minimum can guarantee', () => {
+  const starter = applyStage(rings(), 'starter', 'show');
+  const item = slot(starter, 'Ring 1');
+  const sample = { ...targetSample(item), greater: [] };
+  const basic = manualSetup(starter, item.slot);
+  const full = manualSetup(starter, null);
+  assert.equal(outcome(full.filter.rules, sample).color, pickupColors.strong);
+  assert.equal(
+    outcome(basic.filter.rules, sample).color,
+    pickupColors.possible,
+  );
+  assert.equal(
+    outcome(basic.filter.rules, { ...sample, affixes: [] }).appearance,
+    'Show normally',
+  );
+  const strict = manualSetup(applyStage(starter, 'gaps', 'show'), item.slot);
+  assert.equal(outcome(strict.filter.rules, sample).color, pickupColors.strong);
+});
 
 void test('full manual setup uses the exact optimized export, including its in-game name and colors', () => {
   for (const mode of ['show', 'dim'] as const) {

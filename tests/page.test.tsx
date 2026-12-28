@@ -394,7 +394,7 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
             [...quick.querySelectorAll('.quick-drop strong')].map((el) =>
               el.textContent?.trim(),
             ),
-            ['Highlighted', 'Visible'],
+            ['Possible', 'Visible'],
           );
           const actions = [...quick.querySelectorAll('button:enabled')];
           assert.ok(

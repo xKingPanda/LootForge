@@ -1,5 +1,6 @@
 import { validatedCode } from '../filter/codec';
 import { compile } from '../filter/compiler';
+import { classicColors, isPickupMode } from '../filter/pickup';
 import { partialHighlights } from '../filter/partial';
 import { matchingRefreshProfiles } from '../importers/refresh';
 import type { Build } from '../types/index';
@@ -42,6 +43,19 @@ function verified(key: string, value: CopiedFilter): CopiedFilter | null {
   const { code, skipped } = value;
   if (copyKey(value.build) !== key || !Array.isArray(skipped)) return null;
   const build = parseConfig(JSON.stringify(value.build));
+  return (
+    matchesCopy(build, code, skipped) ??
+    (isPickupMode(build)
+      ? matchesCopy(classicColors(build), code, skipped)
+      : null)
+  );
+}
+
+function matchesCopy(
+  build: Build,
+  code: string,
+  skipped: string[],
+): CopiedFilter | null {
   const full = compile(build);
   const partial = full.errors.length ? partialHighlights(build) : null;
   if (full.errors.length && !partial) return null;
