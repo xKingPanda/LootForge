@@ -3223,21 +3223,6 @@ main select:focus-visible {
   background: #f5aca0;
   color: #28120e;
 }
-.hide-names {
-  display: block;
-  margin-bottom: 12px;
-}
-body:has(.hide-review) [data-sonner-toaster] {
-  visibility: hidden;
-}
-.popup[data-slot='alert-dialog-content']:has(.hide-review) {
-  max-width: min(30rem, 100vw - 2rem);
-  padding: 16px;
-}
-.hide-review {
-  display: block;
-  margin-bottom: 10px;
-}
 .hide-sample {
   display: flex;
   align-items: center;

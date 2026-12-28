@@ -47,12 +47,8 @@ import { starterForProfile } from '@/filter/season-start';
 import { localProfile, shareGear } from '@/filter/shared-gear';
 import { DropColors } from '@/components/forge/colors';
 import { reviewBehavior } from '@/filter/review';
-import {
-  ExportCheck,
-  HideSamples,
-  StageChanges,
-} from '@/components/forge/export-check';
-import { newlyHidden } from '@/filter/export-check';
+import { ExportCheck, StageChanges } from '@/components/forge/export-check';
+import { newlyHidden, validatedExport } from '@/filter/export-check';
 import { stageResets } from '@/filter/stage-changes';
 import { archivedGuide, examples } from '@/data/examples';
 import { manualRules } from '@/filter/manual';
@@ -133,9 +129,9 @@ import {
   variantLabel,
   needsChoice,
 } from '@/components/forge/variant-review';
-import { compile, hasGearTarget } from '@/filter/compiler';
+import { compile, hasGearTarget, hasPausedHides } from '@/filter/compiler';
 import { seasonalBuild, seasonalSlot } from '@/filter/seasonal';
-import { validatedCode, decode } from '@/filter/codec';
+import { decode } from '@/filter/codec';
 import { parseConfig, download, saveCurrent } from '@/storage/index';
 import {
   copyBuild,
@@ -145,7 +141,7 @@ import {
 } from '@/storage/saved-builds';
 import { PickupKey } from '@/components/forge/pickup-key';
 import { provider } from '@/importers/shared';
-import type { Build, Rule } from '@/types/index';
+import type { Build, NativeFilter, Rule } from '@/types/index';
 function ImportNotes({ notes }: { notes: string[] }) {
   const prefix = 'Seasonal power outside drop rules · ';
   const missing = notes.filter((n) =>
@@ -306,14 +302,6 @@ function watchCopies(notify: () => void) {
     window.removeEventListener('storage', notify);
     window.removeEventListener('forge:copied', notify);
   };
-}
-
-function quickCompatible(b: Build) {
-  return (
-    !!b.stage &&
-    b.unmatched !== 'hide' &&
-    !compile(b).filter.rules.some((rule) => rule.visibility === 3)
-  );
 }
 
 export default function Home() {
@@ -501,7 +489,7 @@ export default function Home() {
           setBuild(restored);
           if (!restored.source && !restored.equipment.some(hasTarget))
             setMode('import');
-          else if (parsed.quick === true && quickCompatible(restored)) {
+          else if (parsed.quick === true && restored.stage) {
             setMode('quick');
             if (parsed.choosing === true) setStartChoice(restored.id);
           }
@@ -592,11 +580,7 @@ export default function Home() {
     setStartChoice(null);
     setPast((p) => [...p.slice(-79), { build, baseline }]);
     setFuture([]);
-    setBuild(
-      next.stage && next.unmatched === 'hide' && !hasGearTarget(next)
-        ? { ...next, unmatched: 'show' }
-        : next,
-    );
+    setBuild(next);
     setResult(null);
     setError('');
   };
@@ -650,25 +634,47 @@ export default function Home() {
     [build, compiled],
   );
   const matchesCopy = useMemo(() => {
-    if (!lastCopy || !compiled || (compiled.errors.length && !partial))
+    if (
+      !build ||
+      !lastCopy ||
+      !compiled ||
+      (compiled.errors.length && !partial)
+    )
       return false;
     try {
       return (
-        lastCopy.code === validatedCode(partial?.filter ?? compiled.filter) &&
+        lastCopy.code ===
+          validatedExport(
+            partial?.preview ?? build,
+            partial?.filter ?? compiled.filter,
+          ) &&
         JSON.stringify(lastCopy.skipped) ===
           JSON.stringify(partial?.skipped ?? [])
       );
     } catch {
       return false;
     }
-  }, [compiled, partial, lastCopy]);
-  const presentExport = (source: Build, output: NonNullable<typeof result>) => {
+  }, [build, compiled, partial, lastCopy]);
+  const presentExport = (
+    source: Build,
+    filter: NativeFilter,
+    selection?: NonNullable<typeof partial>,
+  ) => {
+    let code: string;
+    try {
+      code = validatedExport(selection?.preview ?? source, filter);
+    } catch (e) {
+      setResult(null);
+      setView('editor');
+      setError((e as Error).message);
+      return;
+    }
     if (guidance) dismissGuide();
     setError('');
     setStartChoice(null);
-    setResult(output);
+    setResult({ code, rules: filter.rules, partial: selection });
     if (mode !== 'quick') setView('result');
-    void copyCode(source, output.code, output.partial?.skipped);
+    void copyCode(source, code, selection?.skipped);
   };
   const reviewIssue = (message: string) => {
     const slot = build?.equipment.find((s) => message.startsWith(s.slot + ':'));
@@ -695,34 +701,10 @@ export default function Home() {
       el?.scrollIntoView({ block: 'center' });
     }, 50);
   };
-  const generate = (confirmed = false) => {
+  const generate = () => {
     if (!build || !compiled) return;
     if (compiled.errors.length) return reviewIssue(compiled.errors[0]);
-    try {
-      const rules = compiled.filter.rules;
-      const code = validatedCode(compiled.filter);
-      const hides = rules.filter((r) => r.visibility === 3);
-      if (hides.length && !confirmed) {
-        setConfirm({
-          title: 'Copy a filter that hides loot?',
-          label: 'Copy filter',
-          body: (
-            <>
-              <span className="hide-names">
-                {hides.map((r) => r.name).join(', ')}
-              </span>
-              <HideSamples build={build} code={code} />
-              Hide is experimental. Keep Show active during play.
-            </>
-          ),
-          action: () => generate(true),
-        });
-        return;
-      }
-      presentExport(build, { code, rules });
-    } catch (e) {
-      setError((e as Error).message);
-    }
+    presentExport(build, compiled.filter);
   };
   if (!build || !compiled)
     return (
@@ -814,7 +796,7 @@ export default function Home() {
     }
     resetImportContext();
     b = resumeProfile(b, [build, ...saved]);
-    if (preferQuick && quickCompatible(b)) setMode('quick');
+    if (preferQuick && b.stage) setMode('quick');
     edit(b);
     let original = b;
     try {
@@ -951,7 +933,7 @@ export default function Home() {
           setBaseline(applyStage(r.build, 'starter'));
           setUrl(checked.source || '');
           setLoadedFile('');
-          setMode(quick && quickCompatible(checked) ? 'quick' : 'manual');
+          setMode(quick && checked.stage ? 'quick' : 'manual');
           setView('editor');
           void rememberGuide(sourceUrl, checked.name, data, variant).catch(() =>
             toast.error(
@@ -1167,40 +1149,11 @@ export default function Home() {
             )
           : profile,
       );
-      const hides =
-        next.unmatched === 'hide' ||
-        compile(next).filter.rules.some((r) => r.enabled && r.visibility === 3);
-      const apply = () => {
-        if (!preserveCurrent(true)) return;
-        if (quick && hides) setMode('manual');
-        edit(next);
-        if (starter) setBaseline(starter);
-        setView('editor');
-        if (!hides && build.unmatched === 'hide' && next.unmatched === 'show')
-          toast(
-            'Other gear stays visible in this profile. Your previous profile keeps its Hide settings.',
-          );
-      };
-      if (hides) {
-        setConfirm({
-          title: 'Switch to a profile that hides loot?',
-          label: 'Switch profile',
-          body: (
-            <>
-              <span>
-                {next.variant || next.name} has its own Hide settings. Review
-                them before copying.
-              </span>
-              <StageChanges changes={newlyHidden(build, next)} />
-            </>
-          ),
-          comparison: { before: build, after: next },
-          collapseComparison: true,
-          action: apply,
-        });
-        return;
-      }
-      apply();
+      if (!preserveCurrent(true)) return;
+      if (quick && !next.stage) setMode('manual');
+      edit(next);
+      if (starter) setBaseline(starter);
+      setView('editor');
     } catch (e) {
       setError((e as Error).message);
     }
@@ -1296,8 +1249,7 @@ export default function Home() {
     if (
       !reset &&
       !replaced.length &&
-      (changes?.length === 0 ||
-        (!changes && next.unmatched !== 'hide' && !hideCount))
+      (changes?.length === 0 || (!changes && !hideCount))
     ) {
       edit(next);
       return;
@@ -1417,17 +1369,7 @@ export default function Home() {
         'No drops hidden or dimmed. Skipped slots · ' +
         partial.skipped.join(', ') +
         '. Your full build stays editable.',
-      action: () => {
-        try {
-          presentExport(build, {
-            code: validatedCode(partial.filter),
-            rules: partial.filter.rules,
-            partial,
-          });
-        } catch (e) {
-          setError((e as Error).message);
-        }
-      },
+      action: () => presentExport(build, partial.filter, partial),
     });
   };
   const linkAction = busy
@@ -1438,8 +1380,7 @@ export default function Home() {
   const home =
     view === 'editor' && importing && (!switching || mode === 'quickImport');
   const flow = home || (view === 'editor' && mode === 'quick');
-  const quickReady =
-    !!configured && !!build.stage && build.unmatched !== 'hide' && !hideCount;
+  const quickReady = !!configured && !!build.stage && !hideCount;
   const openCurrent = () => {
     if (busy) return;
     setResult(null);
@@ -1740,8 +1681,8 @@ export default function Home() {
                                   candidate.preset,
                                   candidate.season,
                                   pins.length ? pins.length + ' pinned' : '',
-                                  candidate.unmatched === 'hide'
-                                    ? 'Hide active'
+                                  hasPausedHides(candidate)
+                                    ? 'Hide paused'
                                     : '',
                                 ]
                                   .filter(Boolean)
@@ -1928,6 +1869,12 @@ export default function Home() {
               >
                 {error}
               </div>
+            )}
+            {!importing && hasPausedHides(build) && (
+              <p className="flow-note" aria-live="polite">
+                Hide is paused for safety. Saved Hide settings use Show in new
+                filters.
+              </p>
             )}
             {quick && busy && !importing && (
               <div className="quick-refresh">{refreshGuide}</div>
@@ -2206,16 +2153,13 @@ export default function Home() {
                       {build.stage && (
                         <div className="misses">
                           <span>Other gear</span>
-                          {(['show', 'dim', 'hide'] as const).map((v) => (
+                          {(['show', 'dim'] as const).map((v) => (
                             <button
                               key={v}
-                              disabled={v === 'hide' && !hasGearTarget(build)}
-                              title={
-                                v === 'hide' && !hasGearTarget(build)
-                                  ? 'Add equipment to enable Hide'
-                                  : undefined
+                              aria-pressed={
+                                (build.unmatched === 'dim' ? 'dim' : 'show') ===
+                                v
                               }
-                              aria-pressed={build.unmatched === v}
                               onClick={() =>
                                 reviewChange({ ...build, unmatched: v })
                               }
@@ -2867,7 +2811,7 @@ export default function Home() {
                         {b.variant && ' · ' + b.variant} ·{' '}
                         {strictness(b.stage, b.preset)} · {targets}{' '}
                         {targets === 1 ? 'target' : 'targets'}
-                        {b.unmatched === 'hide' && ' · Hide active'}
+                        {hasPausedHides(b) && ' · Hide paused'}
                         {draft && (
                           <>
                             {' · Latest edits · '}
@@ -3115,11 +3059,11 @@ export default function Home() {
             setGearDialog(null);
             edit(next);
             if (action === 'copy') {
-              presentExport(next, {
-                code: exportPlan.code,
-                rules: exportPlan.filter.rules,
-                partial: exportPlan.partial ?? undefined,
-              });
+              presentExport(
+                next,
+                exportPlan.filter,
+                exportPlan.partial ?? undefined,
+              );
             } else {
               setView('editor');
               if (action === 'manual') setSetupOpen(true);

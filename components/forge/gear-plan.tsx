@@ -17,14 +17,7 @@ export function GearPlan({ build }: { build: Build }) {
         Gear plan · {custom.length} custom · {gaps.length} without targets
       </summary>
       {gaps.length > 0 && (
-        <p className={build.unmatched === 'hide' ? 'warning' : 'fine'}>
-          Slots without targets follow other matching rules, then{' '}
-          {build.unmatched === 'hide'
-            ? 'Hide. Ordinary drops can disappear. Choose Show while filling gaps.'
-            : build.unmatched === 'dim'
-              ? 'Dim.'
-              : 'Show.'}
-        </p>
+        <p className="fine">Drops for slots without targets stay visible.</p>
       )}
       {shared && (
         <p className="fine">

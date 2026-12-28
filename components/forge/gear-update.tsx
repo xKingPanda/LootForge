@@ -835,7 +835,7 @@ export function GearUpdate({
                 </h3>
                 <p>
                   {build.unmatched === 'hide'
-                    ? 'Switch to Show or Dim before changing items.'
+                    ? 'Hide is paused. Select Show or Dim in Other gear to replace the saved Hide setting before changing items.'
                     : gear.some(available)
                       ? 'Choose a slot and set your next target. Review the drops that change before you apply.'
                       : 'Review your targets in the editor.'}
