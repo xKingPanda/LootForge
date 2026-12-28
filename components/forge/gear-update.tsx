@@ -13,7 +13,12 @@ import {
   X,
 } from 'lucide-react';
 import { hasTarget, uniques, affixes, talismanSets } from '@/data/index';
-import { goalName, goalOptions, progressLabel } from '@/filter/slot-goals';
+import {
+  goalName,
+  goalOptions,
+  goalStats,
+  progressLabel,
+} from '@/filter/slot-goals';
 import { hasSealRequirements } from '@/filter/progression';
 import { requiresStarredGA } from '@/filter/target-policy';
 import type { ItemChange, UpgradePlan } from '@/filter/upgrade-plan';
@@ -539,8 +544,12 @@ export function GearUpdate({
   const options = focused ? goalOptions(build, focused) : [];
   const named =
     focused &&
-    (focused.obtained || options.includes('mythic')) &&
-    goalName(focused);
+    (talisman(focused)
+      ? focused.setId
+        ? itemHint(focused, gear)
+        : goalName(focused)
+      : (focused.obtained || options.includes('mythic')) && goalName(focused));
+  const stats = focused && talisman(focused) && goalStats(focused).join(' · ');
   useEffect(() => {
     if (!focus) return;
     const target = review.current;
@@ -551,6 +560,10 @@ export function GearUpdate({
       ?.focus?.({ preventScroll: true });
     if (window.matchMedia?.('(max-width: 850px)').matches)
       target.scrollIntoView?.({ block: 'start' });
+    else
+      choices.current
+        ?.querySelector('[data-focused="true"]')
+        ?.scrollIntoView?.({ block: 'nearest' });
   }, [focus]);
   const [unsaved, setUnsaved] = useState(false);
   const selected = useDeferredValue(selection);
@@ -760,6 +773,7 @@ export function GearUpdate({
                   Choose another slot
                 </button>
               </div>
+              {stats && <p>{stats}</p>}
               <div className="slot-goal-options">
                 <button
                   aria-pressed={activeGoal === 'keep'}
@@ -854,8 +868,11 @@ export function GearUpdate({
                   <div className="combined-updates">
                     {offer.changes.map((change) =>
                       tracksFind(change) ? (
-                        <p key={change.item.slot}>
-                          <strong>{targetName(change.item)}</strong> · Found ·
+                        <p key={change.item.slot} className="recorded-find">
+                          <CircleCheck size={17} aria-hidden="true" />
+                          {count > 1 && (
+                            <strong>{targetName(change.item)}</strong>
+                          )}
                           Filter unchanged
                         </p>
                       ) : (

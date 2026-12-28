@@ -1,4 +1,10 @@
-import { hasBaseTarget, hasTarget, stages, uniques } from '../data/index';
+import {
+  affixes,
+  hasBaseTarget,
+  hasTarget,
+  stages,
+  uniques,
+} from '../data/index';
 import type { Build, Equipment, SlotGoal } from '../types/index';
 import { hasSealRequirements, trackableTalisman } from './progression';
 import { namedOnly } from './upgrade';
@@ -7,6 +13,16 @@ export function goalName(item: Equipment) {
   const ids = item.watch?.specificIds ?? item.specificIds;
   if (!ids.length) return;
   return uniques.find((u) => ids.every((id) => u.ids.includes(id)))?.name;
+}
+
+export function goalStats(item: Equipment) {
+  return item.affixes
+    .filter((a) => a.mode !== 'ignored')
+    .map((a) => {
+      const label = affixes.find((x) => x.id === a.id)?.name;
+      return label && (a.greater ? '★ ' : '') + label;
+    })
+    .filter(Boolean);
 }
 
 export function goalOptions(build: Build, item: Equipment): SlotGoal[] {

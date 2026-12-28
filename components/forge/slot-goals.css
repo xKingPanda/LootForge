@@ -118,6 +118,14 @@
 .gear-update .combined-updates {
   margin-top: 12px;
 }
+.gear-update .recorded-find {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0;
+  color: #a4d7c4;
+}
 .gear-update .combined-updates .upgrade-steps {
   margin: 0 0 10px;
 }

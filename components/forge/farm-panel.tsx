@@ -14,7 +14,6 @@ import {
   TriangleAlert,
   X,
 } from 'lucide-react';
-import { affixes } from '@/data/index';
 import {
   farmPlan,
   farmSeason,
@@ -22,7 +21,7 @@ import {
   type FarmGroup,
 } from '@/filter/farm-routes';
 import type { SeasonTarget } from '@/filter/season-targets';
-import { progressLabel } from '@/filter/slot-goals';
+import { goalStats, progressLabel } from '@/filter/slot-goals';
 import {
   gateFor,
   selectRun,
@@ -31,7 +30,7 @@ import {
   type Supply,
 } from '@/filter/farm-run';
 import { farmKey, readAccess } from '@/storage/farm-access';
-import type { Build, Equipment } from '@/types/index';
+import type { Build } from '@/types/index';
 import { EtchedGear } from './etched-gear';
 
 type Props = {
@@ -42,25 +41,21 @@ type Props = {
   refresh?: ReactNode;
 };
 
-function stats(item: Equipment) {
-  return item.affixes
-    .filter((a) => a.mode !== 'ignored')
-    .map((a) => {
-      const label = affixes.find((x) => x.id === a.id)?.name;
-      return label && (a.greater ? '★ ' : '') + label;
-    })
-    .filter(Boolean)
-    .join(' · ');
-}
-
 function roll(build: Build, t: SeasonTarget, next: boolean) {
   const item = !next && build.equipment.find((s) => s.slot === t.slot);
   if (t.obtained && /Charm|Seal/.test(t.slot)) return 'Found';
-  if (!t.ids.length)
+  if (!t.ids.length) {
+    if (!item) return;
+    const stats = goalStats(item);
+    if (t.canUpdate && /Charm|Seal/.test(t.slot)) {
+      if (item.setId) return 'Set';
+      if (stats.length > 1) return stats[0] + ' +' + (stats.length - 1);
+    }
     return (
-      item &&
-      (stats(item) || (t.state === 'improving' && progressLabel(build, item)))
+      stats.join(' · ') ||
+      (t.state === 'improving' && progressLabel(build, item))
     );
+  }
   if (item && t.state === 'improving' && item.obtained)
     return progressLabel(build, item);
   return t.rarity === 32
