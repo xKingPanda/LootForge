@@ -12,6 +12,10 @@ export function unavailableItem(id: number) {
   return disabled.has(id);
 }
 
+export function disabledBase(item: Equipment) {
+  return item.specificIds.length > 0 && item.specificIds.every(unavailableItem);
+}
+
 export function liveIds(ids: number[]) {
   return ids.some(unavailableItem)
     ? ids.filter((id) => !unavailableItem(id))

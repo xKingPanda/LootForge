@@ -6,7 +6,7 @@ import { previewDrop, type Drop } from './preview';
 import { pickupCue } from './pickup-key';
 import { targetSample } from './sample';
 import { namedOnly } from './upgrade';
-import { unavailableItem } from './seasonal';
+import { disabledBase } from './seasonal';
 
 type Plan = ReturnType<typeof manualSetup>;
 type Example = {
@@ -314,11 +314,7 @@ export function firstFilter(
           !gear.includes(slot) &&
           !build.equipment.some(
             (s) =>
-              s.slot === slot &&
-              (s.paused ||
-                (s.enabled &&
-                  s.specificIds.length &&
-                  s.specificIds.every(unavailableItem))),
+              s.slot === slot && (s.paused || (s.enabled && disabledBase(s))),
           ) &&
           !plan.skipped.includes(slot),
       );

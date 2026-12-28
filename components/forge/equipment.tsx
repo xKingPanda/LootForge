@@ -4,7 +4,7 @@ import { StatImpact } from './stat-impact';
 import { ArmorFigure } from './armor-figure';
 import { aspectById } from '@/data/aspect-catalog';
 import { rollLimit } from '@/filter/roll-limit';
-import { seasonalSlot, unavailableItem } from '@/filter/seasonal';
+import { disabledBase, seasonalSlot } from '@/filter/seasonal';
 import { goalStats } from '@/filter/slot-goals';
 import { requiresStarredGA } from '@/filter/target-policy';
 import { TargetBehavior } from './target-behavior';
@@ -104,8 +104,6 @@ const rarity = (n: number) =>
           : 'legendary';
 const named = (s: Equipment) =>
   uniques.find((u) => u.ids.some((id) => s.specificIds.includes(id)))?.name;
-const disabledItem = (s: Equipment) =>
-  s.specificIds.length > 0 && s.specificIds.every(unavailableItem);
 function title(s: Equipment) {
   return (
     named(s) ||
@@ -189,7 +187,7 @@ export function Armory({
   const s =
     build.equipment.find((s) => s.slot === selected) || build.equipment[0];
   const occupied = hasTarget(s),
-    disabled = disabledItem(s),
+    disabled = disabledBase(s),
     disabledQuery = disabledSearch(s, query),
     editable = occupied && !disabled,
     active = s.affixes.filter((a) => a.mode !== 'ignored'),
@@ -306,7 +304,7 @@ export function Armory({
       ? aspectById(slot.aspectId)?.name
       : title(slot);
     const filled = hasTarget(slot),
-      disabled = disabledItem(slot),
+      disabled = disabledBase(slot),
       problem = errors.some((e) => e.startsWith(slot.slot + ':'));
     return (
       <button

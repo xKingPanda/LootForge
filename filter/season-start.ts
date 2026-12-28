@@ -246,7 +246,7 @@ export function seasonStart(linked: Build) {
     if (
       !goal ||
       !slot?.enabled ||
-      slot.unresolved.length ||
+      seasonalSlot(slot).unresolved.length ||
       !validWatch(next, { ...slot, watch: goal.watch })
     ) {
       skipped.push(goal?.name ?? item.slot);

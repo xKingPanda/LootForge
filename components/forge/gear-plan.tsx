@@ -16,10 +16,6 @@ export function GearPlan({ build }: { build: Build }) {
       <summary>
         Gear plan · {custom.length} custom · {gaps.length} without targets
       </summary>
-      <p className="fine">
-        Choose a slot to set its stage or add a target. This plan tracks what
-        you want, not what you have equipped.
-      </p>
       {gaps.length > 0 && (
         <p className={build.unmatched === 'hide' ? 'warning' : 'fine'}>
           Slots without targets follow other matching rules, then{' '}

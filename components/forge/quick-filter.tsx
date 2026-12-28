@@ -8,8 +8,8 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react';
-import { stages } from '@/data/index';
-import { disabledNames } from '@/filter/seasonal';
+import { hasTarget, stages } from '@/data/index';
+import { disabledNames, seasonalSlot } from '@/filter/seasonal';
 import { Cue, PickupKey } from './pickup-key';
 import { SeasonStart } from './season-start';
 import {
@@ -307,7 +307,9 @@ export function QuickFilter({
           {'error' in check ? (
             <div className="quick-warning" role="alert">
               {excluded.length &&
-              check.error === 'Choose an item or stat first.'
+              !build.equipment.some(
+                (s) => s.enabled && hasTarget(seasonalSlot(s)),
+              )
                 ? 'Disabled · ' + excluded.join(', ')
                 : check.error}{' '}
               <button onClick={onReview}>Review in editor</button>

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyStage, hasTarget, newBuild } from '../data/index';
+import { clearTarget, equipItem } from '../components/forge/equipment-model';
+import { parseConfig } from '../storage/index';
 import { decode, validatedCode } from '../filter/codec';
 import { compareBuilds } from '../filter/comparison';
 import {
@@ -10,7 +12,7 @@ import {
 } from '../filter/compiler';
 import { firstFilter } from '../filter/first-filter';
 import { manualSetup, setupTargets } from '../filter/manual-setup';
-import { outcome } from '../filter/export-check';
+import { exportSamples, outcome } from '../filter/export-check';
 import {
   seasonalBuild,
   disabledNames,
@@ -21,6 +23,8 @@ import { importWithVariants } from '../importers/variants';
 import { copyKey, parseCopy } from '../storage/copied-filter';
 import type { Build, NativeFilter } from '../types/index';
 import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
+import warlock from './fixtures/requested-builds/maxroll-blazing-scream-warlock-guide.json';
+import { seasonStart } from '../filter/season-start';
 
 function ids(filter: NativeFilter) {
   return decode(validatedCode(filter)).rules.flatMap((r) =>
@@ -30,6 +34,33 @@ function ids(filter: NativeFilter) {
 
 const spirit = 2678632,
   azurewrath = 359352;
+
+void test('a live linked item survives clearing or replacing a disabled guide item in the same slot', () => {
+  const plan = seasonStart(
+    applyStage(
+      importWithVariants(warlock, 'https://maxroll.gg/d4/planner/test').build,
+      'starter',
+    ),
+  );
+  assert.ok(plan?.kind === 'guide');
+  const build = plan.next;
+  const original = structuredClone(build);
+  const slot = 'Off-hand';
+  const setup = manualSetup(build, null);
+  const samples = exportSamples(build, setup.code).find(
+    (row) => row.slot === slot,
+  );
+  assert.equal(samples?.samples[0].appearance, 'Highlighted');
+  for (const next of [
+    clearTarget(build, slot),
+    equipItem(build, 446826, undefined, slot).build,
+  ]) {
+    const saved = parseConfig(JSON.stringify(next));
+    const output = manualSetup(saved, slot);
+    assert.deepEqual(ids(output.filter), [2548638]);
+  }
+  assert.deepEqual(build, original);
+});
 function swords(...items: number[][]) {
   const b = newBuild('Barbarian');
   items.forEach((specificIds, i) =>

@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.19
+
+Open the offline Paladin guide. Check that Enigma remains in the editor and is absent from the copied code, manual setup and farm plan. Check Penitent Greaves still highlights. Pair Spirit with Azurewrath and verify only Azurewrath survives in the named item condition. Repeat with Show, Dim and Hide. Compare a previous copy, update a slot, reload and undo.
+
 ## 0.9.0-rc.18
 
 In **Where to farm**, check the requirements before setting difficulty. Change keys, confirm the top run changes, then try Pre-Torment and Reset. Check the linked profile, reload and refresh. Verify the copied code stays the same. Mark a Charm and a Seal **Found**, check the next run, then undo. A Unique must leave a linked Mythic run available.

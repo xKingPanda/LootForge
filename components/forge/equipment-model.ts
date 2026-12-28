@@ -1,5 +1,5 @@
 import { blankSlot, itemTypes, slotsFor, isTwoHandedType } from '@/data/index';
-import { liveIds } from '@/filter/seasonal';
+import { disabledBase, liveIds, seasonalSlot } from '@/filter/seasonal';
 import type { Build } from '@/types/index';
 export function equipItem(
   build: Build,
@@ -31,8 +31,10 @@ export function equipItem(
       layout.find((l) => l.slot === x.slot)?.typeIds.includes(typeId),
     );
   if (!target) throw Error('This item type is not compatible with this class');
+  const linked = disabledBase(target) && seasonalSlot(target).watch;
   const next = {
     ...blankSlot(target.slot, [typeId]),
+    ...(linked ? { watch: linked } : {}),
     baseSelected: true,
     rarity: unique
       ? unique.mythic
@@ -63,6 +65,10 @@ export function clearTarget(build: Build, slot: string): Build {
   if (!empty) return build;
   return {
     ...build,
-    equipment: build.equipment.map((s) => (s.slot === slot ? empty : s)),
+    equipment: build.equipment.map((s) => {
+      if (s.slot !== slot) return s;
+      const linked = disabledBase(s) && seasonalSlot(s).watch;
+      return linked ? { ...empty, ...linked, linkedTarget: true } : empty;
+    }),
   };
 }
