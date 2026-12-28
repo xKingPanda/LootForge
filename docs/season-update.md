@@ -12,6 +12,14 @@ node scripts/catalog-check.mjs "../Test package/release.json"
 
 Use the extracted package path in the last command. The first check reads the pinned build and two source commits in `scripts/season-audit.mjs`. It compares both season reports, [data notes](../data/current-season.md), coverage counts from source tables and known mappings including Charm aliases, Druid Seal effects, Annihilus and Focus eligibility. The package check also compares the catalog build, revision and line-ending-normalized SHA-256 of `data/current-season.json`. This digest covers that file only. Verify the ZIP checksum separately.
 
+## Horadric gear and Seals
+
+[Blizzard's Season 16 patch notes](https://news.blizzard.com/en-us/article/24316980/diablo-iv-patch-notes) describe a Horadric property on Legendary gear. In the pinned data, [ItemQuality](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/enUS_Text/meta/StringList/ItemQuality.stl.json) names that quality “Horadric” under “Ullo Sar”. [LootFilter](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/enUS_Text/meta/StringList/LootFilter.stl.json) calls the quality modifier check “Item Properties”. The [Horadric Seal](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/base/meta/ItemType/HoradricSeal.itt.json) has item type 2326144 and body slot 23. Its type ID cannot identify the property on a helm.
+
+The [JSON rebuild commit](https://github.com/DiabloTools/d4data/commit/889e094f956f30355951c9250c7e079a336f62f2) names 3.3.1.74542. Its [buildVersion.txt](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/buildVersion.txt) still says 3.3.0.74415. These labels do not establish the native code for Horadric gear.
+
+Run `pnpm test` for the paired Horadric and ordinary gear simulations. The compiler warns if a Hide rule can target Legendary equipment, including a slot set to **Keep matches only**. The simulator ignores the seasonal property when matching. Preserve the existing rules until [the game check](game-pilot.md#check-horadric-gear-separately) supplies evidence. Before adding a condition, compare game exports differing only in the property, verify the encoded value and test actual drops. Track the investigation in [issue 16](https://github.com/xKingPanda/LootForge/issues/16).
+
 ## Review a new snapshot
 
 1. Open a tracking issue and work on a branch. Record the client build, platform, patch notes and the full current and previous [DiabloTools metadata commits](https://github.com/DiabloTools/d4data). Use the last reviewed revision as the comparison point. Check that the chosen metadata actually corresponds to the client build. Leave uncertain entries unresolved.

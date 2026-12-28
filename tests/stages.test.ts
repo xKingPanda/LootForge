@@ -457,6 +457,22 @@ void test('manual setup preserves order, highlight colors, Greater stats and Hid
   assert.doesNotMatch(list, /Partial highlights|Skipped slots/);
   assert.match(list, /First match wins/);
   assert.match(list, /Hide is experimental/);
+  assert.match(list, /Horadric gear may be hidden/);
+  assert.doesNotMatch(
+    manualRules(
+      'Rare only',
+      [
+        {
+          name: 'Rare',
+          enabled: true,
+          visibility: 3,
+          conditions: [{ type: 1, ids: [], greater: [], value1: 4 }],
+        },
+      ],
+      [],
+    ),
+    /Horadric/,
+  );
   assert.ok(list.includes('1. Helmet | Highlight #001234'));
   assert.ok(list.includes('★ Greater ' + affixes[0].name));
   assert.ok(list.indexOf('2. Other | Hide') > list.indexOf('1. Helmet'));

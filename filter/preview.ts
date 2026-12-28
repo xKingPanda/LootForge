@@ -8,6 +8,7 @@ export type Drop = {
   affixes: number[];
   greater: number[];
   ancestral: boolean;
+  horadric?: boolean;
   power: number;
   codex: boolean;
 };
@@ -46,27 +47,27 @@ export function previewDrop(rules: Rule[], drop: Drop) {
   const index = rules.findIndex(
     (r) => r.enabled && r.conditions.every((c) => matches(c, drop)),
   );
+  const rule = index < 0 ? undefined : rules[index];
+  const appearance = !rule
+    ? 'Show normally'
+    : rule.visibility === 3
+      ? 'Hidden'
+      : rule.visibility === 2
+        ? 'Highlighted'
+        : 'Shown';
+  const explanation = rule
+    ? appearance +
+      ' because it matches ' +
+      rule.conditions.map(explain).join(' and ') +
+      '.'
+    : 'No rule changes this drop; it remains visible.';
   return {
     index,
-    explanation:
-      index < 0
-        ? 'No rule changes this drop; it remains visible.'
-        : (rules[index].visibility === 3
-            ? 'Hidden'
-            : rules[index].visibility === 2
-              ? 'Highlighted'
-              : 'Shown') +
-          ' because it matches ' +
-          rules[index].conditions.map(explain).join(' and ') +
-          '.',
-    rule: index < 0 ? undefined : rules[index],
-    appearance:
-      index < 0
-        ? 'Show normally'
-        : rules[index].visibility === 3
-          ? 'Hidden'
-          : rules[index].visibility === 2
-            ? 'Highlighted'
-            : 'Shown',
+    rule,
+    appearance,
+    explanation: drop.horadric
+      ? explanation +
+        ' Loot Forge ignores the Horadric property when matching gear.'
+      : explanation,
   };
 }

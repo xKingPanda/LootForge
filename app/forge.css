@@ -3319,14 +3319,25 @@ main select:focus-visible {
   display: block;
   margin-bottom: 12px;
 }
+body:has(.hide-review) [data-sonner-toaster] {
+  visibility: hidden;
+}
+.popup[data-slot='alert-dialog-content']:has(.hide-review) {
+  max-width: min(30rem, 100vw - 2rem);
+  padding: 16px;
+}
+.hide-review {
+  display: block;
+  margin-bottom: 10px;
+}
 .hide-sample {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 6px 12px;
   border-block: 1px solid #434343;
-  padding: 12px 0;
-  margin-bottom: 12px;
+  padding: 8px 0;
+  margin-bottom: 8px;
   font-size: 14px;
 }
 .hide-sample strong {
