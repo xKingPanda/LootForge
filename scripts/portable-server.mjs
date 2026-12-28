@@ -203,7 +203,11 @@ async function route(req) {
     const asset = files.get(url.pathname);
     if (asset)
       return new Response(asset.body, {
-        headers: { 'Content-Type': asset.type + '; charset=utf-8' },
+        headers: {
+          'Content-Type': asset.type.startsWith('text/')
+            ? asset.type + '; charset=utf-8'
+            : asset.type,
+        },
       });
   }
   if (req.method === 'POST' && url.pathname === '/api/import') {
