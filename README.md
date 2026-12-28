@@ -4,6 +4,10 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 [Windows setup](docs/portable.md) · [Development](docs/development.md) · [Test results](docs/verification.md) · [Report a problem](https://github.com/xKingPanda/LootForge/issues)
 
+[Supported guides and limitations](docs/compatibility.md) · [Stable release checklist](docs/release.md) · [Season updates](docs/season-update.md)
+
+This branch builds 0.9.0-rc.2 for testing. The public ZIP below remains rc.1. Native game import and player testing are still pending.
+
 ## Windows x64 preview · 0.9.0-rc.1
 
 [Download the Windows ZIP](https://github.com/xKingPanda/LootForge/releases/download/v0.9.0-rc.1/LootForge-0.9.0-rc.1-Windows-x64.zip) · [Release notes and checksum](https://github.com/xKingPanda/LootForge/releases/tag/v0.9.0-rc.1)

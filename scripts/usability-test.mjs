@@ -75,7 +75,7 @@ function open(localStorage = storage) {
 
 test('offline moderator sheet excludes simulations and keeps client evidence separate', async () => {
   const ui = open();
-  assert.equal(ui.document.querySelectorAll('select').length, 35);
+  assert.equal(ui.document.querySelectorAll('select').length, 55);
   assert.equal(ui.document.querySelectorAll('[src],[href]').length, 0);
   assert.equal(ui.report().records.length, 0);
   for (let n = 1; n <= 5; n++) {
@@ -130,4 +130,112 @@ test('offline moderator sheet excludes simulations and keeps client evidence sep
   blocked.pick('P1-participant', 1);
   assert.equal(blocked.report().records.length, 1);
   assert.match(blocked.byId('storage').textContent, /unavailable/);
+});
+
+test('return evidence separates reminders, assistance, missing data and observed client results', () => {
+  const ui = open();
+  const follow = () => ui.report().followUp;
+  assert.equal(follow().eligible, 0);
+  for (let i = 1; i <= 5; i++) {
+    const id = 'P' + i + '-';
+    ui.pick(id + 'participant', i === 5 ? 2 : 1);
+    for (const task of ['setup', 'export', 'update', 'safety', 'blocker'])
+      ui.pick(id + task, 1);
+  }
+  assert.equal(follow().eligible, 4);
+  assert.equal(follow().pending, 4);
+  ui.pick('P5-returnVisit', 4);
+  ui.byId('P5-days').value = '2';
+  ui.pick('P5-repeatExport', 1);
+  ui.pick('P5-repeatSafety', 2);
+  assert.equal(follow().returned, 0);
+  assert.equal(follow().incidents, 0);
+  ui.pick('P1-returnVisit', 4);
+  ui.pick('P1-repeatExport', 1);
+  assert.equal(follow().returned, 0);
+  for (const days of ['-1', '0.5', '90000']) {
+    ui.byId('P1-days').value = days;
+    ui.pick('P1-repeatExport', 1);
+    assert.equal(follow().repeatExports, 0);
+  }
+  ui.byId('P1-days').value = '0';
+  ui.pick('P1-repeatExport', 0);
+  assert.equal(follow().pendingExports, 1);
+  ui.pick('P1-repeatExport', 3);
+  assert.equal(follow().repeatExports, 0);
+  assert.equal(follow().reportedOnly, 1);
+  ui.pick('P1-repeatExport', 4);
+  assert.equal(follow().noNewExport, 1);
+  ui.pick('P1-repeatExport', 1);
+  assert.equal(follow().independentRepeatExports, 1);
+  assert.equal(follow().observedInGame, 0);
+  ui.pick('P1-repeatClient', 4);
+  assert.equal(follow().observedInGame, 1);
+  assert.equal(ui.report().observedInGame, 0);
+  ui.byId('P2-days').value = '3';
+  ui.pick('P2-returnVisit', 5);
+  ui.pick('P2-repeatExport', 1);
+  ui.byId('P3-days').value = '4';
+  ui.pick('P3-returnVisit', 4);
+  ui.pick('P3-repeatExport', 2);
+  assert.equal(follow().returned, 3);
+  assert.equal(follow().prompted, 1);
+  assert.equal(follow().selfInitiated, 2);
+  assert.equal(follow().repeatExports, 3);
+  assert.equal(follow().assistedRepeatExports, 1);
+  assert.equal(follow().independentRepeatExports, 1);
+  ui.byId('P4-days').value = '7';
+  for (const [index, key] of [
+    [1, 'noResponse'],
+    [2, 'noGearChange'],
+    [3, 'noReturn'],
+  ]) {
+    ui.pick('P4-returnVisit', index);
+    assert.equal(follow()[key], 1);
+    assert.equal(follow().pending, 0);
+  }
+  ui.pick('P4-repeatExport', 1);
+  assert.equal(follow().pending, 1);
+  assert.equal(follow().repeatExports, 3);
+  ui.pick('P4-repeatExport', 0);
+  ui.pick('P1-repeatSafety', 2);
+  assert.equal(follow().incidents, 1);
+  assert.match(ui.byId('later-stop').textContent, /Stop/);
+  assert.equal(ui.report().independent, 4);
+  assert.equal(ui.report().incidents, 0);
+  assert.deepEqual(open().report(), ui.report());
+  ui.pick('P1-setup', 3);
+  ui.pick('P1-export', 4);
+  ui.pick('P1-update', 4);
+  ui.pick('P1-safety', 3);
+  assert.equal(follow().eligible, 3);
+  assert.equal(follow().independentRepeatExports, 0);
+  assert.equal(follow().incidents, 1);
+  ui.byId('reset').onclick();
+  assert.equal(follow().eligible, 0);
+  assert.equal(ui.byId('P1-days').value, '');
+  assert.equal(data.size, 0);
+});
+
+test('existing first-run fields restore without manufacturing a second visit', () => {
+  const key = 'loot-forge-study-v1:' + open().byId('candidate').textContent;
+  data.set(
+    key,
+    JSON.stringify({
+      'P1-participant': 'First-time guide follower',
+      'P1-setup': 'Independent',
+      'P1-export': 'Independent',
+      'P1-update': 'Independent',
+      'P1-safety': 'No unintended hides observed',
+      'P1-blocker': 'None',
+      'P1-export-seconds': '45',
+    }),
+  );
+  const old = open();
+  assert.equal(old.report().records[0].seconds.export, 45);
+  assert.equal(old.report().independent, 1);
+  assert.equal(old.report().followUp.pending, 1);
+  assert.equal(old.report().followUp.returned, 0);
+  assert.equal(old.report().records[0].followUp.elapsedDays, null);
+  old.byId('reset').onclick();
 });
