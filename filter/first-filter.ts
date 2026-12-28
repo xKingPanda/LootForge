@@ -54,6 +54,7 @@ function label(drop: Drop, item: Equipment) {
 }
 
 export type NamedPick = {
+  itemId: number;
   slot: string;
   name: string;
   rarities: string;
@@ -151,6 +152,7 @@ function namedPicks(plan: Plan, targets: Equipment[]) {
             ? build.journey.linked
             : build.variant;
         picks.push({
+          itemId: uniqueId,
           name,
           slot: item.slot,
           source: source || 'Guide',

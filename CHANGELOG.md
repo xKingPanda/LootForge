@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-rc.15 (unpublished)
+
+- Open **Where to farm** from a build or copied filter. See boss locations, costs and the targets they share.
+- Choose an item to update that slot. Compare your next profile and review a guide refresh from Quick view.
+- Separate disabled Season 15 runewords from farmable items. Existing filters and saves keep their rules.
+
 ## 0.9.0-rc.14 (unpublished)
 
 - Start with a link or an offline example. Compare the guide's early targets with the linked setup. An unfinished choice survives a restart, and reviewing temporary gear keeps Copy out of the way until you confirm or go back.

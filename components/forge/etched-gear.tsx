@@ -15,6 +15,26 @@ function Jewel({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
 }
 
 function Equipment({ slot }: { slot: string }) {
+  if (slot === 'Seal')
+    return (
+      <>
+        <path
+          d="M24 2 29 8 37 7 38 15 45 21 41 28 42 36 33 38 28 45 20 43 13 44 10 36 4 31 7 24 3 16 12 12 16 5Z"
+          fill={steel}
+        />
+        <circle cx="24" cy="24" r="16" stroke={ivory} fill={shade} />
+        <path
+          d="M24 8 30 18 40 24 30 30 24 40 18 30 8 24 18 18Z"
+          fill={black}
+        />
+        <path
+          d="M14 14 24 18 34 14 30 24 34 34 24 30 14 34 18 24Z"
+          fill={brass}
+          stroke={ivory}
+        />
+        <Jewel x={24} y={24} scale={1.55} />
+      </>
+    );
   if (slot === 'Helm')
     return (
       <>

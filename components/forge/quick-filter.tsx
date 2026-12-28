@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { stages } from '@/data/index';
+import { unavailableItem } from '@/filter/farm-routes';
 import { Cue, PickupKey } from './pickup-key';
 import { SeasonStart } from './season-start';
 import {
@@ -38,6 +39,7 @@ type Props = {
   onCopy: () => void;
   onSetup: () => void;
   notes: ReactNode;
+  farmButton: ReactNode;
   progress: (manual: ReturnType<typeof checklistStatus>) => ReactNode;
   returning: boolean;
   onPersonalize: () => void;
@@ -69,11 +71,15 @@ function Goal({ pick }: { pick: NamedPick }) {
         <span>
           {pick.rarities} · {pick.slot}
         </span>
-        {pick.condition !== 'Any roll' && (
+        {!unavailableItem(pick.itemId) && pick.condition !== 'Any roll' && (
           <span>{pick.sample.split(' · ' + pick.name + ' · ').at(-1)}</span>
         )}
       </div>
-      {pick.condition === 'Any roll' && <small>Any roll</small>}
+      {unavailableItem(pick.itemId) ? (
+        <small>Disabled · S16</small>
+      ) : (
+        pick.condition === 'Any roll' && <small>Any roll</small>
+      )}
     </div>
   );
 }
@@ -93,6 +99,7 @@ export function QuickFilter({
   onReview,
   onCopy,
   onSetup,
+  farmButton,
   notes,
   progress,
   returning,
@@ -130,12 +137,18 @@ export function QuickFilter({
   const kind = rows[0]?.label.split(' · ')[0];
   const sameType =
     kind && rows.every(({ label }) => label.startsWith(kind + ' · '));
-  const firstPick =
+  const picks =
     'plan' in check
-      ? (check.named.find((p) => p.slot === example?.slot) ?? check.named[0])
-      : undefined;
-  const otherPicks =
-    'plan' in check ? check.named.filter((g) => g !== firstPick) : [];
+      ? check.named.toSorted(
+          (a, b) =>
+            Number(unavailableItem(a.itemId)) -
+            Number(unavailableItem(b.itemId)),
+        )
+      : [];
+  const firstPick =
+    picks.find((p) => p.slot === example?.slot && !unavailableItem(p.itemId)) ??
+    picks[0];
+  const otherPicks = picks.filter((p) => p !== firstPick);
   const sampleStage =
     'example' in check
       ? stages.find(
@@ -289,6 +302,7 @@ export function QuickFilter({
                 )}
               </div>
             </details>
+            {!firstPick && farmButton}
             {!showProgress && 'plan' in check && (
               <button
                 type="button"
@@ -316,7 +330,7 @@ export function QuickFilter({
                 <div className="quick-examples">
                   {firstPick && (
                     <div className="guide-goals">
-                      <h2>Named targets</h2>
+                      <h2>{farmButton || 'Targets'}</h2>
                       <Goal pick={firstPick} />
                       {otherPicks.length > 0 && <Goal pick={otherPicks[0]} />}
                       {otherPicks.length > 1 && (

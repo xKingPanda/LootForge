@@ -24,6 +24,7 @@ import { Comparison } from '@/components/forge/comparison';
 import { refreshBuild } from '@/importers/refresh';
 import { matchingBuilds } from '@/importers/resume-guide';
 import { parseBuildLink } from '@/importers/paste-link';
+import { FarmPanel } from '@/components/forge/farm-panel';
 import { QuickFilter } from '@/components/forge/quick-filter';
 import { guideTitle, strictness } from '@/components/forge/guide-labels';
 import { BuildCheck } from '@/components/forge/build-check';
@@ -59,6 +60,8 @@ import {
 } from 'react';
 import {
   Search,
+  Compass,
+  RefreshCw,
   ArrowRight,
   Shield,
   ArrowUpRight,
@@ -372,7 +375,9 @@ export default function Home() {
   }
   const [guidance, setGuidance] = useState(false);
   const [setupOpen, setSetupOpen] = useState(false);
-  const [upgradeOpen, setUpgradeOpen] = useState(false);
+  const [gearDialog, setGearDialog] = useState<
+    'farm' | { slot?: string } | null
+  >(null);
   const dismissGuide = () => {
     setGuidance(false);
     try {
@@ -598,7 +603,7 @@ export default function Home() {
         mode === 'manual' &&
         !confirm &&
         !setupOpen &&
-        !upgradeOpen &&
+        !gearDialog &&
         e.key.toLowerCase() === 'z' &&
         !(e.target instanceof HTMLInputElement) &&
         !(e.target instanceof HTMLTextAreaElement)
@@ -610,7 +615,7 @@ export default function Home() {
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
-  }, [undo, redo, view, confirm, mode, setupOpen, upgradeOpen]);
+  }, [undo, redo, view, confirm, mode, setupOpen, gearDialog]);
   const behavior = useMemo(
     () => (build ? reviewBehavior(build) : null),
     [build],
@@ -918,7 +923,7 @@ export default function Home() {
           setBaseline(applyStage(r.build, 'starter'));
           setUrl(checked.source || '');
           setLoadedFile('');
-          setMode('manual');
+          setMode(quick && quickCompatible(checked) ? 'quick' : 'manual');
           setView('editor');
           void rememberGuide(sourceUrl, checked.name, data, variant).catch(() =>
             toast.error(
@@ -1141,6 +1146,7 @@ export default function Home() {
         if (!preserveCurrent(true)) return;
         if (quick && hides) setMode('manual');
         edit(next);
+        setView('editor');
         if (!hides && build.unmatched === 'hide' && next.unmatched === 'show')
           toast(
             'Other gear stays visible in this profile. Your previous profile keeps its Hide settings.',
@@ -1213,7 +1219,7 @@ export default function Home() {
         matches={matchesCopy}
         blocked={!!compiled.errors.length && !partial}
         disabled={busy || storageConflict}
-        onOpen={() => setUpgradeOpen(true)}
+        onOpen={() => setGearDialog({})}
         onCompare={() =>
           lastCopy &&
           setConfirm({
@@ -1378,6 +1384,54 @@ export default function Home() {
     else if (quickReady) setMode('quick');
     setView('editor');
   };
+  const refreshGuide =
+    build.stage &&
+    build.source?.startsWith('https://') &&
+    (busy ? (
+      <span aria-live="polite">
+        Fetching guide…{' '}
+        {canShowGuide && guideTicket && (
+          <button
+            onClick={() =>
+              void fetch('/api/show-guide', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  ticket: guideTicket,
+                }),
+              }).catch(() => toast.error('Open Brave from your taskbar.'))
+            }
+          >
+            Show guide
+          </button>
+        )}{' '}
+        <button onClick={cancelImport}>Cancel refresh</button>
+      </span>
+    ) : (
+      <button
+        disabled={storageConflict}
+        onClick={() => {
+          setGearDialog(null);
+          void importBuild(undefined, 'refresh', build.source);
+        }}
+      >
+        <RefreshCw size={14} aria-hidden="true" /> Refresh guide
+      </button>
+    ));
+  const farmButton =
+    build.stage && (configured > 0 || build.equipment.some((s) => s.paused)) ? (
+      <button
+        type="button"
+        className="farm-trigger"
+        disabled={busy || storageConflict}
+        aria-haspopup="dialog"
+        onClick={() => setGearDialog('farm')}
+      >
+        <Compass size={17} aria-hidden="true" /> Where to farm
+      </button>
+    ) : null;
   const ImportContainer = switching ? 'dialog' : 'div';
   return (
     <main
@@ -1832,14 +1886,18 @@ export default function Home() {
                 {error}
               </div>
             )}
+            {quick && busy && !importing && (
+              <div className="quick-refresh">{refreshGuide}</div>
+            )}
             {quick && (
               <QuickFilter
+                farmButton={farmButton}
                 build={build}
                 disabled={busy || storageConflict}
                 saving={saving}
                 profileName={variantTitle}
                 progress={upgradeBar}
-                onPersonalize={() => setUpgradeOpen(true)}
+                onPersonalize={() => setGearDialog({})}
                 returning={!!lastCopy || !!draft.length || !!rollback}
                 recent={rollback?.names}
                 onProfile={changeVariant}
@@ -2130,6 +2188,7 @@ export default function Home() {
                           Quick view
                         </button>
                       )}
+                      {farmButton}
                       {build.stage && <GearPlan build={build} />}
                       {!lastCopy &&
                         !draft.length &&
@@ -2139,55 +2198,12 @@ export default function Home() {
                           <button
                             aria-haspopup="dialog"
                             disabled={busy || storageConflict}
-                            onClick={() => setUpgradeOpen(true)}
+                            onClick={() => setGearDialog({})}
                           >
                             Found an upgrade?
                           </button>
                         )}
-                      {build.stage &&
-                        build.source?.startsWith('https://') &&
-                        (busy ? (
-                          <span aria-live="polite">
-                            Fetching guide…{' '}
-                            {canShowGuide && guideTicket && (
-                              <button
-                                onClick={() =>
-                                  void fetch('/api/show-guide', {
-                                    method: 'POST',
-                                    headers: {
-                                      'Content-Type': 'application/json',
-                                    },
-                                    body: JSON.stringify({
-                                      ticket: guideTicket,
-                                    }),
-                                  }).catch(() =>
-                                    toast.error(
-                                      'Open Brave from your taskbar.',
-                                    ),
-                                  )
-                                }
-                              >
-                                Show guide
-                              </button>
-                            )}{' '}
-                            <button onClick={cancelImport}>
-                              Cancel refresh
-                            </button>
-                          </span>
-                        ) : (
-                          <button
-                            disabled={storageConflict}
-                            onClick={() =>
-                              void importBuild(
-                                undefined,
-                                'refresh',
-                                build.source,
-                              )
-                            }
-                          >
-                            Refresh guide
-                          </button>
-                        ))}
+                      {refreshGuide}
                       {past.length > 0 && (
                         <button
                           onClick={() =>
@@ -2489,9 +2505,16 @@ export default function Home() {
               <button onClick={() => setView('editor')}>
                 <span aria-hidden="true">←</span> Back to build
               </button>
-              <button onClick={save} aria-live="polite">
+              {farmButton}
+              <button
+                onClick={save}
+                aria-live="polite"
+                className="result-save"
+                aria-label={savedNow ? 'Saved' : 'Save build'}
+                title={savedNow ? 'Saved' : 'Save build'}
+              >
                 {savedNow ? <Check size={16} /> : <Save size={16} />}{' '}
-                {savedNow ? 'Saved' : 'Save build'}
+                <span>{savedNow ? 'Saved' : 'Save build'}</span>
               </button>
             </div>
             <div className="result-title">
@@ -2561,7 +2584,7 @@ export default function Home() {
                 <button
                   aria-haspopup="dialog"
                   disabled={busy || storageConflict}
-                  onClick={() => setUpgradeOpen(true)}
+                  onClick={() => setGearDialog({})}
                 >
                   Found an upgrade?
                 </button>
@@ -2991,12 +3014,22 @@ export default function Home() {
         )}
       </div>
 
-      {upgradeOpen && !storageConflict && (
+      {(gearDialog === 'farm' || gearDialog?.slot) && !storageConflict && (
+        <FarmPanel
+          build={build}
+          onClose={() => setGearDialog(null)}
+          onSlot={(slot) => setGearDialog({ slot })}
+          onProfile={changeVariant}
+          refresh={view === 'editor' && quick && refreshGuide}
+        />
+      )}
+      {gearDialog && gearDialog !== 'farm' && !storageConflict && (
         <GearUpdate
+          initialSlot={gearDialog.slot}
           build={build}
           previous={!matchesCopy ? lastCopy : null}
           hasCopy={!!lastCopy}
-          onClose={() => setUpgradeOpen(false)}
+          onClose={() => setGearDialog(gearDialog.slot ? 'farm' : null)}
           apply={(plan, action, remaining, chasing, goals) => {
             const { next, exportPlan } = plan;
             if (
@@ -3008,7 +3041,7 @@ export default function Home() {
               toast.error(
                 'The upgrade could not be saved for undo after closing.',
               );
-            setUpgradeOpen(false);
+            setGearDialog(null);
             edit(next);
             if (action === 'copy') {
               presentExport(next, {

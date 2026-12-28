@@ -483,6 +483,7 @@ type Action = 'apply' | 'copy' | 'manual';
 
 export function GearUpdate({
   build,
+  initialSlot,
   previous,
   hasCopy,
   onClose,
@@ -490,6 +491,7 @@ export function GearUpdate({
 }: {
   build: Build;
   previous: CopiedFilter | null;
+  initialSlot?: string;
   hasCopy: boolean;
   onClose: () => void;
   apply: (
@@ -513,7 +515,11 @@ export function GearUpdate({
   const [selection, setSelection] = useState(() => readUpgradeSelection(build));
   const { slots, chasing, goals = {} } = selection;
   const [focus, setFocus] = useState<{ slot: string } | undefined>(() =>
-    slots[0] ? { slot: slots[0] } : undefined,
+    initialSlot
+      ? { slot: initialSlot }
+      : slots[0]
+        ? { slot: slots[0] }
+        : undefined,
   );
   const focused = gear.find((s) => s.slot === focus?.slot);
   const review = useRef<HTMLElement>(null);

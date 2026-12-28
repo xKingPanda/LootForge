@@ -1,5 +1,11 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.15
+
+1. [Check the bundled sources](farm-sources.md). Test gear and Charms with the same name, disabled runewords, unresolved IDs and shared drops.
+2. Open **Where to farm** from Quick view, the editor and the copy screen. Check keyboard navigation, small screens and return focus. Preview the linked profile before switching.
+3. Update a slot, reload and check its new target. Undo and compare the original code. Refresh a guide and test both cancel and apply. Keep client observations separate.
+
 ## 0.9.0-rc.14
 
 1. Begin from empty browser storage. Test the build field, a malformed link, an offline example and a fresh public guide. Reload before and after a starting choice. Review suggested slots and back out without applying.

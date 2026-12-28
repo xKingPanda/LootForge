@@ -92,6 +92,7 @@ const css = await transform(
       'components/forge/pickup-key.css',
       'app/armory.css',
       'components/forge/return-strip.css',
+      'components/forge/farm-panel.css',
     ].map((file) => readFileSync(file, 'utf8')),
   ].join('\n'),
   {

@@ -6,9 +6,11 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 [Supported guides and limitations](docs/compatibility.md) · [Stable release checklist](docs/release.md) · [Season updates](docs/season-update.md)
 
-This branch builds an unpublished 0.9.0-rc.14. Paste a public guide link, check the sample drops and choose **Copy filter** or [Set up by hand](docs/portable.md#enter-rules-manually).
+This branch builds an unpublished 0.9.0-rc.15. Paste a public guide link, check the sample drops and choose **Copy filter** or [Set up by hand](docs/portable.md#enter-rules-manually).
 
 Choose **Starting fresh** to look for attainable gear while keeping named goals, or **Use linked setup** to follow the linked profile. When several examples are available, use the slot menu beside **Simulated drops** to compare different rolls. Reopen Loot Forge in the same browser to continue. Check **Changed since copy** before relying on an older filter.
+
+[Where to farm](docs/farm-sources.md) groups targets by source. Choose a drop to update its slot. A starter with a linked profile can also show what that profile still needs.
 
 Open [Drop colors](docs/progression.md#read-the-drop-colors) to see which rolls stand out for this profile. Gold marks named items, mint calls out preferred Greater Affixes, blue marks stronger matches and teal means the item meets a target. Compare rolls before swapping gear.
 
