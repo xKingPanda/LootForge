@@ -176,6 +176,41 @@ void test('a direct dual-rarity item keeps its required stats on both rarities',
   assert.deepEqual(target.affixes, boots.affixes);
 });
 
+void test('Found for a Charm or Seal records the drop without a recopy prompt', async (t) => {
+  const { click, button, show, applied } = await openDialog(t);
+  await show(
+    applyStage(
+      importWithVariants(shield, 'https://maxroll.gg/d4/planner/test').build,
+      'starter',
+    ),
+  );
+  await click('Charm 6');
+  await click('Found');
+  assert.match(
+    document.querySelector('.combined-updates')!.textContent!,
+    /Filter unchanged/,
+  );
+  assert.ok(!button('Apply & copy'));
+  assert.ok(!document.querySelector('.upgrade-drop'));
+  await click('Apply');
+  assert.equal(
+    applied[0].next.equipment.find((s) => s.slot === 'Charm 6')?.obtained,
+    true,
+  );
+  await show(applied[0].next);
+  await click('Charm 6');
+  assert.ok(!button('Found'));
+  await click('Seal');
+  await click('Found');
+  await click('Gloves');
+  await click('Done for now');
+  await click('Apply 2 & copy');
+  assert.equal(
+    applied[1].next.equipment.find((s) => s.slot === 'Seal')?.obtained,
+    true,
+  );
+});
+
 void test('a Seal can be paused and restored with a matching simulation label', async (t) => {
   const { build, show, click, button, applied } = await openDialog(t);
   assert.ok(!button('Seal'));

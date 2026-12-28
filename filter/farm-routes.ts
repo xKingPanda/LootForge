@@ -37,16 +37,16 @@ const random: FarmRoute = {
 const seal: FarmRoute = {
   id: 'mephisto',
   name: 'Echo of Mephisto',
-  location: 'Torment XII',
-  cost: 'Crux of the False Prophet',
+  location: 'The Birthplace',
+  cost: '1 Crux of the False Prophet',
   kind: 'boss',
   url: 'https://infinitybuilds.gg/en/news/diablo-4-seal-of-the-diamond-mind-drop-rate-season-16-blizzard-response',
 };
 const torch: FarmRoute = {
   id: 'council',
   name: 'Prime Evil Council',
-  location: 'Uber Tristram · Torment X+',
-  cost: 'Wirt’s Lucky Coins',
+  location: 'Uber Tristram',
+  cost: '1 Wirt’s Lucky Coin',
   kind: 'boss',
   url: guides + 'uber-tristram-in-season-16-how-to-farm-the-prime-evil-council',
 };
