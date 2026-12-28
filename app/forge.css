@@ -3480,6 +3480,23 @@ body:has(.hide-review) [data-sonner-toaster] {
 }
 .resolve-line > div {
   flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.resolve-line .stat-impact,
+.unresolved .stat-impact {
+  flex-basis: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d6cdc1;
+  overflow-wrap: anywhere;
+}
+.stat-impact span {
+  display: block;
+}
+.stat-impact span:first-child {
+  margin-top: 6px;
+  color: #efc387;
 }
 .resolve-line small {
   display: block;
@@ -3512,7 +3529,7 @@ body:has(.hide-review) [data-sonner-toaster] {
     flex-basis: 100%;
   }
   .resolve-line select {
-    flex: 1;
+    flex: 1 1 100%;
     min-width: 0;
   }
   .empty-profile {

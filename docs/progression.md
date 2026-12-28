@@ -9,6 +9,15 @@
 
 No target does not guarantee visibility. Other matching rules still apply, followed by the unmatched gear policy. Keep Show enabled if unsure.
 
+## Review imported stats
+
+1. Check the slot and original guide wording under **Unmatched guide stats**. A choice applies to every slot listed on that row.
+2. Select a compatible replacement to preview it. This leaves the build unchanged. The example compares the same simulated drop in two decoded filters. It can show, for example, that an amulet with only the first stat stops highlighting when the second stat becomes necessary.
+3. Choose **Use on drops** to count the replacement toward a match. Choose **Keep as note** to record the source without adding a requirement. An aspect is a crafting reference. The filter checks item type and stats.
+4. For extra base stats on an item, use **Save as note** for a crafted stat. If four are already selected, move a stat to **Crafted** before adding another. Check **Preview exact export** after resolving all requirements.
+
+Use Tab to reach each control, the arrow keys to preview a selection and Enter to activate a button. The full export stays blocked while a requirement needs review. If either choice leaves the full filter blocked, the comparison stays unavailable. A partial export skips unresolved slots.
+
 ## Check a guide update
 
 Use Refresh guide on a build linked to a provider. Archived examples and source-free manual builds have no live guide to fetch. The editor requests a fresh copy and checks the source, class, active variant and equipment. It matches a unique variant name because positions can change. For missing, renamed or ambiguous active variants, import separately and choose the correct variant.
