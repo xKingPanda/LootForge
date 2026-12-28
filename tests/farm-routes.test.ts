@@ -4,10 +4,13 @@ import { applyStage } from '../data/index';
 import tables from '../data/farm-sources.json';
 import { seasonStart } from '../filter/season-start';
 import { farmPlan, routeFor, unavailableItem } from '../filter/farm-routes';
-import { selectRun } from '../filter/farm-run';
+import { gateFor, selectRun, supplies } from '../filter/farm-run';
+import { carryFarmAccess, farmKey, readAccess } from '../storage/farm-access';
+import { refreshBuild } from '../importers/refresh';
+import { copyBuild } from '../storage/saved-builds';
 import { seasonTargets } from '../filter/season-targets';
 import { nextUpgrade } from '../filter/upgrade';
-import { importWithVariants } from '../importers/variants';
+import { importWithVariants, switchVariant } from '../importers/variants';
 import { validatedCode } from '../filter/codec';
 import { compile } from '../filter/compiler';
 import paladin from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
@@ -62,6 +65,30 @@ void test('the best run depends on keys, difficulty and the missing targets in t
   assert.equal(validatedCode(compile(build).filter), code);
 });
 
+void test('a Unique leaves the linked Mythic run available until that quality drops', () => {
+  const build = applyStage(
+    importWithVariants(druid, 'https://maxroll.gg/d4/planner/test').build,
+    'starter',
+  );
+  const stage = seasonStart(build);
+  assert.ok(stage?.kind === 'guide');
+  const unique = nextUpgrade(stage.next, 'Two-handed weapon', 'found');
+  if ('reason' in unique) assert.fail(unique.reason);
+  const pick = selectRun(farmPlan(unique.next).next, {
+    difficulty: 1,
+    keys: ['lair'],
+  });
+  assert.equal(pick?.route.id, 'grigoire');
+  assert.equal(pick?.targets[0].rarity, 32);
+  assert.equal(pick?.targets[0].obtained, false);
+  const mythic = nextUpgrade(unique.next, 'Two-handed weapon', 'mythic');
+  if ('reason' in mythic) assert.fail(mythic.reason);
+  assert.equal(
+    selectRun(farmPlan(mythic.next).next, { difficulty: 1, keys: ['lair'] }),
+    undefined,
+  );
+});
+
 void test('shared targets break ties and incomplete access never promotes a locked run', () => {
   const { now, next } = farmPlan(starter());
   const boss = now.find((g) => g.route.id === 'duriel')!;
@@ -90,6 +117,73 @@ void test('shared targets break ties and incomplete access never promotes a lock
   );
 });
 
+void test('The Pit is a fallback for missing Charms when entry is confirmed', () => {
+  const { now } = farmPlan(starter());
+  const pit = now.find((g) => g.route.id === 'talisman')!;
+  assert.equal(selectRun(now, { difficulty: 1, keys: ['lord'] }), undefined);
+  assert.equal(selectRun(now, { difficulty: 1, keys: ['stones'] }), undefined);
+  assert.equal(
+    selectRun(now, { difficulty: 1, keys: ['lord', 'stones'] }),
+    pit,
+  );
+  assert.equal(
+    selectRun(now, { difficulty: 1, keys: ['lord', 'stones', 'greater'] })
+      ?.route.id,
+    'duriel',
+  );
+  for (const t of pit.targets) t.obtained = true;
+  assert.equal(
+    selectRun(now, { difficulty: 1, keys: ['lord', 'stones'] }),
+    undefined,
+  );
+});
+
+void test('farm access follows profiles within a build and ignores corrupt or unsupported settings', (t) => {
+  const start = starter();
+  const key = farmKey(start);
+  assert.equal(key, farmKey(switchVariant(start, farmPlan(start).linkedId!)));
+  assert.notEqual(key, farmKey(starter()));
+  const prev = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const saved = new Map<string, string>();
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: (k: string) => saved.get(k) ?? null,
+      setItem: (k: string, v: string) => saved.set(k, v),
+    },
+  });
+  t.after(() => {
+    if (prev) Object.defineProperty(globalThis, 'localStorage', prev);
+    else Reflect.deleteProperty(globalThis, 'localStorage');
+  });
+  for (const value of [
+    '{',
+    'null',
+    '{"difficulty":13}',
+    '{"difficulty":"1"}',
+    '{"keys":["toString"]}',
+    '{"keys":"greater"}',
+  ]) {
+    saved.set(key, value);
+    assert.deepEqual(readAccess(key), {});
+  }
+  const access = { difficulty: 10, keys: ['coins'] };
+  saved.set(key, JSON.stringify(access));
+  const copy = copyBuild(start);
+  assert.notEqual(farmKey(copy), key);
+  assert.equal(readAccess(farmKey(copy)).keys, undefined);
+  const fresh = importWithVariants(
+    paladin,
+    'https://maxroll.gg/d4/planner/test',
+  ).build;
+  const refreshed = refreshBuild(start, fresh, start).build;
+  assert.ok(carryFarmAccess(start, refreshed));
+  assert.deepEqual(readAccess(farmKey(refreshed)), access);
+  const later = { ...refreshed, season: 'Season 17' };
+  assert.ok(carryFarmAccess(start, later));
+  assert.equal(readAccess(farmKey(later)).difficulty, undefined);
+});
+
 void test('a seasonal route applies only to matching item IDs, including same-name charms', () => {
   const t = seasonTargets(starter()).targets[0];
   const route = (ids: number[], rarity = 16) =>
@@ -114,7 +208,11 @@ void test('season 16 tables assign each native ID once and keep boss locations a
   const ids = new Set<number>();
   for (const source of tables.sources) {
     assert.ok(source.url.startsWith('https://'));
-    if (source.kind === 'boss') assert.ok(source.location && source.cost);
+    if (source.kind === 'boss') {
+      assert.ok(source.location && source.cost);
+      const gate = gateFor({ ...source, kind: 'boss' });
+      assert.ok(gate && source.cost.includes(supplies[gate.key]));
+    }
     for (const id of source.items) {
       assert.ok(!ids.has(id));
       ids.add(id);

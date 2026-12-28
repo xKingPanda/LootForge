@@ -68,7 +68,8 @@ const cube: FarmRoute = {
 const talisman: FarmRoute = {
   id: 'talisman',
   name: 'The Pit',
-  location: 'Charms & seals · Torment I+',
+  location: 'Artificer’s Obelisk',
+  cost: '3 Artificer’s Stones',
   kind: 'activity',
   url: talismans,
 };
@@ -164,6 +165,8 @@ export function farmPlan(build: Build) {
     .map((t) => ({
       ...t,
       rarity: t.nextRarity,
+      obtained: false,
+      obtainedRarity: 0,
       state: 'wanted' as const,
       canUpdate: false,
     }));

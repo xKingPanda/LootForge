@@ -765,7 +765,11 @@ export function GearUpdate({
                   aria-pressed={activeGoal === 'keep'}
                   onClick={() => choose(focused.slot, 'keep')}
                 >
-                  {focused.paused ? 'Keep paused' : 'Still looking'}
+                  {focused.paused
+                    ? 'Keep paused'
+                    : focused.obtained && talisman(focused)
+                      ? 'Keep found'
+                      : 'Still looking'}
                 </button>
                 {options.map((goal) => (
                   <button

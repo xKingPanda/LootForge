@@ -31,3 +31,16 @@ export function readAccess(key: string): FarmAccess {
     return {};
   }
 }
+
+export function carryFarmAccess(current: Build, next: Build) {
+  if (current.season !== next.season || current.class !== next.class)
+    return true;
+  const access = readAccess(farmKey(current));
+  if (access.difficulty === undefined && !access.keys) return true;
+  try {
+    localStorage.setItem(farmKey(next), JSON.stringify(access));
+    return true;
+  } catch {
+    return false;
+  }
+}

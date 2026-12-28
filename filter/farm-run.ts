@@ -5,8 +5,9 @@ export const supplies = {
   greater: 'Greater Lair Key',
   sigil: 'Escalation Sigil',
   compass: 'Compass',
-  coins: 'Wirt’s Lucky Coins',
+  coins: 'Wirt’s Lucky Coin',
   crux: 'Crux of the False Prophet',
+  stones: '3 Artificer’s Stones',
   vessel: 'Vessel of Hatred',
   lord: 'Lord of Hatred',
 };
@@ -31,10 +32,13 @@ const gates: Record<string, Gate | undefined> = {
   bartuc: { tier: 1, key: 'compass' },
   council: { tier: 10, key: 'coins' },
   mephisto: { tier: 10, key: 'crux', expansion: 'lord' },
+  talisman: { tier: 1, key: 'stones', expansion: 'lord' },
 };
 
 export function gateFor(route: FarmRoute) {
-  return route.kind === 'boss' ? gates[route.id] : undefined;
+  return route.kind === 'boss' || route.kind === 'activity'
+    ? gates[route.id]
+    : undefined;
 }
 
 export function selectRun(
@@ -43,6 +47,7 @@ export function selectRun(
 ) {
   if (!difficulty || !keys) return;
   let pick: FarmGroup | undefined;
+  let fallback: FarmGroup | undefined;
   let shared = 0;
   let total = 0;
   for (const group of groups) {
@@ -55,8 +60,12 @@ export function selectRun(
     )
       continue;
     const missing = group.targets.filter(
-      (t) => t.ids.length && t.state === 'wanted' && !t.obtained,
+      (t) => t.state === 'wanted' && !t.obtained,
     );
+    if (group.route.kind === 'activity') {
+      if (missing.length) fallback = group;
+      continue;
+    }
     const linked = missing.filter((t) => t.alsoNeededNext).length;
     if (linked > shared || (linked === shared && missing.length > total)) {
       pick = group;
@@ -64,5 +73,5 @@ export function selectRun(
       total = missing.length;
     }
   }
-  return pick;
+  return pick ?? fallback;
 }

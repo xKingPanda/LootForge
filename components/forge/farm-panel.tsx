@@ -172,7 +172,7 @@ function FarmControls({
         ))}
       </select>
       <details className="farm-keys">
-        <summary aria-label="Keys and access">
+        <summary>
           <KeyRound size={15} aria-hidden="true" />
           {active.length === 1
             ? supplies[active[0]]
@@ -430,7 +430,7 @@ export function FarmPanel({
             groups.some(
               (g) =>
                 gateFor(g.route) && g.targets.some((t) => t.state === 'wanted'),
-            ) && <output className="farm-skipped">No matching boss</output>}
+            ) && <output className="farm-skipped">No matching run</output>}
           {groups.length === 0 && skipped.length === 0 && (
             <p className="farm-empty">
               {next
