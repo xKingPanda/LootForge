@@ -59,6 +59,7 @@ export type Build = {
   preset: string;
   stage?: string;
   unmatched: 'show' | 'dim' | 'hide';
+  restoredFrom?: { preset: string; unmatched?: string };
   equipment: Equipment[];
   source?: string;
   variant?: string;

@@ -2058,12 +2058,82 @@ void test('full build titles survive saving while native names stay within 30 ch
   assert.equal(Array.from(c.filter.name).length, 30);
   validatedCode(c.filter);
 });
-void test('Custom backups migrate without discarding manual target settings', () => {
+void test('Custom backups restore Show without introducing a Unique hide rule', () => {
   const b = setup();
   b.preset = 'Custom';
+  b.categories = {};
+  b.protectGA = true;
   const loaded = parseConfig(JSON.stringify(b));
-  assert.equal(loaded.preset, 'Best-in-Slot');
+  const result = compile(loaded);
+  assert.deepEqual(result.errors, []);
+  const rules = decode(validatedCode(result.filter)).rules;
+  assert.ok(!rules.some((r) => r.visibility === 3));
+  assert.equal(loaded.preset, 'Loose');
+  assert.equal(loaded.unmatched, 'show');
+  assert.deepEqual(loaded.restoredFrom, {
+    preset: 'Custom',
+    unmatched: 'show',
+  });
+  assert.ok(loaded.warnings.some((message) => message.includes('Show')));
   assert.deepEqual(loaded.equipment, b.equipment);
+});
+
+void test('unknown presets keep recoverable preferences across restores and variant switches', () => {
+  const current = setup();
+  const legacy = setup();
+  legacy.preset = 'Old profile';
+  legacy.unmatched = 'hide';
+  legacy.equipment[0].behavior = 'only';
+  legacy.equipment[0].affixes[0].greater = true;
+  legacy.equipment[0].minPower = 777;
+  legacy.hideLowRarity = true;
+  const backup = {
+    ...current,
+    variants: {
+      activeId: 'a',
+      entries: [
+        { id: 'a', name: 'Current', build: current },
+        { id: 'b', name: 'Legacy', build: legacy },
+      ],
+    },
+  };
+  const first = parseConfig(JSON.stringify(backup));
+  const again = parseConfig(JSON.stringify(first));
+  assert.deepEqual(again, first);
+  const restored = switchVariant(again, 'b');
+  assert.equal(restored.preset, 'Loose');
+  assert.equal(restored.unmatched, 'show');
+  assert.deepEqual(restored.restoredFrom, {
+    preset: legacy.preset,
+    unmatched: legacy.unmatched,
+  });
+  assert.deepEqual(restored.equipment, legacy.equipment);
+  assert.deepEqual(restored.categories, legacy.categories);
+  assert.equal(restored.hideLowRarity, true);
+  assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
+});
+
+void test('missing or unknown visibility defaults to Show without resetting gear', () => {
+  const b = preset(setup(), 'Upgrade Hunting');
+  for (const unmatched of [undefined, 'other']) {
+    const saved = parseConfig(JSON.stringify({ ...b, unmatched }));
+    assert.equal(saved.preset, b.preset);
+    assert.equal(saved.unmatched, 'show');
+    assert.equal(saved.restoredFrom?.unmatched, unmatched);
+    assert.deepEqual(saved.equipment, b.equipment);
+    assert.deepEqual(parseConfig(JSON.stringify(saved)), saved);
+  }
+});
+
+void test('a stale preset label retains the saved stage and manual slot exceptions', () => {
+  const build = applyStage(setup(), 'starter', 'hide');
+  build.equipment[0].stageOverride = 'greater';
+  const restored = parseConfig(JSON.stringify({ ...build, preset: 'Custom' }));
+  assert.equal(restored.preset, build.preset);
+  assert.equal(restored.stage, build.stage);
+  assert.equal(restored.unmatched, 'show');
+  assert.deepEqual(restored.equipment, build.equipment);
+  assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
 });
 
 void test('aspect replacement clears Unique identity without inventing a weapon subtype', () => {
