@@ -1,6 +1,6 @@
 import { applyStage, stages, hasTarget } from '../data/index';
 import type { Build } from '../types/index';
-import { compile, hasGearTarget } from './compiler';
+import { compile } from './compiler';
 import { decode, validatedCode } from './codec';
 import { targetSample } from './sample';
 import { matches, type Drop } from './preview';
@@ -32,20 +32,13 @@ export function verifyBuild(build: Build) {
       excluded += stages.length * visibility.length;
       continue;
     }
-    const policies = hasGearTarget(b)
-      ? visibility
-      : visibility.filter((p) => p !== 'hide');
-    if (policies.length < visibility.length) {
-      skipped.push(v.name + ' · Talismans only. Hide unavailable.');
-      excluded += stages.length;
-    }
     const missing = b.equipment.filter((s) => s.enabled && s.unresolved.length);
     if (missing.length) {
       for (const s of missing) fail(s.slot + ' · ' + s.unresolved.join(', '));
       continue;
     }
     for (const stage of stages)
-      for (const policy of policies) {
+      for (const policy of visibility) {
         try {
           const current = applyStage(b, stage.id, policy, {
             resetExceptions: true,
@@ -53,10 +46,7 @@ export function verifyBuild(build: Build) {
           const full = compile(current);
           if (full.errors.length) throw Error(full.errors.join(' '));
           const rules = decode(validatedCode(full.filter)).rules;
-          if (
-            !rules.length ||
-            (policy !== 'hide' && rules.some((r) => r.visibility === 3))
-          )
+          if (!rules.length || rules.some((r) => r.visibility === 3))
             throw Error('Unexpected visibility or empty filter');
           const first = (drop: Drop) =>
             rules.find(

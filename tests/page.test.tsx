@@ -4,7 +4,7 @@ import {
   VariantReview,
 } from '../components/forge/variant-review';
 import { compile } from '../filter/compiler';
-import { decode, validatedCode } from '../filter/codec';
+import { decode, encode, validatedCode } from '../filter/codec';
 import { readCopiedFilter } from '../storage/copied-filter';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { planUpgrades } from '../filter/upgrade-plan';
@@ -25,7 +25,7 @@ import { selectedTheme } from '../filter/colors';
 import { BehaviorBadge } from '../components/forge/behavior-badge';
 import { createRoot } from 'react-dom/client';
 import Home from '../app/page';
-import { applyStage, newBuild, setSlotStage } from '../data/index';
+import { applyStage, newBuild, preset, setSlotStage } from '../data/index';
 import { ReleaseLabel } from '../components/forge/release-label';
 import { release } from '../lib/release';
 import { TargetBehavior } from '../components/forge/target-behavior';
@@ -217,6 +217,64 @@ void test('Generator copies only on request, offers a manual fallback and clears
       expected,
       validatedCode(compile(selected).filter),
     ]);
+  } finally {
+    await act(async () => root.unmount());
+    if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
+    else Reflect.deleteProperty(navigator, 'clipboard');
+  }
+});
+
+void test('A failed round trip blocks a restored profile from reusing its previous successful copy', async (t) => {
+  const { storage } = homeFixture();
+  const build = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test').build,
+    'starter',
+    'hide',
+  );
+  storage.set(
+    'sanctum.current',
+    JSON.stringify({ build, baseline: build, quick: true }),
+  );
+  const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+  const writes: string[] = [];
+  Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: {
+      writeText: async (code: string) => {
+        writes.push(code);
+      },
+    },
+  });
+  const root = createRoot(document.getElementById('root')!);
+  const generate = () =>
+    document.querySelector<HTMLButtonElement>('.flow-generate')!;
+  try {
+    await act(async () => root.render(<Home />));
+    assert.ok(document.body.textContent?.includes('Hide is paused'));
+    await act(async () => generate().click());
+    assert.equal(generate().textContent?.trim(), 'Copied');
+    assert.equal(writes.length, 1);
+    const tampered = decode(writes[0]);
+    assert.ok(!tampered.rules.some((r) => r.visibility === 3));
+    tampered.rules.at(-1)!.visibility = 3;
+    const unsafe = encode(tampered);
+    t.mock.method(globalThis, 'btoa', () => unsafe, { times: 1 });
+    await act(async () => generate().click());
+    assert.equal(writes.length, 1);
+    assert.match(
+      document.querySelector('#validation-summary')!.textContent!,
+      /Hide/i,
+    );
+    assert.equal(generate().textContent?.trim(), 'Generate filter');
+    assert.equal(
+      document.querySelectorAll(
+        '#manual-copy, [aria-label="View code and downloads"]',
+      ).length,
+      0,
+    );
+    await act(async () => generate().click());
+    assert.deepEqual(writes, [writes[0], writes[0]]);
+    assert.equal(document.querySelectorAll('#validation-summary').length, 0);
   } finally {
     await act(async () => root.unmount());
     if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
@@ -1100,12 +1158,9 @@ void test('Automatic loot behavior describes actual show/highlight policy and pr
     await act(async () =>
       root.render(<TargetBehavior build={b} slot={slot} onChange={() => {}} />),
     );
-    assert.ok(
-      document.body.textContent?.includes(
-        'Other drops stay visible because another target',
-      ),
-    );
-    assert.ok(!document.body.textContent?.includes('hide other non-Mythic'));
+    assert.equal(document.querySelectorAll('option[value="only"]').length, 0);
+    assert.match(document.body.textContent!, /Keep matches only is paused/);
+    assert.match(document.body.textContent!, /Other drops stay visible/);
     const seal = {
       ...slot,
       slot: 'Seal',
@@ -1290,7 +1345,57 @@ void test('previewing an imported stat leaves the full export blocked until a ch
   }
 });
 
-void test('Changing profiles never carries Hide to new gear without a review', async () => {
+void test('A restored legacy filter copies visible loot and keeps the saved Hide preferences', async () => {
+  const { storage } = homeFixture();
+  const build = preset(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test').build,
+    'Endgame',
+  );
+  const slot = build.equipment.find((s) => s.enabled && s.affixes.length)!;
+  slot.behavior = 'only';
+  build.unmatched = 'show';
+  storage.set('sanctum.current', JSON.stringify({ build, baseline: build }));
+  const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+  const writes: string[] = [];
+  Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
+    value: {
+      writeText: async (code: string) => {
+        writes.push(code);
+      },
+    },
+  });
+  const root = createRoot(document.getElementById('root')!);
+  try {
+    await act(async () => root.render(<Home />));
+    assert.ok(document.body.textContent?.includes('Hide is paused'));
+    assert.equal(
+      document.querySelectorAll(
+        'option[value="hide"], option[value="only"], [aria-label^="Hide Common"]',
+      ).length,
+      0,
+    );
+    const copy = document.querySelector<HTMLButtonElement>(
+      '.action-strip .primary',
+    )!;
+    await act(async () => copy.click());
+    assert.equal(writes.length, 1);
+    assert.ok(!decode(writes[0]).rules.some((r) => r.visibility === 3));
+    const saved: Build = JSON.parse(storage.get('sanctum.current')!).build;
+    assert.equal(
+      saved.equipment.find((s) => s.slot === slot.slot)?.behavior,
+      'only',
+    );
+    assert.equal(saved.categories?.Charm, 'hide');
+    assert.equal(saved.hideLowRarity, true);
+  } finally {
+    await act(async () => root.unmount());
+    if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
+    else Reflect.deleteProperty(navigator, 'clipboard');
+  }
+});
+
+void test('Changing profiles keeps Hide dormant and shows the effective visibility', async () => {
   const { window, storage } = homeFixture();
   const initial = applyStage(
     importWithVariants(shield, 'https://maxroll.gg/d4/planner/test#1').build,
@@ -1324,17 +1429,16 @@ void test('Changing profiles never carries Hide to new gear without a review', a
       'New profiles must start with Show when leaving Hide',
     );
     assert.ok(!compile(current()).filter.rules.some((r) => r.visibility === 3));
-    const endgame = storage.get('sanctum.current');
     await select('Starter');
+    assert.equal(current().unmatched, 'hide');
+    assert.ok(document.body.textContent?.includes('Hide is paused'));
     assert.equal(
-      storage.get('sanctum.current'),
-      endgame,
-      'A saved Hide filter needs review first',
+      document.querySelector('.misses [aria-pressed="true"]')?.textContent,
+      'Show',
     );
-    assert.equal(
-      validatedCode(compile(current().variants.entries[0].build).filter),
-      original,
-    );
+    assert.equal(document.querySelectorAll('.misses button').length, 2);
+    assert.equal(validatedCode(compile(current()).filter), original);
+    assert.ok(!decode(original).rules.some((r) => r.visibility === 3));
   } finally {
     await act(async () => root.unmount());
   }

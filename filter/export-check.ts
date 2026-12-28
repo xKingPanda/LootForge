@@ -1,10 +1,28 @@
-import { hasBaseTarget, hasTarget, itemTypes } from '../data/index';
-import type { Build, Equipment, Rule } from '../types/index';
+import { hasBaseTarget, hasTarget, itemTypes, uniques } from '../data/index';
+import type { Build, Equipment, Rule, NativeFilter } from '../types/index';
 import { decode, validatedCode } from './codec';
 import { compile } from './compiler';
 import { previewDrop, type Drop } from './preview';
 import { targetSample } from './sample';
 import { seasonalBuild } from './seasonal';
+import { ordinaryFallbackIndex, ordinaryTargetIds } from './target-policy';
+
+export function validatedExport(build: Build, filter: NativeFilter) {
+  const code = validatedCode(filter);
+  const ids = ordinaryTargetIds(seasonalBuild(build));
+  if (!ids.length) return code;
+  const { rules } = decode(code);
+  for (const uniqueId of ids) {
+    const item = uniques.find((u) => u.ids.includes(uniqueId));
+    if (ordinaryFallbackIndex(rules, uniqueId) !== undefined)
+      throw Error(
+        'Export blocked. The ordinary Unique highlight for ' +
+          (item?.name ?? uniqueId) +
+          ' is missing or blocked by another rule. Review the target and its colors, then regenerate.',
+      );
+  }
+  return code;
+}
 
 function sampleSlots(build: Build) {
   const slots = seasonalBuild(build)

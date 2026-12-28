@@ -241,7 +241,9 @@ export function QuickFilter({
                         'plan' in check &&
                         !!check.plan.partial)
                     }
-                    aria-pressed={build.unmatched === value}
+                    aria-pressed={
+                      (build.unmatched === 'dim' ? 'dim' : 'show') === value
+                    }
                     onClick={() => {
                       if (build.unmatched !== value) onVisibility(value);
                     }}

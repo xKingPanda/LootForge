@@ -74,7 +74,7 @@ void test('decoded colors distinguish one stat, two or more stats and actual pre
 
 void test('a two-stat bonus preserves required stats, ignored stats, power and protection', () => {
   const b = rings();
-  b.unmatched = 'hide';
+  b.unmatched = 'dim';
   const ring = b.equipment[0];
   ring.minPower = 800;
   ring.affixes[0].mode = 'required';
@@ -91,7 +91,7 @@ void test('a two-stat bonus preserves required stats, ignored stats, power and p
     { ...roll(ring, stats), power: 799 },
     { ...roll(ring, stats), rarity: 4 },
   ]) {
-    assert.equal(previewDrop(rules, miss).appearance, 'Hidden');
+    assert.equal(previewDrop(rules, miss).rule?.color, pickupColors.dim);
     for (const protectedDrop of [
       { ...miss, codex: true },
       { ...miss, greater: [damage] },

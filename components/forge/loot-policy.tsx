@@ -13,10 +13,7 @@ export function LootPolicy({
   return (
     <section className="loot-policy">
       <div className="policy-grid">
-        {(build.preset === 'Best-in-Slot'
-          ? ['Horadric Seal']
-          : ['Charm', 'Horadric Seal']
-        ).map((name) => (
+        {['Charm', 'Horadric Seal'].map((name) => (
           <label key={name}>
             <span>
               {name === 'Charm' ? 'Unmatched charms' : 'Unmatched seals'}
@@ -27,21 +24,19 @@ export function LootPolicy({
                   ? 'Unmatched charms visibility'
                   : 'Unmatched seals visibility'
               }
-              value={build.categories?.[name] || 'show'}
+              value={build.categories?.[name] === 'dim' ? 'dim' : 'show'}
               onChange={(e) =>
                 onChange({
                   ...build,
-
                   categories: {
                     ...build.categories,
-                    [name]: e.target.value as 'show' | 'dim' | 'hide',
+                    [name]: e.target.value === 'dim' ? 'dim' : 'show',
                   },
                 })
               }
             >
               <option value="show">Show</option>
               <option value="dim">Dim</option>
-              <option value="hide">Hide</option>
             </select>
           </label>
         ))}
@@ -64,16 +59,6 @@ export function LootPolicy({
           />
         </label>
       </div>
-      {build.unmatched !== 'hide' && (
-        <label className="inline-control">
-          <Switch
-            checked={!!build.hideLowRarity}
-            onCheckedChange={(v) => onChange({ ...build, hideLowRarity: v })}
-            aria-label="Hide Common and Magic gear unless matched or protected"
-          />{' '}
-          Hide Common and Magic gear unless matched or protected
-        </label>
-      )}
       <details>
         <summary>Protected drops</summary>
         <p>
@@ -81,11 +66,7 @@ export function LootPolicy({
           and future seasonal items stay visible. They lack verified category
           IDs.
         </p>
-        <p>
-          {build.preset === 'Best-in-Slot'
-            ? 'Best-in-Slot keeps only matching non-Mythic charms. Mythic charms and seals remain protected.'
-            : 'Unique and Mythic charms and seals remain protected.'}
-        </p>
+        <p>Unique and Mythic charms and seals remain visible.</p>
       </details>
     </section>
   );

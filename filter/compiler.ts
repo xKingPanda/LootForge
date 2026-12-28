@@ -7,7 +7,11 @@ import {
 } from './allocation';
 import { isPickupMode, pickupColors } from './pickup';
 import { mobaEquivalents } from '../data/moba-season';
-import { requiresStarredGA } from './target-policy';
+import {
+  ordinaryFallbackIndex,
+  ordinaryTargetIds,
+  requiresStarredGA,
+} from './target-policy';
 import {
   expandHighlights,
   hasSealRequirements,
@@ -17,8 +21,8 @@ import {
   type SlotBonuses,
 } from './progression';
 import { optimize } from './optimizer';
-import { horadricWarning, seasonalBuild } from './seasonal';
-import { validatedCode } from './codec';
+import { seasonalBuild } from './seasonal';
+import { visibilityError, validatedCode } from './codec';
 import type { Build, Condition, Rule, NativeFilter } from '../types/index';
 import {
   validTargetAffix,
@@ -59,14 +63,9 @@ export function validateBuild(b: Build) {
     if (
       !stages.some((s) => s.id === b.stage && s.label === b.preset) ||
       !b.protectGA ||
-      !b.protectCodex ||
-      b.hideLowRarity ||
-      Object.values(b.categories || {}).includes('hide') ||
-      b.equipment.some((s) => s.behavior === 'only')
+      !b.protectCodex
     )
       errors.push('Reapply a progression stage to restore its safety rules.');
-    if (b.unmatched === 'hide' && !hasEquipmentTarget(b))
-      errors.push('Add an equipment target before hiding unmatched gear.');
   }
   if (!validProgression(b.highlighting))
     errors.push('Choose valid match highlight levels and colors.');
@@ -276,10 +275,7 @@ function compileRules(
   merged: number;
   warnings: string[];
 } {
-  const categories: Record<string, 'show' | 'dim' | 'hide'> = {
-    ...b.categories,
-    ...(b.preset === 'Best-in-Slot' ? { Charm: 'hide' as const } : {}),
-  };
+  const categories = b.categories ?? {};
   const filterName = Array.from(b.name.trim() || 'Sanctum filter')
     .slice(0, 30)
     .join('');
@@ -357,8 +353,7 @@ function compileRules(
       options.extra?.get(s.slot)?.preferred) &&
     !namedHighlight &&
     !requireStarred &&
-    starred.length &&
-    s.behavior !== 'only'
+    starred.length
       ? [true, false]
       : [false]) {
       const alternativeGA =
@@ -476,11 +471,7 @@ function compileRules(
                   ? 'Greater - '
                   : 'Upgrade - ') + s.slot,
             conditions,
-            s.behavior === 'only'
-              ? 0
-              : s.behavior === 'highlight' || prefer
-                ? 2
-                : s.action,
+            s.behavior === 'highlight' || prefer ? 2 : s.action,
             colorFor(
               b,
               prefer
@@ -522,6 +513,30 @@ function compileRules(
           options?.extra,
         )),
   );
+  const ordinary: number[] = [];
+  let position = rules.length;
+  for (const id of ordinaryTargetIds(b)) {
+    const index = ordinaryFallbackIndex(rules, id);
+    if (index === undefined) continue;
+    position = Math.min(position, index);
+    ordinary.push(id);
+  }
+  if (ordinary.length) {
+    const types = uniques
+      .filter((u) => u.ids.some((id) => ordinary.includes(id)))
+      .map((u) => u.typeId!);
+    add(
+      'Desired Uniques',
+      [
+        condition(5, [...new Set(types)]),
+        condition(1, [], 16),
+        condition(8, ordinary),
+      ],
+      2,
+      pickup ? pickupColors.possible : colorFor(b, 'unique'),
+    );
+    if (position < rules.length - 1) rules.splice(position, 0, rules.pop()!);
+  }
   const sealType = itemTypes.find((t) => t.name === 'Horadric Seal')!.id;
   const sealHighlights = rules.filter(
     (rule) =>
@@ -540,74 +555,21 @@ function compileRules(
     );
   // Targets always win before the shared item-type fallback. Rings, weapons and
   // Charms cannot be distinguished by inventory position in native filters.
-  // A highlight override wins conflicting overrides for the same item type.
-  const overrides = new Map<number, 'highlight' | 'only'>();
-  for (const s of b.equipment.filter(
-    (s) =>
-      s.enabled &&
-      (hasBaseTarget(s) || s.behavior === 'highlight') &&
-      s.behavior &&
-      (s.slot !== 'Seal' || hasSealRequirements(s)),
-  ))
-    for (const id of s.typeIds)
-      if (overrides.get(id) !== 'highlight') overrides.set(id, s.behavior!);
-  for (const behavior of ['highlight', 'only'] as const) {
-    const ids = [...overrides]
-      .filter(([, v]) => v === behavior)
-      .map(([id]) => id);
-    if (ids.length)
-      add(
-        behavior === 'highlight'
-          ? 'Show other target types'
-          : 'Hide nonmatching targets',
-        [condition(5, ids), condition(1, [], 95)],
-        behavior === 'highlight' ? 0 : 3,
-        0xff777777,
-      );
-  }
-  const strict = b.preset === 'Endgame' || b.preset === 'Best-in-Slot';
-  if (strict) {
-    if (
-      b.equipment.some(
-        (s) => s.slot === 'Seal' && s.enabled && hasSealRequirements(s),
+  const visible = new Set(
+    b.equipment
+      .filter(
+        (s) =>
+          s.enabled &&
+          s.behavior === 'highlight' &&
+          (s.slot !== 'Seal' || hasSealRequirements(s)),
       )
-    )
-      add(
-        b.preset === 'Best-in-Slot'
-          ? 'Hide unmatched Seals'
-          : 'Hide unmatched Rare Seals',
-        [
-          condition(5, [itemTypes.find((t) => t.name === 'Horadric Seal')!.id]),
-          condition(1, [], b.preset === 'Best-in-Slot' ? 15 : 7),
-        ],
-        3,
-        0xff777777,
-      );
+      .flatMap((s) => s.typeIds),
+  );
+  if (visible.size)
     add(
-      'Hide unrelated Unique equipment',
-      [
-        condition(
-          5,
-          itemTypes
-            .filter((t) =>
-              ['Armor', 'Weapons', 'Accessories'].includes(t.category),
-            )
-            .map((t) => t.id),
-        ),
-        condition(1, [], 16),
-      ],
-      3,
-      0xff777777,
-    );
-  }
-  if (b.preset === 'Best-in-Slot')
-    add(
-      'Hide unmatched charms',
-      [
-        condition(5, [itemTypes.find((t) => t.name === 'Charm')!.id]),
-        condition(1, [], 95),
-      ],
-      3,
+      'Show other target types',
+      [condition(5, [...visible]), condition(1, [], 95)],
+      0,
       0xff777777,
     );
   if (b.colors?.mythic || b.colors?.unique) {
@@ -662,30 +624,18 @@ function compileRules(
       colorFor(b, 'greater'),
     );
   for (const [name, action] of Object.entries(categories)) {
-    if (name === 'Charm' && b.preset === 'Best-in-Slot') continue;
+    if (action !== 'dim') continue;
     const t = itemTypes.find(
       (t) => t.name === name && t.category === 'Special',
     );
     if (!t) {
-      if (action !== 'show')
-        errors.push(
-          name +
-            ': this category has no verified native identifier. Keep it visible.',
-        );
+      errors.push(
+        name +
+          ': this category has no verified native identifier. Keep it visible.',
+      );
       continue;
     }
-    if (action !== 'show')
-      add(
-        name,
-        [
-          condition(5, [t.id]),
-          ...(action === 'hide'
-            ? [condition(1, [], name === 'Charm' ? 79 : 15)]
-            : []),
-        ],
-        action === 'hide' ? 3 : 2,
-        0xff777777,
-      );
+    add(name, [condition(5, [t.id])], 2, 0xff777777);
   }
   if (b.preset === 'Endgame')
     add(
@@ -705,31 +655,16 @@ function compileRules(
       0,
       colorFor(b, 'legendary'),
     );
-  if (b.hideLowRarity && b.unmatched !== 'hide') {
+  if (b.unmatched === 'dim') {
     const gear = itemTypes
       .filter((t) => ['Armor', 'Weapons', 'Accessories'].includes(t.category))
       .map((t) => t.id);
     add(
-      'Hide Common and Magic',
-      [condition(5, gear), condition(1, [], 3)],
-      3,
+      'Dim unmatched equipment',
+      [condition(5, gear), condition(1, [], 15)],
+      2,
       0xff777777,
     );
-  }
-  if (b.unmatched !== 'show') {
-    const gear = itemTypes
-      .filter((t) => ['Armor', 'Weapons', 'Accessories'].includes(t.category))
-      .map((t) => t.id);
-    rules.push({
-      name:
-        b.unmatched === 'hide'
-          ? 'Hide unmatched equipment'
-          : 'Dim unmatched equipment',
-      enabled: true,
-      visibility: b.unmatched === 'hide' ? 3 : 2,
-      color: 0xff777777,
-      conditions: [condition(5, gear), condition(1, [], 15)],
-    });
   }
   const allocation = pickup
     ? allocatePickups(rules, bonuses, options?.optimize === false)
@@ -738,8 +673,8 @@ function compileRules(
   const uniqueRules =
     allocation?.rules ??
     (options?.optimize === false ? rules : optimize(rules));
-  const seasonal = horadricWarning(uniqueRules);
-  if (seasonal) warnings.push(seasonal);
+  const unsafe = visibilityError(rules) ?? visibilityError(uniqueRules);
+  if (unsafe) errors.push(unsafe);
   const merged = allocation?.merged ?? rules.length - uniqueRules.length;
   if (uniqueRules.length > 25)
     errors.push(
@@ -758,11 +693,7 @@ function compileRules(
     );
   if (b.protectGA)
     warnings.push(
-      b.equipment.some(
-        (s) => s.enabled && hasTarget(s) && s.behavior === 'only',
-      )
-        ? 'Greater Affix protection applies outside item types set to Show only matches.'
-        : 'Any Greater Affix item stays visible even when it misses your targets.',
+      'Any Greater Affix item stays visible even when it misses your targets.',
     );
   return {
     filter: {
@@ -777,12 +708,61 @@ function compileRules(
   };
 }
 
+export function hasPausedHides(b: Build) {
+  return (
+    !!b.restoredFrom ||
+    b.preset === 'Endgame' ||
+    b.preset === 'Best-in-Slot' ||
+    b.unmatched === 'hide' ||
+    !!b.hideLowRarity ||
+    Object.values(b.categories ?? {}).includes('hide') ||
+    b.equipment.some((s) => s.behavior === 'only')
+  );
+}
+
+function generate(
+  build: Build,
+  options?: { optimize?: boolean },
+  basic = false,
+) {
+  const paused = hasPausedHides(build);
+  const b = seasonalBuild(
+    paused
+      ? {
+          ...build,
+          unmatched: build.unmatched === 'dim' ? 'dim' : 'show',
+          hideLowRarity: false,
+          categories: Object.fromEntries(
+            Object.entries(build.categories ?? {}).filter(
+              ([, v]) => v !== 'hide',
+            ),
+          ),
+          equipment: build.equipment.map((s) =>
+            s.behavior === 'only'
+              ? { ...s, behavior: 'highlight' as const }
+              : s,
+          ),
+        }
+      : build,
+  );
+  const result = basic
+    ? {
+        ...compileRules(b, validateBuild(b), {
+          preferredHighlights: false,
+          levels: [],
+        }),
+        highlightLevels: [],
+      }
+    : compileTargets(b, options);
+  if (paused)
+    result.warnings.push(
+      'Hide is paused to protect Horadric gear and other drops. Your saved settings are preserved.',
+    );
+  return result;
+}
+
 export function compileBasicHighlights(b: Build) {
-  b = seasonalBuild(b);
-  return compileRules(b, validateBuild(b), {
-    preferredHighlights: false,
-    levels: [],
-  });
+  return generate(b, undefined, true);
 }
 
 function bonusCandidates(
@@ -840,7 +820,7 @@ function bonusCandidates(
 }
 
 export function compile(b: Build, options?: { optimize?: boolean }) {
-  return compileTargets(seasonalBuild(b), options);
+  return generate(b, options);
 }
 
 // A pre-RC19 copy may still be in game. Only accept its exact old encoding.

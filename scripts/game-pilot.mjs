@@ -87,18 +87,9 @@ slot(incomplete, 'Boots').unresolved = ['Pilot unknown affix'];
 const partial = partialHighlights(incomplete);
 assert.deepEqual(partial?.skipped, ['Boots']);
 
-// Exercise the real stage transition, then constrain the disposable code to two
-// Rare item types. Never hand out a global Hide fallback for a live pilot.
 const changed = applyStage(custom, 'gaps', 'hide');
-changed.name = 'LF D Rare helm test';
+changed.name = 'LF D Saved Hide';
 const scoped = compileChecked(changed);
-const hide = scoped.rules.filter((r) => r.visibility === 3);
-assert.equal(hide.length, 1);
-hide[0].name = 'Rare helm or ring';
-hide[0].conditions = [
-  condition(5, [type('Helm'), type(ring)]),
-  condition(1, [], 4),
-];
 
 const drop = (name, overrides = {}) => ({
   typeId: type(name),
@@ -131,19 +122,11 @@ const escape = (s) =>
 function card(id, title, filter, samples, highlights, skipped = []) {
   const code = validatedCode(filter);
   const { name, rules } = decode(code);
-  assert.equal(
-    rules.filter((r) => r.visibility === 3).length,
-    id === 'D' ? 1 : 0,
-  );
+  assert.equal(rules.filter((r) => r.visibility === 3).length, 0);
   const rows = samples
     .map(([label, sample]) => {
       const result = previewDrop(rules, sample);
-      const expected =
-        id === 'D' && label === rareHelm[0]
-          ? 'Hidden'
-          : highlights.includes(label)
-            ? 'Highlighted'
-            : 'Visible';
+      const expected = highlights.includes(label) ? 'Highlighted' : 'Visible';
       const actual = ['Shown', 'Show normally'].includes(result.appearance)
         ? 'Visible'
         : result.appearance;
@@ -157,7 +140,7 @@ function card(id, title, filter, samples, highlights, skipped = []) {
     })
     .join('');
   return `<section><h2>${id} · ${title}</h2>
-    <p>${escape(name)} · ${rules.length} ${rules.length === 1 ? 'rule' : 'rules'} · ${id === 'D' ? '1 Hide rule' : 'No Hide rules'}</p>
+    <p>${escape(name)} · ${rules.length} ${rules.length === 1 ? 'rule' : 'rules'} · No Hide rules</p>
     <button data-copy="code${id}">Copy ${id} code</button> ${pick(id + ' import', 'Import')}
     <textarea aria-label="Code ${id}" id="code${id}" readonly rows="2">${code}</textarea>
     <table><thead><tr><th>Drop</th><th>Predicted</th><th>Observed</th></tr></thead><tbody>${rows}</tbody></table>
@@ -194,7 +177,7 @@ const cards = [
 ].join('');
 const optional = card(
   'D',
-  'Restricted Hide',
+  'Saved Hide stays visible',
   scoped,
   [rareRing, rareHelm, hit, miss, boots],
   [hit[0], boots[0]],
@@ -225,9 +208,8 @@ details{margin:1rem 0}#optional{padding:.8rem;border:1px solid #d5935c}#optional
 </ol>
 <p>Short on time? Report self-import and code 0 first. The samples below are predictions from decoded codes. These are small test builds independent of your class or guide. Manual entry can help diagnose a mismatch but never counts as an import pass.</p>
 ${cards}
-<details id="optional"><summary>Optional D · Controlled Hide check only</summary>
-<p>Only proceed if all previous imports passed and no mismatch appeared. Do this only while stationary with disposable Rare ring and helm drops already visible under B. Never drop valuables. Do not farm with D active.</p>
-<p>D narrows the final Hide rule to Rare rings and helms. The earlier ring exception should keep the ring visible. Switch to D briefly, compare the labels, then immediately switch back to B and confirm both return. If existing labels do not refresh, leave D pending. Restore your original filter.</p>
+<details id="optional"><summary>Optional D · Check a saved Hide preference</summary>
+<p>After A, B and C pass, check a stage change with a saved Hide preference. Both the Rare ring and Rare helm should remain visible. Compare natural drops only. Never drop valuables. Restore your original filter when finished.</p>
 ${optional}</details>
 <h2 id="report-heading">Return this report</h2>
 <label>Observed differences or exact error<textarea id="notes" rows="3" placeholder="Code, item, expected and actual label, or import error"></textarea></label>

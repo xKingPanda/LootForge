@@ -59,7 +59,7 @@ function describe(slot?: Equipment) {
       )
       .join(', '),
     slot.behavior === 'highlight' && 'Keep others visible',
-    slot.behavior === 'only' && 'Keep matches only',
+    slot.behavior === 'only' && 'Keep matches only (paused)',
     slot.unresolved.length && 'Review ' + slot.unresolved.join(', '),
   ]
     .filter(Boolean)

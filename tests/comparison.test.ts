@@ -24,7 +24,14 @@ void test('secondary replacements show both the lost and newly highlighted stat 
   )!.id;
   const { slots } = compareBuilds(before, after);
   assert.equal(slots.length, 1);
-  assert.ok(slots[0].rows.some((r) => r.hidden && r.sample.includes('Armor')));
+  assert.ok(
+    slots[0].rows.some(
+      (r) =>
+        !r.hidden &&
+        r.after.startsWith('Visible') &&
+        r.sample.includes('Armor'),
+    ),
+  );
   assert.ok(
     slots[0].rows.some(
       (r) =>
@@ -61,7 +68,7 @@ void test('comparison checks identical drops in both directions and reports the 
   const first = more.slots[0].rows[0];
   assert.match(first.sample, /Maximum Life/);
   assert.match(first.before, /Highlighted .* · #\d+/);
-  assert.match(first.after, /^Hidden · #\d+/);
+  assert.match(first.after, /^Visible · No matching rule/);
   const less = compareBuilds(b, a);
   assert.ok(
     less.slots[0].rows.some(
@@ -79,15 +86,16 @@ void test('comparison covers removed targets, new stats and visible exceptions',
   b.equipment[0].behavior = 'highlight';
   b.equipment.find((s) => s.slot === 'Boots')!.enabled = false;
   const { slots } = compareBuilds(a, b);
-  assert.equal(slots[0].slot, 'Boots');
-  assert.ok(slots[0].hidden);
-  assert.equal(slots[0].after, 'No active target');
+  const boots = slots.find((s) => s.slot === 'Boots')!;
+  assert.ok(!boots.hidden);
+  assert.equal(boots.after, 'No active target');
   const helm = slots.find((s) => s.slot === 'Helm')!;
   assert.match(helm.before, /Maximum Life/);
   assert.doesNotMatch(helm.after, /Maximum Life/);
   assert.ok(
     helm.rows.some(
-      (r) => r.before.startsWith('Hidden') && r.after.startsWith('Visible'),
+      (r) =>
+        r.before.startsWith('Highlighted') && r.after.startsWith('Visible'),
     ),
   );
 });

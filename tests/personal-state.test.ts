@@ -142,7 +142,19 @@ void test('shared gear preserves a profile’s stricter settings, visibility and
   assert.ok(slot(projected).obtained);
   assert.equal(projected.unmatched, 'dim');
   const hidden = applyStage(destination, 'starter', 'hide');
-  assert.deepEqual(compile(shareGear(hidden)).filter, compile(hidden).filter);
+  const credited = shareGear(hidden);
+  assert.deepEqual(slot(credited), { ...slot(hidden), obtained: true });
+  const result = compile(credited);
+  assert.deepEqual(result.errors, []);
+  assert.ok(!result.filter.rules.some((r) => r.visibility === 3));
+  assert.deepEqual(
+    result.filter,
+    compile({ ...credited, unmatched: 'show' }).filter,
+  );
+  assert.deepEqual(
+    compile(localProfile(credited)).filter,
+    compile(hidden).filter,
+  );
   const other = structuredClone(destination);
   other.source = 'https://maxroll.gg/d4/planner/other';
   assert.equal(slot(shareGear(other)).obtained, undefined);

@@ -26,8 +26,10 @@ import './resume-guide.test';
 import './paste-link.test';
 import './first-filter.test';
 import './export-check.test';
+import './filter-safety.test';
+import './identity.test';
 import { verifyBuild } from '../filter/verify-build';
-import { exportSamples } from '../filter/export-check';
+import { exportSamples, outcome } from '../filter/export-check';
 import './infinity-live.test';
 import './aspect-db.test';
 import { browserBuildKey } from '../importers/guide-link';
@@ -126,7 +128,7 @@ void test('Horadric gear follows the same decoded rules as ordinary gear until i
     for (const horadric of [false, true]) {
       const drop = { ...ordinary, horadric };
       const miss = previewDrop(rules, drop);
-      assert.equal(miss.appearance === 'Hidden', mode === 'hide');
+      assert.notEqual(miss.appearance, 'Hidden');
       assert.equal(
         previewDrop(rules, { ...drop, affixes: [find('Maximum Life')] })
           .appearance,
@@ -153,7 +155,7 @@ void test('Horadric gear follows the same decoded rules as ordinary gear until i
       .samples.find((s) => s.label.startsWith('Horadric'));
     assert.equal(
       sample?.appearance,
-      { show: 'Show normally', dim: 'Dimmed', hide: 'Hidden' }[mode],
+      mode === 'dim' ? 'Dimmed' : 'Show normally',
     );
     assert.ok(
       !slots.some(
@@ -163,13 +165,13 @@ void test('Horadric gear follows the same decoded rules as ordinary gear until i
       ),
     );
     assert.equal(
-      result.warnings.some((w) => w.includes('Horadric')),
+      result.warnings.some((w) => w.includes('Hide is paused')),
       mode === 'hide',
     );
   }
 });
 
-void test('Horadric warning covers item-specific Hide but ignores Seals, Charms and low rarities', () => {
+void test('saved category, low rarity and slot Hide preferences warn without hiding drops', () => {
   const build = preset(newBuild('Necromancer'), 'Loose');
   build.categories = { 'Horadric Seal': 'hide', Charm: 'hide' };
   build.hideLowRarity = true;
@@ -177,12 +179,15 @@ void test('Horadric warning covers item-specific Hide but ignores Seals, Charms 
   helm.affixes = [{ id: find('Maximum Life'), greater: false }];
   const special = compile(build);
   assert.deepEqual(special.errors, []);
-  assert.ok(special.filter.rules.some((r) => r.visibility === 3));
-  assert.ok(!special.warnings.some((w) => w.includes('Horadric')));
+  assert.ok(special.filter.rules.every((r) => r.visibility !== 3));
+  assert.match(special.warnings.join(' '), /Hide is paused/);
+  build.categories = {};
+  build.hideLowRarity = false;
   helm.behavior = 'only';
   const targeted = compile(build);
   assert.deepEqual(targeted.errors, []);
-  assert.match(targeted.warnings.join(' '), /Horadric.*Show/);
+  assert.ok(targeted.filter.rules.every((r) => r.visibility !== 3));
+  assert.match(targeted.warnings.join(' '), /Hide is paused/);
 });
 
 void test('Current Maxroll build preserves Mythic Seals and classifies transformed properties', () => {
@@ -967,19 +972,19 @@ void test('manual build emits native protobuf and round-trips every condition', 
   const b = setup();
   b.equipment[1].affixes = [{ id: find('Armor'), greater: true }];
   b.equipment[1].minimum = 1;
-  b.unmatched = 'hide';
+  b.unmatched = 'dim';
   const c = compile(b);
   assert.deepEqual(c.errors, []);
-  assert.equal(c.filter.rules.length, 4);
+  assert.equal(c.filter.rules.length, 3);
   const code = validatedCode(c.filter);
   assert.deepEqual(decode(code), c.filter);
   assert.equal(
-    previewDrop(c.filter.rules, {
+    outcome(decode(code).rules, {
       ...targetSample(b.equipment[0]),
       affixes: [],
       greater: [],
-    }).rule?.visibility,
-    3,
+    }).appearance,
+    'Dimmed',
   );
   writeFileSync(
     'tests/generated-native.json',
@@ -987,8 +992,9 @@ void test('manual build emits native protobuf and round-trips every condition', 
   );
   writeFileSync('tests/generated-native.txt', code);
 });
-void test('target behavior overrides visibility while preserving Mythics and other targets', () => {
+void test('Keep matches only acts as Highlight without losing its saved override', () => {
   const b = preset(setup(), 'Best-in-Slot');
+  b.unmatched = 'dim';
   const slot = b.equipment[0];
   slot.behavior = 'highlight';
   const ordinary = {
@@ -1014,11 +1020,13 @@ void test('target behavior overrides visibility while preserving Mythics and oth
     'Manual choice survives a preset change',
   );
   loose.equipment[0].behavior = 'only';
-  const rules = compile(loose).filter.rules;
-  assert.equal(previewDrop(rules, ordinary).rule?.visibility, 3);
+  const result = compile(loose);
+  assert.deepEqual(result.errors, []);
+  const rules = decode(validatedCode(result.filter)).rules;
+  assert.equal(previewDrop(rules, ordinary).rule?.visibility ?? 0, 0);
   assert.equal(
     previewDrop(rules, targetSample(loose.equipment[0])).rule?.visibility,
-    0,
+    2,
   );
   assert.notEqual(
     previewDrop(rules, { ...ordinary, rarity: 32 }).rule?.visibility,
@@ -1039,11 +1047,11 @@ void test('target behavior overrides visibility while preserving Mythics and oth
       ...targetSample(loose.equipment[0]),
       greater: [],
     }).rule?.visibility,
-    3,
+    2,
   );
   assert.equal(
     previewDrop(markedRules, targetSample(loose.equipment[0])).rule?.visibility,
-    0,
+    2,
   );
   const rings = loose.equipment.filter((s) => s.slot.startsWith('Ring'));
   rings.forEach((s, i) => {
@@ -1174,9 +1182,7 @@ void test('Greater Affix wording policy follows compiler requirements across pre
         s.minGreater = minGreater;
         assert.equal(
           requiresStarredGA(b, s),
-          behavior === 'only' ||
-            p === 'Best-in-Slot' ||
-            (p === 'Endgame' && minGreater === 1),
+          p === 'Best-in-Slot' || (p === 'Endgame' && minGreater === 1),
         );
       }
 });
@@ -1417,7 +1423,14 @@ void test('desired Greater constraints produce exact alternatives', () => {
   const b = setup();
   b.equipment[0].greater = 1;
   const c = compile(b);
-  assert.equal(c.filter.rules.length, 6);
+  assert.deepEqual(c.errors, []);
+  assert.equal(c.filter.rules.length, 4);
+  assert.deepEqual(
+    new Set(
+      c.filter.rules.flatMap((r) => r.conditions.flatMap((a) => a.greater)),
+    ),
+    new Set(b.equipment[0].affixes.map((a) => a.id)),
+  );
   assert.ok(
     c.filter.rules
       .filter((r) => r.conditions.some((c) => c.type === 6))
@@ -1535,7 +1548,7 @@ void test('required preferred and ignored affixes preserve matching semantics', 
   b.equipment[0].affixes[0].mode = 'required';
   b.equipment[0].affixes[3].mode = 'ignored';
   b.equipment[0].minimum = 2;
-  b.unmatched = 'hide';
+  b.unmatched = 'dim';
   const c = compile(b);
   assert.deepEqual(c.errors, []);
   const base = {
@@ -1547,13 +1560,13 @@ void test('required preferred and ignored affixes preserve matching semantics', 
     power: 800,
     codex: false,
   };
-  assert.equal(previewDrop(c.filter.rules, base).appearance, 'Highlighted');
+  assert.equal(outcome(c.filter.rules, base).appearance, 'Highlighted');
   assert.equal(
-    previewDrop(c.filter.rules, {
+    outcome(c.filter.rules, {
       ...base,
       affixes: [find('Cooldown Reduction'), find('Armor')],
     }).appearance,
-    'Hidden',
+    'Dimmed',
   );
   assert.ok(
     !c.filter.rules
@@ -1563,7 +1576,7 @@ void test('required preferred and ignored affixes preserve matching semantics', 
 });
 void test('safety rules preserve unmatched drops without stealing target highlights', () => {
   const b = setup();
-  b.unmatched = 'hide';
+  b.unmatched = 'dim';
   b.protectGA = true;
   b.protectCodex = true;
   const rules = compile(b).filter.rules;
@@ -1584,6 +1597,11 @@ void test('safety rules preserve unmatched drops without stealing target highlig
   assert.equal(
     previewDrop(rules, { ...target, affixes: [], greater: [] }).appearance,
     'Shown',
+  );
+  assert.equal(
+    outcome(rules, { ...target, affixes: [], greater: [], codex: false })
+      .appearance,
+    'Dimmed',
   );
 });
 void test('unique Greater requirements are encoded and safety remains visible', () => {
@@ -1649,12 +1667,23 @@ void test('charms and seals have scoped rules while unknown categories cannot hi
     power: 800,
     codex: false,
   };
-  assert.equal(previewDrop(c.filter.rules, d).appearance, 'Hidden');
+  assert.equal(outcome(c.filter.rules, d).appearance, 'Show normally');
   assert.equal(
+    outcome(c.filter.rules, {
+      ...d,
+      typeId: itemTypes.find((t) => t.name === 'Horadric Seal')!.id,
+    }).appearance,
+    'Dimmed',
+  );
+  assert.notEqual(
     previewDrop(c.filter.rules, { ...d, rarity: 32 }).appearance,
-    'Shown',
+    'Hidden',
   );
   b.categories = { 'Quest items': 'hide' };
+  const paused = compile(b);
+  assert.deepEqual(paused.errors, []);
+  assert.ok(paused.filter.rules.every((r) => r.visibility !== 3));
+  b.categories = { 'Quest items': 'dim' };
   assert.ok(compile(b).errors.length);
 });
 void test('nickname abbreviation and fuzzy searches resolve useful results', () => {
@@ -1693,14 +1722,14 @@ void test('import preserves crafting notes separately from drop affixes', () => 
     ),
   );
 });
-void test('item power thresholds round-trip and reject below-threshold drops', () => {
+void test('item power thresholds round-trip and dim below-threshold drops', () => {
   const b = newBuild('Necromancer');
   b.equipment.forEach((s) => (s.ancestral = false));
   b.equipment[0].minPower = 800;
-  b.unmatched = 'hide';
+  b.unmatched = 'dim';
   const c = compile(b);
   assert.deepEqual(c.errors, []);
-  validatedCode(c.filter);
+  const rules = decode(validatedCode(c.filter)).rules;
   const d = {
     typeId: b.equipment[0].typeIds[0],
     rarity: 8,
@@ -1710,11 +1739,8 @@ void test('item power thresholds round-trip and reject below-threshold drops', (
     power: 799,
     codex: false,
   };
-  assert.equal(previewDrop(c.filter.rules, d).appearance, 'Hidden');
-  assert.equal(
-    previewDrop(c.filter.rules, { ...d, power: 800 }).appearance,
-    'Highlighted',
-  );
+  assert.equal(outcome(rules, d).appearance, 'Dimmed');
+  assert.equal(outcome(rules, { ...d, power: 800 }).appearance, 'Highlighted');
 });
 
 void test('bundled item tooltip serves safe text and rejects unknown lookups', async () => {
@@ -1757,10 +1783,12 @@ void test('malformed or oversized configuration cannot reach the editor compiler
   assert.equal(compile(b).filter.rules.length, 0);
 });
 
-void test('Upgrade Hunting hides low-rarity junk without hiding target upgrades', () => {
+void test('Upgrade Hunting keeps Dim and pauses its low-rarity Hide preference', () => {
   const b = preset(setup(), 'Upgrade Hunting');
   const c = compile(b);
   assert.deepEqual(c.errors, []);
+  assert.equal(b.hideLowRarity, true);
+  assert.match(c.warnings.join(' '), /Hide is paused/);
   const d = {
     typeId: b.equipment[0].typeIds[0],
     rarity: 2,
@@ -1770,9 +1798,9 @@ void test('Upgrade Hunting hides low-rarity junk without hiding target upgrades'
     power: 800,
     codex: false,
   };
-  assert.equal(previewDrop(c.filter.rules, d).appearance, 'Hidden');
+  assert.equal(outcome(c.filter.rules, d).appearance, 'Dimmed');
   assert.equal(
-    previewDrop(c.filter.rules, {
+    outcome(c.filter.rules, {
       ...d,
       rarity: 8,
       affixes: b.equipment[0].affixes.map((a) => a.id),
@@ -1976,7 +2004,7 @@ void test('charm-set requirements round-trip and only match that set', () => {
   assert.equal(previewDrop(f.rules, d).appearance, 'Highlighted');
   assert.equal(
     previewDrop(f.rules, { ...d, setId: set.id + 1 }).appearance,
-    'Hidden',
+    'Show normally',
   );
 });
 void test('presets change real matching outcomes and fit a complete build under 25 rules', () => {
@@ -1997,12 +2025,12 @@ void test('presets change real matching outcomes and fit a complete build under 
       codex: false,
     };
     assert.equal(
-      previewDrop(f.filter.rules, d).appearance,
+      outcome(f.filter.rules, d).appearance,
       name === 'Loose'
         ? 'Highlighted'
         : name === 'Upgrade Hunting'
-          ? 'Highlighted'
-          : 'Hidden',
+          ? 'Dimmed'
+          : 'Show normally',
     );
   }
   assert.equal(new Set(outcomes).size, 4);
@@ -2058,12 +2086,82 @@ void test('full build titles survive saving while native names stay within 30 ch
   assert.equal(Array.from(c.filter.name).length, 30);
   validatedCode(c.filter);
 });
-void test('Custom backups migrate without discarding manual target settings', () => {
+void test('Custom backups restore Show without introducing a Unique hide rule', () => {
   const b = setup();
   b.preset = 'Custom';
+  b.categories = {};
+  b.protectGA = true;
   const loaded = parseConfig(JSON.stringify(b));
-  assert.equal(loaded.preset, 'Best-in-Slot');
+  const result = compile(loaded);
+  assert.deepEqual(result.errors, []);
+  const rules = decode(validatedCode(result.filter)).rules;
+  assert.ok(!rules.some((r) => r.visibility === 3));
+  assert.equal(loaded.preset, 'Loose');
+  assert.equal(loaded.unmatched, 'show');
+  assert.deepEqual(loaded.restoredFrom, {
+    preset: 'Custom',
+    unmatched: 'show',
+  });
+  assert.ok(loaded.warnings.some((message) => message.includes('Show')));
   assert.deepEqual(loaded.equipment, b.equipment);
+});
+
+void test('unknown presets keep recoverable preferences across restores and variant switches', () => {
+  const current = setup();
+  const legacy = setup();
+  legacy.preset = 'Old profile';
+  legacy.unmatched = 'hide';
+  legacy.equipment[0].behavior = 'only';
+  legacy.equipment[0].affixes[0].greater = true;
+  legacy.equipment[0].minPower = 777;
+  legacy.hideLowRarity = true;
+  const backup = {
+    ...current,
+    variants: {
+      activeId: 'a',
+      entries: [
+        { id: 'a', name: 'Current', build: current },
+        { id: 'b', name: 'Legacy', build: legacy },
+      ],
+    },
+  };
+  const first = parseConfig(JSON.stringify(backup));
+  const again = parseConfig(JSON.stringify(first));
+  assert.deepEqual(again, first);
+  const restored = switchVariant(again, 'b');
+  assert.equal(restored.preset, 'Loose');
+  assert.equal(restored.unmatched, 'show');
+  assert.deepEqual(restored.restoredFrom, {
+    preset: legacy.preset,
+    unmatched: legacy.unmatched,
+  });
+  assert.deepEqual(restored.equipment, legacy.equipment);
+  assert.deepEqual(restored.categories, legacy.categories);
+  assert.equal(restored.hideLowRarity, true);
+  assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
+});
+
+void test('missing or unknown visibility defaults to Show without resetting gear', () => {
+  const b = preset(setup(), 'Upgrade Hunting');
+  for (const unmatched of [undefined, 'other']) {
+    const saved = parseConfig(JSON.stringify({ ...b, unmatched }));
+    assert.equal(saved.preset, b.preset);
+    assert.equal(saved.unmatched, 'show');
+    assert.equal(saved.restoredFrom?.unmatched, unmatched);
+    assert.deepEqual(saved.equipment, b.equipment);
+    assert.deepEqual(parseConfig(JSON.stringify(saved)), saved);
+  }
+});
+
+void test('a stale preset label retains the saved stage and manual slot exceptions', () => {
+  const build = applyStage(setup(), 'starter', 'hide');
+  build.equipment[0].stageOverride = 'greater';
+  const restored = parseConfig(JSON.stringify({ ...build, preset: 'Custom' }));
+  assert.equal(restored.preset, build.preset);
+  assert.equal(restored.stage, build.stage);
+  assert.equal(restored.unmatched, 'show');
+  assert.deepEqual(restored.equipment, build.equipment);
+  assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
 });
 
 void test('aspect replacement clears Unique identity without inventing a weapon subtype', () => {
@@ -2143,7 +2241,7 @@ void test('current Mobalytics import maps equipment, set charms, Unique charms a
   validatedCode(c.filter);
 });
 
-void test('unmatched weapon types are hidden and Mythic seals survive all visibility presets', () => {
+void test('unmatched weapon types and Mythic seals stay visible for every class', () => {
   for (const cls of classes) {
     const b = newBuild(cls);
     b.categories = { 'Horadric Seal': 'hide', Charm: 'hide' };
@@ -2161,7 +2259,7 @@ void test('unmatched weapon types are hidden and Mythic seals survive all visibi
     for (const typeId of [2312856, 1462897, 1495597])
       assert.equal(
         previewDrop(c.filter.rules, { ...d, typeId }).appearance,
-        'Hidden',
+        'Show normally',
       );
     for (const rarity of [16, 32])
       assert.notEqual(
@@ -2175,7 +2273,7 @@ void test('unmatched weapon types are hidden and Mythic seals survive all visibi
   }
 });
 
-void test('Best-in-Slot rejects broad charms and color choices cannot rescue unmatched set charms', () => {
+void test('Best-in-Slot keeps unmatched charms visible without giving them the set highlight', () => {
   const b = newBuild('Necromancer');
   const s = b.equipment.find((s) => s.slot === 'Charm 1')!;
   s.baseSelected = true;
@@ -2187,7 +2285,7 @@ void test('Best-in-Slot rejects broad charms and color choices cannot rescue unm
   s.affixes = [{ id: 2619728, greater: true, mode: 'required' }];
   s.minimum = 1;
   b.colors = { charm: '#112233', greater: '#ff0000' };
-  b.categories = { Charm: 'show' }; // Legacy override cannot weaken the preset.
+  b.categories = { Charm: 'show' };
   const c = compile(b);
   assert.deepEqual(c.errors, []);
   const d = {
@@ -2200,24 +2298,20 @@ void test('Best-in-Slot rejects broad charms and color choices cannot rescue unm
     power: 800,
     codex: false,
   };
-  assert.equal(previewDrop(c.filter.rules, d).appearance, 'Highlighted');
-  assert.equal(
-    previewDrop(c.filter.rules, { ...d, affixes: [] }).appearance,
-    'Hidden',
-  );
-  assert.equal(
-    previewDrop(c.filter.rules, { ...d, setId: s.setId + 1 }).appearance,
-    'Hidden',
-  );
-  assert.equal(
-    previewDrop(c.filter.rules, { ...d, rarity: 16, uniqueId: 2583987 })
-      .appearance,
-    'Hidden',
-  );
-  assert.notEqual(
-    previewDrop(c.filter.rules, { ...d, rarity: 32 }).appearance,
-    'Hidden',
-  );
+  const rules = decode(validatedCode(c.filter)).rules;
+  const target = previewDrop(rules, d);
+  assert.equal(target.appearance, 'Highlighted');
+  assert.ok(target.rule?.conditions.some((c) => c.type === 9));
+  for (const miss of [
+    { ...d, affixes: [], greater: [] },
+    { ...d, setId: s.setId + 1 },
+    { ...d, rarity: 16, uniqueId: 2583987 },
+    { ...d, rarity: 32 },
+  ]) {
+    const result = previewDrop(rules, miss);
+    assert.notEqual(result.appearance, 'Hidden');
+    assert.notEqual(result.rule, target.rule);
+  }
 });
 
 void test('provider alias normalization is category-aware and merges duplicate Greater flags', () => {
@@ -2432,7 +2526,7 @@ void test('class-aware affix mapping preserves multiplier semantics and Seal bon
   );
   assert.equal(findAffix('Movement Speed Multiplier', 'Boots'), undefined);
 });
-void test('strict presets hide unrelated Uniques and Rare Seals regardless of colors', () => {
+void test('all presets keep unrelated Uniques and Rare Seals visible regardless of colors', () => {
   const drop = {
     typeId: itemTypes.find((t) => t.name === 'Ring')!.id,
     rarity: 16,
@@ -2447,17 +2541,18 @@ void test('strict presets hide unrelated Uniques and Rare Seals regardless of co
     b.equipment.find((s) => s.slot === 'Seal')!.affixes = [
       { id: 2546460, greater: false },
     ];
-    const expected = ['Endgame', 'Best-in-Slot'].includes(p);
     for (const colors of [undefined, { unique: '#abcdef', seal: '#112233' }]) {
-      const rules = compile({ ...b, colors }).filter.rules;
-      assert.equal(previewDrop(rules, drop).appearance === 'Hidden', expected);
-      assert.equal(
+      const result = compile({ ...b, colors });
+      assert.deepEqual(result.errors, []);
+      const rules = decode(validatedCode(result.filter)).rules;
+      assert.notEqual(previewDrop(rules, drop).appearance, 'Hidden');
+      assert.notEqual(
         previewDrop(rules, {
           ...drop,
           typeId: itemTypes.find((t) => t.name === 'Horadric Seal')!.id,
           rarity: 4,
-        }).appearance === 'Hidden',
-        expected,
+        }).appearance,
+        'Hidden',
       );
     }
   }
@@ -3112,7 +3207,7 @@ void test('Retribution variants retain source requirements, powers and Mythic qu
   );
 });
 
-void test('Herald upgrade stays visible in Endgame without the preferred Strength GA', () => {
+void test('Herald remains visible across legacy presets without the preferred Strength GA', () => {
   const initial = newBuild('Paladin');
   initial.equipment.forEach((s) => (s.enabled = false));
   const shield = initial.equipment.find((s) => s.slot === 'Off-hand')!;
@@ -3139,17 +3234,22 @@ void test('Herald upgrade stays visible in Endgame without the preferred Strengt
     const b = preset(initial, p);
     const compiled = compile(b);
     assert.deepEqual(compiled.errors, []);
-    validatedCode(compiled.filter);
-    assert.equal(
-      previewDrop(compiled.filter.rules, drop).rule?.visibility,
-      p === 'Best-in-Slot' ? 3 : 2,
-      p,
-    );
-    assert.equal(
-      previewDrop(compile(b, { optimize: false }).filter.rules, drop).rule
-        ?.visibility,
-      p === 'Best-in-Slot' ? 3 : 2,
-    );
+    const rules = decode(validatedCode(compiled.filter)).rules;
+    const raw = compile(b, { optimize: false });
+    assert.deepEqual(raw.errors, []);
+    for (const list of [raw.filter.rules, rules]) {
+      const hit = previewDrop(list, drop);
+      assert.notEqual(hit.appearance, 'Hidden', p);
+      if (p !== 'Best-in-Slot') assert.equal(hit.appearance, 'Highlighted', p);
+      assert.equal(
+        previewDrop(list, {
+          ...drop,
+          affixes: [...drop.affixes, 1829560],
+          greater: [1829570, 1928803],
+        }).appearance,
+        'Highlighted',
+      );
+    }
     if (p === 'Endgame') {
       assert.equal(
         requiresStarredGA(
@@ -3159,14 +3259,13 @@ void test('Herald upgrade stays visible in Endgame without the preferred Strengt
         false,
       );
       assert.equal(
-        previewDrop(compiled.filter.rules, { ...drop, uniqueId: 999999 }).rule
-          ?.visibility,
-        3,
+        previewDrop(rules, { ...drop, uniqueId: 999999 }).rule?.visibility ?? 0,
+        0,
       );
       b.equipment.find((s) => s.slot === 'Off-hand')!.behavior = 'only';
       assert.equal(
         previewDrop(compile(b).filter.rules, drop).rule?.visibility,
-        3,
+        2,
       );
     }
   }
@@ -3244,9 +3343,11 @@ void test('Automatic rule budgeting removes only optional GA colors, preserving 
     'https://maxroll.gg/d4/build-guides/apocalypse-warlock-guide',
   );
   const b = preset(build, 'Endgame');
+  b.colors = { unique: '#abcdef' };
   const compact = compile(b);
   assert.deepEqual(compact.errors, []);
   assert.ok(compact.filter.rules.length <= 25);
+  assert.match(compact.warnings.join(' '), /bonus Greater Affix colors/);
   const detailed = compile({
     ...b,
     highlighting: { ...b.highlighting, levels: [1] },
@@ -3551,8 +3652,8 @@ void test('Validated Mobalytics progression variants highlight targets and prese
           codex: false,
         };
         assert.equal(
-          previewDrop(result.filter.rules, drop).rule?.visibility ?? 0,
-          policy === 'Loose' ? 0 : 3,
+          outcome(result.filter.rules, drop).appearance,
+          policy === 'Upgrade Hunting' ? 'Dimmed' : 'Show normally',
         );
         assert.notEqual(
           previewDrop(result.filter.rules, { ...drop, typeId: 9999999 }).rule
@@ -3811,7 +3912,7 @@ void test('an empty Maxroll profile stays editable without borrowing gear or the
     /No equipment/,
   );
 });
-void test('talisman-only setups skip only unsafe Hide simulations and preserve the dagger charm power', () => {
+void test('talisman-only setups pause Hide across all stages and preserve the dagger charm power', () => {
   const data = {
     profiles: [{ class: 7, items: { 26: 1 } }],
     items: {
@@ -3834,12 +3935,13 @@ void test('talisman-only setups skip only unsafe Hide simulations and preserve t
   );
   assert.ok(s.notes?.includes('Item power: 2538879'));
   const report = verifyBuild(b);
-  assert.equal(report.excluded, 6);
-  assert.equal(report.passed, 12);
-  assert.match(
-    compile(applyStage(b, 'starter', 'hide')).errors.join(),
-    /equipment target/,
-  );
+  assert.equal(report.excluded, 0);
+  assert.equal(report.passed, 18);
+  const result = compile(applyStage(b, 'starter', 'hide'));
+  assert.deepEqual(result.errors, []);
+  const rules = decode(validatedCode(result.filter)).rules;
+  assert.ok(rules.every((r) => r.visibility !== 3));
+  assert.equal(previewDrop(rules, targetSample(s)).appearance, 'Highlighted');
 });
 void test('Barbarian Martial ranks resolve to the skill-tag charm, retaining the old alias', () => {
   for (const name of ['ranks-to-martial-skills', 'ranks-to-dual-wield-skills'])

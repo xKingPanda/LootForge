@@ -124,7 +124,7 @@ void test('partial plans distinguish skipped targets, absent gear and ready tali
   assert.ok(!missing.some((name) => /Charm|Seal|Helm|Ring 1/.test(name)));
 });
 
-void test('no active equipment, unavailable stats and Hide cannot enable a quick copy', () => {
+void test('no active equipment and unavailable stats cannot enable a quick copy', () => {
   const empty = applyStage(newBuild(), 'starter');
   const talismans = structuredClone(empty);
   slot(talismans, 'Charm 1').baseSelected = true;
@@ -139,10 +139,11 @@ void test('no active equipment, unavailable stats and Hide cannot enable a quick
     partial,
     newBuild(),
     { ...rings(), protectCodex: false },
-    applyStage(rings(), 'starter', 'hide'),
     applyStage(partial, 'starter', 'hide'),
   ])
     assert.ok('error' in firstFilter(b));
+  const dormant = ready(applyStage(rings(), 'starter', 'hide'));
+  assert.ok(decode(dormant.plan.code).rules.every((r) => r.visibility !== 3));
 });
 
 void test('Dim in quick view describes the exact copied miss and preserves protections', () => {

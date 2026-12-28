@@ -271,7 +271,7 @@ void test('unequal plans require a shared exact position and reject incomplete, 
   );
   const hidden = structuredClone(before);
   hidden.rules[3].visibility = 3;
-  const withHide = { ...saved, code: validatedCode(hidden) };
+  const withHide = { ...saved, code: encode(hidden) };
   assert.equal(manualUpdate(withHide, next), null);
   assert.equal(manualUpdate({ ...next, entered: 2 }, withHide), null);
 });

@@ -113,7 +113,7 @@ void test('guide refresh retains choices by variant name after a profile reorder
       ancestral: false,
       codex: false,
     }).appearance,
-    'Shown',
+    'Show normally',
   );
 });
 

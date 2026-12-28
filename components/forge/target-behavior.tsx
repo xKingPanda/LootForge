@@ -23,19 +23,6 @@ export function TargetBehavior({
       s.slot !== slot.slot &&
       s.typeIds.some((id) => slot.typeIds.includes(id)),
   );
-  const visibleSharedTypes = slot.typeIds.filter((id) =>
-    build.equipment.some(
-      (s) =>
-        s.enabled &&
-        hasTarget(s) &&
-        s.slot !== slot.slot &&
-        s.behavior === 'highlight' &&
-        s.typeIds.includes(id),
-    ),
-  );
-  const onlyOutcome = visibleSharedTypes.length
-    ? `${visibleSharedTypes.length === slot.typeIds.length ? 'Other drops stay' : 'Some other drops stay'} visible because another target highlights this type. Starred stats require Greater Affixes.`
-    : 'Hides unmatched non-Mythics of this type. Starred stats require Greater Affixes.';
   if (mythicSeal)
     return (
       <div className="target-behavior">
@@ -49,7 +36,7 @@ export function TargetBehavior({
     <div className="target-behavior">
       <label className="target-behavior-control">
         <span className="behavior-status">
-          {slot.behavior === 'only' || (slot.action === 0 && !slot.behavior) ? (
+          {slot.action === 0 && !slot.behavior ? (
             <Eye size={15} aria-hidden="true" />
           ) : (
             <Sparkles size={15} aria-hidden="true" />
@@ -57,13 +44,11 @@ export function TargetBehavior({
         </span>
         <select
           aria-label="Target loot behavior"
-          value={slot.behavior || 'preset'}
+          value={slot.behavior ? 'highlight' : 'preset'}
           onChange={(e) =>
             onChange({
               behavior:
-                e.target.value === 'preset'
-                  ? undefined
-                  : (e.target.value as 'highlight' | 'only'),
+                e.target.value === 'highlight' ? 'highlight' : undefined,
             })
           }
         >
@@ -76,11 +61,12 @@ export function TargetBehavior({
             (preset)
           </option>
           <option value="highlight">Highlight & keep others</option>
-          {!build.stage && <option value="only">Keep matches only</option>}
         </select>
       </label>
       {slot.behavior === 'only' ? (
-        <p className="fine">{onlyOutcome}</p>
+        <p className="fine">
+          Keep matches only is paused. Other drops stay visible.
+        </p>
       ) : (
         <details className="behavior-details">
           <summary>Details</summary>

@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
 import { FlaskConical } from 'lucide-react';
 import type { Build, NativeFilter } from '../../types/index';
-import { decode, validatedCode } from '../../filter/codec';
-import { exportSamples, type Change } from '../../filter/export-check';
-import { horadricWarning } from '../../filter/seasonal';
+import {
+  exportSamples,
+  validatedExport,
+  type Change,
+} from '../../filter/export-check';
 
 type Props = { build: Build; skipped?: string[]; title?: string } & (
   | { filter: NativeFilter; code?: never }
@@ -15,7 +17,10 @@ export function ExportCheck({ build, filter, code, skipped, title }: Props) {
   const report = useMemo(() => {
     try {
       return {
-        slots: exportSamples(build, filter ? validatedCode(filter) : code),
+        slots: exportSamples(
+          build,
+          filter ? validatedExport(build, filter) : code,
+        ),
       };
     } catch (e) {
       return { error: (e as Error).message };
@@ -112,38 +117,6 @@ export function StageChanges({ changes }: { changes: Change[] | null }) {
             ? 'Show fewer examples'
             : 'Show all ' + changes.length + ' examples'}
         </button>
-      )}
-    </span>
-  );
-}
-
-export function HideSamples({ build, code }: { build: Build; code: string }) {
-  const seasonal = horadricWarning(decode(code).rules);
-  const samples = exportSamples(build, code).flatMap((s) => {
-    const hidden = s.samples.find((row) => row.appearance === 'Hidden');
-    return hidden ? [{ ...hidden, slot: s.label, key: s.key }] : [];
-  });
-  return (
-    <span className="hide-review">
-      {seasonal && (
-        <span className="hide-sample">
-          <strong>{seasonal}</strong>
-        </span>
-      )}
-      {samples.slice(0, 2).map((s) => (
-        <span className="hide-sample" key={s.key}>
-          <span>
-            {s.slot} · {s.label} · {s.first}
-          </span>
-          <strong>Hidden</strong>
-        </span>
-      ))}
-      {samples.length ? (
-        <span>Examples only. Other drops may also be hidden. </span>
-      ) : (
-        <span className="warning">
-          Hide rules can affect drops outside these samples.
-        </span>
       )}
     </span>
   );

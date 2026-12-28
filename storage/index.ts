@@ -33,7 +33,11 @@ export function parseConfig(raw: string): Build {
     !validJourney(b.journey) ||
     !classes.includes(b.class) ||
     typeof b.weaponMode !== 'string' ||
-    !['show', 'hide', 'dim'].includes(b.unmatched) ||
+    (b.unmatched !== undefined && typeof b.unmatched !== 'string') ||
+    (b.restoredFrom !== undefined &&
+      (typeof b.restoredFrom?.preset !== 'string' ||
+        (b.restoredFrom.unmatched !== undefined &&
+          typeof b.restoredFrom.unmatched !== 'string'))) ||
     !Array.isArray(b.equipment) ||
     b.equipment.length > 22 ||
     b.equipment.length === 0 ||
@@ -246,16 +250,27 @@ export function parseConfig(raw: string): Build {
     if (!b.equipment.some((s: Equipment) => s.slot === slot.slot))
       b.equipment.push(slot);
   }
-  if (b.stage !== undefined) {
-    const stage = stages.find((s) => s.id === b.stage);
-    if (!stage) throw Error('Unknown progression stage.');
-    b.preset = stage.label;
-  } else if (stages.some((s) => s.label === b.preset)) {
+  const stage = stages.find((s) => s.id === b.stage);
+  if (b.stage !== undefined && !stage)
+    throw Error('Unknown progression stage.');
+  if (!stage && stages.some((s) => s.label === b.preset))
     throw Error('Missing progression stage.');
-  } else if (
-    !['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot'].includes(b.preset)
-  )
-    b.preset = 'Best-in-Slot';
+  const knownPreset = stage
+    ? stage.label === b.preset
+    : ['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot'].includes(
+        b.preset,
+      );
+  if (!knownPreset || !['show', 'hide', 'dim'].includes(b.unmatched)) {
+    b.restoredFrom = {
+      preset: b.preset,
+      ...(b.unmatched !== undefined && { unmatched: b.unmatched }),
+    };
+    if (!knownPreset) b.preset = stage?.label ?? 'Loose';
+    b.unmatched = 'show';
+    b.warnings.push(
+      'Unrecognized filter settings restored with Show. Original settings are in the build backup.',
+    );
+  }
   return b;
 }
 export const download = (

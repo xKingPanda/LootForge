@@ -2,18 +2,21 @@
 
 The React editor and the importer adapters produce the same TypeScript build model. This lets a manually selected item and an imported item follow the same rules through export.
 
+Review the [contributor guide](../AGENTS.md) before changing behavior.
+
 ## From a build to a code
 
 1. `app/api/import/` checks planner hosts and redirects. `importers/` extracts equipment and variants, then resolves names against the catalog in `data/`.
 2. `components/forge/` lets players adjust slot targets and resolve ambiguous stats. `storage/` keeps editable builds in browser storage.
 3. `filter/compiler.ts` creates an ordered rule list. `filter/optimizer.ts` combines compatible rules. Order matters because the first matching rule determines a drop's appearance.
-4. `filter/preview.ts` evaluates sample drops. `filter/codec.ts` encodes and decodes the native filter format.
+4. `filter/preview.ts` evaluates sample drops. `validatedExport` in `filter/export-check.ts` checks the actual selection against the output of `filter/codec.ts`. Keep preset simulations separate.
 
 ## Check a change
 
 After [installing dependencies](../README.md#run-from-source), run
 
 ```sh
+pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
@@ -46,4 +49,4 @@ Include the app version, planner, build variant, expected item and observed resu
 
 ## In-game validation
 
-Import into a separate filter. Record the game patch and compare the simulator with a target item, an unrelated drop, a Greater Affix and a Codex upgrade. Keep the original filter until the results agree.
+Follow the [native control](game-pilot.md) first. Stop on rejection. Import into a separate filter. Record the game patch and compare the simulator with a target item, an unrelated drop, a Greater Affix and a Codex upgrade. Keep the original filter until the results agree.

@@ -145,7 +145,14 @@ export function decode(code: string): NativeFilter {
     unknown2: num(fs, 4),
   };
 }
+export function visibilityError(rules: readonly Rule[]) {
+  if (rules.some((r) => r.visibility !== 0 && r.visibility !== 2))
+    return 'Export blocked. Hide or unknown visibility detected. Select Show and regenerate the filter.';
+}
+
 export function validatedCode(f: NativeFilter) {
+  const unsafe = visibilityError(f.rules);
+  if (unsafe) throw Error(unsafe);
   for (const rule of f.rules) {
     for (const c of rule.conditions) {
       if (
@@ -164,7 +171,10 @@ export function validatedCode(f: NativeFilter) {
       'Diablo IV allows at most 25 rules. Simplify the filter before exporting.',
     );
   const code = encode(f);
-  if (JSON.stringify(decode(code)) !== JSON.stringify(f))
+  const decoded = decode(code);
+  const unsafeOutput = visibilityError(decoded.rules);
+  if (unsafeOutput) throw Error(unsafeOutput);
+  if (JSON.stringify(decoded) !== JSON.stringify(f))
     throw Error(
       'Filter validation failed. The generated rules did not survive encoding.',
     );

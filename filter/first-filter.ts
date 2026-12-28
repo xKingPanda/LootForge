@@ -275,9 +275,9 @@ export function firstFilter(
   build: Build,
   recent: string[] = [],
 ): FirstFilter | { error: string } {
-  if (!build.stage || build.unmatched === 'hide')
+  if (!build.stage)
     return {
-      error: 'Choose a gear stage and set other gear to Show or Dim first.',
+      error: 'Choose a gear stage first.',
     };
   try {
     const plan = manualSetup(build, null);
@@ -285,8 +285,7 @@ export function firstFilter(
     const regular = ready.filter(
       (s) =>
         !/Charm|Seal/.test(s.slot) &&
-        s.behavior !== 'only' &&
-        (s.action === 2 || s.behavior === 'highlight'),
+        (s.action === 2 || s.behavior !== undefined),
     );
     const talismanOnly =
       !regular.length &&

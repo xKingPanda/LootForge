@@ -18,7 +18,7 @@ Use the extracted package path in the last command. The first check reads the pi
 
 The [JSON rebuild commit](https://github.com/DiabloTools/d4data/commit/889e094f956f30355951c9250c7e079a336f62f2) names 3.3.1.74542. Its [buildVersion.txt](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/buildVersion.txt) still says 3.3.0.74415. These labels do not establish the native code for Horadric gear.
 
-Run `pnpm test` for the paired Horadric and ordinary gear simulations. The compiler warns if a Hide rule can target Legendary equipment, including a slot set to **Keep matches only**. The simulator ignores the seasonal property when matching. Preserve the existing rules until [the game check](game-pilot.md#check-horadric-gear-separately) supplies evidence. Before adding a condition, compare game exports differing only in the property, verify the encoded value and test actual drops. Track the investigation in [issue 16](https://github.com/xKingPanda/LootForge/issues/16).
+Run `pnpm test` for the paired Horadric and ordinary gear simulations. RC21 disallows Hide on all equipment. The simulator ignores the seasonal property when matching. Preserve the existing rules until [the game check](game-pilot.md#check-horadric-gear-separately) supplies evidence. Before adding a condition, compare game exports differing only in the property, verify the encoded value and test actual drops. Track the investigation in [issue 16](https://github.com/xKingPanda/LootForge/issues/16).
 
 ## Review a new snapshot
 

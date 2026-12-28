@@ -1,6 +1,6 @@
 import { currentSeason } from '../data/index';
 import { explain } from './explain';
-import { horadricWarning } from './seasonal';
+import { visibilityError } from './codec';
 import type { Rule } from '../types/index';
 
 export function highlightColor(rule: Rule) {
@@ -21,7 +21,8 @@ export function manualRules(
   rules: readonly Rule[],
   skipped: readonly string[],
 ) {
-  const seasonal = horadricWarning(rules);
+  const unsafe = visibilityError(rules);
+  if (unsafe) throw Error(unsafe);
   return (
     [
       name +
@@ -30,10 +31,7 @@ export function manualRules(
         (skipped.length ? ' | Partial highlights' : ''),
       ...(skipped.length ? ['Skipped slots · ' + skipped.join(', ')] : []),
       'Keep your original filter. Create a new filter and enter each rule in order with all its conditions. First match wins.',
-      rules.some((r) => r.visibility === 3)
-        ? 'Hide is experimental. Leave Hide rules disabled during play.'
-        : 'No Hide rules. Keep unmatched items visible.',
-      ...(seasonal ? [seasonal] : []),
+      'No Hide rules. Keep unmatched items visible.',
       ...rules.map((r, i) => {
         return [
           i + 1 + '. ' + r.name + ' | ' + ruleAction(r),

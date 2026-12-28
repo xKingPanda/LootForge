@@ -1,6 +1,6 @@
-import { blankSlot, itemTypes } from '../data/index';
+import { blankSlot } from '../data/index';
 import seasonal from '../data/seasonal-uniques.json';
-import type { Build, Equipment, Rule } from '../types/index';
+import type { Build, Equipment } from '../types/index';
 
 const disabled = new Map(
   seasonal
@@ -64,25 +64,4 @@ export function disabledNames(build: Build) {
     }
   }
   return [...names];
-}
-
-const equipment = new Set(
-  itemTypes
-    .filter((t) => ['Armor', 'Weapons', 'Accessories'].includes(t.category))
-    .map((t) => t.id),
-);
-
-export function horadricWarning(rules: readonly Rule[]): string | undefined {
-  const canHideLegendaryGear = rules.some(
-    (rule) =>
-      rule.enabled &&
-      rule.visibility === 3 &&
-      rule.conditions.every((c) => {
-        if (c.type === 1) return !!((c.value1 ?? 0) & 8);
-        if (c.type === 5) return c.ids.some((id) => equipment.has(id));
-        return true;
-      }),
-  );
-  if (canHideLegendaryGear)
-    return 'Horadric gear may be hidden. Use Show. For custom gear rules, turn off "Keep matches only".';
 }

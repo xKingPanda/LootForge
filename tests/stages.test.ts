@@ -1,3 +1,4 @@
+import { validatedExport } from '../filter/export-check';
 import { verifyBuild } from '../filter/verify-build';
 import { manualRules } from '../filter/manual';
 import { archivedGuide } from '../data/examples';
@@ -18,6 +19,7 @@ import {
   preset,
   stages,
   typeByName,
+  uniqueRecords,
 } from '../data/index';
 import { applyTarget } from '../components/forge/target-search';
 import { decode, validatedCode } from '../filter/codec';
@@ -86,14 +88,14 @@ for (const [stage, stats, ancestral, ga] of [
   );
 }
 
-void test('each stage protects valuable drops and both visible modes contain no hide rules', () => {
+void test('each stage protects valuable drops and all saved modes produce no hide rules', () => {
   for (const stage of stages) {
     for (const visibility of ['show', 'dim', 'hide'] as const) {
       const build = applyStage(helm(), stage.id, visibility);
       const rules = exported(build);
       assert.equal(
         rules.some((r) => r.visibility === 3),
-        visibility === 'hide',
+        false,
       );
       const miss = {
         ...targetSample(build.equipment[0]),
@@ -102,10 +104,7 @@ void test('each stage protects valuable drops and both visible modes contain no 
       };
       const result = (changes = {}) =>
         previewDrop(rules, { ...miss, ...changes }).rule?.visibility;
-      assert.equal(
-        result(),
-        visibility === 'show' ? undefined : visibility === 'dim' ? 2 : 3,
-      );
+      assert.equal(result(), visibility === 'dim' ? 2 : undefined);
       for (const valuable of [
         { rarity: 16 },
         { rarity: 32 },
@@ -140,7 +139,7 @@ void test('all 30 stage changes preserve a shared ring exception without relaxin
   };
   let transitions = 0;
   for (const from of stages) {
-    const before = applyStage(base, from.id, 'hide');
+    const before = applyStage(base, from.id, 'dim');
     before.equipment.find((s) => s.slot === 'Ring 1')!.behavior = 'highlight';
     assert.equal(previewDrop(exported(before), miss).appearance, 'Shown');
     for (const to of stages) {
@@ -151,7 +150,11 @@ void test('all 30 stage changes preserve a shared ring exception without relaxin
       const context = from.id + ' to ' + to.id;
       assert.equal(previewDrop(rules, miss).appearance, 'Shown', context);
       const helmMiss = { ...miss, typeId: typeByName('Helm')!.id };
-      assert.equal(previewDrop(rules, helmMiss).appearance, 'Hidden', context);
+      assert.equal(
+        previewDrop(rules, helmMiss).rule?.color,
+        0xff777777,
+        context,
+      );
       for (const slot of after.equipment.filter((s) =>
         s.slot.startsWith('Ring'),
       )) {
@@ -164,10 +167,10 @@ void test('all 30 stage changes preserve a shared ring exception without relaxin
           context,
         );
       }
-      const reset = applyStage(after, to.id, 'hide', { resetExceptions: true });
+      const reset = applyStage(after, to.id, 'dim', { resetExceptions: true });
       assert.equal(
-        previewDrop(exported(reset), miss).appearance,
-        'Hidden',
+        previewDrop(exported(reset), miss).rule?.color,
+        0xff777777,
         context,
       );
       transitions++;
@@ -188,7 +191,7 @@ void test('ring exceptions stay with their variant and cannot be traded for extr
     'https://maxroll.gg/diablo-4/builds/test',
   );
   const { activeId, entries } = build.variants!;
-  const active = applyStage(build, 'gaps', 'hide');
+  const active = applyStage(build, 'gaps', 'dim');
   const ring = active.equipment.find((s) => s.slot === 'Ring 1')!;
   ring.behavior = 'highlight';
   const other = switchVariant(
@@ -199,11 +202,7 @@ void test('ring exceptions stay with their variant and cannot be traded for extr
     other.equipment.find((s) => s.slot === 'Ring 1')!.behavior,
     undefined,
   );
-  const restored = applyStage(
-    switchVariant(other, activeId),
-    'starter',
-    'hide',
-  );
+  const restored = applyStage(switchVariant(other, activeId), 'starter', 'dim');
   const miss = {
     ...targetSample(ring),
     rarity: 8,
@@ -275,17 +274,21 @@ void test('stale or empty configurations cannot produce an unsafe stage filter',
   assert.throws(() => parseConfig(JSON.stringify({ ...b, stage: 'unknown' })));
   const { stage: _stage, ...broken } = b;
   assert.throws(() => parseConfig(JSON.stringify(broken)));
-  assert.ok(compile(applyStage(newBuild(), 'starter', 'hide')).errors.length);
-  for (const conflict of [
-    { protectGA: false },
-    { protectCodex: false },
-    { hideLowRarity: true },
-    { categories: { Charm: 'hide' as const } },
-  ]) {
+  assert.ok(
+    exported(applyStage(newBuild(), 'starter', 'hide')).every(
+      (r) => r.visibility !== 3,
+    ),
+  );
+  for (const conflict of [{ protectGA: false }, { protectCodex: false }])
     assert.ok(compile({ ...b, ...conflict }).errors.length);
-  }
   b.equipment[0].behavior = 'only';
-  assert.ok(compile(b).errors.length);
+  assert.ok(
+    exported({
+      ...b,
+      hideLowRarity: true,
+      categories: { Charm: 'hide' },
+    }).every((r) => r.visibility !== 3),
+  );
 });
 
 void test('partial highlights preserve unresolved slots and never inherit Hide', () => {
@@ -313,6 +316,12 @@ void test('partial highlights preserve unresolved slots and never inherit Hide',
 
 void test('saved planner variants keep valuable drops visible at every stage and visibility setting', () => {
   const folder = 'tests/fixtures/requested-builds/';
+  const ordinary = new Set(
+    uniqueRecords
+      .filter((u) => u.isMythic === false)
+      .map((u) => Number(u.snoId)),
+  );
+  let counterparts = 0;
   let completed = 0,
     highlights = 0,
     retired = 0,
@@ -335,13 +344,12 @@ void test('saved planner variants keep valuable drops visible at every stage and
           const full = compile(current);
           assert.deepEqual(full.errors, [], context);
           assert.equal(partialHighlights(current), null, context);
-          const rules = decode(validatedCode(full.filter)).rules;
+          const rules = decode(validatedExport(current, full.filter)).rules;
           assert.ok(rules.length > 0 && rules.length <= 25, context);
-          if (visibility !== 'hide')
-            assert.ok(
-              rules.every((r) => r.visibility !== 3),
-              context,
-            );
+          assert.ok(
+            rules.every((r) => r.visibility !== 3),
+            context,
+          );
           completed++;
           for (const s of current.equipment.filter((s) => s.enabled)) {
             const where = context + ' / ' + s.slot;
@@ -349,6 +357,28 @@ void test('saved planner variants keep valuable drops visible at every stage and
             const drop = targetSample(s);
             assert.ok(drop.greater.length >= (s.minGreater ?? 0), where);
             assert.ok(drop.affixes.length <= rollLimit(s), where);
+            if (s.rarity === 32 && !/Charm|Seal/.test(s.slot)) {
+              for (const uniqueId of s.specificIds.filter(
+                (id) => ordinary.has(id) && !unavailableItem(id),
+              )) {
+                const base = previewDrop(rules, {
+                  ...drop,
+                  uniqueId,
+                  rarity: 16,
+                  affixes: [],
+                  greater: [],
+                  ancestral: false,
+                });
+                assert.equal(base.rule?.visibility, 2, where);
+                assert.ok(
+                  base.rule?.conditions.some(
+                    (c) => c.type === 8 && c.ids.includes(uniqueId),
+                  ),
+                  where,
+                );
+                counterparts++;
+              }
+            }
             const hit = previewDrop(rules, drop).rule;
             if (s.specificIds.some(unavailableItem)) {
               assert.equal(hit?.visibility ?? 0, 0, where);
@@ -386,6 +416,7 @@ void test('saved planner variants keep valuable drops visible at every stage and
     }
   }
   assert.equal(completed, 594);
+  assert.equal(counterparts, 2142);
   assert.equal(retired, 32 * stages.length * 3);
   assert.equal(highlights + retired, 9378);
   assert.equal(protectedDrops, 38808);
@@ -428,7 +459,7 @@ void test('manual partial export names skipped slots and keeps the decoded ring 
   assert.equal(previewDrop(rules, miss).appearance, 'Show normally');
 });
 
-void test('manual setup preserves order, highlight colors, Greater stats and Hide', () => {
+void test('manual setup preserves order, highlight colors, Greater stats and Show', () => {
   const list = manualRules(
     'Build',
     [
@@ -446,32 +477,16 @@ void test('manual setup preserves order, highlight colors, Greater stats and Hid
           },
         ],
       },
-      { name: 'Other', enabled: true, visibility: 3, conditions: [] },
+      { name: 'Other', enabled: true, visibility: 0, conditions: [] },
     ],
     [],
   );
   assert.doesNotMatch(list, /Partial highlights|Skipped slots/);
   assert.match(list, /First match wins/);
-  assert.match(list, /Hide is experimental/);
-  assert.match(list, /Horadric gear may be hidden/);
-  assert.doesNotMatch(
-    manualRules(
-      'Rare only',
-      [
-        {
-          name: 'Rare',
-          enabled: true,
-          visibility: 3,
-          conditions: [{ type: 1, ids: [], greater: [], value1: 4 }],
-        },
-      ],
-      [],
-    ),
-    /Horadric/,
-  );
+  assert.match(list, /No Hide rules/);
   assert.ok(list.includes('1. Helmet | Highlight #001234'));
   assert.ok(list.includes('★ Greater ' + affixes[0].name));
-  assert.ok(list.indexOf('2. Other | Hide') > list.indexOf('1. Helmet'));
+  assert.ok(list.indexOf('2. Other | Show') > list.indexOf('1. Helmet'));
 });
 
 void test('old Seal selections never silently adopt replacement effects', () => {
