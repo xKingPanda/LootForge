@@ -8,7 +8,7 @@ Turn a public Diablo IV build link into a loot filter. Choose a variant and sele
 
 [Product](docs/PRODUCT.md) · [Filtering guarantees](docs/FILTERING.md) · [Roadmap](ROADMAP.md)
 
-This branch builds an unpublished 0.9.0-rc.21. New filters leave every drop visible. If you previously used Hide, regenerate the filter. An existing in-game filter does not change automatically. Use the sliders beside **Generate filter** for gear stages, drop previews and [manual setup](docs/portable.md#enter-rules-manually).
+This branch builds an unpublished 0.9.0-rc.22. [Export checks](docs/FILTERING.md#export-limits) keep oversized groups separate. In-game import remains unverified. New filters leave every drop visible. If you previously used Hide, regenerate the filter. An existing in-game filter does not change automatically. Use the sliders beside **Generate filter** for gear stages, drop previews and [manual setup](docs/portable.md#enter-rules-manually).
 
 [Where to farm](docs/farm-sources.md) suggests a run for your difficulty, keys and missing gear. Select a drop to record a find.
 

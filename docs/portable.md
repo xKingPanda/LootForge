@@ -9,7 +9,7 @@ If you get a version conflict, exit the older copy first. If files are missing, 
 
 ## Filter settings
 
-In RC21, saved Hide settings remain in your editable backup. New filters use Show for those settings. Keep matches only is paused. Regenerate an older filter to apply the [current protections](FILTERING.md). For optional gear updates, replace a saved global Hide preference with Show or Dim.
+Since RC21, saved Hide settings remain in your editable backup. New filters use Show for those settings. Keep matches only is paused. Regenerate an older filter to apply the [current protections](FILTERING.md). For optional gear updates, replace a saved global Hide preference with Show or Dim.
 
 Open the sliders beside **Generate filter** to review gear settings. A linked profile such as Maxroll planner `#2` selects its own gear. **Broad** is the editor's Season start stage. It starts with one matching stat on ordinary Legendary gear. Changing the strictness updates the simulated drops before you copy. Unmatched items stay visible. Check **Filter details** for the slots, first matching rule and guide notes.
 

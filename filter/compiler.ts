@@ -22,6 +22,7 @@ import {
 } from './progression';
 import { optimize } from './optimizer';
 import { seasonalBuild } from './seasonal';
+import { nativeRuleError, uniqueLimit } from './native-limits';
 import { visibilityError, validatedCode } from './codec';
 import type { Build, Condition, Rule, NativeFilter } from '../types/index';
 import {
@@ -521,21 +522,23 @@ function compileRules(
     position = Math.min(position, index);
     ordinary.push(id);
   }
-  if (ordinary.length) {
+  for (let start = 0; start < ordinary.length; start += uniqueLimit) {
+    const group = ordinary.slice(start, start + uniqueLimit);
     const types = uniques
-      .filter((u) => u.ids.some((id) => ordinary.includes(id)))
+      .filter((u) => u.ids.some((id) => group.includes(id)))
       .map((u) => u.typeId!);
     add(
       'Desired Uniques',
       [
         condition(5, [...new Set(types)]),
         condition(1, [], 16),
-        condition(8, ordinary),
+        condition(8, group),
       ],
       2,
       pickup ? pickupColors.possible : colorFor(b, 'unique'),
     );
     if (position < rules.length - 1) rules.splice(position, 0, rules.pop()!);
+    position++;
   }
   const sealType = itemTypes.find((t) => t.name === 'Horadric Seal')!.id;
   const sealHighlights = rules.filter(
@@ -597,6 +600,7 @@ function compileRules(
     add('Mythic Uniques', [condition(1, [], 32)], 2, colorFor(b, 'mythic'));
     add('Uniques', [condition(1, [], 16)], 2, colorFor(b, 'unique'));
   } else add('Keep Uniques and Mythics', [condition(1, [], 48)], 0, 0xffcfafff);
+  const guard = rules[rules.length - 1];
   if (b.colors?.greater && b.protectGA)
     add(
       'Greater Affix color',
@@ -673,9 +677,15 @@ function compileRules(
   const uniqueRules =
     allocation?.rules ??
     (options?.optimize === false ? rules : optimize(rules));
+  // A visibility-only plan still needs one native rule. Retain the existing
+  // Unique/Mythic Show guard when all Show rules otherwise fall through.
+  const retained = !uniqueRules.length && guard.visibility === 0;
+  if (retained) uniqueRules.push(guard);
   const unsafe = visibilityError(rules) ?? visibilityError(uniqueRules);
   if (unsafe) errors.push(unsafe);
-  const merged = allocation?.merged ?? rules.length - uniqueRules.length;
+  const merged = allocation
+    ? allocation.merged - Number(retained)
+    : rules.length - uniqueRules.length;
   if (uniqueRules.length > 25)
     errors.push(
       `Your filter needs ${uniqueRules.length} rules. Diablo IV allows 25. ` +
@@ -754,6 +764,10 @@ function generate(
         highlightLevels: [],
       }
     : compileTargets(b, options);
+  if (!result.errors.length) {
+    const error = nativeRuleError(result.filter.rules);
+    if (error) result.errors.push(error);
+  }
   if (paused)
     result.warnings.push(
       'Hide is paused to protect Horadric gear and other drops. Your saved settings are preserved.',

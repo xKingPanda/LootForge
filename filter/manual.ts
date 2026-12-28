@@ -1,5 +1,6 @@
 import { currentSeason } from '../data/index';
 import { explain } from './explain';
+import { validateNativeRules } from './native-limits';
 import { visibilityError } from './codec';
 import type { Rule } from '../types/index';
 
@@ -23,6 +24,7 @@ export function manualRules(
 ) {
   const unsafe = visibilityError(rules);
   if (unsafe) throw Error(unsafe);
+  validateNativeRules(rules);
   return (
     [
       name +

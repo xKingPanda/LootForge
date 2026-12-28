@@ -1,6 +1,6 @@
 # Loot Forge roadmap
 
-The [product specification](docs/PRODUCT.md) sets priorities. Track implementation in [issues](https://github.com/xKingPanda/LootForge/issues) and the [Phase 1 milestone](https://github.com/xKingPanda/LootForge/milestone/1). Stable release remains [on hold](docs/release.md).
+The [product specification](docs/PRODUCT.md) sets priorities. Track implementation in [issues](https://github.com/xKingPanda/LootForge/issues) and the [Phase 2 milestone](https://github.com/xKingPanda/LootForge/milestone/2). Stable release remains [on hold](docs/release.md).
 
 | Phase | Objective | Depends on | Complete when |
 | --- | --- | --- | --- |

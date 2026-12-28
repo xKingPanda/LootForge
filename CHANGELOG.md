@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-rc.22 (unpublished)
+
+- Keep separate rules when combining them would exceed provisional editor limits. Retain one Show rule for visibility-only filters.
+- Check optimized conditions, manual lists and decoded output. Reject malformed fields and oversized identifiers.
+- Add independent byte fixtures. Native import remains unverified and stable release stays on hold.
+
 ## 0.9.0-rc.21 (unpublished)
 
 - Pause Hide and Keep matches only across new exports. Missed targets, unlisted slots and Horadric equipment stay visible.

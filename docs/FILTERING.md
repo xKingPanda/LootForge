@@ -1,6 +1,6 @@
 # Filtering specification
 
-## RC21 behavior
+## RC22 behavior
 
 The compiler emits Show and Highlight actions only. Dim is a gray highlight. A drop without a matching rule stays visible in the model. These guarantees apply to new Loot Forge outputs, including manual plans. They cannot change a filter already in Diablo IV.
 
@@ -25,8 +25,24 @@ The standard stage matrix is diagnostic. For the actual selection, inspect the e
 
 **Examples.** Ordinary Fists of Fate can highlight for a Mythic goal even with three desired stats and one Greater Affix. An Ancestral Deathgrip missing a starred roll stays visible in Best-in-Slot. The filter cannot judge a superior Unique power roll.
 
+## Export limits
+
+| Check | Bound | Evidence |
+| --- | --- | --- |
+| Rules | 1 to 25 | [Blizzard filter guide](https://news.blizzard.com/en-us/article/24267729/prepare-for-the-reckoning-lord-of-hatred-draws-near) |
+| Greater Affix count | 1 to 4 when present | [Editor reference](https://d4guides.gg/en/tools/loot-filter) |
+| Required and optional affixes | 15 IDs per group | Provisional |
+| Specific Uniques | 10 IDs | Provisional |
+| Talisman sets | 5 IDs | Provisional |
+
+The [editor reference](https://d4guides.gg/en/tools/loot-filter) and [D4LootBench](https://github.com/ThunderEagle/D4LootBench/commit/d1acb9b2863a2afc3d833646b10d9dbf1aee5919) inform the list bounds. Client measurements remain [open](https://github.com/xKingPanda/LootForge/issues/39). Item types have no established list bound here.
+
+Keep separate rules when a union would exceed a bound. Two one-of-eight affix groups can remain two rules. Splitting one two-of-sixteen condition would change matching across groups, so block that export. Group ordinary Unique fallbacks in batches of ten before the rule budget is applied. If optimization removes every redundant Show rule, retain the Unique and Mythic guard.
+
+Reject duplicate condition types, invalid IDs, incompatible parameters and impossible thresholds. Apply the same checks to final rules, decoded output and manual lists. A failed check must preserve the editable build. The supported decoder rejects unknown fields and unsupported set/item pairs instead of discarding them. It accepts both packed and unpacked ID lists.
+
 ## Evidence and limits
 
 [Blizzard describes Horadric effects on Legendary gear](https://news.blizzard.com/en-gb/article/24316979/advance-the-war-against-death-in-season-of-tyraels-gambit). The [pinned catalog](../data/current-season.md) supplies item data. Neither establishes a verified wire value for the Horadric property. No speculative condition is emitted. The [pilot](game-pilot.md) separates client observations from automated checks.
 
-Phase 2 covers condition-list limits and native compatibility. Phase 3 covers unresolved provider and equipment eligibility discrepancies. One default policy is planned for Phase 4. The current implementation retains legacy presets and optional stages.
+Phase 2 still needs versioned client results for list limits, optional-affix semantics and import acceptance. Phase 3 covers unresolved provider and equipment eligibility discrepancies. One default policy is planned for Phase 4. The current implementation retains legacy presets and optional stages.

@@ -1,3 +1,4 @@
+import { listOverflow } from './native-limits';
 import { itemTypes } from '../data/index';
 import type { Condition, Rule } from '../types/index';
 const membership = new Set([5, 8, 9]);
@@ -149,6 +150,7 @@ function union(a: Rule, b: Rule): Rule | undefined {
         : membership.has(c.type) || anyAffix
           ? { ...c, ids: [...new Set([...c.ids, ...d.ids])] }
           : { ...c, value1: (c.value1 || 0) | (d.value1 || 0) };
+      if (listOverflow(merged)) continue;
       const result = normalize({
         ...a,
         conditions: [...left, merged],
