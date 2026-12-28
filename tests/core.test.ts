@@ -1,3 +1,6 @@
+import './native-limits.test';
+import './native-codec.test';
+import './native-wire.test';
 import './slot-stage.test';
 import './preferred-ga.test';
 import './budget.test';
