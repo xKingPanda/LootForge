@@ -26,6 +26,8 @@ Your custom colors and match levels stay in effect. In **Open editor** under **L
 
 ## Personalize a profile
 
+Profiles in the same build share confirmed Unique and Mythic finds. Each profile keeps its own stat targets, stricter Greater Affix requirements and paused slots. One ring counts once, even if the guide moves it to the other finger.
+
 Choose **Personalize gear** in Quick view, or **Found an upgrade?** after a copy. Select a slot to see the choices for that target. Looking at a slot keeps its current rules. You can change several slots together.
 
 - **Good for now** previews the next stricter match. **Final rolls** jumps to the final stage for just that slot. The rest of the build keeps its requirements.

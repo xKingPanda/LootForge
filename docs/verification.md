@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.17
+
+Mark a named item found in Starter. Reload, switch to Endgame and copy the filter. Check that better rolls still light up. Return to Starter, undo the find and verify the original targets in both profiles. Check that a single ring counts once and an independent build stays unchanged.
+
 ## 0.9.0-rc.16
 
 Open the same fresh guide in two clean sessions. Choose **Starting fresh** in one and the compatible Starter profile in the other. Compare the copied codes and check both early gear and linked items. Repeat through the editor after visiting Midgame.
