@@ -4,6 +4,8 @@ import './budget.test';
 import './allocation.test';
 import './pickup-key.test';
 import './season-start.test';
+import './season-targets.test';
+import './farm-routes.test';
 import './slot-goals.test';
 import './personal-preview.test';
 import './personal-plan.test';

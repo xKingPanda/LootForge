@@ -1,0 +1,170 @@
+{
+  "season": 16,
+  "sources": [
+    {
+      "id": "varshan",
+      "name": "Echo of Varshan",
+      "location": "Malignant Burrow",
+      "cost": "1 Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-varshan",
+      "items": [
+        354700, 1210594, 1219220, 1222182, 1439538, 1758459, 1944491, 1966407,
+        2043555, 2242301, 2242307, 2479735, 2512051, 2549147, 2549203, 2549208,
+        2559856, 2586002, 2587293, 2587676, 2587855
+      ]
+    },
+    {
+      "id": "grigoire",
+      "name": "Grigoire",
+      "location": "Hall of the Penitent",
+      "cost": "1 Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-grigoire",
+      "items": [
+        300735, 989678, 1439530, 1559325, 1944544, 1944574, 1966457, 2024115,
+        2081141, 2429482, 2513539, 2549136, 2549159, 2549210, 2549214, 2559792,
+        2581723, 2582515, 2583613, 2584911, 2587890
+      ]
+    },
+    {
+      "id": "beast-in-ice",
+      "name": "The Beast in the Ice",
+      "location": "Glacial Fissure",
+      "cost": "1 Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-beast-in-ice",
+      "items": [
+        1206099, 1227278, 1234671, 1706651, 1712702, 1713218, 1903128, 1944513,
+        1968318, 2020163, 2081135, 2470102, 2475969, 2549155, 2549168, 2549200,
+        2573042, 2583609, 2586358, 2588103
+      ]
+    },
+    {
+      "id": "lord-zir",
+      "name": "Lord Zir",
+      "location": "The Darkened Way",
+      "cost": "1 Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-lord-zir",
+      "items": [
+        291609, 359743, 1306219, 1306311, 1433955, 1559921, 1901746, 1902155,
+        1934437, 1944555, 1966411, 1966459, 2081129, 2081159, 2446553, 2510762,
+        2548620, 2548626, 2549164, 2584799, 2587261
+      ]
+    },
+    {
+      "id": "urivar",
+      "name": "Urivar",
+      "location": "Fields of Judgement",
+      "cost": "1 Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-urivar",
+      "items": [
+        224074, 1214792, 1306274, 1610441, 1706658, 1858740, 1934408, 1966414,
+        2081131, 2081193, 2363567, 2363617, 2420785, 2473929, 2548638, 2549212,
+        2559813, 2570630, 2580668, 2586233, 2589387
+      ]
+    },
+    {
+      "id": "duriel",
+      "name": "Echo of Duriel",
+      "location": "Gaping Crevasse",
+      "cost": "1 Greater Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-duriel",
+      "items": [
+        451091, 1063172, 1211654, 1215065, 1224619, 1304378, 1934441, 2012497,
+        2246455, 2363572, 2363629, 2430686, 2439786, 2548640, 2549166, 2549216,
+        2549224, 2567931, 2570935, 2572848, 2573106, 2580846, 2581809, 2587965
+      ]
+    },
+    {
+      "id": "andariel",
+      "name": "Echo of Andariel",
+      "location": "Hanged Man's Hall",
+      "cost": "1 Greater Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-andariel",
+      "items": [
+        344413, 356745, 455405, 873651, 880590, 1225300, 1439542, 1555195,
+        1704785, 1902469, 1968430, 1969787, 2081153, 2081162, 2429563, 2463632,
+        2474458, 2548622, 2548633, 2549228, 2571975, 2581798, 2586422
+      ]
+    },
+    {
+      "id": "harbinger-of-hatred",
+      "name": "Harbinger of Hatred",
+      "location": "Harbinger's Den",
+      "cost": "1 Greater Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-harbinger-of-hatred",
+      "items": [
+        397700, 1225568, 1306326, 1612292, 1788901, 1895711, 1987312, 2049847,
+        2081122, 2420940, 2479144, 2548631, 2549149, 2549218, 2567890, 2571318,
+        2574426, 2580865, 2581812, 2582107, 2587992, 2589327, 2589377
+      ]
+    },
+    {
+      "id": "butcher",
+      "name": "The Butcher",
+      "location": "The Broiler",
+      "cost": "1 Greater Lair Key",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-butcher",
+      "items": [
+        223287, 494989, 1304456, 1706602, 1902313, 2363606, 2439586, 2445950,
+        2462030, 2469878, 2478941, 2547783, 2549153, 2549162, 2549226, 2571351,
+        2574414, 2574434, 2580715, 2584868, 2585929, 2586393, 2588765, 2589351
+      ]
+    },
+    {
+      "id": "astaroth",
+      "name": "Astaroth",
+      "location": "Escalating Nightmare Dungeon",
+      "cost": "1 Escalation Sigil",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-astaroth",
+      "items": [
+        357812, 469648, 470539, 1217040, 1220208, 1304469, 1306302, 1706660,
+        1862757, 1902139, 1944475, 1944530, 1966461, 2059805, 2081143, 2093166,
+        2185046, 2472779, 2476977, 2548635, 2549143, 2549170, 2549222, 2567888,
+        2571869
+      ]
+    },
+    {
+      "id": "bartuc",
+      "name": "Bartuc",
+      "location": "Infernal Hordes",
+      "cost": "1 Compass · 666 Burning Aether",
+      "kind": "boss",
+      "url": "https://op.gg/diablo4/boss-loot-tables#boss-bartuc",
+      "items": [
+        359352, 418017, 1306251, 1306259, 1489566, 1881284, 1901740, 1934445,
+        1987546, 1990382, 2016139, 2053186, 2242304, 2465761, 2478180, 2479864,
+        2549205, 2549220, 2549230, 2549232, 2580898, 2581814, 2592146, 2596127
+      ]
+    },
+    {
+      "id": "lair-bosses",
+      "name": "Lair bosses",
+      "kind": "pool",
+      "url": "https://op.gg/diablo4/boss-loot-tables#loot-pool-unique",
+      "items": [
+        186283, 208264, 254721, 291669, 1215134, 1477080, 1559419, 1560871,
+        1561308, 1719158, 1944386, 1944504, 1944508, 2424373, 2538578, 2538889,
+        2538899, 2584899
+      ]
+    },
+    {
+      "id": "shared-mythics",
+      "name": "Lair bosses",
+      "kind": "mythic",
+      "url": "https://op.gg/diablo4/boss-loot-tables#loot-pool-mythic",
+      "items": [
+        221017, 223271, 241930, 359165, 609820, 1275935, 1306338, 1901484,
+        1982241, 2059799, 2059803, 2059813, 2603733
+      ]
+    }
+  ]
+}
