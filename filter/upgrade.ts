@@ -10,6 +10,7 @@ import type { Build, Equipment, Rule, SlotGoal } from '../types/index';
 import { comparisonSamples, outcome } from './export-check';
 import { manualSetup } from './manual-setup';
 import { matches, type Drop } from './preview';
+import { trackableTalisman } from './progression';
 import { rollLimit } from './roll-limit';
 import { targetSample } from './sample';
 
@@ -378,6 +379,35 @@ export function previewActivity(
       };
 }
 
+function recordTalisman(
+  build: Build,
+  item: Equipment,
+): Upgrade | { reason: string } {
+  const next = replace(build, item, { ...item, obtained: true });
+  const exportPlan = manualSetup(next, null);
+  const drop = targetSample(item);
+  const after = outcome(exportPlan.filter.rules, drop);
+  if (
+    after.appearance !== 'Highlighted' ||
+    exportPlan.code !== manualSetup(build, null).code
+  )
+    return { reason: 'Review this target in the editor.' };
+  const sample = describeDrop(drop, item);
+  return {
+    next,
+    goal: 'found',
+    exportPlan,
+    sample,
+    missDrop: drop,
+    hitDrop: drop,
+    before: after,
+    after,
+    hit: { sample, result: after },
+    previousCount: exportPlan.filter.rules.length,
+    recolored: [],
+  };
+}
+
 export function nextUpgrade(
   build: Build,
   slot: string,
@@ -391,12 +421,19 @@ export function nextUpgrade(
     return { reason: 'Choose an active gear target.' };
   if (item.unresolved.length)
     return { reason: 'Review the missing guide stats for this item first.' };
-  if (goal === 'pause' || goal === 'resume') {
-    try {
+  try {
+    if (goal === 'pause' || goal === 'resume')
       return previewActivity(build, item, goal);
-    } catch (error) {
-      return { reason: (error as Error).message };
-    }
+    if (
+      goal === 'found' &&
+      item.enabled &&
+      !item.obtained &&
+      item.behavior !== 'only' &&
+      trackableTalisman(item)
+    )
+      return recordTalisman(build, item);
+  } catch (error) {
+    return { reason: (error as Error).message };
   }
   if (!item.enabled || /Charm|Seal/.test(slot))
     return { reason: 'Choose an active gear target.' };

@@ -10,15 +10,12 @@ function inheritedTarget(
   goal: SeasonTarget,
   rarity: number,
 ) {
-  if (
-    item.action !== 2 ||
-    item.behavior === 'only' ||
-    /Charm|Seal/.test(item.slot)
-  )
-    return;
+  if (item.action !== 2 || item.behavior === 'only') return;
   const base = item.specificIds.some((id) => goal.ids.includes(id));
   const watch = item.watch?.specificIds.some((id) => goal.ids.includes(id));
   if (item.obtained && (!watch || rarity !== 32 || item.rarity !== 16)) return;
+  if (/Charm|Seal/.test(item.slot))
+    return base ? { ...item, obtained: true as const } : undefined;
   const hides =
     build.unmatched === 'hide' ||
     build.hideLowRarity ||
@@ -101,6 +98,8 @@ export function localProfile(build: Build): Build {
       return item;
     const prior = original?.equipment.find((s) => s.slot === item.slot);
     if (!prior) return item;
+    if (/Charm|Seal/.test(item.slot))
+      return { ...item, obtained: prior.obtained };
     const activity = {
       enabled: item.enabled,
       paused: item.paused,

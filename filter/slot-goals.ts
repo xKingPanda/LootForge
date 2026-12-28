@@ -1,6 +1,6 @@
 import { hasBaseTarget, hasTarget, stages, uniques } from '../data/index';
 import type { Build, Equipment, SlotGoal } from '../types/index';
-import { hasSealRequirements } from './progression';
+import { hasSealRequirements, trackableTalisman } from './progression';
 import { namedOnly } from './upgrade';
 
 export function goalName(item: Equipment) {
@@ -22,7 +22,10 @@ export function goalOptions(build: Build, item: Equipment): SlotGoal[] {
     return [];
   if (item.paused && !item.enabled) return ['resume'];
   if (!item.enabled || item.behavior === 'only' || item.action !== 2) return [];
-  if (/Charm|Seal/.test(item.slot)) return ['pause'];
+  if (/Charm|Seal/.test(item.slot))
+    return !item.obtained && trackableTalisman(item)
+      ? ['found', 'pause']
+      : ['pause'];
   const options: SlotGoal[] = [];
   const stage = item.stageOverride ?? build.stage;
   const canImprove =
@@ -50,6 +53,7 @@ export function goalOptions(build: Build, item: Equipment): SlotGoal[] {
 export function progressLabel(build: Build, item: Equipment) {
   if (item.paused) return 'Done for now';
   if (item.obtained) {
+    if (/Charm|Seal/.test(item.slot)) return 'Found';
     const count = item.minGreater ?? 0;
     const rolls = count ? count + '+ GA' : 'Named item';
     if (item.rarity === 48) return 'Unique or Mythic · ' + rolls;

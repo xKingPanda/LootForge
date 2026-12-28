@@ -1,5 +1,11 @@
 import { rollLimit } from '../filter/roll-limit';
-import { itemTypeException, slotsFor, uniques } from '../data/index';
+import {
+  itemTypeException,
+  slotsFor,
+  talismanSets,
+  typeByName,
+  uniques,
+} from '../data/index';
 import type { Build, Equipment, Rule } from '../types/index';
 export function validJourney(journey: Build['journey']) {
   const label = (v: unknown) =>
@@ -102,6 +108,35 @@ export function hasSealRequirements(s: Equipment) {
     s.ancestral
   );
 }
+
+export function trackableTalisman(item: Equipment) {
+  const charm = /^Charm [1-6]$/.test(item.slot);
+  if (
+    (!charm && item.slot !== 'Seal') ||
+    item.typeIds.length !== 1 ||
+    item.typeIds[0] !== typeByName(charm ? 'Charm' : 'Horadric Seal')?.id ||
+    item.unresolved.length
+  )
+    return false;
+  if (item.setId !== undefined)
+    return (
+      charm &&
+      item.rarity === 64 &&
+      !item.specificIds.length &&
+      talismanSets.some((s) => s.id === item.setId)
+    );
+  if (!item.specificIds.length)
+    return item.affixes.some((a) => a.mode !== 'ignored');
+  return (
+    (item.rarity === 16 || item.rarity === 32) &&
+    uniques.some(
+      (u) =>
+        u.typeId === item.typeIds[0] &&
+        item.specificIds.every((id) => u.ids.includes(id)),
+    )
+  );
+}
+
 export type SlotBonuses = Map<string, { levels: number[]; preferred: boolean }>;
 export function expandHighlights(
   b: Build,
