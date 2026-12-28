@@ -1,0 +1,1735 @@
+{
+  "build": "3.3.1.74542",
+  "revision": "889e094f956f30355951c9250c7e079a336f62f2",
+  "charmEligibility": [
+    {
+      "id": 2588262,
+      "internal": "Talisman_Charm_Affix_Damage_to_Vulnerable",
+      "qualityMask": 127,
+      "labels": [
+        71
+      ],
+      "family": "S04_Damage_Conditional",
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ],
+      "weight": 100
+    },
+    {
+      "id": 2589252,
+      "internal": "Talisman_Charm_Affix_X2_SkillRankBonus_Paladin_Category_Aura",
+      "qualityMask": 127,
+      "labels": [
+        71
+      ],
+      "family": "Talisman_Charm_PrimaryAffixes",
+      "classes": [
+        "Paladin"
+      ],
+      "weight": 25
+    }
+  ],
+  "affixes": [
+    {
+      "id": 2589206,
+      "name": "Ranks to Core Skills",
+      "scope": "charm",
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ],
+      "internal": "Talisman_Charm_Affix_SkillRankBonus_Generic_Category_Core",
+      "keys": [
+        "Talisman_Charm_Affix_SkillRankBonus_Generic_Category_Core",
+        "Core Skills"
+      ]
+    },
+    {
+      "id": 2581780,
+      "name": "Raven attack interval · Nafain's Bestiary",
+      "scope": "seal",
+      "classes": [
+        "Druid"
+      ],
+      "internal": "Talisman_SealAffix_Set_Druid_05_Bonus_Ravens",
+      "keys": [
+        "Talisman_SealAffix_Set_Druid_05_Bonus_Ravens",
+        "Raven attack interval"
+      ]
+    },
+    {
+      "id": 2581784,
+      "name": "Damage reduction per companion · Nafain's Bestiary",
+      "scope": "seal",
+      "classes": [
+        "Druid"
+      ],
+      "internal": "Talisman_SealAffix_Set_Druid_05_DR_Per_Companion",
+      "keys": [
+        "Talisman_SealAffix_Set_Druid_05_DR_Per_Companion",
+        "Damage reduction per companion"
+      ]
+    }
+  ],
+  "charmVariants": [
+    {
+      "magic": 2593576,
+      "regular": 2547993
+    },
+    {
+      "magic": 2593580,
+      "regular": 2547947
+    },
+    {
+      "magic": 2593585,
+      "regular": 2546083
+    },
+    {
+      "magic": 2593587,
+      "regular": 2546085
+    },
+    {
+      "magic": 2593589,
+      "regular": 2546087
+    },
+    {
+      "magic": 2593591,
+      "regular": 2546089
+    },
+    {
+      "magic": 2593593,
+      "regular": 2546091
+    },
+    {
+      "magic": 2593595,
+      "regular": 2546093
+    },
+    {
+      "magic": 2593599,
+      "regular": 2589206
+    },
+    {
+      "magic": 2619836,
+      "regular": 2619728
+    },
+    {
+      "magic": 2619838,
+      "regular": 2619731
+    },
+    {
+      "magic": 2619840,
+      "regular": 2619733
+    },
+    {
+      "magic": 2619842,
+      "regular": 2619735
+    },
+    {
+      "magic": 2619844,
+      "regular": 2619758
+    },
+    {
+      "magic": 2619846,
+      "regular": 2619742
+    },
+    {
+      "magic": 2619848,
+      "regular": 2619737
+    },
+    {
+      "magic": 2619850,
+      "regular": 2619760
+    },
+    {
+      "magic": 2619854,
+      "regular": 2619762
+    },
+    {
+      "magic": 2619858,
+      "regular": 2619744
+    },
+    {
+      "magic": 2619860,
+      "regular": 2619746
+    },
+    {
+      "magic": 2619862,
+      "regular": 2619748
+    },
+    {
+      "magic": 2619864,
+      "regular": 2619750
+    },
+    {
+      "magic": 2619866,
+      "regular": 2619752
+    },
+    {
+      "magic": 2619868,
+      "regular": 2619754
+    },
+    {
+      "magic": 2619870,
+      "regular": 2619756
+    },
+    {
+      "magic": 2619872,
+      "regular": 2619832
+    },
+    {
+      "magic": 2619874,
+      "regular": 2619766
+    },
+    {
+      "magic": 2619878,
+      "regular": 2619770
+    },
+    {
+      "magic": 2619880,
+      "regular": 2619768
+    },
+    {
+      "magic": 2593578,
+      "regular": 2547957
+    }
+  ],
+  "nativeAffixes": {
+    "873650": {
+      "internal": "Chest_Unique_Druid_003",
+      "power": true,
+      "attributes": [
+        [
+          "Affix_Value_1",
+          -1
+        ]
+      ]
+    },
+    "2512079": {
+      "internal": "2HAxe_Unique_Paladin_001",
+      "power": true,
+      "attributes": [
+        [
+          "Affix_Value_1",
+          -1
+        ]
+      ]
+    },
+    "2581780": {
+      "internal": "Talisman_SealAffix_Set_Druid_05_Bonus_Ravens",
+      "power": false,
+      "attributes": [
+        [
+          "Global_Raven_Attack_Period",
+          -1
+        ]
+      ]
+    },
+    "2581784": {
+      "internal": "Talisman_SealAffix_Set_Druid_05_DR_Per_Companion",
+      "power": false,
+      "attributes": [
+        [
+          "Global_DR_Per_Companion",
+          -1
+        ]
+      ]
+    },
+    "2589379": {
+      "internal": "1HShield_Unique_Necro_101",
+      "power": true,
+      "attributes": [
+        [
+          "Affix_Value_1",
+          -1
+        ]
+      ]
+    },
+    "2701036": {
+      "internal": "HellfireTorch_Warlock_03_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340374
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701038": {
+      "internal": "HellfireTorch_Warlock_04_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340376
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701040": {
+      "internal": "HellfireTorch_Warlock_02_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340371
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701042": {
+      "internal": "HellfireTorch_Warlock_01_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340368
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701044": {
+      "internal": "HellfireTorch_Spirit_05_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2299111
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701046": {
+      "internal": "HellfireTorch_Spirit_04_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2299107
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701048": {
+      "internal": "HellfireTorch_Spirit_03_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2299104
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701050": {
+      "internal": "HellfireTorch_Spirit_02_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2299102
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701052": {
+      "internal": "HellfireTorch_Spirit_01_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2298770
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701054": {
+      "internal": "HellfireTorch_Sorc_05_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2249013
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701056": {
+      "internal": "HellfireTorch_Sorc_04_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2248932
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701058": {
+      "internal": "HellfireTorch_Sorc_03_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2248805
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701060": {
+      "internal": "HellfireTorch_Sorc_02_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2245344
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701062": {
+      "internal": "HellfireTorch_Sorc_01_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2245567
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701064": {
+      "internal": "HellfireTorch_Rogue_05_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2296524
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701066": {
+      "internal": "HellfireTorch_Rogue_04_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2296522
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701068": {
+      "internal": "HellfireTorch_Rogue_03_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2296520
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701070": {
+      "internal": "HellfireTorch_Rogue_02_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2296482
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701072": {
+      "internal": "HellfireTorch_Rogue_01_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2296426
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701074": {
+      "internal": "HellfireTorch_Paladin_05_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340208
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701076": {
+      "internal": "HellfireTorch_Paladin_04_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340206
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701078": {
+      "internal": "HellfireTorch_Paladin_03_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340204
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701080": {
+      "internal": "HellfireTorch_Paladin_02_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340202
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701082": {
+      "internal": "HellfireTorch_Paladin_01_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340043
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701084": {
+      "internal": "HellfireTorch_Necro_05_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2297198
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701086": {
+      "internal": "HellfireTorch_Necro_04_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2297196
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701088": {
+      "internal": "HellfireTorch_Necro_03_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2297194
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701090": {
+      "internal": "HellfireTorch_Necro_02_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2297192
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701092": {
+      "internal": "HellfireTorch_Necro_01_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2296936
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701094": {
+      "internal": "HellfireTorch_Druid_05_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2294665
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701096": {
+      "internal": "HellfireTorch_Druid_04_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2294662
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701098": {
+      "internal": "HellfireTorch_Druid_03_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2294659
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701100": {
+      "internal": "HellfireTorch_Druid_01_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2294566
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701102": {
+      "internal": "HellfireTorch_Druid_02_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2294656
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701104": {
+      "internal": "HellfireTorch_Barb_05_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2292974
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701106": {
+      "internal": "HellfireTorch_Barb_04_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2292971
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701108": {
+      "internal": "HellfireTorch_Barb_03_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2292969
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701110": {
+      "internal": "HellfireTorch_Barb_01_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2292501
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701112": {
+      "internal": "HellfireTorch_Barb_02_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2292545
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701114": {
+      "internal": "HellfireTorch_Warlock_05_IQM",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2340378
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701263": {
+      "internal": "HellfireTorch_Generic_02",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2306534
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701265": {
+      "internal": "HellfireTorch_Generic_01",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2305930
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701267": {
+      "internal": "HellfireTorch_Generic_03",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2309267
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701269": {
+      "internal": "HellfireTorch_Generic_06",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2314528
+        ]
+      ],
+      "secondary": "Set contribution"
+    },
+    "2701271": {
+      "internal": "HellfireTorch_Generic_09",
+      "power": false,
+      "attributes": [
+        [
+          "Set_Item_Count",
+          2316610
+        ]
+      ],
+      "secondary": "Set contribution"
+    }
+  },
+  "runewords": [
+    {
+      "id": 2675612,
+      "internal": "Runeword_Phoenix_1HFocus",
+      "typeId": 1041238,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Necromancer",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2685416,
+      "internal": "Runeword_Ancients_Pledge_FocusBookOffHand",
+      "typeId": 1041238,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Necromancer",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2685705,
+      "internal": "Runeword_Spirit_FocusBookOffHand",
+      "typeId": 1041238,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Necromancer",
+        "Warlock"
+      ]
+    }
+  ],
+  "setItems": [
+    {
+      "id": 2614263,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic01_01",
+      "setId": 2305930
+    },
+    {
+      "id": 2614265,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic01_02",
+      "setId": 2305930
+    },
+    {
+      "id": 2614267,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic01_03",
+      "setId": 2305930
+    },
+    {
+      "id": 2614269,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic02_01",
+      "setId": 2306534
+    },
+    {
+      "id": 2614271,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic02_02",
+      "setId": 2306534
+    },
+    {
+      "id": 2614273,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic02_03",
+      "setId": 2306534
+    },
+    {
+      "id": 2614275,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic03_01",
+      "setId": 2309267
+    },
+    {
+      "id": 2614277,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic03_02",
+      "setId": 2309267
+    },
+    {
+      "id": 2614279,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic03_03",
+      "setId": 2309267
+    },
+    {
+      "id": 2614281,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic04_01",
+      "setId": 2314528
+    },
+    {
+      "id": 2614283,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic04_02",
+      "setId": 2314528
+    },
+    {
+      "id": 2614285,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic05_01",
+      "setId": 2316610
+    },
+    {
+      "id": 2614287,
+      "internal": "Talisman_Charm_Set_Small_PreTorment_Generic05_02",
+      "setId": 2316610
+    }
+  ],
+  "itemTypes": [
+    {
+      "id": 446778,
+      "internal": "Mace",
+      "slots": [
+        10,
+        9,
+        14,
+        15
+      ],
+      "labels": [
+        3,
+        8,
+        0,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446788,
+      "internal": "Mace2H",
+      "slots": [
+        10,
+        9,
+        11
+      ],
+      "labels": [
+        3,
+        9,
+        0,
+        54
+      ],
+      "classes": [
+        "Druid",
+        "Barbarian",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446796,
+      "internal": "Sword",
+      "slots": [
+        10,
+        9,
+        14,
+        15
+      ],
+      "labels": [
+        2,
+        8,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446799,
+      "internal": "Sword2H",
+      "slots": [
+        10,
+        9,
+        12
+      ],
+      "labels": [
+        2,
+        9,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Barbarian",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446801,
+      "internal": "Axe",
+      "slots": [
+        10,
+        9,
+        14,
+        15
+      ],
+      "labels": [
+        1,
+        8,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Druid",
+        "Barbarian",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446802,
+      "internal": "Axe2H",
+      "slots": [
+        10,
+        9,
+        12
+      ],
+      "labels": [
+        1,
+        9,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Druid",
+        "Barbarian",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446803,
+      "internal": "Staff",
+      "slots": [
+        10,
+        9
+      ],
+      "labels": [
+        13,
+        9,
+        0,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid"
+      ]
+    },
+    {
+      "id": 446804,
+      "internal": "Scythe",
+      "slots": [
+        10,
+        9
+      ],
+      "labels": [
+        46,
+        8,
+        0,
+        54
+      ],
+      "classes": [
+        "Necromancer"
+      ]
+    },
+    {
+      "id": 446805,
+      "internal": "Scythe2H",
+      "slots": [
+        10,
+        9
+      ],
+      "labels": [
+        46,
+        9,
+        0,
+        54
+      ],
+      "classes": [
+        "Necromancer"
+      ]
+    },
+    {
+      "id": 446809,
+      "internal": "Dagger",
+      "slots": [
+        10,
+        9,
+        14,
+        15
+      ],
+      "labels": [
+        6,
+        8,
+        4,
+        0,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Rogue",
+        "Necromancer",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446813,
+      "internal": "Polearm",
+      "slots": [
+        10,
+        9,
+        12
+      ],
+      "labels": [
+        7,
+        9,
+        4,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Druid",
+        "Barbarian",
+        "Spiritborn"
+      ]
+    },
+    {
+      "id": 446819,
+      "internal": "Wand",
+      "slots": [
+        10,
+        9
+      ],
+      "labels": [
+        12,
+        8,
+        0,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Necromancer"
+      ]
+    },
+    {
+      "id": 446823,
+      "internal": "Bow",
+      "slots": [
+        10,
+        9,
+        13
+      ],
+      "labels": [
+        10,
+        9,
+        0,
+        54
+      ],
+      "classes": [
+        "Rogue"
+      ]
+    },
+    {
+      "id": 446824,
+      "internal": "Crossbow",
+      "slots": [
+        10,
+        9
+      ],
+      "labels": [
+        11,
+        8,
+        0,
+        54
+      ],
+      "classes": [
+        "Rogue"
+      ]
+    },
+    {
+      "id": 446825,
+      "internal": "Crossbow2H",
+      "slots": [
+        10,
+        9,
+        13
+      ],
+      "labels": [
+        11,
+        9,
+        0,
+        54
+      ],
+      "classes": [
+        "Rogue"
+      ]
+    },
+    {
+      "id": 446826,
+      "internal": "Focus",
+      "slots": [
+        9
+      ],
+      "labels": [
+        31,
+        23,
+        0,
+        54,
+        8
+      ],
+      "classes": [
+        "Sorcerer",
+        "Necromancer",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446827,
+      "internal": "OffHandTotem",
+      "slots": [
+        9
+      ],
+      "labels": [
+        47,
+        23,
+        0,
+        54,
+        8,
+        76
+      ],
+      "classes": [
+        "Druid"
+      ]
+    },
+    {
+      "id": 446829,
+      "internal": "ChestArmor",
+      "slots": [
+        8
+      ],
+      "labels": [
+        17,
+        14,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446830,
+      "internal": "Helm",
+      "slots": [
+        7
+      ],
+      "labels": [
+        16,
+        14,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446831,
+      "internal": "Legs",
+      "slots": [
+        17
+      ],
+      "labels": [
+        30,
+        14,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446832,
+      "internal": "Boots",
+      "slots": [
+        18
+      ],
+      "labels": [
+        29,
+        14,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446833,
+      "internal": "Gloves",
+      "slots": [
+        16
+      ],
+      "labels": [
+        28,
+        14,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446834,
+      "internal": "Shield",
+      "slots": [
+        9,
+        15
+      ],
+      "labels": [
+        15,
+        14,
+        54,
+        23,
+        8
+      ],
+      "classes": [
+        "Necromancer",
+        "Paladin"
+      ]
+    },
+    {
+      "id": 446836,
+      "internal": "Ring",
+      "slots": [
+        20,
+        19
+      ],
+      "labels": [
+        19,
+        18,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 446837,
+      "internal": "Amulet",
+      "slots": [
+        21
+      ],
+      "labels": [
+        26,
+        18,
+        54
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2288901,
+      "internal": "Charm",
+      "slots": [
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "labels": [
+        71
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2326144,
+      "internal": "HoradricSeal",
+      "slots": [
+        23
+      ],
+      "labels": [
+        70
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 1041238,
+      "internal": "FocusBookOffHand",
+      "slots": [
+        9
+      ],
+      "labels": [
+        59,
+        23,
+        0,
+        54,
+        8,
+        31
+      ],
+      "classes": [
+        "Sorcerer",
+        "Necromancer"
+      ]
+    },
+    {
+      "id": 2676430,
+      "internal": "Sword_Phase_Blade",
+      "slots": [
+        10,
+        9,
+        14,
+        15
+      ],
+      "labels": [
+        2,
+        8,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2686551,
+      "internal": "Axe_Berserker_Axe",
+      "slots": [
+        10,
+        9,
+        14,
+        15
+      ],
+      "labels": [
+        1,
+        8,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Druid",
+        "Barbarian",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 1462897,
+      "internal": "Glaive",
+      "slots": [
+        10,
+        9,
+        12
+      ],
+      "labels": [
+        61,
+        9,
+        4,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Spiritborn"
+      ]
+    },
+    {
+      "id": 1495597,
+      "internal": "Quarterstaff",
+      "slots": [
+        10,
+        9,
+        12
+      ],
+      "labels": [
+        62,
+        9,
+        4,
+        0,
+        54,
+        5
+      ],
+      "classes": [
+        "Spiritborn"
+      ]
+    },
+    {
+      "id": 2312856,
+      "internal": "Flail",
+      "slots": [
+        10,
+        9,
+        14,
+        15
+      ],
+      "labels": [
+        72,
+        8,
+        0,
+        54
+      ],
+      "classes": [
+        "Druid",
+        "Barbarian",
+        "Necromancer",
+        "Paladin",
+        "Warlock"
+      ]
+    }
+  ],
+  "checkedItems": [
+    {
+      "id": 1324666,
+      "internal": "1HFocus_Normal_Generic_000",
+      "typeId": 446826,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Necromancer",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2324771,
+      "internal": "X2_1HFocus_Legendary_Generic_base10",
+      "typeId": 446826,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Necromancer",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2257839,
+      "internal": "Talisman_Charm_Magic",
+      "typeId": 2288901,
+      "forcedMaxAffixCount": 1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2547735,
+      "internal": "Talisman_Charm_Rare",
+      "typeId": 2288901,
+      "forcedMaxAffixCount": 1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2426816,
+      "internal": "Talisman_Charm_Set_Necro_03_05",
+      "typeId": 2288901,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Necromancer"
+      ]
+    },
+    {
+      "id": 2418241,
+      "internal": "Talisman_Seal_Rare",
+      "typeId": 2326144,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2418245,
+      "internal": "Talisman_Seal_Legendary",
+      "typeId": 2326144,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2684195,
+      "internal": "S15_Charm_Unique_HellfireTorch",
+      "typeId": 2288901,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2684354,
+      "internal": "S15_Charm_Unique_Annihilus",
+      "typeId": 2326144,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2622265,
+      "internal": "Talisman_Seal_MythicUnique_01",
+      "typeId": 2326144,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2622267,
+      "internal": "Talisman_Seal_MythicUnique_02",
+      "typeId": 2326144,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    },
+    {
+      "id": 2622269,
+      "internal": "Talisman_Seal_MythicUnique_03",
+      "typeId": 2326144,
+      "forcedMaxAffixCount": -1,
+      "classes": [
+        "Sorcerer",
+        "Druid",
+        "Barbarian",
+        "Rogue",
+        "Necromancer",
+        "Spiritborn",
+        "Paladin",
+        "Warlock"
+      ]
+    }
+  ]
+}

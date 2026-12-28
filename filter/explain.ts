@@ -54,7 +54,7 @@ export function explain(c: Condition): string {
     case 6:
     case 7:
       return (
-        `Match ${c.value1} of: ` +
+        `Match at least ${c.value1} of: ` +
         c.ids
           .map(
             (id) =>

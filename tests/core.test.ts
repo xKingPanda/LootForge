@@ -1,3 +1,9 @@
+import './moba-live.test';
+import './stages.test';
+import './import.test';
+import './maxroll-season.test';
+import './mobalytics-season.test';
+import { rollLimit } from '../filter/roll-limit';
 import {
   classifyReviewedStat,
   moveToCrafted,
@@ -65,7 +71,7 @@ import secondaryNative from '../data/native-secondary.json';
 import mythicSeals from '../data/mythic-seals.json';
 const find = (name: string) => affixes.find((a) => a.name === name)!.id;
 
-test('Current Maxroll build preserves Mythic Seals and classifies transformed properties', () => {
+void test('Current Maxroll build preserves Mythic Seals and classifies transformed properties', () => {
   const b = normalize(
     maxroll.parse(freshMaxroll, ''),
     'https://maxroll.gg/d4/build-guides/shield-charge-paladin-guide',
@@ -99,7 +105,7 @@ test('Current Maxroll build preserves Mythic Seals and classifies transformed pr
   assert.ok(result.filter.rules.every((r) => r.visibility !== 3));
 });
 
-test('Secondary native families preserve their category across identifier forms', () => {
+void test('Secondary native families preserve their category across identifier forms', () => {
   for (const [id, record] of Object.entries(secondaryNative))
     for (const value of [id, '0x' + Number(id).toString(16), record.internal])
       assert.equal(nativeAffix(value)?.secondary, record.secondary);
@@ -117,7 +123,7 @@ test('Secondary native families preserve their category across identifier forms'
   }
 });
 
-test('Icy Veins decorated slots retain items and reject tables with alternative rings', () => {
+void test('Icy Veins decorated slots retain items and reject tables with alternative rings', () => {
   Object.assign(globalThis, { DOMParser: TestDOMParser });
   const html =
     '<title>Druid gear</title><table><tr><th>Slot</th><th>Affixes</th></tr>' +
@@ -144,7 +150,7 @@ test('Icy Veins decorated slots retain items and reject tables with alternative 
   );
 });
 
-test('Maxroll HTML retains wrapper metadata and rejects genuinely separate planners', () => {
+void test('Maxroll HTML retains wrapper metadata and rejects genuinely separate planners', () => {
   const data = {
     profiles: [{ name: 'Starter', items: { helm: 'a' } }],
     items: { a: { id: 'Helm_Test', explicits: [{ name: 'Strength' }] } },
@@ -169,7 +175,7 @@ test('Maxroll HTML retains wrapper metadata and rejects genuinely separate plann
   }
 });
 
-test('Maxroll variant IDs cannot be shadowed by numeric variant names', () => {
+void test('Maxroll variant IDs cannot be shadowed by numeric variant names', () => {
   const payload = {
     class: 'Paladin',
     data: {
@@ -193,7 +199,7 @@ test('Maxroll variant IDs cannot be shadowed by numeric variant names', () => {
   assert.throws(() => maxroll.parse(payload, '', '9'), /could not be found/);
 });
 
-test('Maxroll Barbarian arsenal keeps both two-handed slots and both one-handed slots', () => {
+void test('Maxroll Barbarian arsenal keeps both two-handed slots and both one-handed slots', () => {
   for (const names of [
     ['2HMace_Test', '1HSword_Test', '2HAxe_Test', '1HAxe_Test'],
     ['1HAxe_Test', '2HAxe_Test', '1HSword_Test', '2HMace_Test'],
@@ -241,7 +247,7 @@ test('Maxroll Barbarian arsenal keeps both two-handed slots and both one-handed 
   }
 });
 
-test('Spiritborn Glaive and Quarterstaff imports select the two-handed layout', () => {
+void test('Spiritborn Glaive and Quarterstaff imports select the two-handed layout', () => {
   for (const name of ['Glaive', 'Quarterstaff']) {
     const type = itemTypes.find((t) => t.name === name)!;
     const b = normalize(
@@ -268,7 +274,7 @@ test('Spiritborn Glaive and Quarterstaff imports select the two-handed layout', 
   }
 });
 
-test('Greater native aliases preserve identity and GA across all identifier formats', () => {
+void test('Greater native aliases preserve identity and GA across all identifier formats', () => {
   for (const [id, canonical] of Object.entries(affixVariants)) {
     const native = nativeAffix(id)!;
     const context = classes
@@ -311,7 +317,7 @@ test('Greater native aliases preserve identity and GA across all identifier form
     }
   }
 });
-test('Native tempering IDs and internal names are notes, never extra drop requirements', () => {
+void test('Native tempering IDs and internal names are notes, never extra drop requirements', () => {
   for (const [id, name] of Object.entries(nativeTempering)) {
     for (const value of [id, '0x' + Number(id).toString(16), name])
       assert.ok(nativeAffix(value)?.tempered, value);
@@ -344,7 +350,7 @@ test('Native tempering IDs and internal names are notes, never extra drop requir
   assert.equal(s.notes?.filter((n) => n.startsWith('Tempering:')).length, 2);
   assert.ok(s.notes?.some((n) => n.startsWith('Item power:')));
 });
-test('Seasonal Unique identities are searchable and generate native item conditions', () => {
+void test('Seasonal Unique identities are searchable and generate native item conditions', () => {
   for (const item of seasonalUniques) {
     const id = Number(item.snoId);
     assert.ok(findUnique(item.internalName)?.ids.includes(id));
@@ -365,7 +371,7 @@ test('Seasonal Unique identities are searchable and generate native item conditi
     assert.ok(checked, item.internalName);
   }
 });
-test('Maxroll recognizes known Uniques without Unique in their internal name', () => {
+void test('Maxroll recognizes known Uniques without Unique in their internal name', () => {
   for (const [internal, slot] of [
     ['Runeword_Stealth', 'Chest Armor'],
     ['S15_GodlyPlateOfTheWhale', 'Chest Armor'],
@@ -389,7 +395,7 @@ test('Maxroll recognizes known Uniques without Unique in their internal name', (
     assert.ok(s.specificIds.length);
   }
 });
-test('Search keeps direct matches clear but retains typo fallback when needed', () => {
+void test('Search keeps direct matches clear but retains typo fallback when needed', () => {
   assert.deepEqual(relevantMatches([{ rank: 80 }, { rank: 20 }, { rank: 0 }]), [
     { rank: 80 },
   ]);
@@ -401,7 +407,7 @@ test('Search keeps direct matches clear but retains typo fallback when needed', 
     { rank: 1 },
   ]);
 });
-test('Provider Lucky Hit prose maps without confusing effects, elements, or resource units', () => {
+void test('Provider Lucky Hit prose maps without confusing effects, elements, or resource units', () => {
   for (const effect of ['Daze', 'Freeze', 'Immobilize', 'Slow', 'Stun']) {
     const name = `Lucky Hit: Up to a +% Chance to ${effect} for 2 Seconds`;
     assert.equal(
@@ -443,7 +449,7 @@ test('Provider Lucky Hit prose maps without confusing effects, elements, or reso
   );
   assert.equal(findAffix('Lucky Hit: Chance to Deal Damage'), undefined);
 });
-test('Reference-site aspect aliases produce one search result and preserve old IDs', () => {
+void test('Reference-site aspect aliases produce one search result and preserve old IDs', () => {
   assert.ok(aspectAliases.size > 0);
   for (const [alias, id] of aspectAliases) {
     const a = canonicalAspects.find((a) => a.id === id)!;
@@ -460,7 +466,7 @@ test('Reference-site aspect aliases produce one search result and preserve old I
     assert.equal(parseConfig(JSON.stringify(b)).equipment[0].aspectId, alias);
   }
 });
-test('Unique-native properties are imported separately from powers and restricted to their item', () => {
+void test('Unique-native properties are imported separately from powers and restricted to their item', () => {
   const b = normalize(
     {
       name: 'Furnace',
@@ -497,7 +503,7 @@ test('Unique-native properties are imported separately from powers and restricte
     compile(b).errors.some((e) => e.includes('affix cannot be mapped')),
   );
 });
-test('Audited catalog has unique IDs, distinct resource semantics, and explicit artwork fallbacks', () => {
+void test('Audited catalog has unique IDs, distinct resource semantics, and explicit artwork fallbacks', () => {
   assert.equal(new Set(affixes.map((a) => a.id)).size, affixes.length);
   assert.equal(findAffix('Resource Generation')?.id, 1829664);
   assert.equal(findAffix('Lucky Hit: Restore Primary Resource'), undefined);
@@ -522,7 +528,7 @@ test('Audited catalog has unique IDs, distinct resource semantics, and explicit 
   );
   assert.equal(findAffix('x% Movement Speed', 'Boots'), undefined);
 });
-test('Audited Magic Charm affixes map only to their correct quality and survive native export', () => {
+void test('Audited Magic Charm affixes map only to their correct quality and survive native export', () => {
   for (const a of extendedAffixes.filter((a) => a.rarities.includes(2))) {
     const cls = a.classes.find((c) => classes.includes(c)) || 'Druid';
     const b = preset(newBuild(cls), 'Loose');
@@ -558,7 +564,7 @@ test('Audited Magic Charm affixes map only to their correct quality and survive 
   assert.equal(s.unresolved.length, 0);
   assert.equal(s.affixes.length, 1);
 });
-test('Aspect imports respect class eligibility and preserve ambiguous native identities', () => {
+void test('Aspect imports respect class eligibility and preserve ambiguous native identities', () => {
   for (const a of aspectCatalog.filter((a) => !a.name.includes('REDESIGN'))) {
     const cls = classes.find(
       (c) => a.classes === 'All' || a.classes.includes(c),
@@ -595,7 +601,7 @@ const setup = () => {
   return b;
 };
 
-test('Progressive highlights are ordered, type-scoped, configurable, and preserve minimum requirements', () => {
+void test('Progressive highlights are ordered, type-scoped, configurable, and preserve minimum requirements', () => {
   const b = preset(newBuild('Necromancer'), 'Loose');
   const boots = b.equipment.find((s) => s.slot === 'Boots')!;
   boots.affixes = [
@@ -691,7 +697,7 @@ test('Progressive highlights are ordered, type-scoped, configurable, and preserv
   validatedCode(compiled.filter);
 });
 
-test('Show rules are removed only when they have no effect on later visibility or colors', () => {
+void test('Show rules are removed only when they have no effect on later visibility or colors', () => {
   const show: Rule = {
     name: 'Keep type',
     enabled: true,
@@ -719,7 +725,7 @@ test('Show rules are removed only when they have no effect on later visibility o
   }
 });
 
-test('Stronger overlapping matches win while quality, identity and manual priority stay authoritative', () => {
+void test('Stronger overlapping matches win while quality, identity and manual priority stay authoritative', () => {
   const b = preset(newBuild('Necromancer'), 'Loose');
   const [a, z] = b.equipment.filter((s) => s.slot.startsWith('Ring'));
   a.affixes = ['Maximum Life', 'Armor', 'Intelligence', 'Thorns'].map(
@@ -775,7 +781,7 @@ test('Stronger overlapping matches win while quality, identity and manual priori
   );
 });
 
-test('A Seal without requirements creates no target or preset hide rule, while Mythic safety is retained when meaningful', () => {
+void test('A Seal without requirements creates no target or preset hide rule, while Mythic safety is retained when meaningful', () => {
   for (const name of ['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot']) {
     const b = preset(newBuild('Necromancer'), name);
     const seal = b.equipment.find((s) => s.slot === 'Seal')!;
@@ -803,7 +809,7 @@ test('A Seal without requirements creates no target or preset hide rule, while M
     );
   }
 });
-test('manual build emits native protobuf and round-trips every condition', () => {
+void test('manual build emits native protobuf and round-trips every condition', () => {
   const b = setup();
   b.equipment[1].affixes = [{ id: find('Armor'), greater: true }];
   b.equipment[1].minimum = 1;
@@ -827,7 +833,7 @@ test('manual build emits native protobuf and round-trips every condition', () =>
   );
   writeFileSync('tests/generated-native.txt', code);
 });
-test('target behavior overrides visibility while preserving Mythics and other targets', () => {
+void test('target behavior overrides visibility while preserving Mythics and other targets', () => {
   const b = preset(setup(), 'Best-in-Slot');
   const slot = b.equipment[0];
   slot.behavior = 'highlight';
@@ -902,7 +908,7 @@ test('target behavior overrides visibility while preserving Mythics and other ta
   );
 });
 
-test('one-of affix unions reduce charm rules without allowing cross-pool two-of matches', () => {
+void test('one-of affix unions reduce charm rules without allowing cross-pool two-of matches', () => {
   const rule = (ids: number[], count = 1): Rule => ({
     name: 'Charm',
     enabled: true,
@@ -936,7 +942,7 @@ test('one-of affix unions reduce charm rules without allowing cross-pool two-of 
   }
 });
 
-test('Numeric gate optimization preserves boundaries, priority, and gaps', () => {
+void test('Numeric gate optimization preserves boundaries, priority, and gaps', () => {
   const rule = (minimum: number, color = 10): Rule => ({
     name: 'GA',
     enabled: true,
@@ -1003,7 +1009,7 @@ test('Numeric gate optimization preserves boundaries, priority, and gaps', () =>
       }
 });
 
-test('Greater Affix wording policy follows compiler requirements across presets and overrides', () => {
+void test('Greater Affix wording policy follows compiler requirements across presets and overrides', () => {
   const b = setup();
   const s = b.equipment[0];
   for (const p of ['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot'])
@@ -1021,7 +1027,7 @@ test('Greater Affix wording policy follows compiler requirements across presets 
       }
 });
 
-test('Seeded optimizer QA preserves mixed predicates, colors, disabled rules, and priority', () => {
+void test('Seeded optimizer QA preserves mixed predicates, colors, disabled rules, and priority', () => {
   let state = 40713;
   const rand = (n: number) => {
     state ^= state << 13;
@@ -1090,7 +1096,7 @@ test('Seeded optimizer QA preserves mixed predicates, colors, disabled rules, an
   }
 });
 
-test('Real Maxroll Paladin Starter imports all slots and produces a non-hiding leveling filter', () => {
+void test('Real Maxroll Paladin Starter imports all slots and produces a non-hiding leveling filter', () => {
   const source =
     'https://maxroll.gg/d4/build-guides/shield-charge-paladin-guide';
   const imported = importWithVariants(shieldFixture, source);
@@ -1246,14 +1252,14 @@ test('Real Maxroll Paladin Starter imports all slots and produces a non-hiding l
   }
 });
 
-test('real independent game export decodes and re-encodes byte-for-byte', () => {
+void test('real independent game export decodes and re-encodes byte-for-byte', () => {
   const code = readFileSync('tests/real-export.txt', 'utf8').trim();
   const f = decode(code);
   assert.equal(f.name, 'GR Crit Filter');
   assert.equal(f.rules.length, 10);
   assert.equal(encode(f), code);
 });
-test('desired Greater constraints produce exact alternatives', () => {
+void test('desired Greater constraints produce exact alternatives', () => {
   const b = setup();
   b.equipment[0].greater = 1;
   const c = compile(b);
@@ -1267,7 +1273,7 @@ test('desired Greater constraints produce exact alternatives', () => {
   );
   validatedCode(c.filter);
 });
-test('explicit Greater stars remain mandatory even with lower match count', () => {
+void test('explicit Greater stars remain mandatory even with lower match count', () => {
   const b = setup();
   b.equipment[0].affixes[0].greater = true;
   b.equipment[0].minimum = 1;
@@ -1278,7 +1284,7 @@ test('explicit Greater stars remain mandatory even with lower match count', () =
   assert.deepEqual(a.ids, [find('Maximum Life')]);
   assert.deepEqual(a.greater, a.ids);
 });
-test('rule overflow stops export without removing requirements', () => {
+void test('rule overflow stops export without removing requirements', () => {
   const b = setup();
   let power = 650;
   for (const s of b.equipment.filter((s) => !/Charm|Seal/.test(s.slot))) {
@@ -1291,14 +1297,14 @@ test('rule overflow stops export without removing requirements', () => {
   assert.ok(c.errors.some((e) => e.includes('allows 25')));
   assert.ok(c.filter.rules.length > 25);
 });
-test('preset changes behavior and saved configuration reloads faithfully', () => {
+void test('preset changes behavior and saved configuration reloads faithfully', () => {
   const b = preset(setup(), 'Endgame');
   assert.equal(b.equipment[0].minimum, 3);
   assert.equal(b.equipment[0].ancestral, true);
   assert.deepEqual(parseConfig(JSON.stringify(b)), b);
   assert.throws(() => parseConfig('{"format":9}'));
 });
-test('class layouts never combine two-handed weapon and offhand', () => {
+void test('class layouts never combine two-handed weapon and offhand', () => {
   for (const cls of classes) {
     const ss = slotsFor(cls, 'two-handed');
     if (!['Barbarian', 'Rogue'].includes(cls))
@@ -1309,7 +1315,7 @@ test('class layouts never combine two-handed weapon and offhand', () => {
     );
   }
 });
-test('Mobalytics real focused fixture detects class, section fragment and variant', () => {
+void test('Mobalytics real focused fixture detects class, section fragment and variant', () => {
   const url =
     'https://mobalytics.gg/diablo-4/builds/lazy-shadow-reapers-ancestral-mythic#ca42cba6-c1b3-4cb4-9cce-70b15a4a5d94-equipment-0';
   const imported = parseImport(
@@ -1337,7 +1343,7 @@ test('Mobalytics real focused fixture detects class, section fragment and varian
   console.log('Real import unresolved:', unknown);
   assert.ok(!b.equipment.flatMap((s) => s.affixes).some((a) => a.id === 0));
 });
-test('unknown fields block generation and broken URLs fail clearly', () => {
+void test('unknown fields block generation and broken URLs fail clearly', () => {
   const b = setup();
   b.equipment[0].unresolved = ['unknown affix'];
   assert.ok(compile(b).errors.length);
@@ -1351,13 +1357,13 @@ test('unknown fields block generation and broken URLs fail clearly', () => {
     parseImport('deleted page', 'https://mobalytics.gg/diablo-4/builds/a'),
   );
 });
-test('native decoder rejects malformed and truncated input', () => {
+void test('native decoder rejects malformed and truncated input', () => {
   assert.throws(() => decode('not native'));
   assert.throws(() => decode('Cg=='));
   assert.throws(() => decode('AAAA'));
 });
 
-test('empty and partially configured builds produce valid filters', () => {
+void test('empty and partially configured builds produce valid filters', () => {
   const empty = newBuild('Necromancer');
   empty.name = '';
   empty.equipment[2].rarity = 16;
@@ -1370,7 +1376,7 @@ test('empty and partially configured builds produce valid filters', () => {
   partial.equipment[5].typeIds = [];
   assert.deepEqual(compile(partial).errors, []);
 });
-test('required preferred and ignored affixes preserve matching semantics', () => {
+void test('required preferred and ignored affixes preserve matching semantics', () => {
   const b = setup();
   b.equipment[0].affixes[0].mode = 'required';
   b.equipment[0].affixes[3].mode = 'ignored';
@@ -1401,7 +1407,7 @@ test('required preferred and ignored affixes preserve matching semantics', () =>
       .some((c) => c.ids.includes(find('Intelligence'))),
   );
 });
-test('safety rules preserve unmatched drops without stealing target highlights', () => {
+void test('safety rules preserve unmatched drops without stealing target highlights', () => {
   const b = setup();
   b.unmatched = 'hide';
   b.protectGA = true;
@@ -1426,7 +1432,7 @@ test('safety rules preserve unmatched drops without stealing target highlights',
     'Shown',
   );
 });
-test('unique Greater requirements are encoded and safety remains visible', () => {
+void test('unique Greater requirements are encoded and safety remains visible', () => {
   const b = newBuild('Necromancer');
   b.equipment.forEach((s) => (s.ancestral = false));
   const u = uniques.find((u) => u.name === 'Harlequin Crest')!;
@@ -1454,7 +1460,7 @@ test('unique Greater requirements are encoded and safety remains visible', () =>
   );
   validatedCode(c.filter);
 });
-test('item selection infers weapon layout and preserves armor', () => {
+void test('item selection infers weapon layout and preserves armor', () => {
   const b = setup();
   const u = uniques.find((u) => u.name === 'The Grandfather')!;
   const r = equipItem(b, u.typeId!, u, 'Helm');
@@ -1467,13 +1473,13 @@ test('item selection infers weapon layout and preserves armor', () => {
   assert.ok(one.build.equipment.some((s) => s.slot === 'Off-hand'));
   assert.equal(b.weaponMode, 'one-handed');
 });
-test('ring selection honors the selected ring slot', () => {
+void test('ring selection honors the selected ring slot', () => {
   const b = newBuild('Necromancer');
   const ring = itemTypes.find((t) => t.name === 'Ring')!;
   const r = equipItem(b, ring.id, undefined, 'Ring 2');
   assert.equal(r.slot, 'Ring 2');
 });
-test('charms and seals have scoped rules while unknown categories cannot hide', () => {
+void test('charms and seals have scoped rules while unknown categories cannot hide', () => {
   const b = newBuild('Necromancer');
   b.categories = { Charm: 'hide', 'Horadric Seal': 'dim' };
   const c = compile(b);
@@ -1497,14 +1503,14 @@ test('charms and seals have scoped rules while unknown categories cannot hide', 
   b.categories = { 'Quest items': 'hide' };
   assert.ok(compile(b).errors.length);
 });
-test('nickname abbreviation and fuzzy searches resolve useful results', () => {
+void test('nickname abbreviation and fuzzy searches resolve useful results', () => {
   assert.ok(score('shako', 'Harlequin Crest'));
   assert.ok(score('gf', 'The Grandfather'));
   assert.ok(score('cdr', 'Cooldown Reduction'));
   assert.ok(score('grndfthr', 'The Grandfather'));
   assert.equal(score('notanitem', 'Harlequin Crest'), 0);
 });
-test('new settings survive backup validation and malformed settings fail', () => {
+void test('new settings survive backup validation and malformed settings fail', () => {
   const b = setup();
   b.protectGA = true;
   b.categories = { Charm: 'dim' };
@@ -1516,7 +1522,7 @@ test('new settings survive backup validation and malformed settings fail', () =>
   b.equipment[0].priority = Infinity;
   assert.throws(() => parseConfig(JSON.stringify(b)));
 });
-test('import preserves crafting notes separately from drop affixes', () => {
+void test('import preserves crafting notes separately from drop affixes', () => {
   const b = parseImport(
     readFileSync('tests/mobalytics-live.html', 'utf8'),
     'https://mobalytics.gg/diablo-4/builds/lazy-shadow-reapers-ancestral-mythic',
@@ -1533,7 +1539,7 @@ test('import preserves crafting notes separately from drop affixes', () => {
     ),
   );
 });
-test('item power thresholds round-trip and reject below-threshold drops', () => {
+void test('item power thresholds round-trip and reject below-threshold drops', () => {
   const b = newBuild('Necromancer');
   b.equipment.forEach((s) => (s.ancestral = false));
   b.equipment[0].minPower = 800;
@@ -1557,7 +1563,7 @@ test('item power thresholds round-trip and reject below-threshold drops', () => 
   );
 });
 
-test('bundled item tooltip serves safe text and rejects unknown lookups', async () => {
+void test('bundled item tooltip serves safe text and rejects unknown lookups', async () => {
   const r = await itemDetail(
     new Request('http://localhost/api/item?name=Harlequin%20Crest'),
   );
@@ -1575,7 +1581,7 @@ test('bundled item tooltip serves safe text and rejects unknown lookups', async 
   );
   assert.equal(unknown.status, 404);
 });
-test('Best-in-Slot requires exact affixes and protects its highlights', () => {
+void test('Best-in-Slot requires exact affixes and protects its highlights', () => {
   const b = preset(setup(), 'Best-in-Slot');
   assert.ok(b.equipment[0].affixes.every((a) => a.mode === 'required'));
   assert.equal(b.protectGA, false);
@@ -1585,7 +1591,7 @@ test('Best-in-Slot requires exact affixes and protects its highlights', () => {
   assert.deepEqual(parseConfig(JSON.stringify(b)), b);
 });
 
-test('malformed or oversized configuration cannot reach the editor compiler', () => {
+void test('malformed or oversized configuration cannot reach the editor compiler', () => {
   const b = newBuild('Necromancer');
   assert.throws(() => parseConfig(JSON.stringify({ ...b, season: {} })));
   assert.throws(() => parseConfig(JSON.stringify({ ...b, equipment: [] })));
@@ -1597,7 +1603,7 @@ test('malformed or oversized configuration cannot reach the editor compiler', ()
   assert.equal(compile(b).filter.rules.length, 0);
 });
 
-test('Upgrade Hunting hides low-rarity junk without hiding target upgrades', () => {
+void test('Upgrade Hunting hides low-rarity junk without hiding target upgrades', () => {
   const b = preset(setup(), 'Upgrade Hunting');
   const c = compile(b);
   assert.deepEqual(c.errors, []);
@@ -1621,7 +1627,7 @@ test('Upgrade Hunting hides low-rarity junk without hiding target upgrades', () 
   );
 });
 
-test('new builds default to Best-in-Slot with six charms and a central seal', () => {
+void test('new builds default to Best-in-Slot with six charms and a central seal', () => {
   const b = newBuild('Necromancer');
   assert.equal(b.preset, 'Best-in-Slot');
   assert.equal(b.unmatched, 'hide');
@@ -1634,14 +1640,14 @@ test('new builds default to Best-in-Slot with six charms and a central seal', ()
   const relaxed = preset(preset(setup(), 'Best-in-Slot'), 'Loose');
   assert.ok(relaxed.equipment[0].affixes.every((a) => a.mode === 'preferred'));
 });
-test('older saved equipment layouts gain optional talisman slots without losing targets', () => {
+void test('older saved equipment layouts gain optional talisman slots without losing targets', () => {
   const b = setup();
   b.equipment = b.equipment.filter((s) => !/Charm|Seal/.test(s.slot));
   const loaded = parseConfig(JSON.stringify(b));
   assert.deepEqual(loaded.equipment[0], b.equipment[0]);
   assert.equal(loaded.equipment.length, b.equipment.length + 7);
 });
-test('dedicated charm and seal affixes emit scoped native requirements', () => {
+void test('dedicated charm and seal affixes emit scoped native requirements', () => {
   const b = setup();
   b.equipment[0].affixes = [];
   for (const slot of ['Charm 1', 'Seal']) {
@@ -1676,7 +1682,7 @@ test('dedicated charm and seal affixes emit scoped native requirements', () => {
     ),
   );
 });
-test('custom colors preserve Mythic and Unique distinctions and survive native encoding', () => {
+void test('custom colors preserve Mythic and Unique distinctions and survive native encoding', () => {
   const b = preset(newBuild('Necromancer'), 'Loose');
   b.protectGA = true;
   b.colors = { mythic: '#123456', unique: '#fedcba', greater: '#abcdef' };
@@ -1703,7 +1709,7 @@ test('custom colors preserve Mythic and Unique distinctions and survive native e
     parseConfig(JSON.stringify({ ...b, colors: { mythic: 'red' } })),
   );
 });
-test('ordinary Unique supports either rarity without invented conditions', () => {
+void test('ordinary Unique supports either rarity without invented conditions', () => {
   const u = uniques.find((u) => u.name === 'Deathless Visage')!;
   for (const rarity of [16, 32, 48]) {
     const b = equipItem(newBuild('Necromancer'), u.typeId!, u, 'Helm').build;
@@ -1719,14 +1725,14 @@ test('ordinary Unique supports either rarity without invented conditions', () =>
     validatedCode(c.filter);
   }
 });
-test('aspect identity is saved as reference and never emitted as a fake filter condition', () => {
+void test('aspect identity is saved as reference and never emitted as a fake filter condition', () => {
   const b = setup();
   const before = compile(b).filter;
   b.equipment[0].aspectId = 578779;
   assert.deepEqual(compile(b).filter, before);
   assert.equal(parseConfig(JSON.stringify(b)).equipment[0].aspectId, 578779);
 });
-test('current weapon Unique mappings include wand, dagger, shield, staff and seasonal IDs', () => {
+void test('current weapon Unique mappings include wand, dagger, shield, staff and seasonal IDs', () => {
   for (const name of [
     'The Oculus',
     'Black River',
@@ -1743,7 +1749,7 @@ test('current weapon Unique mappings include wand, dagger, shield, staff and sea
   assert.deepEqual(compile(b).errors, []);
 });
 
-test('clearing an explicit base item removes its target rule', () => {
+void test('clearing an explicit base item removes its target rule', () => {
   const b = newBuild('Necromancer');
   assert.ok(b.equipment.every((s) => !hasTarget(s)));
   const equipped = equipItem(
@@ -1761,7 +1767,7 @@ test('clearing an explicit base item removes its target rule', () => {
     !compile(equipped).filter.rules.some((r) => r.name.endsWith('Helm')),
   );
 });
-test('one target search finds both quality variants, Legendary bases and aspects', () => {
+void test('one target search finds both quality variants, Legendary bases and aspects', () => {
   const b = newBuild('Necromancer'),
     s = b.equipment[0];
   const shako = targetResults(b, s, 'shako');
@@ -1781,7 +1787,7 @@ test('one target search finds both quality variants, Legendary bases and aspects
     targetResults(b, s, 'legendary helm').some((r) => r.kind === 'base'),
   );
 });
-test('charms and seals search never leaks equipment or aspects', () => {
+void test('charms and seals search never leaks equipment or aspects', () => {
   const b = newBuild('Necromancer'),
     charm = b.equipment.find((s) => s.slot === 'Charm 1')!,
     seal = b.equipment.find((s) => s.slot === 'Seal')!;
@@ -1791,7 +1797,7 @@ test('charms and seals search never leaks equipment or aspects', () => {
   assert.ok(targetResults(b, seal, 'seal').length > 0);
   assert.equal(targetResults(b, seal, 'grandfather').length, 0);
 });
-test('charm-set requirements round-trip and only match that set', () => {
+void test('charm-set requirements round-trip and only match that set', () => {
   const b = newBuild('Necromancer'),
     s = b.equipment.find((s) => s.slot === 'Charm 1')!,
     set = talismanSets.find((t) => t.classes.includes('Necromancer'))!;
@@ -1819,7 +1825,7 @@ test('charm-set requirements round-trip and only match that set', () => {
     'Hidden',
   );
 });
-test('presets change real matching outcomes and fit a complete build under 25 rules', () => {
+void test('presets change real matching outcomes and fit a complete build under 25 rules', () => {
   const original = setup(),
     outcomes = [];
   for (const name of ['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot']) {
@@ -1872,7 +1878,7 @@ test('presets change real matching outcomes and fit a complete build under 25 ru
   );
   validatedCode(c.filter);
 });
-test('all presets keep unrecognized utility drops outside hide rules', () => {
+void test('all presets keep unrecognized utility drops outside hide rules', () => {
   for (const name of ['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot'])
     for (const rarity of [1, 2, 4, 8, 16, 32, 64]) {
       const f = compile(preset(setup(), name)).filter;
@@ -1888,17 +1894,17 @@ test('all presets keep unrecognized utility drops outside hide rules', () => {
       assert.notEqual(previewDrop(f.rules, d).appearance, 'Hidden');
     }
 });
-test('full build titles survive saving while native names stay within 30 characters', () => {
+void test('full build titles survive saving while native names stay within 30 characters', () => {
   const b = setup();
   b.name =
     'Season 14 Necromancer - Full Ancestral Shadow Reapers Endgame Build';
   assert.equal(parseConfig(JSON.stringify(b)).name, b.name);
   const c = compile(b);
   assert.deepEqual(c.errors, []);
-  assert.equal([...c.filter.name].length, 30);
+  assert.equal(Array.from(c.filter.name).length, 30);
   validatedCode(c.filter);
 });
-test('Custom backups migrate without discarding manual target settings', () => {
+void test('Custom backups migrate without discarding manual target settings', () => {
   const b = setup();
   b.preset = 'Custom';
   const loaded = parseConfig(JSON.stringify(b));
@@ -1906,7 +1912,7 @@ test('Custom backups migrate without discarding manual target settings', () => {
   assert.deepEqual(loaded.equipment, b.equipment);
 });
 
-test('aspect replacement clears Unique identity without inventing a weapon subtype', () => {
+void test('aspect replacement clears Unique identity without inventing a weapon subtype', () => {
   const b = newBuild('Necromancer'),
     slot = b.equipment.find((s) => s.slot === 'Weapon')!;
   const row = targetResults(b, slot, 'accelerating').find(
@@ -1926,7 +1932,7 @@ test('aspect replacement clears Unique identity without inventing a weapon subty
   assert.equal(item.aspectId, undefined);
 });
 
-test('Clear Slot removes aspect, base, set and GA metadata instead of merging a blank card', () => {
+void test('Clear Slot removes aspect, base, set and GA metadata instead of merging a blank card', () => {
   let b = newBuild('Necromancer');
   b.equipment[0] = {
     ...b.equipment[0],
@@ -1950,7 +1956,7 @@ test('Clear Slot removes aspect, base, set and GA metadata instead of merging a 
   );
 });
 
-test('current Mobalytics import maps equipment, set charms, Unique charms and seals without losing GA', () => {
+void test('current Mobalytics import maps equipment, set charms, Unique charms and seals without losing GA', () => {
   const r = parseImport(
     readFileSync('tests/mobalytics-talisman.html', 'utf8'),
     'https://mobalytics.gg/diablo-4/builds/lazy-shadow-reapers-ancestral-mythic',
@@ -1983,7 +1989,7 @@ test('current Mobalytics import maps equipment, set charms, Unique charms and se
   validatedCode(c.filter);
 });
 
-test('unmatched weapon types are hidden and Mythic seals survive all visibility presets', () => {
+void test('unmatched weapon types are hidden and Mythic seals survive all visibility presets', () => {
   for (const cls of classes) {
     const b = newBuild(cls);
     b.categories = { 'Horadric Seal': 'hide', Charm: 'hide' };
@@ -2015,7 +2021,7 @@ test('unmatched weapon types are hidden and Mythic seals survive all visibility 
   }
 });
 
-test('Best-in-Slot rejects broad charms and color choices cannot rescue unmatched set charms', () => {
+void test('Best-in-Slot rejects broad charms and color choices cannot rescue unmatched set charms', () => {
   const b = newBuild('Necromancer');
   const s = b.equipment.find((s) => s.slot === 'Charm 1')!;
   s.baseSelected = true;
@@ -2060,7 +2066,7 @@ test('Best-in-Slot rejects broad charms and color choices cannot rescue unmatche
   );
 });
 
-test('provider alias normalization is category-aware and merges duplicate Greater flags', () => {
+void test('provider alias normalization is category-aware and merges duplicate Greater flags', () => {
   const p = {
     name: 'Mapping',
     className: 'Necromancer',
@@ -2094,7 +2100,7 @@ test('provider alias normalization is category-aware and merges duplicate Greate
   assert.ok(b.equipment.find((s) => s.slot === 'Seal')!.affixes[0].greater);
 });
 
-test('identical charm targets merge with an accurate name and preserve exact set requirements', () => {
+void test('identical charm targets merge with an accurate name and preserve exact set requirements', () => {
   const b = newBuild('Necromancer');
   for (const s of b.equipment.filter((s) => s.slot.startsWith('Charm'))) {
     s.setId = talismanSets.find((t) => t.classes.includes(b.class))!.id;
@@ -2114,7 +2120,7 @@ test('identical charm targets merge with an accurate name and preserve exact set
   );
 });
 
-test('higher priority overlapping targets win before lower priority and safety rules', () => {
+void test('higher priority overlapping targets win before lower priority and safety rules', () => {
   const b = newBuild('Necromancer');
   const rings = b.equipment.filter((s) => s.slot.startsWith('Ring'));
   rings[0].baseSelected = true;
@@ -2138,7 +2144,7 @@ test('higher priority overlapping targets win before lower priority and safety r
   assert.ok(r.rule!.name.endsWith('Ring 2'));
 });
 
-test('every bundled talisman affix resolves by its visible name in its own category', () => {
+void test('every bundled talisman affix resolves by its visible name in its own category', () => {
   for (const a of affixes.filter((a) => a.scope !== 'gear')) {
     const slot = a.scope === 'charm' ? 'Charm 1' : 'Seal';
     const cls = a.classes[0];
@@ -2146,7 +2152,7 @@ test('every bundled talisman affix resolves by its visible name in its own categ
   }
 });
 
-test('every Unique charm is searchable under a compatible class without a weapon collision', () => {
+void test('every Unique charm is searchable under a compatible class without a weapon collision', () => {
   for (const u of uniqueCharms) {
     const b = newBuild(u.classes[0]);
     const slot = b.equipment.find((s) => s.slot === 'Charm 1')!;
@@ -2157,7 +2163,7 @@ test('every Unique charm is searchable under a compatible class without a weapon
   }
 });
 
-test('skill-list-only ranks retain aliases while ambiguous native records require review', () => {
+void test('skill-list-only ranks retain aliases while ambiguous native records require review', () => {
   assert.equal(findAffix('ranks-to-zeal', 'Boots', 'Paladin')?.id, 0x00261ab7);
   // Both native Grenade records target the same skill tag; names alone cannot identify which SNO the drop carries.
   assert.equal(
@@ -2166,7 +2172,7 @@ test('skill-list-only ranks retain aliases while ambiguous native records requir
   );
 });
 
-test('supplied Mobalytics build retains Mythics, charm slots and canonical Druid terminology', () => {
+void test('supplied Mobalytics build retains Mythics, charm slots and canonical Druid terminology', () => {
   const r = parseImport(
     mobalyticsFixture,
     'https://mobalytics.gg/diablo-4/builds/druid-screamheart-lightning-god',
@@ -2184,7 +2190,7 @@ test('supplied Mobalytics build retains Mythics, charm slots and canonical Druid
   );
   assert.ok(r.build.warnings.some((w) => w.includes('season-10')));
 });
-test('Maxroll isolates its active profile, preserves Mythics and flags ambiguous excess stats', () => {
+void test('Maxroll isolates its active profile and preserves Mythics and all stat alternatives', () => {
   const r = parseImport(
     maxrollFixture,
     'https://maxroll.gg/d4/planner/ydgfxw0h',
@@ -2196,10 +2202,21 @@ test('Maxroll isolates its active profile, preserves Mythics and flags ambiguous
       .length,
     6,
   );
-  assert.ok(r.build.equipment.every((s) => s.affixes.length <= 4));
+  assert.deepEqual(
+    r.build.equipment.flatMap((s) => s.unresolved),
+    [],
+  );
+  assert.deepEqual(
+    r.build.equipment
+      .filter((s) => s.affixes.length > 4)
+      .map((s) => s.affixes.length),
+    [6, 6, 6, 6, 6, 6, 6, 6, 5],
+  );
   assert.ok(
-    r.build.equipment.some((s) =>
-      s.unresolved.some((x) => x.includes('more than four')),
+    r.build.equipment.every(
+      (s) =>
+        s.minimum <= rollLimit(s) &&
+        (s.affixes.length <= rollLimit(s) || s.alternatives),
     ),
   );
   assert.ok(
@@ -2214,7 +2231,7 @@ test('Maxroll isolates its active profile, preserves Mythics and flags ambiguous
   );
   assert.equal(starter.build.variant, 'Starter');
 });
-test('HTML imports identify their provider without a URL and preserve variant selection', () => {
+void test('HTML imports identify their provider without a URL and preserve variant selection', () => {
   const html =
     '<script>window.__PRELOADED_STATE__ = ' +
     JSON.stringify(mobalyticsFixture) +
@@ -2229,7 +2246,7 @@ test('HTML imports identify their provider without a URL and preserve variant se
   assert.equal(parseImport(max).build.variant, 'Endgame');
   assert.throws(() => parseImport('<html>unrelated page</html>'), /identify/);
 });
-test('native seasonal item types keep Locran and Basilisk searchable', () => {
+void test('native seasonal item types keep Locran and Basilisk searchable', () => {
   const b = newBuild('Druid');
   for (const query of ["Locran's Amulet", 'The Basilisk'])
     assert.ok(
@@ -2244,7 +2261,7 @@ test('native seasonal item types keep Locran and Basilisk searchable', () => {
     ),
   );
 });
-test('class-aware affix mapping preserves multiplier semantics and Seal bonus IDs', () => {
+void test('class-aware affix mapping preserves multiplier semantics and Seal bonus IDs', () => {
   assert.equal(
     findAffix('Primary Core Stat', 'Helm', 'Druid')?.name,
     'Willpower',
@@ -2261,7 +2278,7 @@ test('class-aware affix mapping preserves multiplier semantics and Seal bonus ID
   );
   assert.equal(findAffix('Movement Speed Multiplier', 'Boots'), undefined);
 });
-test('strict presets hide unrelated Uniques and Rare Seals regardless of colors', () => {
+void test('strict presets hide unrelated Uniques and Rare Seals regardless of colors', () => {
   const drop = {
     typeId: itemTypes.find((t) => t.name === 'Ring')!.id,
     rarity: 16,
@@ -2292,7 +2309,7 @@ test('strict presets hide unrelated Uniques and Rare Seals regardless of colors'
   }
 });
 
-test('D4Builds page shells fail honestly and rendered HTML keeps Mythic flags', () => {
+void test('D4Builds page shells fail honestly and rendered HTML keeps Mythic flags', () => {
   globalThis.DOMParser = TestDOMParser as unknown as typeof DOMParser;
   assert.throws(
     () =>
@@ -2308,7 +2325,7 @@ test('D4Builds page shells fail honestly and rendered HTML keeps Mythic flags', 
   assert.equal(gloves.rarity, 32);
   assert.equal(gloves.affixes[0].greater, true);
 });
-test('Icy Veins imports a single labelled gear table and never merges variant tables', () => {
+void test('Icy Veins imports a single labelled gear table and never merges variant tables', () => {
   globalThis.DOMParser = TestDOMParser as unknown as typeof DOMParser;
   const table = (slot: string, stat: string) =>
     `<table><tr><th>Slot</th><th>Affix Priority</th></tr><tr><td>${slot}</td><td><ul><li>${stat}</li></ul></td></tr></table>`;
@@ -2331,7 +2348,7 @@ test('Icy Veins imports a single labelled gear table and never merges variant ta
   );
 });
 
-test('supplied Mobalytics build compiles within the native rule limit', () => {
+void test('supplied Mobalytics build compiles within the native rule limit', () => {
   const { build } = parseImport(
     mobalyticsFixture,
     'https://mobalytics.gg/diablo-4/builds/druid-screamheart-lightning-god',
@@ -2342,7 +2359,7 @@ test('supplied Mobalytics build compiles within the native rule limit', () => {
   assert.ok(validatedCode(c.filter));
 });
 
-test('explicit variant selection overrides the original Mobalytics URL state', () => {
+void test('explicit variant selection overrides the original Mobalytics URL state', () => {
   const ids = mobalyticsFixture.buildVariants.values.map((v) => v.id);
   const url =
     'https://mobalytics.gg/diablo-4/builds/druid-screamheart-lightning-god?ws-test=activeVariantId,' +
@@ -2354,7 +2371,7 @@ test('explicit variant selection overrides the original Mobalytics URL state', (
   );
 });
 
-test('reimporting a source does not mutate or duplicate its original notes', () => {
+void test('reimporting a source does not mutate or duplicate its original notes', () => {
   const source = {
     name: 'Repeat import',
     className: 'Druid',
@@ -2376,7 +2393,7 @@ test('reimporting a source does not mutate or duplicate its original notes', () 
   assert.deepEqual(source, before);
   assert.deepEqual(first.equipment[0].notes, second.equipment[0].notes);
 });
-test('duplicate source equipment slots are rejected instead of merging variants', () => {
+void test('duplicate source equipment slots are rejected instead of merging variants', () => {
   assert.throws(
     () =>
       normalize(
@@ -2394,7 +2411,7 @@ test('duplicate source equipment slots are rejected instead of merging variants'
     /multiple equipment rows for Helm/,
   );
 });
-test('enhanced native duplicates preserve their Greater state regardless of source order', () => {
+void test('enhanced native duplicates preserve their Greater state regardless of source order', () => {
   for (const names of [
     ['1829586', '2602164'],
     ['2602164', '1829586'],
@@ -2418,7 +2435,7 @@ test('enhanced native duplicates preserve their Greater state regardless of sour
     assert.equal(ring.affixes[0].greater, true);
   }
 });
-test('overflow source affixes preserve Greater information for review', () => {
+void test('overflow source affixes preserve Greater information for review', () => {
   const names = [
     'Maximum Life',
     'Armor',
@@ -2446,7 +2463,7 @@ test('overflow source affixes preserve Greater information for review', () => {
   assert.ok(compile(b).errors.length);
 });
 
-test('variants preserve individual edits and active identity across backup reloads', () => {
+void test('variants preserve individual edits and active identity across backup reloads', () => {
   const { build } = importWithVariants(
     maxrollFixture,
     'https://maxroll.gg/d4/planner/ydgfxw0h',
@@ -2465,7 +2482,7 @@ test('variants preserve individual edits and active identity across backup reloa
   assert.equal(switchVariant(restored, other.id).name, 'Edited Starter');
   assert.ok(restored.variants!.entries.every((v) => !v.build?.variants));
 });
-test('source variant labels and HTML workspaces are retained without exposing single-variant UI', () => {
+void test('source variant labels and HTML workspaces are retained without exposing single-variant UI', () => {
   const html =
     '<script>window.__PRELOADED_STATE__ = ' +
     JSON.stringify(mobalyticsFixture) +
@@ -2481,15 +2498,15 @@ test('source variant labels and HTML workspaces are retained without exposing si
     undefined,
   );
 });
-test('disabled equipment remains disabled when saved builds reload', () => {
+void test('disabled equipment remains disabled when saved builds reload', () => {
   const b = newBuild('Necromancer');
   b.equipment[0].enabled = false;
   assert.equal(parseConfig(JSON.stringify(b)).equipment[0].enabled, false);
 });
 
-test('GA preference boosts softer presets without rejecting a non-GA target', () => {
+void test('GA preference boosts softer presets without rejecting a non-GA target', () => {
   for (const name of ['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot']) {
-    let b = preset(newBuild('Necromancer'), name);
+    const b = preset(newBuild('Necromancer'), name);
     b.protectGA = false;
     b.protectCodex = false;
     const s = b.equipment[0];
@@ -2522,7 +2539,7 @@ test('GA preference boosts softer presets without rejecting a non-GA target', ()
   }
 });
 
-test('new blank builds default to Barbarian without changing import class detection', () => {
+void test('new blank builds default to Barbarian without changing import class detection', () => {
   assert.equal(newBuild().class, 'Barbarian');
   assert.ok(
     newBuild().equipment.some((s) => s.slot === 'Two-handed bludgeoning'),
@@ -2536,7 +2553,7 @@ test('new blank builds default to Barbarian without changing import class detect
   );
 });
 
-test('Best-in-Slot accepts an exact Unique Charm without inventing base affixes', () => {
+void test('Best-in-Slot accepts an exact Unique Charm without inventing base affixes', () => {
   const imported = parseImport(
     maxrollFixture,
     'https://maxroll.gg/d4/planner/ydgfxw0h',
@@ -2556,7 +2573,7 @@ test('Best-in-Slot accepts an exact Unique Charm without inventing base affixes'
   assert.ok(result.filter.rules.some((r) => r.name.includes('Charm 6')));
 });
 
-test('Drop samples use a single rarity and at most four desired affixes', () => {
+void test('Drop samples use a single rarity and at most four desired affixes', () => {
   const slot = setup().equipment[0];
   slot.rarity = 48;
   slot.affixes.push({ id: find('Movement Speed'), greater: true });
@@ -2568,7 +2585,7 @@ test('Drop samples use a single rarity and at most four desired affixes', () => 
   assert.equal(targetSample(slot).rarity, 8);
 });
 
-test('Every Mobalytics variant and preset either round-trips or reports native rule capacity', () => {
+void test('Every Mobalytics variant and preset either round-trips or reports native rule capacity', () => {
   const imported = importWithVariants(
     mobalyticsFixture,
     'https://mobalytics.gg/diablo-4/builds/druid-screamheart-lightning-god',
@@ -2599,7 +2616,7 @@ test('Every Mobalytics variant and preset either round-trips or reports native r
   }
 });
 
-test('Icy Veins uses source table labels and persists separate table variants', () => {
+void test('Icy Veins uses source table labels and persists separate table variants', () => {
   globalThis.DOMParser = TestDOMParser as unknown as typeof DOMParser;
   const table = (caption: string, slot: string) =>
     `<table><caption>${caption}</caption><tr><th>Slot</th><th>Affix Priority</th></tr><tr><td>${slot}</td><td>Maximum Life</td></tr></table>`;
@@ -2617,7 +2634,7 @@ test('Icy Veins uses source table labels and persists separate table variants', 
   assert.equal(second.equipment.find((s) => s.enabled)!.slot, 'Boots');
 });
 
-test('D4Builds pairs reordered gear by slot and classifies icons after the GA icon', () => {
+void test('D4Builds pairs reordered gear by slot and classifies icons after the GA icon', () => {
   globalThis.DOMParser = TestDOMParser as unknown as typeof DOMParser;
   const item = (slot: string, name: string) =>
     `<div class="builder__gear__info"><div class="builder__gear__name builder__gear__name--unique">${name}</div><div class="builder__gear__slot">${slot}</div></div>`;
@@ -2664,7 +2681,7 @@ test('D4Builds pairs reordered gear by slot and classifies icons after the GA ic
   );
 });
 
-test('D4Builds preserves labelled secondary stats as notes without requiring them', () => {
+void test('D4Builds preserves labelled secondary stats as notes without requiring them', () => {
   globalThis.DOMParser = TestDOMParser as unknown as typeof DOMParser;
   const stat = (name: string, kind: string) =>
     `<div class="builder__stat"><img class="${kind}"><div class="stat__dropdown filled druid"><button class="dropdown__button"><span>${name}</span></button></div></div>`;
@@ -2681,7 +2698,7 @@ test('D4Builds preserves labelled secondary stats as notes without requiring the
   assert.ok(helm.notes?.some((n) => n === 'Masterworking: Willpower'));
 });
 
-test('Equivalent GA targets across disjoint slots fit without changing requirements', () => {
+void test('Equivalent GA targets across disjoint slots fit without changing requirements', () => {
   const b = setup();
   for (const s of b.equipment.filter((s) => !/Charm|Seal/.test(s.slot))) {
     s.affixes = structuredClone(b.equipment[0].affixes);
@@ -2695,7 +2712,7 @@ test('Equivalent GA targets across disjoint slots fit without changing requireme
   assert.ok(small.filter.rules.length <= 25);
 });
 
-test('Optimization preserves winning visibility and color across all source variants and presets', () => {
+void test('Optimization preserves winning visibility and color across all source variants and presets', () => {
   const report: object[] = [];
   let comparisons = 0;
   const imported = importWithVariants(
@@ -2778,7 +2795,7 @@ test('Optimization preserves winning visibility and color across all source vari
   );
 });
 
-test('Optimizer preserves overlaps, canonicalizes conditions, and merges only safe alternatives', () => {
+void test('Optimizer preserves overlaps, canonicalizes conditions, and merges only safe alternatives', () => {
   const c = (type: number, ids: number[] = [], value1?: number) => ({
     type,
     ids,
@@ -2839,7 +2856,7 @@ test('Optimizer preserves overlaps, canonicalizes conditions, and merges only sa
   );
 });
 
-test('Rarity color themes do not override the preferred GA highlight', () => {
+void test('Rarity color themes do not override the preferred GA highlight', () => {
   const b = preset(setup(), 'Loose');
   const slot = b.equipment[0];
   const item = uniques.find((u) => u.typeId === slot.typeIds[0] && !u.mythic)!;
@@ -2857,7 +2874,7 @@ test('Rarity color themes do not override the preferred GA highlight', () => {
   assert.ok(preferred.every((r) => r.color === 0xffffffff));
 });
 
-test('Retribution variants retain source requirements, powers and Mythic quality', () => {
+void test('Retribution variants retain source requirements, powers and Mythic quality', () => {
   const payload = JSON.parse(
     readFileSync('tests/fixtures/maxroll-shield-of-retribution.json', 'utf8'),
   );
@@ -2876,17 +2893,14 @@ test('Retribution variants retain source requirements, powers and Mythic quality
     assert.ok(entry.build);
     assert.equal(entry.build.equipment.filter((s) => s.enabled).length, 17);
     const unresolved = entry.build.equipment.flatMap((s) => s.unresolved);
-    assert.ok(unresolved.length > 0);
-    assert.ok(
-      unresolved.every((s) =>
-        s.startsWith('Source lists more than four base affixes'),
-      ),
-    );
+    assert.deepEqual(unresolved, []);
     assert.ok(
       entry.build.equipment.some((s) => s.affixes.some((a) => a.greater)),
     );
     assert.ok(entry.build.equipment.some((s) => s.aspectId));
-    assert.ok(entry.build.equipment.every((s) => s.affixes.length <= 4));
+    assert.ok(
+      entry.build.equipment.some((s) => s.alternatives && s.affixes.length > 4),
+    );
     for (const name of [
       'Loose',
       'Upgrade Hunting',
@@ -2894,12 +2908,24 @@ test('Retribution variants retain source requirements, powers and Mythic quality
       'Best-in-Slot',
     ]) {
       const compiled = compile(preset(entry.build, name));
-      assert.ok(
-        compiled.errors.some((e) =>
-          e.includes('review unresolved imported requirements'),
-        ),
-      );
-      assert.equal(compiled.filter.rules.length, 0);
+      if (entry.name === 'Starter' && name === 'Best-in-Slot') {
+        assert.deepEqual(
+          compiled.errors,
+          [3, 4, 6].map(
+            (n) =>
+              'Charm ' +
+              n +
+              ': choose a specific Unique, or a charm set with desired affixes, for Best-in-Slot.',
+          ),
+        );
+        assert.equal(compiled.filter.rules.length, 0);
+      } else {
+        assert.deepEqual(compiled.errors, []);
+        assert.deepEqual(
+          decode(validatedCode(compiled.filter)),
+          compiled.filter,
+        );
+      }
     }
   }
   const starter = switchVariant(result.build, '0');
@@ -2929,7 +2955,7 @@ test('Retribution variants retain source requirements, powers and Mythic quality
   );
 });
 
-test('Herald upgrade stays visible in Endgame without the preferred Strength GA', () => {
+void test('Herald upgrade stays visible in Endgame without the preferred Strength GA', () => {
   const initial = newBuild('Paladin');
   initial.equipment.forEach((s) => (s.enabled = false));
   const shield = initial.equipment.find((s) => s.slot === 'Off-hand')!;
@@ -2989,7 +3015,7 @@ test('Herald upgrade stays visible in Endgame without the preferred Strength GA'
   }
 });
 
-test('Export rejects the impossible shield requirement from the reported filter', () => {
+void test('Export rejects the impossible shield requirement from the reported filter', () => {
   const old = decode(
     'CmwKFDQgYWZmaXhlcyAtIE9mZi1oYW5kEAIdiv/1/yIECAEgMCIECAIgBCIGCAQgATABIgcIBRVy0QYAIhUIBhXC6hsAGgoNwuobABXC6hsAIAIiDggHFWNuHQAVzuobACACIgcICBVLuyUAKAE=',
   );
@@ -2999,7 +3025,7 @@ test('Export rejects the impossible shield requirement from the reported filter'
   assert.throws(() => validatedCode(old), /impossible affix requirements/);
 });
 
-test('Live Maxroll regression snapshots isolate all source profiles and retain unresolved source data', () => {
+void test('Maxroll snapshots isolate all profiles and retain complete candidate pools', () => {
   for (const name of [
     'shield-charge-paladin-guide',
     'shield-of-retribution-paladin-guide',
@@ -3021,15 +3047,22 @@ test('Live Maxroll regression snapshots isolate all source profiles and retain u
     for (const entry of build.variants!.entries) {
       assert.ok(entry.build, entry.name);
       assert.ok(entry.build.equipment.filter((s) => s.enabled).length >= 16);
-      assert.ok(
-        entry.build.equipment
-          .flatMap((s) => s.unresolved)
-          .every((s) => s.startsWith('Source lists more than four')),
+      assert.deepEqual(
+        entry.build.equipment.flatMap((s) => s.unresolved),
+        [],
         entry.name,
       );
       for (const p of ['Loose', 'Upgrade Hunting', 'Endgame', 'Best-in-Slot']) {
         const c = compile(preset(entry.build, p));
-        if (!c.errors.length) {
+        if (c.errors.length) {
+          assert.equal(p, 'Best-in-Slot');
+          assert.ok(
+            c.errors.every((e) =>
+              /^Charm \d: choose a specific Unique/.test(e),
+            ),
+          );
+          assert.equal(c.filter.rules.length, 0);
+        } else {
           validatedCode(c.filter);
           for (const r of c.filter.rules)
             for (const a of r.conditions)
@@ -3045,7 +3078,7 @@ test('Live Maxroll regression snapshots isolate all source profiles and retain u
   }
 });
 
-test('Automatic rule budgeting removes only optional GA colors, preserving visibility', () => {
+void test('Automatic rule budgeting removes only optional GA colors, preserving visibility', () => {
   const payload = JSON.parse(
     readFileSync('tests/fixtures/apocalypse-warlock-guide.json', 'utf8'),
   );
@@ -3081,7 +3114,7 @@ test('Automatic rule budgeting removes only optional GA colors, preserving visib
   }
 });
 
-test('Ordinary native stat aliases do not fabricate Greater Affix state', () => {
+void test('Ordinary native stat aliases do not fabricate Greater Affix state', () => {
   for (const greater of [false, true]) {
     const b = normalize(
       {
@@ -3098,7 +3131,7 @@ test('Ordinary native stat aliases do not fabricate Greater Affix state', () => 
   }
 });
 
-test('Crafted-stat review retains notes and never requires crafted additions on drops', () => {
+void test('Crafted-stat review retains notes and never requires crafted additions on drops', () => {
   const b = setup();
   b.equipment.forEach((s, i) => (s.enabled = i === 0));
   const slot = b.equipment[0];
@@ -3132,7 +3165,7 @@ test('Crafted-stat review retains notes and never requires crafted additions on 
   assert.ok(slot.notes!.some((n) => n.includes('Armor (Greater Affix)')));
 });
 
-test('Reviewed duplicate affixes preserve requirements and merge explicit GA state', () => {
+void test('Reviewed duplicate affixes preserve requirements and merge explicit GA state', () => {
   const slot = setup().equipment[0];
   const selected = slot.affixes[0];
   selected.mode = 'required';
@@ -3150,7 +3183,7 @@ test('Reviewed duplicate affixes preserve requirements and merge explicit GA sta
   assert.equal(slot.affixes[0].greater, true);
 });
 
-test('Optimizer removes weaker checks within a rule without changing outcomes', () => {
+void test('Optimizer removes weaker checks within a rule without changing outcomes', () => {
   const raw: Rule[] = [
     {
       name: 'Target',
@@ -3192,7 +3225,7 @@ test('Optimizer removes weaker checks within a rule without changing outcomes', 
       }
 });
 
-test('Provider aliases preserve native identity and exact Runeword weapon variants', () => {
+void test('Provider aliases preserve native identity and exact Runeword weapon variants', () => {
   assert.equal(
     findAffix('Primary Core Stat', 'Helm', 'Warlock')?.name,
     'Willpower',
@@ -3231,7 +3264,7 @@ test('Provider aliases preserve native identity and exact Runeword weapon varian
   assert.equal(nativeAffix('2684307')?.secondary, 'Set contribution');
 });
 
-test('Nine requested build snapshots preserve class, named variants, mythic flags, and file imports', () => {
+void test('Nine requested build snapshots preserve class, named variants, mythic flags, and file imports', () => {
   const cases = [
     ['maxroll', 'blazing-scream-warlock-guide', 'Warlock', 5],
     ['maxroll', 'shield-of-retribution-paladin-guide', 'Paladin', 4],
@@ -3270,7 +3303,12 @@ test('Nine requested build snapshots preserve class, named variants, mythic flag
       assert.ok(e.build, e.name);
       switched = switchVariant(switched, e.id);
       assert.deepEqual(switched.equipment, e.build!.equipment);
-      assert.ok(switched.equipment.every((s) => s.affixes.length <= 4));
+      for (const s of switched.equipment) {
+        assert.deepEqual(s.unresolved, [], e.name + ' ' + s.slot);
+        assert.ok(s.affixes.length <= 15);
+        assert.ok(s.minimum <= rollLimit(s));
+        if (s.affixes.length > rollLimit(s)) assert.equal(s.alternatives, true);
+      }
       const source = parseImport(payload, sourceUrl, e.id).parsed;
       for (const row of source.rows.filter((r) => r.mythic && r.unique)) {
         const unique = findUnique(row.unique!, /charm|seal/i.test(row.slot));
@@ -3309,7 +3347,7 @@ test('Nine requested build snapshots preserve class, named variants, mythic flag
   }
 });
 
-test('Validated Mobalytics progression variants highlight targets and preserve utility drops', () => {
+void test('Validated Mobalytics progression variants highlight targets and preserve utility drops', () => {
   for (const [slug, names] of [
     ['blazing-scream-warlock-endgame-build', ['Endgame', 'Midgame', 'Starter']],
     [

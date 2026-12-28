@@ -4,20 +4,25 @@ import { Star, Shield } from 'lucide-react';
 import catalog from '@/data/item-details.json';
 import { findAffix } from '@/importers/shared';
 import type { Equipment } from '@/types/index';
-export const itemReference = (name: string) =>
-  catalog.find(
-    (x) =>
-      x.name.toLowerCase().replace(/[’']/g, '') ===
-      name.toLowerCase().replace(/[’']/g, ''),
-  );
+const itemKey = (name: string) => name.toLowerCase().replace(/[’']/g, '');
+const byName = new Map<string, (typeof catalog)[number]>();
+for (const item of catalog) {
+  const key = itemKey(item.name);
+  if (!byName.has(key)) byName.set(key, item);
+}
+export const itemReference = (name: string) => byName.get(itemKey(name));
 export function ItemArt({ name, size = 44 }: { name: string; size?: number }) {
-  const entry = itemReference(name);
+  return <ItemIcon key={name} name={name} size={size} />;
+}
+function ItemIcon({ name, size }: { name: string; size: number }) {
+  const icon = itemReference(name)?.icon;
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [name]);
-  return entry?.icon && !failed ? (
+  return icon && !failed ? (
+    // The portable server has no Next image service. Load fixed-size icons lazily with a local fallback.
+    // oxlint-disable-next-line next/no-img-element
     <img
       className="item-art"
-      src={entry.icon}
+      src={icon}
       alt={name}
       width={size}
       height={size}
@@ -31,29 +36,36 @@ export function ItemArt({ name, size = 44 }: { name: string; size?: number }) {
 }
 type Detail = { stats: string[]; effects: string[]; source: string };
 const cache = new Map<string, Detail>();
-export function ItemDetails({
-  name,
-  slot,
-  characterClass,
-  onChange,
-}: {
+type ItemDetailProps = {
   name: string;
   slot: Equipment;
   characterClass: string;
   onChange: (p: Partial<Equipment>) => void;
-}) {
+};
+export function ItemDetails({ name, ...props }: ItemDetailProps) {
   const entry = itemReference(name);
-  const [detail, setDetail] = useState<Detail | null>(null),
+  if (!entry)
+    return (
+      <p className="fine">
+        Full tooltip unavailable for this catalog entry. You can still target
+        its native item ID and add known affixes.
+      </p>
+    );
+  return <ItemFacts key={entry.id} entry={entry} {...props} />;
+}
+function ItemFacts({
+  entry,
+  slot,
+  characterClass,
+  onChange,
+}: Omit<ItemDetailProps, 'name'> & {
+  entry: (typeof catalog)[number];
+}) {
+  const [detail, setDetail] = useState(() => cache.get(entry.name)),
     [error, setError] = useState(''),
     [retry, setRetry] = useState(0);
   useEffect(() => {
-    setError('');
-    setDetail(null);
-    if (!entry) return;
-    if (cache.has(entry.name)) {
-      setDetail(cache.get(entry.name)!);
-      return;
-    }
+    if (detail) return;
     const ac = new AbortController();
     fetch('/api/item?name=' + encodeURIComponent(entry.name), {
       signal: ac.signal,
@@ -73,14 +85,7 @@ export function ItemDetails({
         if (e.name !== 'AbortError') setError(e.message);
       });
     return () => ac.abort();
-  }, [entry?.name, retry]);
-  if (!entry)
-    return (
-      <p className="fine">
-        Full tooltip unavailable for this catalog entry. You can still target
-        its native item ID and add known affixes.
-      </p>
-    );
+  }, [entry.name, retry, detail]);
   return (
     <div className="item-facts">
       <div className="item-detail-title">
@@ -91,12 +96,18 @@ export function ItemDetails({
       </div>
       {error ? (
         <p className="warning">
-          {error} <button onClick={() => setRetry((n) => n + 1)}>Retry</button>
+          {error}{' '}
+          <button
+            onClick={() => {
+              setError('');
+              setRetry((n) => n + 1);
+            }}
+          >
+            Retry
+          </button>
         </p>
       ) : !detail ? (
-        <p className="fine" role="status">
-          Reading item details…
-        </p>
+        <output className="fine block">Reading item details…</output>
       ) : (
         <>
           <p className="fine">
@@ -113,7 +124,7 @@ export function ItemDetails({
                     : 'Intelligence'
               : stat;
             const affix = findAffix(
-              core.replace(/^[+\d.,%\s\[\]–-]+/, ''),
+              core.replace(/^[+\d.,%\s[\]–-]+/, ''),
               slot.slot,
               characterClass,
             );

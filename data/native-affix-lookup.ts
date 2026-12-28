@@ -1,4 +1,5 @@
 import records from './native-affixes.json';
+import season from './current-season.json';
 import tempering from './native-tempering.json';
 import secondary from './native-secondary.json';
 
@@ -11,7 +12,7 @@ type NativeAffix = {
   attributes: (string | number | null)[][];
 };
 const byId = new Map<number, NativeAffix>(
-  Object.entries(records).map(([id, value]) => [
+  Object.entries({ ...records, ...season.nativeAffixes }).map(([id, value]) => [
     Number(id),
     { ...value, id: Number(id) },
   ]),
