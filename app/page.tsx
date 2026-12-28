@@ -2036,6 +2036,11 @@ export default function Home() {
               code={result.code}
               skipped={result.partial?.skipped}
             />
+            <p className="game-advice">
+              Diablo IV may reject import codes. Use{' '}
+              <strong>Save rule list</strong> to enter the rules manually in a
+              new filter. Keep your original filter.
+            </p>
             <div className="result-tools">
               <button
                 className="gold"
@@ -2054,26 +2059,25 @@ export default function Home() {
                 </span>
               </button>
               <button
-                onClick={() => download(build.name + '.txt', result.code)}
-              >
-                <Download size={17} /> Save code
-              </button>
-              <button
                 onClick={() =>
                   download(
                     build.name + '-rules.txt',
-                    manualRules(build.name, result.rules, !!result.partial),
+                    manualRules(
+                      build.name,
+                      result.rules,
+                      result.partial?.skipped ?? [],
+                    ),
                   )
                 }
               >
                 <Download size={17} /> Save rule list
               </button>
+              <button
+                onClick={() => download(build.name + '.txt', result.code)}
+              >
+                <Download size={17} /> Save code
+              </button>
             </div>
-            <p className="game-advice">
-              If Diablo IV rejects the code, use <strong>Save rule list</strong>{' '}
-              and enter the rules in order. Keep your original filter while
-              testing.
-            </p>
             <div className="import-path">
               <ol aria-label="Import in Diablo IV">
                 <li>Diablo IV</li>

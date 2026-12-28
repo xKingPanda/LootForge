@@ -402,6 +402,36 @@ void test('archive recovery requires a matching public guide and leaves other bu
   assert.equal(archivedGuide(link.replace('.gg', '.gg.invalid')), undefined);
   assert.equal(archivedGuide('bad'), undefined);
 });
+void test('manual partial export names skipped slots and keeps the decoded ring threshold', () => {
+  const base = newBuild('Necromancer');
+  const ring = base.equipment.find((s) => s.slot === 'Ring 1')!;
+  ring.affixes = ['Intelligence', 'Maximum Life'].map((name) => ({
+    id: affixes.find((a) => a.name === name)!.id,
+    greater: false,
+  }));
+  const build = applyStage(base, 'gaps', 'show');
+  for (const slot of build.equipment) {
+    if (slot.slot === 'Helm' || slot.slot === 'Boots') {
+      slot.enabled = true;
+      slot.unresolved = ['Unknown planner stat'];
+    }
+  }
+  assert.ok(compile(build).errors.length);
+  const partial = partialHighlights(build);
+  assert.ok(partial);
+  const rules = decode(validatedCode(partial.filter)).rules;
+  const list = manualRules(build.name, rules, partial.skipped);
+  assert.match(list, /Partial highlights/);
+  assert.match(list, /^Skipped slots · Helm, Boots$/m);
+  assert.match(list, /Match at least 2 of: Intelligence, Maximum Life/);
+  assert.ok(rules.every((r) => r.visibility !== 3));
+  assert.doesNotMatch(list, /\| Hide/);
+  const hit = { ...targetSample(ring), greater: [] };
+  assert.equal(previewDrop(rules, hit).appearance, 'Highlighted');
+  const miss = { ...hit, affixes: hit.affixes.slice(0, 1) };
+  assert.equal(previewDrop(rules, miss).appearance, 'Show normally');
+});
+
 void test('manual setup preserves order, highlight colors, Greater stats and Hide', () => {
   const list = manualRules(
     'Build',
@@ -422,8 +452,11 @@ void test('manual setup preserves order, highlight colors, Greater stats and Hid
       },
       { name: 'Other', enabled: true, visibility: 3, conditions: [] },
     ],
-    false,
+    [],
   );
+  assert.doesNotMatch(list, /Partial highlights|Skipped slots/);
+  assert.match(list, /First match wins/);
+  assert.match(list, /Hide is experimental/);
   assert.ok(list.includes('1. Helmet | Highlight #001234'));
   assert.ok(list.includes('★ Greater ' + affixes[0].name));
   assert.ok(list.indexOf('2. Other | Hide') > list.indexOf('1. Helmet'));

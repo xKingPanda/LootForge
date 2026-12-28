@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0-rc.3 (unpublished)
+
+- Use **Save rule list** beside the copy button when Diablo IV rejects a code. Partial downloads name the slots they skipped. The file explains rule order and flags experimental Hide rules. [#15](https://github.com/xKingPanda/LootForge/issues/15)
+
 ## 0.9.0-rc.2 (unpublished)
 
 - Check catalog structure and package metadata in CI. Document supported guides, season changes and rollback.

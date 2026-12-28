@@ -1,10 +1,22 @@
+import { currentSeason } from '../data/index';
 import { explain } from './explain';
 import type { Rule } from '../types/index';
-export function manualRules(name: string, rules: Rule[], partial: boolean) {
+export function manualRules(
+  name: string,
+  rules: readonly Rule[],
+  skipped: readonly string[],
+) {
   return (
     [
-      name + ' | Season 16' + (partial ? ' | Partial highlights' : ''),
-      'Create a new filter. Enter rules in order. First match wins. Check highlights before enabling Hide.',
+      name +
+        ' | ' +
+        currentSeason +
+        (skipped.length ? ' | Partial highlights' : ''),
+      ...(skipped.length ? ['Skipped slots · ' + skipped.join(', ')] : []),
+      'Keep your original filter. Create a new filter and enter each rule in order with all its conditions. First match wins.',
+      rules.some((r) => r.visibility === 3)
+        ? 'Hide is experimental. Leave Hide rules disabled during play.'
+        : 'No Hide rules. Keep unmatched items visible.',
       ...rules.map((r, i) => {
         const action =
           r.visibility === 3
