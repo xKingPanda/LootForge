@@ -114,11 +114,10 @@ function namedPicks(plan: Plan, targets: Equipment[]) {
         const first = hits[0];
         if (!first) continue;
         const source =
-          watched || (build.journey && namedOnly(item))
-            ? build.journey?.linked
-            : build.journey && !build.journey.starter
-              ? 'Loot Forge'
-              : build.variant;
+          build.journey &&
+          (watched || !build.journey.starter || namedOnly(item))
+            ? build.journey.linked
+            : build.variant;
         picks.push({
           name,
           slot: item.slot,

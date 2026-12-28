@@ -3,6 +3,7 @@ import test from 'node:test';
 import { applyStage, hasTarget } from '../data/index';
 import { decode, validatedCode } from '../filter/codec';
 import { compile } from '../filter/compiler';
+import { firstFilter } from '../filter/first-filter';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
 import { seasonStart, suggestSeasonStart } from '../filter/season-start';
@@ -157,6 +158,11 @@ void test('Loot Forge suggestions require selected compatible bases and keep the
   assert.throws(() => suggestSeasonStart(b, []));
   assert.throws(() => suggestSeasonStart(b, ['Charm 1']));
   const next = suggestSeasonStart(b, ['Boots']);
+  const preview = firstFilter(next);
+  if ('error' in preview) assert.fail(preview.error);
+  assert.ok(preview.named.some((item) => item.slot !== 'Boots'));
+  for (const pick of preview.named)
+    assert.equal(pick.source, next.journey!.linked, pick.name);
   assert.deepEqual(b, original);
   const boots = next.equipment.find((s) => s.slot === 'Boots')!;
   assert.deepEqual(boots.specificIds, []);
