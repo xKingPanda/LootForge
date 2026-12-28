@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0-rc.16 (unpublished)
+
+- Selecting a compatible Starter profile now keeps the same linked goals as **Starting fresh**. The Copy button names the active profile.
+
 ## 0.9.0-rc.15 (unpublished)
 
 - Open **Where to farm** from a build or copied filter. See boss locations, costs and the targets they share.

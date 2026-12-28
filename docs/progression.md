@@ -2,7 +2,7 @@
 
 ## Start a season from a linked build
 
-Choose **Starting fresh** on a new import when offered. With a compatible Starter or Leveling profile, the early gear provides the ordinary stat targets. The linked setup supplies named goals such as Penitent Greaves. If you prefer to hunt the linked gear immediately, choose **Use linked setup**.
+Choose **Starting fresh** or select the matching Starter or Leveling profile. Both use the guide’s early stats and keep linked targets such as Penitent Greaves. Existing profiles keep your edits. Choose **Use linked setup** to hunt the linked gear immediately.
 
 If the guide lacks a clear early setup, review each suggested base and its stats. Choose **Use selected gear** to create a separate starting profile. Suggestions come from Loot Forge. The guide author’s profiles remain selectable.
 

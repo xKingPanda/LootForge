@@ -1,5 +1,12 @@
 import type { Build } from '@/types/index';
 
+export function copyLabel(build: Build) {
+  const profile = build.variants?.entries.find(
+    (v) => v.id === build.variants?.activeId,
+  )?.name;
+  return profile ? 'Copy ' + profile + ' filter' : 'Copy filter';
+}
+
 export function guideTitle(build: Build) {
   const suffix = build.variants?.entries.find((v) =>
     build.name.endsWith(' ' + v.name),

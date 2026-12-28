@@ -20,7 +20,7 @@ import {
 import { checklistStatus } from '@/storage/manual-progress';
 import type { Build } from '@/types/index';
 import { EtchedGear } from './etched-gear';
-import { guideTitle, strictness } from './guide-labels';
+import { copyLabel, guideTitle, strictness } from './guide-labels';
 
 type Profile = NonNullable<Build['variants']>['entries'][number];
 type Props = {
@@ -450,7 +450,9 @@ export function QuickFilter({
                   aria-describedby="copy-scope"
                 >
                   <Copy size={17} />
-                  {check.plan.partial ? 'Copy partial filter' : 'Copy filter'}
+                  {check.plan.partial
+                    ? 'Copy partial filter'
+                    : copyLabel(build)}
                 </button>
                 <button
                   onClick={onSetup}

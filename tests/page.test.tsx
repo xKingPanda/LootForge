@@ -156,6 +156,74 @@ function homeFixture() {
   return { window, storage };
 }
 
+void test('Starter keeps the same linked drops through quick setup, Profile and the editor', async () => {
+  const original = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test').build,
+    'starter',
+  );
+  const routes = ['Starting fresh', 'Profile', 'Editor'];
+  const exports = [];
+  for (const route of routes) {
+    const { window, storage } = homeFixture();
+    storage.set(
+      'sanctum.current',
+      JSON.stringify({
+        build: original,
+        baseline: original,
+        quick: route !== 'Editor',
+        choosing: true,
+      }),
+    );
+    const root = createRoot(document.getElementById('root')!);
+    try {
+      await act(async () => root.render(<Home />));
+      if (route === 'Starting fresh') {
+        await act(async () => {
+          document
+            .querySelector<HTMLButtonElement>('[aria-label="Starting fresh"]')!
+            .click();
+        });
+      } else if (route === 'Profile') {
+        const select =
+          document.querySelector<HTMLSelectElement>('#quick-profile')!;
+        await act(async () => {
+          Array.from(select.options).find(
+            (o) => o.textContent === 'Starter',
+          )!.selected = true;
+          select.dispatchEvent(new window.Event('change', { bubbles: true }));
+        });
+      } else {
+        for (const name of ['Midgame', 'Starter']) {
+          await act(async () => {
+            Array.from(
+              document.querySelectorAll<HTMLButtonElement>(
+                '.variant-controls button',
+              ),
+            )
+              .find((b) => b.textContent?.trim() === name)!
+              .click();
+          });
+        }
+      }
+      const current = JSON.parse(storage.get('sanctum.current')!).build;
+      assert.equal(current.variant, 'Starter', route);
+      assert.equal(current.journey?.linked, 'Endgame', route);
+      assert.equal(
+        document
+          .querySelector('.quick-actions .gold, .compact-summary .primary')
+          ?.textContent?.trim(),
+        'Copy Starter filter',
+      );
+      const result = compile(current);
+      assert.deepEqual(result.errors, []);
+      exports.push(validatedCode(result.filter));
+    } finally {
+      await act(async () => root.unmount());
+    }
+  }
+  assert.equal(new Set(exports).size, 1);
+});
+
 void test('Saved builds resumes the upgraded filter and its undo after switching and restarting', async () => {
   const { window, storage } = homeFixture();
   const original = applyStage(
@@ -400,7 +468,9 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
           );
           const actions = [...quick.querySelectorAll('button:enabled')];
           assert.ok(
-            actions.some((b) => b.textContent?.trim() === 'Copy filter'),
+            actions.some(
+              (b) => b.textContent?.trim() === 'Copy Midgame filter',
+            ),
           );
           const edit = actions.find(
             (b) => b.textContent?.trim() === 'Open editor',
@@ -603,7 +673,7 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
       },
     });
     try {
-      await click('Copy filter');
+      await click('Copy 🔰 Balanced filter');
       const first = validatedCode(compile(imported).filter);
       assert.deepEqual(writes, [first]);
       assert.equal(readCopiedFilter(imported)?.code, first);
