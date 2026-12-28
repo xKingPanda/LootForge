@@ -155,6 +155,7 @@ void test('a two-rule GA group cannot displace protection or block a one-rule pi
   const helm = b.equipment.find((s) => s.slot === 'Helm')!;
   gloves.priority = 99;
   gloves.minimum = 2;
+  delete helm.watch;
   helm.behavior = 'highlight';
   boots(b).stageOverride = 'starter';
   const basic = compileBasicHighlights(b);
@@ -246,11 +247,7 @@ void test('A watch-only slot stays exact in manual and full filters through stag
       });
       assert.equal(
         other.appearance,
-        visibility === 'hide'
-          ? 'Hidden'
-          : visibility === 'dim'
-            ? 'Highlighted'
-            : 'Show normally',
+        visibility === 'dim' ? 'Highlighted' : 'Show normally',
       );
       if (visibility === 'dim') assert.equal(other.rule?.color, 0xff777777);
       assert.notEqual(

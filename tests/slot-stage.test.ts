@@ -63,7 +63,7 @@ void test('all 36 build and slot combinations survive reload and follow the sele
         }).appearance;
       assert.equal(appearance(local.stats), 'Highlighted');
       assert.notEqual(appearance(local.stats - 1), 'Highlighted');
-      assert.equal(appearance(0), 'Shown');
+      assert.equal(appearance(0), 'Show normally');
       const reset = setSlotStage(saved, 'Helm');
       assert.deepEqual(reset, applyStage(original, global.id, 'hide'));
     }

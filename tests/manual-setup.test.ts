@@ -82,7 +82,7 @@ void test('full manual setup uses the exact optimized export, including its in-g
   }
 });
 
-void test('full manual setup refuses hidden loot even when unmatched gear says Show', () => {
+void test('full manual setup uses safe rules for both legacy strict and saved Hide settings', () => {
   const legacy = {
     ...preset(rings(), 'Best-in-Slot'),
     unmatched: 'show' as const,
@@ -90,8 +90,8 @@ void test('full manual setup refuses hidden loot even when unmatched gear says S
   for (const build of [legacy, rings()]) {
     const result = compile(build);
     assert.deepEqual(result.errors, []);
-    assert.ok(result.filter.rules.some((r) => r.visibility === 3));
-    assert.throws(() => manualSetup(build, null), /hide/i);
+    assert.ok(result.filter.rules.every((r) => r.visibility !== 3));
+    assert.equal(manualSetup(build, null).code, validatedCode(result.filter));
   }
   assert.throws(() => manualSetup(preset(rings(), 'Loose'), 'Ring 1'));
 });

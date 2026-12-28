@@ -3,6 +3,7 @@ import test from 'node:test';
 import { applyStage, newBuild, preset, stages } from '../data/index';
 import { decode, validatedCode } from '../filter/codec';
 import { compile, compileBasicHighlights } from '../filter/compiler';
+import { validatedExport } from '../filter/export-check';
 import { manualRules } from '../filter/manual';
 import { previewDrop } from '../filter/preview';
 import { targetSample } from '../filter/sample';
@@ -95,4 +96,35 @@ void test('a destructive fallback blocks code and manual export in either order'
       /Hide.*regenerate/i,
     );
   }
+});
+
+void test('an earlier Show cannot silently swallow an ordinary counterpart highlight', () => {
+  const b = partialGuide();
+  const item = newBuild('Necromancer').equipment.find(
+    (s) => s.slot === 'Gloves',
+  )!;
+  Object.assign(item, {
+    specificIds: [186283],
+    rarity: 32,
+    enabled: true,
+    action: 2,
+  });
+  b.equipment = [item];
+  const { filter, errors } = compile(b);
+  assert.deepEqual(errors, []);
+  const show: Rule = {
+    name: 'Broad Show',
+    enabled: true,
+    visibility: 0,
+    conditions: [],
+  };
+  assert.doesNotThrow(() => validatedExport(b, filter));
+  assert.throws(
+    () => validatedExport(b, { ...filter, rules: [show, ...filter.rules] }),
+    /ordinary Unique.*Fists of Fate/,
+  );
+  assert.throws(
+    () => validatedExport(b, { ...filter, rules: [show] }),
+    /ordinary Unique/,
+  );
 });

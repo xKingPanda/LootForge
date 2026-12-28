@@ -143,7 +143,10 @@ void test('a retired base never broadens into a generic match or an orphan hide'
   assert.equal(hasGearTarget(b), false);
   assert.deepEqual(setupTargets(b), []);
   assert.throws(() => manualSetup(b, null), /Choose an item/);
-  assert.ok(compile({ ...b, unmatched: 'hide' }).errors.length);
+  assert.deepEqual(
+    compile({ ...b, unmatched: 'hide' }).filter,
+    compile(b).filter,
+  );
   item.behavior = 'only';
   assert.ok(!compile(b).filter.rules.some((r) => r.visibility === 3));
   item.behavior = 'highlight';

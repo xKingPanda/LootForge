@@ -25,7 +25,7 @@ function code(b: Build) {
 }
 
 void test('exact export follows the supplied code even when draft rules differ', () => {
-  const b = fixture();
+  const b = applyStage(fixture(), 'starter', 'dim');
   const firstCode = code(b);
   b.equipment.find((s) => s.slot === 'Ring 1')!.behavior = 'highlight';
   const after = code(b);
@@ -33,7 +33,7 @@ void test('exact export follows the supplied code even when draft rules differ',
     exportSamples(b, value).find((s) => s.slot === 'Ring 2')!.samples;
   const miss = (value: string) =>
     ring(value).find((s) => s.label.startsWith('Legendary'))!;
-  assert.equal(miss(firstCode).appearance, 'Hidden');
+  assert.equal(miss(firstCode).appearance, 'Dimmed');
   assert.equal(miss(after).appearance, 'Shown');
   assert.match(miss(after).first, /^#\d+ · Show other/);
   assert.equal(ring(after)[0].appearance, 'Highlighted');
@@ -55,27 +55,18 @@ void test('a short target can satisfy the overall Greater Affix minimum with an 
   assert.ok(!rows.some((x) => x.label.includes('2 listed stats')));
 });
 
-void test('stage comparison catches one-stat misses, loss of Ancestral eligibility and explicit resets', () => {
+void test('stage changes and explicit resets cannot restore a dormant Hide fallback', () => {
   const b = fixture();
   b.equipment.find((s) => s.slot === 'Ring 1')!.behavior = 'highlight';
   const next = applyStage(b, 'gaps', 'hide');
   next.equipment.find((s) => s.slot === 'Ring 1')!.behavior = 'highlight';
-  const changes = newlyHidden(b, next)!;
+  assert.deepEqual(newlyHidden(b, next), []);
   assert.deepEqual(
-    changes.map((row) => row.slot),
-    ['Helm'],
+    newlyHidden(next, applyStage(next, 'ancestral', 'hide')),
+    [],
   );
-  assert.equal(changes[0].before, 'Highlighted');
-  assert.match(changes[0].example, /1 listed stat/);
-  assert.match(changes[0].first, /^#\d+ · Hide/);
-  const ancestral = applyStage(next, 'ancestral', 'hide');
-  assert.ok(newlyHidden(next, ancestral)?.some((row) => row.slot === 'Helm'));
   delete next.equipment.find((s) => s.slot === 'Ring 1')!.behavior;
-  assert.ok(
-    newlyHidden(b, next)?.some(
-      (row) => row.slot === 'Ring 2' && row.before === 'Shown',
-    ),
-  );
+  assert.deepEqual(newlyHidden(b, next), []);
   assert.deepEqual(newlyHidden(b, applyStage(b, 'gaps', 'show')), []);
   assert.deepEqual(newlyHidden(b, b), []);
 });

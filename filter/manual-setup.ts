@@ -1,8 +1,8 @@
 import { hasTarget } from '../data/index';
 import type { Build, Rule } from '../types/index';
-import { decode, validatedCode } from './codec';
+import { decode } from './codec';
 import { compile, compileBasicHighlights } from './compiler';
-import { comparisonSamples } from './export-check';
+import { comparisonSamples, validatedExport } from './export-check';
 import { isPickupMode } from './pickup';
 import { partialHighlights } from './partial';
 import { matches, type Drop } from './preview';
@@ -47,12 +47,8 @@ export function manualSetup(build: Build, slot: string | null) {
     if (basic.errors.length) throw Error(basic.errors[0]);
     source = basic.filter;
   }
-  const code = validatedCode(source);
+  const code = validatedExport(preview, source);
   const filter = decode(code);
-  if (filter.rules.some((rule) => rule.visibility === 3))
-    throw Error(
-      'This filter contains Hide rules. Choose Show before using all rules.',
-    );
   if (!filter.rules.length) throw Error('There are no rules to enter.');
   return {
     preview,
@@ -103,7 +99,7 @@ export function compactManualSetup(full: ReturnType<typeof manualSetup>) {
     return null;
   let code, compact;
   try {
-    code = validatedCode(basic.filter);
+    code = validatedExport(preview, basic.filter);
     compact = decode(code);
   } catch {
     return null;
