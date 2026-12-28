@@ -4,7 +4,7 @@ export function reviewBehavior(b: Build) {
     (s) =>
       s.enabled && (s.affixes.length || s.specificIds.length || s.minPower),
   );
-  const overlaps: string[] = [];
+  const overlaps: [string, string][] = [];
   for (let i = 0; i < targets.length; i++)
     for (let j = i + 1; j < targets.length; j++) {
       const a = targets[i],
@@ -17,12 +17,7 @@ export function reviewBehavior(b: Build) {
         !a.specificIds.some((id) => z.specificIds.includes(id))
       )
         continue;
-      overlaps.push(
-        a.slot +
-          ' and ' +
-          z.slot +
-          ' can match the same drop. Higher rule priority wins; tied targets use loadout order.',
-      );
+      overlaps.push([a.slot, z.slot]);
     }
   const estimate =
     b.unmatched === 'show'

@@ -35,5 +35,6 @@ export const mobaSeasonAffixes = [
 export const mobaEquivalents: Record<number, number[]> = {
   2560987: [2561250],
   2561098: [2561242],
+  2560917: [2561246],
   2581760: [2581772],
 };

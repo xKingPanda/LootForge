@@ -50,11 +50,16 @@ jobs:
           }
           Expand-Archive -LiteralPath $archive -DestinationPath ..
       - run: node scripts/portable.mjs
-      - run: node scripts/portable-test.mjs
+      - name: Test the extracted Windows archive
+        shell: pwsh
+        run: |
+          Compress-Archive -Path ../Portable/* -DestinationPath ../LootForge.zip
+          Expand-Archive -LiteralPath ../LootForge.zip -DestinationPath ../Extracted
+          node scripts/portable-test.mjs ../Extracted
       - name: Locate the tested package
         id: package
         shell: pwsh
-        run: '"folder=$((Resolve-Path -LiteralPath ../Portable).Path)" >> $env:GITHUB_OUTPUT'
+        run: '"folder=$((Resolve-Path -LiteralPath ../Extracted).Path)" >> $env:GITHUB_OUTPUT'
       - uses: actions/upload-artifact@v7
         with:
           name: LootForge-Windows-x64

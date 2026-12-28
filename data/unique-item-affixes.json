@@ -73,5 +73,65 @@
     "itemIds": [
       2684195
     ]
+  },
+  {
+    "id": 2067826,
+    "name": "Resource Generation (Melted Heart of Selig)",
+    "scope": "gear",
+    "internal": "UBERUNIQUE_ResourceGain_MeltedHeartofSelig",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "UBERUNIQUE_ResourceGain_MeltedHeartofSelig"
+    ],
+    "itemIds": [
+      2646281
+    ]
+  },
+  {
+    "id": 2565012,
+    "name": "All Skill Damage (Seal)",
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Set_Generic_06_AllDamage",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Set_Generic_06_AllDamage"
+    ],
+    "itemIds": [
+      2622267
+    ]
+  },
+  {
+    "id": 2684356,
+    "name": "Experience Bonus (Annihilus)",
+    "scope": "seal",
+    "internal": "S15_Annihilus_ExperienceBonus",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "S15_Annihilus_ExperienceBonus"
+    ],
+    "itemIds": [
+      2684354
+    ]
+  },
+  {
+    "id": 2561284,
+    "name": "All Skill Damage Multiplier (Seal)",
+    "scope": "seal",
+    "internal": "Talisman_SealAffix_Set_Generic_01_AllDamage",
+    "classes": [
+      "All"
+    ],
+    "keys": [
+      "Talisman_SealAffix_Set_Generic_01_AllDamage"
+    ],
+    "itemIds": [
+      2622267
+    ]
   }
 ]

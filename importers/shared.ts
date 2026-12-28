@@ -21,9 +21,16 @@ import {
   uniqueRecords,
   isTwoHandedType,
 } from '../data/index';
-import { aspects, canonicalAspectId } from '../data/aspect-catalog';
+import {
+  aspects,
+  canonicalAspectId,
+  legacyAspects,
+  legacyAspectById,
+  aspectClassAllowed,
+  aspectById,
+  aspectTypes,
+} from '../data/aspect-catalog';
 import { affixWording } from '../data/affix-wording';
-import nativeAspectIds from '../data/aspect-native-ids.json';
 import type { Build } from '../types/index';
 export type ImportedRow = {
   slot: string;
@@ -41,6 +48,7 @@ export type ImportedRow = {
   notes?: string[];
 };
 export type Parsed = {
+  emptyProfile?: boolean;
   candidatePool?: boolean;
   activeVariantId?: string;
   name: string;
@@ -102,6 +110,8 @@ export function findAffix(
       a.classes.includes(characterClass),
   );
   const literalKey = norm(name);
+  if (literalKey === 'lucky-hit-chance' && slot && /^Ring [12]$/.test(slot))
+    return pool.find((a) => a.id === 1829675);
   const literal = pool.filter((a) => affixKeys.get(a)!.name === literalKey);
   if (literal.length === 1) return literal[0];
   if (literalKey === 'talisman-charm-slot-count' && slot === 'Seal')
@@ -218,30 +228,25 @@ export function findUnique(name: string, talisman = false) {
       ) === talisman,
   );
 }
-const aspectNames = new Map(aspects.map((a) => [a, norm(a.name)]));
+const aspectKey = (name: string) =>
+  norm(name).replace(/^of-(.+)-aspect$/, 'aspect-of-$1');
+const retiredNames = new Map(legacyAspects.map((a) => [aspectKey(a.name), a]));
+const aspectNames = new Map(aspects.map((a) => [a, aspectKey(a.name)]));
 export function findAspect(name: string, characterClass: string, id?: number) {
-  const eligible = aspects.filter(
-    (a) =>
-      !a.name.includes('REDESIGN') &&
-      (a.classes === 'All' || a.classes.includes(characterClass)),
-  );
-  if (id !== undefined) {
-    const canonical = canonicalAspectId(id);
-    return eligible.find((a) => a.id === canonical);
-  }
-  const key = norm(name).replace(
-    new RegExp('-' + norm(characterClass) + '$'),
-    '',
+  const eligible = aspects.filter((a) => aspectClassAllowed(a, characterClass));
+  if (id !== undefined)
+    return eligible.find((a) => a.id === canonicalAspectId(id));
+  const key = aspectKey(
+    norm(name).replace(new RegExp('-' + norm(characterClass) + '$'), ''),
   );
   const matches = eligible.filter(
     (a) => aspectNames.get(a) === key || a.source.endsWith('/' + key),
   );
-  const native = matches.filter((a) => nativeAspectIds.includes(a.id));
-  if (native.length === 1) return native[0];
-  // Different native IDs are not interchangeable, even when their labels match.
   return matches.length === 1 ? matches[0] : undefined;
 }
 const slotAliases: Record<string, string> = {
+  'bludgeoning-weapon': 'Two-handed bludgeoning',
+  'slashing-weapon': 'Two-handed slashing',
   helmet: 'Helm',
   chest: 'Chest Armor',
   'chest-armor': 'Chest Armor',
@@ -287,7 +292,7 @@ export function normalize(p: Parsed, url: string): Build {
       ? findUnique(r.unique, /charm|seal/i.test(r.slot))
       : undefined;
     const t = itemTypes.find((t) => t.id === (r.type || u?.typeId));
-    return !!t && isTwoHandedType(t);
+    return norm(r.slot) === 'two-handed-weapon' || (!!t && isTwoHandedType(t));
   });
   b.weaponMode = two ? 'two-handed' : 'one-handed';
   b.equipment = slotsFor(cls || 'Necromancer', b.weaponMode).map((s) => ({
@@ -353,10 +358,21 @@ export function normalize(p: Parsed, url: string): Build {
     const aspectName = s.notes.find((n) => n.startsWith('Aspect: '))?.slice(8);
     if ((aspectName || r.aspectId) && !/Charm|Seal/.test(s.slot)) {
       s.aspectId = findAspect(aspectName || '', b.class, r.aspectId)?.id;
-      if (!s.aspectId)
-        s.unresolved.push(
-          'Aspect mapping needs review: ' + (aspectName || r.aspectId),
-        );
+      if (!s.aspectId) {
+        const archived =
+          r.aspectId !== undefined
+            ? legacyAspectById(r.aspectId)
+            : !aspects.some(
+                (a) => aspectNames.get(a) === aspectKey(aspectName || ''),
+              ) && retiredNames.get(aspectKey(aspectName || ''));
+        if (archived && archived.legacy) {
+          s.notes = s.notes.filter((n) => n !== 'Aspect: ' + aspectName);
+          s.notes.push('Legacy: ' + archived.name);
+        } else
+          s.unresolved.push(
+            'Aspect mapping needs review: ' + (aspectName || r.aspectId),
+          );
+      }
     }
     if (s.slot.startsWith('Charm ')) {
       const name =
@@ -391,13 +407,29 @@ export function normalize(p: Parsed, url: string): Build {
     } else {
       if (r.type) s.typeIds = [r.type];
     }
+    if (s.aspectId) {
+      const aspect = aspectById(s.aspectId)!;
+      const allowed = aspectTypes(aspect.labels, s.typeIds);
+      if (allowed.length) s.typeIds = allowed;
+      else {
+        s.notes = s.notes.filter((n) => n !== 'Aspect: ' + aspectName);
+        s.notes.push(aspect.name + ' cannot roll on ' + s.slot + '.');
+        s.aspectId = undefined;
+      }
+    }
     for (const a of r.stats) {
       const native = nativeAffix(a.name);
+      // Forced Unique rolls can share a native flag with ordinary tempers.
+      const itemRoll =
+        native &&
+        s.specificIds.length > 0 &&
+        !affixFitsItem(native.id, []) &&
+        affixFitsItem(native.id, s.specificIds);
       if (
         a.kind ||
-        native?.secondary ||
+        (!itemRoll && native?.secondary) ||
         native?.power ||
-        native?.tempered ||
+        (!itemRoll && native?.tempered) ||
         native?.attributes.some(([attribute]) =>
           String(attribute).startsWith('Weapon_Damage_'),
         )
@@ -467,7 +499,7 @@ export function normalize(p: Parsed, url: string): Build {
         s.slot + ': Missing from source — no desired affixes supplied.',
       );
   }
-  if (!p.rows.length)
+  if (!p.rows.length && !p.emptyProfile)
     throw Error(
       'No equipment could be extracted. The build may be private, deleted, or the provider page has changed.',
     );

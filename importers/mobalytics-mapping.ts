@@ -10,6 +10,7 @@ const rankIds = new Map([
     { gear: 2624399, charm: 2619784 },
   ],
   ['sorcerer:ranks-to-fire-skills', { gear: 2624427, charm: 2619816 }],
+  ['sorcerer:ranks-to-lightning-skills', { gear: 2624429, charm: 2619818 }],
   [
     'spiritborn:ranks-to-spirit-forest-skills',
     { gear: 2624435, charm: 2619824 },
@@ -33,6 +34,21 @@ const sealIds = new Map([
   ],
   ['spiritborn:gorilla-damage', 2560987],
   ['spiritborn:jaguar-damage', 2561098],
+  ['spiritborn:centipede-damage', 2560917],
+  ['spiritborn:damage-over-time', 2560849],
+  ['rogue:marksman-skill-damage', 2602728],
+  [
+    'rogue:poison-damage-multiplier-talisman-sealaffix-set-rogue-04-poisondamage',
+    2602804,
+  ],
+  [
+    'rogue:ultimate-cooldown-reduction-sealaffix-set-rogue-05-ultimateskillcdr',
+    2602789,
+  ],
+  [
+    'druid:physical-damage-multiplier-talisman-sealaffix-set-druid-03-damage',
+    2582790,
+  ],
   ['druid:nature-magic-damage', 2581760],
   ['druid:storm-damage', 2581754],
   ['druid:enemies-are-petrified-for-seconds', 2581776],
@@ -53,6 +69,11 @@ export function mobalyticsStat(
   item: string | undefined,
 ) {
   const key = cls?.toLowerCase() + ':' + slug;
+  if (scope === 'gear') {
+    if (slug === 'skill-rank-all') return { name: '2571274' };
+    if (key === 'necromancer:essence-per-second') return { name: '1924666' };
+    if (key === 'spiritborn:barrier') return { name: '2517794' };
+  }
   const id =
     scope === 'seal'
       ? item === 'annihilus'

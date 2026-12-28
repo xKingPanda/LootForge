@@ -72,7 +72,7 @@ function minimizeVariant(variant: Row) {
       const entity = record(item.entity);
       const mods = record(item.modifiers);
       const gameSlotSlug = text(slot.gameSlotSlug);
-      const title = text(item.title) || text(item.slug);
+      const title = text(item.title) || text(entity.title) || text(item.slug);
       if (!gameSlotSlug || !title)
         throw Error('Incomplete Mobalytics equipment slot.');
       const modifiers = Object.fromEntries(
@@ -130,7 +130,12 @@ export function publicGuideState(state: unknown, url: string) {
   if (doc.status !== 'PUBLISHED' || doc.type !== 'builds')
     throw Error('The requested Mobalytics build is not published.');
   const data = record(doc.data);
-  const values = list(record(data.buildVariants).values).map(minimizeVariant);
+  const values = list(record(data.buildVariants).values)
+    .filter(
+      (v) =>
+        v.id !== 'no-variant-id' || record(v.genericBuilder).slots !== null,
+    )
+    .map(minimizeVariant);
   if (
     !values.length ||
     values.length > 20 ||

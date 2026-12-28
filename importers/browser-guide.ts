@@ -1,3 +1,4 @@
+import { guideTimeout } from './guide-link';
 export function companionReady() {
   let ready = false;
   const mark = () => {
@@ -23,9 +24,7 @@ export function readGuide(
     const cancel = () => {
       cleanup();
       document.dispatchEvent(new window.Event('loot-guide-cancel'));
-      reject(
-        Error('Guide import stopped. Check the Mobalytics tab and try again.'),
-      );
+      reject(Error('Guide import stopped. Check the build tab and try again.'));
     };
     const receive = (event: Event) => {
       const data = (event as CustomEvent).detail;
@@ -35,7 +34,7 @@ export function readGuide(
         reject(Error(data.error || 'Wrong guide received.'));
       else resolve(data.payload);
     };
-    const timer = setTimeout(cancel, 92000);
+    const timer = setTimeout(cancel, guideTimeout(slug) + 2000);
     signal.addEventListener('abort', cancel, { once: true });
     document.addEventListener('loot-guide-result', receive);
     document.dispatchEvent(

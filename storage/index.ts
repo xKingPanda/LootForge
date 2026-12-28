@@ -1,7 +1,9 @@
+import { legacyAspectById } from '../data/aspect-catalog';
 import type { Build, AffixChoice, Equipment } from '../types/index';
 import { validProgression } from '../filter/progression';
 import {
   legacyVersion,
+  previousVersion,
   version,
   classes,
   slotsFor,
@@ -148,13 +150,47 @@ export function parseConfig(raw: string): Build {
     )
       throw Error('The build contains an invalid equipment card.');
   }
-  if (b.dataVersion === legacyVersion) {
-    const oldBonuses = new Map([
-      [2581776, 'Rush of the Red Wolf Moon set bonus'],
-      [2581780, 'Ranks to Ravens'],
-      [2581784, 'Ranks to Poison Creeper'],
+  if (b.dataVersion === legacyVersion || b.dataVersion === previousVersion) {
+    const oldBonuses = new Map<number, string>([
+      [2568423, 'Weapon Swap Damage'],
+      [2568471, 'Damage during Call of the Ancients'],
+      [2581730, 'Armor as a Werebear'],
+      [2581746, 'Armor as a Werewolf'],
+      [2581774, 'Damage while Fortified'],
+      [2581782, 'Ranks to Wolves'],
+      [2590222, 'Damage against Burning enemies'],
+      [2597368, 'Damage after Blood Orb pickup'],
+      [2597401, 'Damage against Cursed enemies'],
+      [2602742, 'Damage from Behind'],
     ]);
+    if (b.dataVersion === legacyVersion)
+      for (const [id, name] of [
+        [2581776, 'Rush of the Red Wolf Moon set bonus'],
+        [2581780, 'Ranks to Ravens'],
+        [2581784, 'Ranks to Poison Creeper'],
+      ] as const)
+        oldBonuses.set(id, name);
     for (const slot of b.equipment as Equipment[]) {
+      const retired = slot.aspectId && legacyAspectById(slot.aspectId);
+      if (retired) {
+        (slot.notes ??= []).push(
+          (retired.legacy ? 'Legacy: ' : 'Unverified: ') + retired.name,
+        );
+        delete slot.aspectId;
+      }
+      // Earlier imports stored only a set ID, not the charm name. A manual
+      // selection and an incorrect item association cannot be told apart.
+      if (
+        slot.setId &&
+        [2294566, 2294656, 2294659, 2294662, 2296936, 2297198].includes(
+          slot.setId,
+        ) &&
+        (b.source || slot.setId === 2296936 || slot.setId === 2297198)
+      ) {
+        slot.unresolved.push(
+          'Charm set mapping changed. Check the set or reimport the build.',
+        );
+      }
       const before = slot.affixes.length;
       slot.affixes = slot.affixes.filter((a) => {
         const old = oldBonuses.get(a.id);

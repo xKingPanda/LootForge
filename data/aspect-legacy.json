@@ -1,0 +1,1640 @@
+[
+  {
+    "id": 578699,
+    "name": "Relentless Berserker's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 578702,
+    "name": "Aspect of Bul-Kathos",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 578703,
+    "name": "Smiting Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 578710,
+    "name": "Rapid Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578712,
+    "name": "Battle-Mad Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578716,
+    "name": "Brawler's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578723,
+    "name": "Aspect of Numbing Wrath",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 578728,
+    "name": "Aspect of Grasping Whirlwind",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 578731,
+    "name": "Death Wish Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578735,
+    "name": "Aspect of the Dire Whirlwind",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578736,
+    "name": "Aspect of Perpetual Stomping",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 578738,
+    "name": "Aspect of Burning Rage",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578741,
+    "name": "Veteran Brawler's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578745,
+    "name": "Aspect of the Relentless Armsmaster",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 578756,
+    "name": "Aspect of the Iron Warrior",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 578758,
+    "name": "Windlasher Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578764,
+    "name": "Aspect of Earthquakes",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578765,
+    "name": "Aspect of Ancestral Echoes",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578784,
+    "name": "Aspect of Retribution",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578787,
+    "name": "Overcharged Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578814,
+    "name": "Aspect of the Calm Breeze",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 578825,
+    "name": "Aspect of the Crowded Sage",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 578854,
+    "name": "Aspect of Volatile Shadows",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578858,
+    "name": "Icy Alchemist's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578876,
+    "name": "Bladedancer's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578878,
+    "name": "Shadowslicer Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578879,
+    "name": "Energizing Aspect",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 578885,
+    "name": "Aspect of Surprise",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578893,
+    "name": "Aspect of Bursting Venoms",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578894,
+    "name": "Trickster's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578919,
+    "name": "Snowguard's Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 578925,
+    "name": "Flash Fire Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 578927,
+    "name": "Aspect of Frozen Orbit",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 579639,
+    "name": "Steadfast Berserker's Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 579641,
+    "name": "Aspect of Giant Strides",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 579653,
+    "name": "Aspect of Ancestral Force",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 579682,
+    "name": "Mighty Storm's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 579686,
+    "name": "Aspect of Retaliation",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 579702,
+    "name": "Stormchaser's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 579704,
+    "name": "Aspect of the Unsatiated",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 579746,
+    "name": "Aspect of Piercing Static",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 579747,
+    "name": "Frostblitz Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 579749,
+    "name": "Aspect of Binding Embers",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 579751,
+    "name": "(PH) of Ensnaring Current Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 579752,
+    "name": "Serpentine Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 607884,
+    "name": "Aspect of Hewed Flesh",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 610241,
+    "name": "Rotting Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 610368,
+    "name": "Aspect of Debilitating Darkness",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 610372,
+    "name": "Coldbringer's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 616486,
+    "name": "Unyielding Commander's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 616507,
+    "name": "Aspect of Shielding Bones",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 621929,
+    "name": "Aspect of Putrefaction",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 621955,
+    "name": "Blood Getter's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 652950,
+    "name": "Dust Devil's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 988683,
+    "name": "Aspect of Quicksand",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1040952,
+    "name": "Aspect of Armageddon",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1184418,
+    "name": "Aspect of Uncanny Treachery",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1185976,
+    "name": "Escape Artist's Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1186378,
+    "name": "Aspect of Siphoned Victuals",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1186574,
+    "name": "Blast-Trapper's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1186690,
+    "name": "Mangler's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1187879,
+    "name": "Aspect of Quickening Fog",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1199204,
+    "name": "Earthstriker's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1199206,
+    "name": "Luckbringer Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1199626,
+    "name": "Devilish Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1200309,
+    "name": "Skinwalker's Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1201797,
+    "name": "Aspect of the Dark Howl",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1202013,
+    "name": "Slaking Aspect",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 1202439,
+    "name": "Ballistic Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1205051,
+    "name": "Aspect of the Wildrage",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1211283,
+    "name": "Snowveiled Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1211552,
+    "name": "Aspect of Frozen Memories",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1211656,
+    "name": "Shattered Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1212281,
+    "name": "Aspect of the Frozen Tundra",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1212316,
+    "name": "Aspect of the Frozen Wake",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1212318,
+    "name": "Glacial Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1212469,
+    "name": "Aspect of Engulfing Flames",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1212474,
+    "name": "Aspect of Conflagration",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1212483,
+    "name": "Incendiary Aspect",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 1212493,
+    "name": "Aspect of Ancient Flame",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1212497,
+    "name": "Encased Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1212506,
+    "name": "Aspect of Piercing Cold",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1212515,
+    "name": "Aspect of Shattered Stars",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1213812,
+    "name": "Aspect of Singed Extremities",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1214265,
+    "name": "Flamewalker's Aspect",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 1215396,
+    "name": "Everliving Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1218948,
+    "name": "Aspect of Explosive Verve",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1220102,
+    "name": "Umbrous Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1220408,
+    "name": "Osseous Gale Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1220424,
+    "name": "Aspect of Exposed Flesh",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 1221015,
+    "name": "Aspect of the Damned",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1222123,
+    "name": "Hulking Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1222472,
+    "name": "Aspect of the Embalmer",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1224521,
+    "name": "Aspect of Biting Cold",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1224681,
+    "name": "Storm Swell Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1225181,
+    "name": "Aspect of Overwhelming Currents",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1225191,
+    "name": "Aspect of the Unwavering",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1225218,
+    "name": "Recharging Aspect",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 1225295,
+    "name": "Aspect of Splintering Energy",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1225298,
+    "name": "Aspect of the Unbroken Tether",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1225449,
+    "name": "Aspect of the Deflecting Barrier",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1226355,
+    "name": "Assimilation Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1227240,
+    "name": "Mage-Lord's Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1227270,
+    "name": "Stable Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1227283,
+    "name": "Aspect of Shared Misery",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1229076,
+    "name": "Aspect of the Bounding Conduit",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 1229701,
+    "name": "Gravitational Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1301738,
+    "name": "Aspect of Synergy",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1301761,
+    "name": "Aspect of Lethal Dusk",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1302491,
+    "name": "Aspect of Noxious Ice",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1304681,
+    "name": "Aspect of Elusive Menace",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1304822,
+    "name": "Infiltrator's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1338011,
+    "name": "(REDESIGN) of Metamorphic Stone Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1427873,
+    "name": "Aspect of Ancestral Charge",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1433953,
+    "name": "Subterranean Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1439746,
+    "name": "Aspect of Pestilent Points",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1439751,
+    "name": "Aspect of Gore Quills",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1439762,
+    "name": "Aspect of Searing Wards",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1457950,
+    "name": "Moonrage Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1466901,
+    "name": "Shard of Dawn Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1619483,
+    "name": "Raw Might Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1622932,
+    "name": "Battle Caster's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1737620,
+    "name": "Aspect of Sundered Ground",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1738556,
+    "name": "Virulent Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1739655,
+    "name": "Resistant Assailant's Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1743946,
+    "name": "Aspect of Shredding Blades",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1755013,
+    "name": "Flamethrower's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1761328,
+    "name": "Aspect of Poisonous Clouds",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1768379,
+    "name": "Aspect of Splintering Shards",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1791939,
+    "name": "Aspect of Shattering Steel",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1803887,
+    "name": "Aspect of the Flaming Rampage",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1812312,
+    "name": "Aspect of the Agile Wolf",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1814245,
+    "name": "Aspect of the Rabid Beast",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1815979,
+    "name": "Stormcrow's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1822343,
+    "name": "Aspect of Falling Feathers",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1822350,
+    "name": "Duelist's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1841369,
+    "name": "Aspect of Death Chill",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1858276,
+    "name": "Aspect of Bristling Vengeance",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1859769,
+    "name": "Hectic Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1868257,
+    "name": "Blood Boiling Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1884339,
+    "name": "High Velocity Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1893589,
+    "name": "Aspect of Frosty Strides",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1906504,
+    "name": "Aspect of Inevitable Fate",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1919349,
+    "name": "Aspect of Concussive Strikes",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1923692,
+    "name": "Aspect of Sly Steps",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1924068,
+    "name": "Aspect of Fierce Winds",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1925377,
+    "name": "Aspect of Charged Flash",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1926238,
+    "name": "Aspect of Fevered Mauling",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1926782,
+    "name": "Aspect of Anger Management",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1929337,
+    "name": "Executioner's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1933286,
+    "name": "Rejuvenating Aspect",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 1934391,
+    "name": "Spirit Bond Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1934512,
+    "name": "Winter Touch Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1934644,
+    "name": "Aspect of Elemental Constellation",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1935062,
+    "name": "Jolting Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1936204,
+    "name": "Firestarter Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1937739,
+    "name": "Aspect of Overheating",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1943568,
+    "name": "Coldclip Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1946028,
+    "name": "Aspect of the Cursed Aura",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1949276,
+    "name": "Inspiring Leader Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1950240,
+    "name": "Aspect of the Dark Dance",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 1950261,
+    "name": "Aspect of Creeping Death",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1950266,
+    "name": "Aspect of the Prudent Heart",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1963371,
+    "name": "Aspect of the Firebird",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1964483,
+    "name": "Aspect of the Orange Herald",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1965062,
+    "name": "Lightning Rod Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1967627,
+    "name": "Starving Ravager's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1971366,
+    "name": "Aspect of Iron Rain",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1974257,
+    "name": "Aspect of Avoidance",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1974301,
+    "name": "Aspect of Unnatural Movement",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 1976569,
+    "name": "Aspect of Recalling Feathers",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1980708,
+    "name": "Mired Sharpshooter's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1981714,
+    "name": "Aspect of Deflection",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1981761,
+    "name": "Aspect of Simple Reprisal",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 1981977,
+    "name": "Menacing Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1983319,
+    "name": "Aspect of Reactive Armor",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1983349,
+    "name": "Aspect of Turbulence",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 1987429,
+    "name": "Aspect of Interdiction",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1987452,
+    "name": "Aspect of Temporal Incisions",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 1989503,
+    "name": "Aspect of Invigorating Will",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 2014637,
+    "name": "Aspect of the Rushing Wilds",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 2040941,
+    "name": "Aspect of Hit and Run",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2042271,
+    "name": "Aspect of Herculean Spectacle",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2044227,
+    "name": "Clandestine Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2099442,
+    "name": "Aspect of Anticline Burst",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2107188,
+    "name": "Aspect of Assistance",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 2117213,
+    "name": "Aspect of the Solitary Shadow",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 2145128,
+    "name": "Aspect of Electrified Claws",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2148881,
+    "name": "Aspect of Finality",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2164685,
+    "name": "Aspect of Apogeic Furor",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2176630,
+    "name": "Aspect of Wolf's Rain",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2192357,
+    "name": "Aspect of Delayed Extinction",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2208083,
+    "name": "Rip and Tear Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2215574,
+    "name": "Perforator's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2241686,
+    "name": "Aspect of Impending Deluge",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2416828,
+    "name": "(DO NOT SHIP) (PH) of Judicator Distant Damage Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2416843,
+    "name": "(DNS) of Justice Faith Restoration Aspect",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 2419572,
+    "name": "(DNS) of Zealot Battlerage Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2419596,
+    "name": "(DNS) Conqueror's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2420856,
+    "name": "Bulwark's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2420858,
+    "name": "Lord of Blood's Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2420864,
+    "name": "(DNS) of Salvation Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2429507,
+    "name": "(DNS) Juggernaut CC Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 2439139,
+    "name": "(DNS) CC Area Damage Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2439148,
+    "name": "(DNS) Thorns DD Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2439219,
+    "name": "(DNS) Thorns Taunt Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2439231,
+    "name": "Aspect of Verdant Restoration",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2439248,
+    "name": "Aspect of Barbed Roses",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2439355,
+    "name": "(DNS) of Righteous Pursuit Aspect",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 2439363,
+    "name": "(DNS) Iron Body's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2445177,
+    "name": "(DNS) of Hearty Resolve Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2445824,
+    "name": "(DNS) of Aura Retribution Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2445837,
+    "name": "(DNS) of Valor Defense Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2445852,
+    "name": "Squire's Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2445862,
+    "name": "Apostle's Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2445885,
+    "name": "Aspect of Righteous Rage",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2447350,
+    "name": "(DNS) of Better Retribution Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2447546,
+    "name": "(DNS) of Discipline Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2448274,
+    "name": "(DNS) of Executive Arbiter Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2458224,
+    "name": "Aspect of the Light's Mending",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2460066,
+    "name": "Aspect of Salvation",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 2460566,
+    "name": "(DNS)  of the Supportive Rally Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 2461692,
+    "name": "Aspect of Dominance",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 2462321,
+    "name": "Aspect of Unstoppable Force",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 2462322,
+    "name": "Aspect of Unstoppable Force",
+    "category": "Mobility",
+    "legacy": true
+  },
+  {
+    "id": 2463566,
+    "name": "(DNS) of the Healing Rally Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2464860,
+    "name": "Aspect of the Disciple",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2466880,
+    "name": "Aspect of Hale's Salve",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2468270,
+    "name": "Aspect of Loyalty",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2468273,
+    "name": "Aspect of Loyalty",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2468378,
+    "name": "(DNS) of the Golden Nova Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2468455,
+    "name": "Aspect of Excellence",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2472477,
+    "name": "(DNS) of Expiation Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2533690,
+    "name": "Aspect of the Calm Breeze",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 2538155,
+    "name": "Aspect of the Pack Alpha",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2542023,
+    "name": "Aspect of Grim Prognosis",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2544434,
+    "name": "Aspect of Natural Defenses",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2544522,
+    "name": "Aspect of the Unleashed Beast",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2547966,
+    "name": "Obstinate Aspect",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2553961,
+    "name": "Aspect of Endless Fury",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 2569778,
+    "name": "Aspect of Guttural Yell",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 2571892,
+    "name": "Aspect of Prolific Fury",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 2574470,
+    "name": "Aspect of Target Practice",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2574559,
+    "name": "Lightning Rod Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 2574595,
+    "name": "Aspect of Innervation",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 2574623,
+    "name": "Shattered Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711801,
+    "name": "Aspect of Wolf's Rain",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711802,
+    "name": "Aspect of Electrified Claws",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711804,
+    "name": "Bone Duster's Aspect",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711805,
+    "name": "Slice and Dice Aspect",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711819,
+    "name": "Aspect of Earthquakes",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711820,
+    "name": "Rip and Tear Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711821,
+    "name": "Aspect of Delayed Extinction",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711822,
+    "name": "Aspect of Impending Deluge",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711823,
+    "name": "Aspect of Service and Sacrifice",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711836,
+    "name": "Aspect of the Dark Dance",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 16711837,
+    "name": "Aspect of the Rabid Bear",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711838,
+    "name": "Aspect of the Ursine Horror",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711839,
+    "name": "Runeworker's Conduit Aspect",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711841,
+    "name": "Aspect of Plunging Darkness",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711842,
+    "name": "Aspect of Decaying Humerus",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711843,
+    "name": "Blighted Aspect",
+    "category": "Offensive",
+    "legacy": false
+  },
+  {
+    "id": 16711844,
+    "name": "Blood-soaked Aspect",
+    "category": "Mobility",
+    "legacy": false
+  },
+  {
+    "id": 16711845,
+    "name": "Coldbringer's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 16711848,
+    "name": "Aspect of Bursting Venoms",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711849,
+    "name": "Aspect of Volatile Shadows",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711850,
+    "name": "Infiltrator's Aspect",
+    "category": "Utility",
+    "legacy": true
+  },
+  {
+    "id": 16711851,
+    "name": "Energizing Aspect",
+    "category": "Resource",
+    "legacy": true
+  },
+  {
+    "id": 16711853,
+    "name": "Flash Fire Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711855,
+    "name": "Serpentine Aspect",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711857,
+    "name": "Aspect of Deflection",
+    "category": "Defensive",
+    "legacy": true
+  },
+  {
+    "id": 16711867,
+    "name": "Aspect of Anger Management",
+    "category": "Offensive",
+    "legacy": true
+  },
+  {
+    "id": 16711869,
+    "name": "Aspect of Star Shards",
+    "category": "Offensive",
+    "legacy": false
+  }
+]

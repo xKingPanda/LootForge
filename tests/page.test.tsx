@@ -1,3 +1,4 @@
+import { resolveImported } from '../components/forge/variant-review';
 import { companionReady, readGuide } from '../importers/browser-guide';
 import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
 import test from 'node:test';
@@ -217,6 +218,21 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     });
     await drop(() => pending);
     await click('Build manually');
+    const manual = storage.get('sanctum.current');
+    assert.equal(document.querySelectorAll('.armor-slots button').length, 5);
+    assert.equal(document.querySelectorAll('.jewelry-slots button').length, 3);
+    assert.equal(document.querySelectorAll('.weapon-slots button').length, 4);
+    await click('Ring 2');
+    await click('Talisman');
+    assert.equal(document.querySelectorAll('.equipment-slot').length, 7);
+    await click('Equipment');
+    assert.equal(
+      document
+        .querySelector('.equipment-slot[aria-pressed="true"]')
+        ?.textContent?.trim(),
+      'Ring 2',
+    );
+    assert.equal(storage.get('sanctum.current'), manual);
     await act(async () => {
       resolve(html);
       await pending;
@@ -242,6 +258,11 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     assert.equal(imported.stage, 'starter');
     assert.equal(imported.unmatched, 'show');
     assert.equal(document.querySelectorAll('input[name=stage]').length, 6);
+    assert.match(
+      document.querySelector('.export-check summary')?.textContent || '',
+      /Preview exact/,
+    );
+    assert.ok(document.querySelector('.export-sample'));
     await click('Dim');
     assert.equal(
       JSON.parse(storage.get('sanctum.current')!).build.unmatched,
@@ -543,4 +564,27 @@ void test('browser companion binds guide identity, ignores stale transfers and h
   controller.abort();
   respond(token, 'example');
   await assert.rejects(cancelled, /stopped/);
+});
+
+void test('reviewing an obsolete guide field preserves the original and requires a valid choice', () => {
+  const b = newBuild('Spiritborn');
+  const slot = b.equipment.find((x) => x.slot === 'Amulet')!;
+  slot.enabled = true;
+  slot.baseSelected = true;
+  slot.unresolved = ['ranks-oppressive'];
+  slot.affixes = [{ id: 1829592, greater: false }];
+  const reviewed = resolveImported(b, 'ranks-oppressive');
+  const amulet = reviewed.equipment.find((x) => x.slot === 'Amulet')!;
+  assert.deepEqual(amulet.affixes, slot.affixes);
+  assert.deepEqual(amulet.unresolved, []);
+  assert.ok(amulet.notes?.includes('Ranks to Oppressive (note only)'));
+  assert.throws(() => resolveImported(b, 'ranks-oppressive', -1), /compatible/);
+  const replaced = resolveImported(b, 'ranks-oppressive', 1829560);
+  assert.deepEqual(
+    replaced.equipment
+      .find((x) => x.slot === 'Amulet')
+      ?.affixes.map((x) => x.id),
+    [1829592, 1829560],
+  );
+  assert.deepEqual(slot.unresolved, ['ranks-oppressive']);
 });

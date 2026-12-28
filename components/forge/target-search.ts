@@ -8,7 +8,12 @@ import {
   slotsFor,
   talismanSets,
 } from '@/data/index';
-import { aspects } from '@/data/aspect-catalog';
+import {
+  aspects,
+  aspectById,
+  aspectClassAllowed,
+  aspectTypes,
+} from '@/data/aspect-catalog';
 import uniqueCharms from '@/data/unique-charms.json';
 import mythicSeals from '@/data/mythic-seals.json';
 import seasonalUniques from '@/data/seasonal-uniques.json';
@@ -28,15 +33,6 @@ export type TargetResult = {
   subtitle: string;
   rank: number;
 };
-export function aspectFits(category: string, slot: string) {
-  if (category === 'Offensive')
-    return /Gloves|Amulet|Ring|Weapon|weapon|Melee|hand/.test(slot);
-  if (category === 'Defensive')
-    return /Helm|Chest|Pants|Amulet|Off-hand/.test(slot);
-  if (category === 'Mobility') return /Boots|Amulet/.test(slot);
-  if (category === 'Resource') return /Ring|Amulet/.test(slot);
-  return /Helm|Chest|Gloves|Boots|Amulet|Off-hand/.test(slot);
-}
 export function targetResults(
   build: Build,
   slot: Equipment,
@@ -175,22 +171,18 @@ export function targetResults(
         subtitle: type.name,
         rank: score(query, 'Legendary ' + type.name),
       });
-    for (const a of aspects.filter(
-      (a) =>
-        (a.classes === 'All' || a.classes.includes(build.class)) &&
-        !/REDESIGN|Deprecated|Unused/i.test(a.name),
-    )) {
-      const destination = aspectFits(a.category, slot.slot)
+    const layout = slotsFor(build.class, build.weaponMode);
+    for (const a of aspects.filter((a) => aspectClassAllowed(a, build.class))) {
+      const destination = aspectTypes(a.labels, slot.typeIds).length
         ? slot
-        : slotsFor(build.class, build.weaponMode).find((s) =>
-            aspectFits(a.category, s.slot),
-          );
+        : layout.find((s) => aspectTypes(a.labels, s.typeIds).length);
+
       if (destination)
         result.push({
           key: 'aspect-' + a.id,
           name: a.name,
           kind: 'aspect',
-          typeId: destination.typeIds[0],
+          typeId: aspectTypes(a.labels, destination.typeIds)[0],
           rarity: 8,
           aspectId: a.id,
           slot: destination.slot,
@@ -216,7 +208,12 @@ export function applyTarget(
     row.ids ? { ids: row.ids, mythic: row.rarity === 32 } : undefined,
     destination,
   );
-  const typeIds = build.equipment.find((s) => s.slot === destination)?.typeIds;
+  const previousTypes =
+    build.equipment.find((s) => s.slot === destination)?.typeIds || [];
+  const aspect = row.aspectId && aspectById(row.aspectId);
+  const typeIds = aspect
+    ? aspectTypes(aspect.labels, previousTypes)
+    : previousTypes;
   return {
     ...result,
     build: {

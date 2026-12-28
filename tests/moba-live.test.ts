@@ -251,3 +251,58 @@ void test('only verified Hellfire Torch set contributions become notes', () => {
     assert.ok(slot.specificIds.length > 0);
   }
 });
+
+void test('Mobalytics ignores the empty war plan placeholder, never a broken gear variant', () => {
+  const q = query();
+  const variants =
+    q.state.data[0].game.documents.userGeneratedDocumentBySlug.data.data
+      .buildVariants.values;
+  const placeholder = { id: 'no-variant-id', genericBuilder: { slots: null } };
+  Object.assign(variants, { [variants.length]: placeholder });
+  assert.deepEqual(
+    publicGuideState(cache(q), url).buildVariants.values.map((v) => v.id),
+    ['1', '2'],
+  );
+  placeholder.id = '3';
+  assert.throws(
+    () => publicGuideState(cache(q), url),
+    /Invalid equipment layout/,
+  );
+});
+
+void test('legacy Spiritborn entries stay in notes without replacing live gear priorities', () => {
+  const source = query('current', ['1']);
+  const variant =
+    source.state.data[0].game.documents.userGeneratedDocumentBySlug.data.data
+      .buildVariants.values[0];
+  const row = (gameSlotSlug: string, slug: string, ids: string[]) => ({
+    gameSlotSlug,
+    gameEntity: {
+      type: 'aspects',
+      slug,
+      title: slug,
+      modifiers: { gearStats: ids.map((id) => ({ id })) },
+    },
+  });
+  Object.assign(variant.genericBuilder, {
+    slots: [
+      row('boots', 'aspect-of-shared-misery', ['maximum-life']),
+      row('amulet', 'aspect-of-binding-morass', [
+        'attack-speed',
+        'cooldown-reduction',
+        'ranks-oppressive',
+      ]),
+    ],
+  });
+  const b = normalize(mobalytics.parse(cache(source), url), url);
+  const [boots, amulet] = ['Boots', 'Amulet'].map((name) =>
+    b.equipment.find((s) => s.slot === name)!,
+  );
+  assert.ok(boots.notes?.includes('Legacy: Aspect of Shared Misery'));
+  assert.equal(boots.aspectId, undefined);
+  assert.equal(boots.affixes.length, 1);
+  assert.ok(amulet.notes?.includes('Legacy: Ranks to Oppressive'));
+  assert.ok(amulet.aspectId);
+  assert.equal(amulet.affixes.length, 2);
+  assert.deepEqual([...boots.unresolved, ...amulet.unresolved], []);
+});

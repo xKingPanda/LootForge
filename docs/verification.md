@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.7.0-rc.1
+
+[Phase 1](https://github.com/xKingPanda/LootForge/issues/6) adds a decoded regression for all 30 directed gear stage changes with an explicit shared-ring exception, an unrelated miss, reset, save and reload, and variant isolation. The exact-code suite checks changed rules, hidden examples, invalid codes and partial exclusions. The Windows job builds five [game pilot](game-pilot.md) codes, checks 27 predictions and tests the extracted ZIP. Results are simulations until the relevant drops are observed in the game.
+
 ## 0.6.1 · Live Mobalytics imports in Brave
 
 On Windows x64, Start with Mobalytics.cmd opened a dedicated Brave profile. Each pasted public link returned equipment and variants to the editor. Copy filter confirmed a clipboard export for each guide's initial selection. No site verification appeared during this run.

@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   copyFileSync,
@@ -15,7 +16,7 @@ import { buildInfo } from './build-info.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 process.chdir(root);
-const out = resolve('../Portable');
+const out = resolve(process.argv[2] || '../Portable');
 const runtime = join(out, 'runtime');
 const nodeDir = resolve('../node-v24.22.3-win-x64');
 const pinned = {
@@ -170,10 +171,10 @@ writeFileSync(
   ].join('\r\n'),
 );
 writeFileSync(
-  join(out, 'Start with Mobalytics.cmd'),
+  join(out, 'Start with browser.cmd'),
   [
     '@echo off',
-    'title Loot Forge with Mobalytics',
+    'title Loot Forge with browser',
     'echo Opening a dedicated Brave profile with the local Loot Forge companion.',
     'call "%~dp0Start Loot Forge.cmd" --mobalytics %*',
   ].join('\r\n'),
@@ -182,4 +183,42 @@ writeFileSync(
   join(out, 'Read me.txt'),
   readFileSync('docs/portable.md', 'utf8').split('## Build')[0],
 );
+const metadata = (path) => JSON.parse(readFileSync(path, 'utf8'));
+const { build: gameBuild, revision } = metadata('data/current-season.json');
+const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+let commit = 'unversioned';
+try {
+  commit =
+    git('rev-parse', 'HEAD') + (git('status', '--porcelain') ? '-dirty' : '');
+} catch {
+  /* A source archive has no .git directory. */
+}
+writeFileSync(
+  join(out, 'release.json'),
+  JSON.stringify(
+    {
+      ...release,
+      version: metadata('package.json').version,
+      commit,
+      companion: metadata('companion/manifest.json').version,
+      catalog: {
+        build: gameBuild,
+        revision,
+        sha256: createHash('sha256')
+          .update(
+            readFileSync('data/current-season.json', 'utf8').replace(
+              /\r\n/g,
+              '\n',
+            ),
+          )
+          .digest('hex'),
+      },
+    },
+    null,
+    2,
+  ) + '\n',
+);
+execFileSync(process.execPath, ['scripts/game-pilot.mjs', out], {
+  stdio: 'inherit',
+});
 console.log('Portable build', release.source, 'in', out);

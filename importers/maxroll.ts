@@ -1,7 +1,9 @@
+import { mobaSeasonSeals } from '../data/moba-season';
+import verifiedPowers from '../data/verified-item-powers.json';
 import { type Adapter, isRecord, jsonSlice } from './shared';
 import nativeItems from '../data/native-items.json';
 import nativeAffixes from '../data/native-affixes.json';
-import aspects from '../data/aspects.json';
+import { aspectById, legacyAspectById } from '../data/aspect-catalog';
 import sealBonuses from '../data/seal-bonuses.json';
 import { charmVariants } from '../data/current-season.json';
 import {
@@ -135,7 +137,6 @@ export const maxroll: Adapter = {
     if (!profile)
       throw Error('The requested Maxroll variant could not be found.');
     const className =
-      (typeof payload.class === 'string' && payload.class) ||
       [
         'Sorcerer',
         'Druid',
@@ -145,7 +146,8 @@ export const maxroll: Adapter = {
         'Spiritborn',
         'Paladin',
         'Warlock',
-      ][profile.class];
+      ][profile.class] ||
+      (typeof payload.class === 'string' ? payload.class : '');
     let ring = 0,
       weapon = 0,
       charm = 0;
@@ -198,7 +200,11 @@ export const maxroll: Adapter = {
             )[prefix],
         );
       let slot = type?.name || prefix;
-      if (/Talisman_Seal/i.test(it.id)) slot = 'Seal';
+      if (
+        /Talisman_Seal/i.test(it.id) ||
+        mobaSeasonSeals.some((x) => x.internal === it.id)
+      )
+        slot = 'Seal';
       else if (type?.name === 'Charm' || /Talisman_Charm/i.test(it.id))
         slot = 'Charm ' + ++charm;
       else if (slot === 'Ring') slot = 'Ring ' + ++ring;
@@ -229,12 +235,26 @@ export const maxroll: Adapter = {
           'The filter skips Horadric properties. See item notes for those targets.',
         );
       }
+      // The quest Seal stores its fixed properties in the planner's aspect list.
+      // See arForcedAffixes in DiabloTools/d4data 889e094f, Item/Talisman_Seal_QST_Skovos_Atanos_Mephisto.itm.json.
       for (const a of it.aspects || []) {
-        const aspect = aspects.find((x) => x.id === Number(a.nid));
+        const id = Number(a.nid ?? a.id);
+        const fixed =
+          it.id === 'Talisman_Seal_QST_Skovos_Atanos_Mephisto' &&
+          (id === 2620512 || id === 2620503) &&
+          sealBonuses.find((bonus) => bonus.id === id);
+        if (fixed) {
+          notes.push('Fixed seal bonus: ' + fixed.keys[0]);
+          continue;
+        }
+        const aspect = aspectById(id);
+        const retired = legacyAspectById(id);
         notes.push(
           aspect
             ? 'Aspect: ' + aspect.name
-            : 'Unmapped aspect ID: ' + String(a.nid),
+            : retired?.legacy
+              ? 'Legacy: ' + retired.name
+              : 'Unmapped aspect ID: ' + String(a.nid),
         );
       }
       for (const socket of it.sockets || []) notes.push('Socket: ' + socket);
@@ -268,7 +288,14 @@ export const maxroll: Adapter = {
             'Some stats use different IDs on Magic Charms. The filter matches each charm’s rarity. Item notes show both IDs.',
           );
         }
-        return { name: String(match ?? raw), greater: a.greater === true };
+        const power = (verifiedPowers as Record<string, string[]>)[
+          String(raw)
+        ]?.includes(it.id);
+        return {
+          name: String(match ?? raw),
+          greater: a.greater === true,
+          kind: power ? 'Item power' : undefined,
+        };
       });
       return {
         slot,
@@ -276,7 +303,7 @@ export const maxroll: Adapter = {
         itemName: it.id,
         aspectId: (it.aspects || [])
           .map((a) => Number(a.nid))
-          .find((id: number) => aspects.some((a) => a.id === id)),
+          .find((id: number) => !!aspectById(id)),
         unique:
           unique?.internalName || (/unique/i.test(it.id) ? it.id : undefined),
         mythic: it.mythic === true || it.rarity === 'Mythic',
@@ -286,6 +313,12 @@ export const maxroll: Adapter = {
     });
     const season = payload.season ?? data.season;
     return {
+      emptyProfile:
+        !!className &&
+        !!profile.items &&
+        isRecord(profile.items) &&
+        !rows.length &&
+        profiles.some((p) => p.items && Object.keys(p.items).length > 0),
       candidatePool: true,
       name:
         (typeof payload.name === 'string' && payload.name) || 'Maxroll build',

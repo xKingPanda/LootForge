@@ -6,17 +6,21 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 ![The link importer with options for saved HTML and manual builds](docs/import.png)
 
-## Windows preview · 0.6.1
+## Windows preview · 0.7.0-rc.1
 
 Download **LootForge-Windows-x64** from the artifacts of a successful [Checks run](https://github.com/xKingPanda/LootForge/actions/workflows/checks.yml). Sign in to GitHub to download artifacts. Extract the whole ZIP and double-click **Start Loot Forge.cmd**. Keep the terminal open while you play. Press Enter there to stop the app.
 
 The editor runs in your browser on this PC. Links and artwork require internet access. The [Season 16 update](data/current-season.md) uses patch 3.3.1 metadata. Older tooltips and artwork remain for reference. [In-game verification is open](https://github.com/xKingPanda/LootForge/issues/1).
 
-## Mobalytics links
+## Browser imports
 
-Use **Start with Mobalytics.cmd** with Brave installed. Paste a guide link and press Enter. The browser opens that guide and returns published equipment and variant details to the local editor. Complete any site verification in the guide tab. Use **Check all variants** to test the imported gear across six progression stages without changing your settings. [Setup and privacy](docs/portable.md#mobalytics)
+Paste a public Mobalytics, D4Builds, Icy Veins or InfinityBuilds guide in the local editor. The Windows preview can open a dedicated Brave helper. See [browser setup and privacy](docs/portable.md). For local examples you only need the regular launcher.
 
 Check the source season. A live link can still point to last season’s gear. The importer checks the guide, season tags and variant selection. It never applies the author’s existing Hide rules.
+
+## Test this candidate
+
+Start with **Game pilot.html** in the extracted ZIP. It works offline. Follow the [client test plan](docs/game-pilot.md) and record the game patch. Hide remains experimental. [Changes](CHANGELOG.md)
 
 ## Create your first filter
 
@@ -25,7 +29,7 @@ Check the source season. A live link can still point to last season’s gear. Th
 1. Paste a link and press Enter. Try [Shield of Retribution](https://maxroll.gg/d4/build-guides/shield-of-retribution-paladin-guide) or open an offline example. The nine archived guides have 33 variants. Live guides can change.
 2. Check the variant. The variant chooses the gear. Your stage sets how closely a drop should match it.
 3. Start with **Show**. A highlight flags a possible upgrade. Check **Review issues** for missing stats.
-4. Choose **Copy filter**. Import the code into a separate Diablo IV filter. Keep your previous filter until you compare real drops with the preview. If the game rejects the code, choose **Save rule list** and enter the rules in order.
+4. Open **Preview exact export** to see examples decoded from your current rules. Preset checks cover standard combinations only. Choose **Copy filter**. Import the code into a separate Diablo IV filter. Keep your previous filter until you compare real drops with the preview. If the game rejects the code, choose **Save rule list** and enter the rules in order.
 
 | Stage | Ordinary gear to highlight |
 | --- | --- |
@@ -40,7 +44,7 @@ Check the source season. A live link can still point to last season’s gear. Th
 
 Short lists use the available stat count. Charms and Seals skip the stage's Ancestral and Greater Affix requirements. Stages cannot inspect your inventory or check individual roll values.
 
-Still missing a ring? Pick the ring and choose **Highlight & keep others** under Loot behavior. This keeps other rings visible because the game uses the same item type for both ring slots. Adjust individual slots after choosing a stage. Changing stage resets slot rules.
+Still missing a ring? Pick the ring and choose **Highlight & keep others** under Loot behavior. This keeps other rings visible because the game uses the same item type for both ring slots. Adjust individual slots after choosing a stage. Changing stage reapplies match requirements and retains explicit **Highlight & keep others** choices in this variant. Use **Reset exceptions** under Gear stage to remove these choices.
 
 **Show** leaves other drops visible. **Dim** uses a gray label. **Hide** requires confirmation. All six stages keep Uniques, Mythics, Greater Affixes and Codex upgrades visible. Older saved presets retain their original behavior until you select a stage.
 

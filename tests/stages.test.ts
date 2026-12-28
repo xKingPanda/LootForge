@@ -1,7 +1,7 @@
+import { verifyBuild } from '../filter/verify-build';
 import { manualRules } from '../filter/manual';
 import { archivedGuide } from '../data/examples';
 import { readdirSync, readFileSync } from 'node:fs';
-import { verifyBuild } from '../filter/verify-build';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { hasSealRequirements } from '../filter/progression';
 import { rollLimit } from '../filter/roll-limit';
@@ -13,6 +13,7 @@ import {
   applyStage,
   newBuild,
   legacyVersion,
+  previousVersion,
   version,
   preset,
   stages,
@@ -115,6 +116,108 @@ void test('each stage protects valuable drops and both visible modes contain no 
         assert.notEqual(result(valuable), 3);
     }
   }
+});
+
+void test('all 30 stage changes preserve a shared ring exception without relaxing other gear', () => {
+  const base = newBuild('Necromancer');
+  const rings = base.equipment.filter((s) => s.slot.startsWith('Ring'));
+  rings.forEach((ring, i) => {
+    ring.affixes = [
+      i ? 'Critical Strike Chance' : 'Intelligence',
+      'Maximum Life',
+    ].map((name) => ({
+      id: affixes.find((a) => a.name === name)!.id,
+      greater: false,
+    }));
+  });
+  const miss = {
+    ...targetSample(rings[0]),
+    rarity: 8,
+    affixes: [],
+    greater: [],
+    ancestral: false,
+  };
+  let transitions = 0;
+  for (const from of stages) {
+    const before = applyStage(base, from.id, 'hide');
+    before.equipment.find((s) => s.slot === 'Ring 1')!.behavior = 'highlight';
+    assert.equal(previewDrop(exported(before), miss).appearance, 'Shown');
+    for (const to of stages) {
+      if (to.id === from.id) continue;
+      const saved = parseConfig(JSON.stringify(before));
+      const after = applyStage(saved, to.id, saved.unmatched);
+      const rules = exported(after);
+      const context = from.id + ' to ' + to.id;
+      assert.equal(previewDrop(rules, miss).appearance, 'Shown', context);
+      const helmMiss = { ...miss, typeId: typeByName('Helm')!.id };
+      assert.equal(previewDrop(rules, helmMiss).appearance, 'Hidden', context);
+      for (const slot of after.equipment.filter((s) =>
+        s.slot.startsWith('Ring'),
+      )) {
+        assert.equal(slot.minimum, Math.min(2, to.stats));
+        assert.equal(slot.minGreater, to.ga);
+        assert.equal(slot.ancestral, to.ancestral);
+        assert.equal(
+          previewDrop(rules, targetSample(slot)).appearance,
+          'Highlighted',
+          context,
+        );
+      }
+      const reset = applyStage(after, to.id, 'hide', { resetExceptions: true });
+      assert.equal(
+        previewDrop(exported(reset), miss).appearance,
+        'Hidden',
+        context,
+      );
+      transitions++;
+    }
+  }
+  assert.equal(transitions, 30);
+});
+
+void test('ring exceptions stay with their variant and cannot be traded for extra highlight levels', () => {
+  const source = JSON.parse(
+    readFileSync(
+      'tests/fixtures/requested-builds/maxroll-blood-wave-necromancer-guide.json',
+      'utf8',
+    ),
+  );
+  const { build } = importWithVariants(
+    source,
+    'https://maxroll.gg/diablo-4/builds/test',
+  );
+  const { activeId, entries } = build.variants!;
+  const active = applyStage(build, 'gaps', 'hide');
+  const ring = active.equipment.find((s) => s.slot === 'Ring 1')!;
+  ring.behavior = 'highlight';
+  const other = switchVariant(
+    active,
+    entries.find((e) => e.id !== activeId)!.id,
+  );
+  assert.equal(
+    other.equipment.find((s) => s.slot === 'Ring 1')!.behavior,
+    undefined,
+  );
+  const restored = applyStage(
+    switchVariant(other, activeId),
+    'starter',
+    'hide',
+  );
+  const miss = {
+    ...targetSample(ring),
+    rarity: 8,
+    uniqueId: undefined,
+    affixes: [],
+    greater: [],
+  };
+  assert.equal(previewDrop(exported(restored), miss).appearance, 'Shown');
+  const overflow = compile({
+    ...restored,
+    highlighting: { enabled: true, levels: [1, 2, 3, 4] },
+  });
+  assert.match(overflow.errors.join(' '), /allows 25/);
+  assert.throws(() => validatedCode(overflow.filter), /25 rules/);
+  assert.equal(previewDrop(overflow.filter.rules, miss).appearance, 'Shown');
 });
 
 void test('final rolls require starred stats to be Greater while an earlier stage accepts any GA', () => {
@@ -255,15 +358,12 @@ void test('saved planner variants keep valuable drops visible at every stage and
             }
             assert.ok(drop.affixes.length <= rollLimit(s), where);
             const hit = previewDrop(rules, drop).rule;
-            if (
-              s.slot === 'Seal' &&
-              (s.rarity === 32 || !hasSealRequirements(s))
-            ) {
+            if (s.slot === 'Seal' && !hasSealRequirements(s)) {
               assert.equal(hit?.visibility ?? 0, 0, where);
             } else {
               assert.equal(hit?.visibility, 2, where);
               assert.notEqual(hit?.color, 0xff777777, where);
-              highlights++;
+              if (s.slot !== 'Seal' || s.rarity !== 32) highlights++;
             }
             const sample = {
               ...drop,
@@ -348,6 +448,33 @@ void test('old Seal selections never silently adopt replacement effects', () => 
       e.includes('unresolved'),
     ),
   );
+  assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
+});
+
+void test('earlier catalog selections preserve intent and flag changed set links exactly once', () => {
+  const b = newBuild('Druid');
+  b.dataVersion = previousVersion;
+  b.source = 'https://maxroll.gg/d4/planner/test';
+  const charm = b.equipment.find((s) => s.slot === 'Charm 1')!;
+  charm.enabled = true;
+  charm.setId = 2294566;
+  const seal = b.equipment.find((s) => s.slot === 'Seal')!;
+  seal.enabled = true;
+  seal.affixes = [
+    { id: 2581782, greater: true },
+    { id: 2581780, greater: false },
+  ];
+  const restored = parseConfig(JSON.stringify(b));
+  assert.equal(
+    restored.equipment.find((s) => s.slot === 'Charm 1')!.unresolved.length,
+    1,
+  );
+  const checked = restored.equipment.find((s) => s.slot === 'Seal')!;
+  assert.deepEqual(
+    checked.affixes.map((a) => a.id),
+    [2581780],
+  );
+  assert.match(checked.unresolved[0], /Wolves/);
   assert.deepEqual(parseConfig(JSON.stringify(restored)), restored);
 });
 

@@ -28,25 +28,14 @@
       "renamed": []
     },
     "setItems": {
-      "total": 214,
+      "total": 213,
       "missing": [],
       "renamed": []
     },
     "affixes": {
-      "total": 1706,
+      "total": 1715,
       "missing": [],
-      "renamed": [
-        {
-          "id": 2581780,
-          "name": "Talisman_SealAffix_Set_Druid_05_SkillRankBonus_Ravens",
-          "actual": "Talisman_SealAffix_Set_Druid_05_Bonus_Ravens"
-        },
-        {
-          "id": 2581784,
-          "name": "Talisman_SealAffix_Set_Druid_05_SkillRankBonus_PoisonCreeper",
-          "actual": "Talisman_SealAffix_Set_Druid_05_DR_Per_Companion"
-        }
-      ]
+      "renamed": []
     }
   },
   "additionsAudit": {

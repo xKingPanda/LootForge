@@ -32,6 +32,11 @@ export const condition = (
   greater,
   ...(value1 === undefined ? {} : { value1 }),
 });
+export function hasGearTarget(b: Build) {
+  return b.equipment.some(
+    (s) => s.enabled && hasTarget(s) && !/Charm|Seal/.test(s.slot),
+  );
+}
 export function validateBuild(b: Build) {
   const errors: string[] = [];
   if (b.stage !== undefined) {
@@ -44,12 +49,7 @@ export function validateBuild(b: Build) {
       b.equipment.some((s) => s.behavior === 'only')
     )
       errors.push('Reapply a progression stage to restore its safety rules.');
-    if (
-      b.unmatched === 'hide' &&
-      !b.equipment.some(
-        (s) => s.enabled && hasTarget(s) && !/Charm|Seal/.test(s.slot),
-      )
-    )
+    if (b.unmatched === 'hide' && !hasGearTarget(b))
       errors.push('Add an equipment target before hiding unmatched gear.');
   }
   if (!validProgression(b.highlighting))
@@ -291,7 +291,7 @@ function compileRules(
     });
   const targets: Parameters<typeof expandHighlights>[1] = [];
 
-  // This unconditional rarity guard precedes every editable target or category rule.
+  // Keep all Mythic Seals visible. Only an explicit Mythic Seal highlight can precede this guard.
   add(
     'Keep Mythic Seals',
     [
@@ -454,6 +454,22 @@ function compileRules(
       options?.levels || [1, 2, 3, 4],
     ),
   );
+  const sealType = itemTypes.find((t) => t.name === 'Horadric Seal')!.id;
+  const sealHighlights = rules.filter(
+    (rule) =>
+      rule.visibility === 2 &&
+      rule.conditions.some(
+        (c) => c.type === 5 && c.ids.length === 1 && c.ids[0] === sealType,
+      ) &&
+      rule.conditions.some((c) => c.type === 1 && c.value1 === 32),
+  );
+  if (sealHighlights.length)
+    rules.splice(
+      0,
+      rules.length,
+      ...sealHighlights,
+      ...rules.filter((rule) => !sealHighlights.includes(rule)),
+    );
   // Targets always win before the shared item-type fallback. Rings, weapons and
   // Charms cannot be distinguished by inventory position in native filters.
   // A highlight override wins conflicting overrides for the same item type.

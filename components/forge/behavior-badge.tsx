@@ -1,6 +1,12 @@
 import { Eye, EyeOff, Sparkles } from 'lucide-react';
 import type { Rule } from '@/types/index';
-export function BehaviorBadge({ rule, label }: { rule?: Rule; label: string }) {
+export function BehaviorBadge({
+  rule,
+  label,
+}: {
+  rule?: Rule;
+  label?: string;
+}) {
   const hidden = rule?.visibility === 3,
     highlighted = rule?.visibility === 2;
   const Icon = hidden ? EyeOff : highlighted ? Sparkles : Eye;
@@ -19,11 +25,17 @@ export function BehaviorBadge({ rule, label }: { rule?: Rule; label: string }) {
       <span>
         {label}
         <strong>
-          {hidden
-            ? 'Hidden from view'
-            : highlighted
-              ? 'Highlighted loot label'
-              : 'Visible as usual'}
+          {!label
+            ? hidden
+              ? 'Hide'
+              : highlighted
+                ? 'Highlight'
+                : 'Show'
+            : hidden
+              ? 'Hidden from view'
+              : highlighted
+                ? 'Highlighted loot label'
+                : 'Visible as usual'}
         </strong>
       </span>
       {color && (

@@ -1,4 +1,3 @@
-import { ShieldCheck } from 'lucide-react';
 import { useId } from 'react';
 import { Switch } from '@/components/ui/switch';
 import type { Build } from '@/types/index';
@@ -13,14 +12,6 @@ export function LootPolicy({
   const greaterId = useId();
   return (
     <section className="loot-policy">
-      <div className="focus-heading">
-        <div>
-          <small>BEYOND EQUIPMENT</small>
-          <h2>
-            <ShieldCheck size={23} /> Safety rules
-          </h2>
-        </div>
-      </div>
       <div className="policy-grid">
         {(build.preset === 'Best-in-Slot'
           ? ['Horadric Seal']
@@ -28,11 +19,14 @@ export function LootPolicy({
         ).map((name) => (
           <label key={name}>
             <span>
-              {name === 'Charm' ? 'Charms' : 'Seals'}
-              <small>Other drops in this category</small>
+              {name === 'Charm' ? 'Unmatched charms' : 'Unmatched seals'}
             </span>
             <select
-              aria-label={name + ' visibility'}
+              aria-label={
+                name === 'Charm'
+                  ? 'Unmatched charms visibility'
+                  : 'Unmatched seals visibility'
+              }
               value={build.categories?.[name] || 'show'}
               onChange={(e) =>
                 onChange({
@@ -47,15 +41,12 @@ export function LootPolicy({
             >
               <option value="show">Show</option>
               <option value="dim">Dim</option>
-              <option value="hide">Hide unmatched</option>
+              <option value="hide">Hide</option>
             </select>
           </label>
         ))}
         <label htmlFor={codexId}>
-          <span id={codexId + '-label'}>
-            Aspect / Codex upgrades
-            <small>Keep even when gear misses your target</small>
-          </span>
+          <span id={codexId + '-label'}>Keep Codex upgrades</span>
           <Switch
             id={codexId}
             aria-labelledby={codexId + '-label'}
@@ -64,10 +55,7 @@ export function LootPolicy({
           />
         </label>
         <label htmlFor={greaterId}>
-          <span id={greaterId + '-label'}>
-            Any Greater Affix item
-            <small>Safety net outside your desired affixes</small>
-          </span>
+          <span id={greaterId + '-label'}>Keep gear with Greater Affixes</span>
           <Switch
             id={greaterId}
             aria-labelledby={greaterId + '-label'}
@@ -81,19 +69,17 @@ export function LootPolicy({
           <Switch
             checked={!!build.hideLowRarity}
             onCheckedChange={(v) => onChange({ ...build, hideLowRarity: v })}
-            aria-label="Hide Common and Magic equipment"
+            aria-label="Hide Common and Magic gear unless matched or protected"
           />{' '}
-          Hide Common and Magic equipment after target and safety rules
+          Hide Common and Magic gear unless matched or protected
         </label>
       )}
       <details>
-        <summary>Always-visible categories & native limitations</summary>
+        <summary>Protected drops</summary>
         <p>
-          Tempering manuals, masterworking materials, boss materials, crafting
-          materials, runes, keys, quest items, cosmetics, consumables, and
-          future seasonal items remain visible. The verified catalog has no
-          native category IDs for those groups, so individual hide controls
-          would be unreliable.
+          Manuals, materials, runes, keys, quest items, cosmetics, consumables
+          and future seasonal items stay visible. They lack verified category
+          IDs.
         </p>
         <p>
           {build.preset === 'Best-in-Slot'

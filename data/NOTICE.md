@@ -1,4 +1,18 @@
+## Planner exceptions in build 3.3.1.74542
+
+- [Barbarian seal affix 2568397](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/base/meta/Affix/Talisman_SealAffix_Set_Barbarian_02_BerserkDamage.aff.json) still has BerserkDamage in its file name. Its effect is multiplicative damage against elites for Berserker's Crucible.
+- [Shared Misery](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/enUS_Text/meta/StringList/Affix_legendary_generic_102.stl.json) has [no eligible classes](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/base/meta/Affix/legendary_generic_102.aff.json).
+- [Blizzard retired passive ranks](https://news.blizzard.com/en-us/article/24267729/prepare-for-the-reckoning-lord-of-hatred-draws-near). [Oppressive 2041556](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/base/meta/Affix/X1_PassiveRankBonus_Spiritborn_Talent_Generic_2_Oppressive.aff.json) now grants All Stats. Mobalytics imports keep both retired entries in notes.
+
 # Credits and attribution
+
+## Barbarian charm ranks
+
+[Skill tags](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/base/meta/GameBalance/SkillTags.gam.json) identify tag 116596264 as Martial. [Charm 2619776](https://github.com/DiabloTools/d4data/blob/889e094f956f30355951c9250c7e079a336f62f2/json/base/meta/Affix/Talisman_Charm_SkillRankBonus_Barb_Category_DualWield.aff.json) uses that tag. Its internal name remains DualWield.
+
+## Maxroll item powers
+
+The 86 entries in verified-item-powers.json pair forced item affixes with [DiabloTools definitions](https://github.com/DiabloTools/d4data/tree/889e094f956f30355951c9250c7e079a336f62f2/json/base/meta/Affix) containing eMagicType 2 and an Affix_Value attribute. Only a matching item and power pair becomes an item note. Unrecognized IDs remain reviewable.
 
 ## Season 16
 
