@@ -13,7 +13,12 @@ import {
   X,
 } from 'lucide-react';
 import { hasTarget, uniques, affixes, talismanSets } from '@/data/index';
-import { goalName, goalOptions, progressLabel } from '@/filter/slot-goals';
+import {
+  goalName,
+  goalOptions,
+  goalStats,
+  progressLabel,
+} from '@/filter/slot-goals';
 import { hasSealRequirements } from '@/filter/progression';
 import { requiresStarredGA } from '@/filter/target-policy';
 import type { ItemChange, UpgradePlan } from '@/filter/upgrade-plan';
@@ -50,6 +55,7 @@ const actions: Record<SlotGoal, string> = {
 
 function goalLabel(goal: SlotGoal, item: Equipment, compact = false) {
   if (goal === 'found') {
+    if (talisman(item)) return 'Found';
     if (
       item.obtained ||
       (!item.watch && item.rarity === 48 && !namedOnly(item))
@@ -283,6 +289,10 @@ export function UpgradeBar(props: UpgradeBarProps) {
       </div>
     </section>
   );
+}
+
+function tracksFind(change: ItemChange) {
+  return change.goal === 'found' && talisman(change.item);
 }
 
 function changeSummary({ item, target, goal }: ItemChange) {
@@ -534,8 +544,12 @@ export function GearUpdate({
   const options = focused ? goalOptions(build, focused) : [];
   const named =
     focused &&
-    (focused.obtained || options.includes('mythic')) &&
-    goalName(focused);
+    (talisman(focused)
+      ? focused.setId
+        ? itemHint(focused, gear)
+        : goalName(focused)
+      : (focused.obtained || options.includes('mythic')) && goalName(focused));
+  const stats = focused && talisman(focused) && goalStats(focused).join(' · ');
   useEffect(() => {
     if (!focus) return;
     const target = review.current;
@@ -546,6 +560,10 @@ export function GearUpdate({
       ?.focus?.({ preventScroll: true });
     if (window.matchMedia?.('(max-width: 850px)').matches)
       target.scrollIntoView?.({ block: 'start' });
+    else
+      choices.current
+        ?.querySelector('[data-focused="true"]')
+        ?.scrollIntoView?.({ block: 'nearest' });
   }, [focus]);
   const [unsaved, setUnsaved] = useState(false);
   const selected = useDeferredValue(selection);
@@ -558,12 +576,15 @@ export function GearUpdate({
     [build, selected],
   );
   const offer = plan?.offer;
+  const tracking = offer?.changes.every(tracksFind);
   const held = plan?.held ?? [];
   const count = offer?.changes.length ?? 0;
   const edits = useMemo(
     () =>
-      offer && checklist?.entered ? checklistChanges(offer, checklist) : null,
-    [offer, checklist],
+      offer && !tracking && checklist?.entered
+        ? checklistChanges(offer, checklist)
+        : null,
+    [offer, checklist, tracking],
   );
   const skipped = offer?.exportPlan.skipped ?? [];
   const manualFirst = !!edits && !hasCopy;
@@ -752,12 +773,17 @@ export function GearUpdate({
                   Choose another slot
                 </button>
               </div>
+              {stats && <p>{stats}</p>}
               <div className="slot-goal-options">
                 <button
                   aria-pressed={activeGoal === 'keep'}
                   onClick={() => choose(focused.slot, 'keep')}
                 >
-                  {focused.paused ? 'Keep paused' : 'Still looking'}
+                  {focused.paused
+                    ? 'Keep paused'
+                    : focused.obtained && talisman(focused)
+                      ? 'Keep found'
+                      : 'Still looking'}
                 </button>
                 {options.map((goal) => (
                   <button
@@ -840,39 +866,51 @@ export function GearUpdate({
               {offer && (
                 <>
                   <div className="combined-updates">
-                    {offer.changes.map((change) => (
-                      <details
-                        key={change.item.slot}
-                        open={
-                          focused
-                            ? focused.slot === change.item.slot
-                            : count === 1 && !held.length
-                        }
-                      >
-                        <summary>
-                          <strong>{targetName(change.item)}</strong>
-                          <span>
-                            {progressLabel(build, change.item)} →{' '}
-                            {progressLabel(offer.next, change.target)}
-                          </span>
-                          <span className="gear-delta">
-                            {changeSummary(change)}
-                          </span>
-                        </summary>
-                        <PreviewChange
-                          build={build}
-                          next={offer.next}
-                          change={change}
-                        />
-                      </details>
-                    ))}
+                    {offer.changes.map((change) =>
+                      tracksFind(change) ? (
+                        <p key={change.item.slot} className="recorded-find">
+                          <CircleCheck size={17} aria-hidden="true" />
+                          {count > 1 && (
+                            <strong>{targetName(change.item)}</strong>
+                          )}
+                          Filter unchanged
+                        </p>
+                      ) : (
+                        <details
+                          key={change.item.slot}
+                          open={
+                            focused
+                              ? focused.slot === change.item.slot
+                              : count === 1 && !held.length
+                          }
+                        >
+                          <summary>
+                            <strong>{targetName(change.item)}</strong>
+                            <span>
+                              {progressLabel(build, change.item)} →{' '}
+                              {progressLabel(offer.next, change.target)}
+                            </span>
+                            <span className="gear-delta">
+                              {changeSummary(change)}
+                            </span>
+                          </summary>
+                          <PreviewChange
+                            build={build}
+                            next={offer.next}
+                            change={change}
+                          />
+                        </details>
+                      ),
+                    )}
                   </div>
-                  <p>
-                    {offer.changes.some((c) => c.target.paused)
-                      ? 'Paused targets keep their settings. Choose Resume looking to restore them.'
-                      : 'Undo upgrades restores the previous settings.'}{' '}
-                    Other targets stay the same.
-                  </p>
+                  {!tracking && (
+                    <p>
+                      {offer.changes.some((c) => c.target.paused)
+                        ? 'Paused targets keep their settings. Choose Resume looking to restore them.'
+                        : 'Undo upgrades restores the previous settings.'}{' '}
+                      Other targets stay the same.
+                    </p>
+                  )}
                   {!!offer.recolored.length && (
                     <details className="upgrade-caution">
                       <summary>Other highlight colors may change</summary>
@@ -888,7 +926,7 @@ export function GearUpdate({
                       review the missing stats.
                     </p>
                   )}
-                  {previous && (
+                  {!tracking && previous && (
                     <details className="pending-edits">
                       <summary>
                         Also includes earlier edits. Review all changes since
@@ -919,7 +957,11 @@ export function GearUpdate({
         </section>
       </div>
       <div className="upgrade-actions">
-        {offer && !pending ? (
+        {offer && !pending && tracking ? (
+          <button className="gold" onClick={() => commit('apply')}>
+            {applyLabel}
+          </button>
+        ) : offer && !pending ? (
           <>
             <span>
               <ShieldCheck size={18} aria-hidden="true" />

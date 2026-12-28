@@ -80,7 +80,7 @@ void test('a finished slot is neither missing nor targeted. Its exact thresholds
   const charm = b.equipment.find(
     (s) => s.enabled && hasTarget(s) && /Charm/.test(s.slot),
   )!;
-  assert.deepEqual(goalOptions(b, charm), ['pause']);
+  assert.deepEqual(goalOptions(b, charm), ['found', 'pause']);
 });
 void test('config rejects conflicting slot progress flags', () => {
   const b = newBuild('Paladin');

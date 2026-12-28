@@ -5,6 +5,7 @@ import { manualSetup } from '../filter/manual-setup';
 import { compile } from '../filter/compiler';
 import { shareGear, localProfile } from '../filter/shared-gear';
 import { seasonTargets } from '../filter/season-targets';
+import { goalOptions, progressLabel } from '../filter/slot-goals';
 import { seasonStart, suggestSeasonStart } from '../filter/season-start';
 import { planUpgrades } from '../filter/upgrade-plan';
 import { refreshBuild } from '../importers/refresh';
@@ -174,6 +175,94 @@ void test('a saved profile uses the latest finds from its own build only', () =>
   assert.equal(slot(resumeProfile(separate, [earned])).obtained, undefined);
 });
 
+void test('named talisman finds persist without changing the filter and undo together', (t) => {
+  memory(t);
+  const build = linked();
+  const goals: SlotGoals = { 'Charm 6': 'found', Seal: 'found' };
+  const names = Object.keys(goals);
+  assert.ok(saveUpgradeDraft(build, names, [], goals));
+  assert.deepEqual(readUpgradeSelection(reload(build)).goals, goals);
+  const plan = update(build, goals);
+  assert.equal(plan.exportPlan.code, code(build));
+  assert.ok(saveLastUpgrade(build, plan));
+  const found = reload(plan.next);
+  assert.equal(code(found), code(build));
+  for (const name of names) {
+    const item = slot(found, name);
+    assert.deepEqual(item, { ...slot(reload(build), name), obtained: true });
+    assert.equal(progressLabel(found, item), 'Found');
+    assert.deepEqual(goalOptions(found, item), ['pause']);
+    assert.ok('reason' in planUpgrades(found, [name], [], { [name]: 'found' }));
+  }
+  const refreshed = refreshBuild(found, fresh(), build).build;
+  assert.equal(
+    seasonTargets(refreshed).targets.filter((t) => t.obtained).length,
+    2,
+  );
+  const push = visit(found, 'Push');
+  assert.equal(code(push), code(visit(build, 'Push')));
+  assert.equal(seasonTargets(push).targets.filter((t) => t.obtained).length, 2);
+  const paused = update(push, { Seal: 'pause' }).next;
+  const returned = visit(visit(paused, 'Endgame'), 'Push');
+  assert.ok(slot(returned, 'Seal').paused);
+  assert.ok(slot(returned, 'Seal').obtained);
+  const restored = lastUpgrade(visit(push, 'Endgame'))?.restore();
+  assert.ok(restored);
+  assert.deepEqual(restored.equipment, reload(build).equipment);
+  assert.ok(
+    !seasonTargets(visit(restored, 'Push')).targets.some((t) => t.obtained),
+  );
+});
+
+void test('a Charm can move slots but one find only credits one matching target', () => {
+  const build = linked();
+  const push = build.variants!.entries.find((v) => v.name === 'Push')!.build!;
+  const charm = slot(push, 'Charm 6');
+  for (const name of ['Charm 1', 'Charm 2'])
+    Object.assign(slot(push, name), { ...charm, slot: name, setId: undefined });
+  charm.enabled = false;
+  const mixed = update(build, { 'Charm 6': 'found', Boots: 'found' }).next;
+  assert.equal(code(mixed), code(update(build, { Boots: 'found' }).next));
+  const credited = visit(mixed, 'Push');
+  assert.equal(
+    credited.equipment.filter((s) => s.slot.startsWith('Charm') && s.obtained)
+      .length,
+    1,
+  );
+  assert.equal(slot(visit(mixed, 'Midgame'), 'Charm 2').obtained, undefined);
+  const other = visit(build, 'Push');
+  slot(other, 'Charm 2').rarity = 32;
+  const mythic = update(other, { 'Charm 2': 'found' }).next;
+  assert.ok(!slot(visit(mythic, 'Endgame'), 'Charm 6').obtained);
+});
+
+void test('set and stat talismans record one local slot without claiming matching slots or profiles', () => {
+  const early = starter();
+  const found = reload(
+    update(early, { 'Charm 1': 'found', 'Charm 3': 'found' }).next,
+  );
+  assert.equal(code(found), code(early));
+  assert.equal(slot(found, 'Charm 1').setId, slot(found, 'Charm 2').setId);
+  assert.deepEqual(
+    seasonTargets(found)
+      .targets.filter((t) => t.obtained)
+      .map((t) => t.slot),
+    ['Charm 1', 'Charm 3'],
+  );
+  const mid = visit(found, 'Midgame');
+  assert.ok(!seasonTargets(mid).targets.some((t) => t.obtained));
+  const earned = reload(update(mid, { Seal: 'found' }).next);
+  assert.equal(code(earned), code(mid));
+  assert.ok(slot(earned, 'Seal').obtained);
+  const back = visit(earned, 'Starter');
+  assert.ok(slot(back, 'Charm 1').obtained);
+  assert.ok(!slot(back, 'Seal').obtained);
+  assert.ok(!goalOptions(early, slot(early, 'Seal')).includes('found'));
+  assert.ok('reason' in planUpgrades(early, ['Seal'], [], { Seal: 'found' }));
+  slot(early, 'Seal').obtained = true;
+  assert.throws(() => reload(early), /equipment/);
+});
+
 const goals: SlotGoals = {
   Boots: 'found',
   Gloves: 'final',
@@ -197,7 +286,7 @@ void test('personal choices stay scoped to their profile and cannot be silently 
     { Pants: 'pause' },
     { Helm: 'final' },
     { Boots: 'resume' },
-    { 'Charm 6': 'found' },
+    { 'Charm 6': 'mythic' },
   ] as SlotGoals[])
     assert.equal(saveUpgradeDraft(b, slots, chasing, bad), false);
 });

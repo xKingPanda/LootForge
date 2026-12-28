@@ -191,7 +191,14 @@ export function Armory({
             ...patch,
             enabled: true,
             paused: undefined,
-            ...(patch.rarity && x.obtained
+            ...(x.obtained &&
+            (patch.rarity ||
+              (/Charm|Seal/.test(x.slot) &&
+                ('setId' in patch ||
+                  'specificIds' in patch ||
+                  'affixes' in patch ||
+                  'minPower' in patch ||
+                  'minimum' in patch)))
               ? { obtained: undefined, watch: undefined }
               : {}),
           }

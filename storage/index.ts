@@ -4,6 +4,7 @@ import {
   validJourney,
   validProgression,
   validWatch,
+  trackableTalisman,
 } from '../filter/progression';
 import {
   legacyVersion,
@@ -132,8 +133,6 @@ export function parseConfig(raw: string): Build {
       !s.typeIds.every(Number.isInteger) ||
       !Array.isArray(s.specificIds) ||
       !s.specificIds.every(Number.isInteger) ||
-      ((s.obtained || s.linkedTarget) &&
-        (!s.specificIds.length || ![16, 32, 48].includes(s.rarity))) ||
       (s.alternatives !== undefined && typeof s.alternatives !== 'boolean') ||
       !Array.isArray(s.affixes) ||
       s.affixes.length > 15 ||
@@ -148,6 +147,8 @@ export function parseConfig(raw: string): Build {
       ) ||
       !Array.isArray(s.unresolved) ||
       !s.unresolved.every((x: unknown) => typeof x === 'string') ||
+      ((s.linkedTarget || (s.obtained && !trackableTalisman(s))) &&
+        (!s.specificIds.length || ![16, 32, 48].includes(s.rarity))) ||
       !Number.isInteger(s.minimum) ||
       !Number.isInteger(s.greater) ||
       (s.minGreater !== undefined &&

@@ -25,6 +25,7 @@ import { refreshBuild } from '@/importers/refresh';
 import { matchingBuilds } from '@/importers/resume-guide';
 import { parseBuildLink } from '@/importers/paste-link';
 import { FarmPanel } from '@/components/forge/farm-panel';
+import { carryFarmAccess } from '@/storage/farm-access';
 import { QuickFilter } from '@/components/forge/quick-filter';
 import {
   copyLabel,
@@ -926,10 +927,11 @@ export default function Home() {
           const transfers = [checked, backup].flatMap((destination) => [
             carryCopiedFilters(build, destination),
             carryManualProgress(build, destination),
+            carryFarmAccess(build, destination),
           ]);
           if (transfers.includes(false))
             toast.error(
-              'Could not carry over all previous copies or checklists on this device.',
+              'Some copies, checklists or farming settings could not be saved.',
             );
           edit(checked);
           setBaseline(applyStage(r.build, 'starter'));

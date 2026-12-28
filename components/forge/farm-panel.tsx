@@ -14,7 +14,6 @@ import {
   TriangleAlert,
   X,
 } from 'lucide-react';
-import { affixes } from '@/data/index';
 import {
   farmPlan,
   farmSeason,
@@ -22,8 +21,16 @@ import {
   type FarmGroup,
 } from '@/filter/farm-routes';
 import type { SeasonTarget } from '@/filter/season-targets';
-import { progressLabel } from '@/filter/slot-goals';
-import type { Build, Equipment } from '@/types/index';
+import { goalStats, progressLabel } from '@/filter/slot-goals';
+import {
+  gateFor,
+  selectRun,
+  supplies,
+  type FarmAccess,
+  type Supply,
+} from '@/filter/farm-run';
+import { farmKey, readAccess } from '@/storage/farm-access';
+import type { Build } from '@/types/index';
 import { EtchedGear } from './etched-gear';
 
 type Props = {
@@ -34,24 +41,21 @@ type Props = {
   refresh?: ReactNode;
 };
 
-function stats(item: Equipment) {
-  return item.affixes
-    .filter((a) => a.mode !== 'ignored')
-    .map((a) => {
-      const label = affixes.find((x) => x.id === a.id)?.name;
-      return label && (a.greater ? '★ ' : '') + label;
-    })
-    .filter(Boolean)
-    .join(' · ');
-}
-
 function roll(build: Build, t: SeasonTarget, next: boolean) {
   const item = !next && build.equipment.find((s) => s.slot === t.slot);
-  if (!t.ids.length)
+  if (t.obtained && /Charm|Seal/.test(t.slot)) return 'Found';
+  if (!t.ids.length) {
+    if (!item) return;
+    const stats = goalStats(item);
+    if (t.canUpdate && /Charm|Seal/.test(t.slot)) {
+      if (item.setId) return 'Set';
+      if (stats.length > 1) return stats[0] + ' +' + (stats.length - 1);
+    }
     return (
-      item &&
-      (stats(item) || (t.state === 'improving' && progressLabel(build, item)))
+      stats.join(' · ') ||
+      (t.state === 'improving' && progressLabel(build, item))
     );
+  }
   if (item && t.state === 'improving' && item.obtained)
     return progressLabel(build, item);
   return t.rarity === 32
@@ -81,7 +85,15 @@ function FarmRow({
       <EtchedGear slot={t.slot} size={36} />
       <span className="farm-item">
         <strong>{t.name}</strong>
-        {t.name !== t.label && <small>{t.label}</small>}
+        {t.name !== t.label && (
+          <small>
+            {t.label}
+            {!next &&
+              t.alsoNeededNext &&
+              build.journey &&
+              ' → ' + build.journey.linked}
+          </small>
+        )}
       </span>
       {detail && (
         <span className="farm-roll" data-mythic={t.rarity === 32}>
@@ -107,16 +119,107 @@ function FarmRow({
   );
 }
 
+const tiers = [
+  'Pre-Torment',
+  'I',
+  'II',
+  'III',
+  'IV',
+  'V',
+  'VI',
+  'VII',
+  'VIII',
+  'IX',
+  'X',
+  'XI',
+  'XII',
+];
+
+function FarmControls({
+  choices,
+  access,
+  onChange,
+}: {
+  choices: Supply[];
+  access: FarmAccess;
+  onChange: (access: FarmAccess) => void;
+}) {
+  const checked = access.keys ?? [];
+  const active = choices.filter((k) => checked.includes(k));
+  return (
+    <div className="farm-controls">
+      <select
+        aria-label="Difficulty"
+        value={access.difficulty ?? ''}
+        onChange={(e) =>
+          onChange({
+            ...access,
+            difficulty:
+              e.target.value === '' ? undefined : Number(e.target.value),
+          })
+        }
+      >
+        <option value="">Difficulty</option>
+        {tiers.map((label, level) => (
+          <option key={label} value={level}>
+            {level ? 'Torment ' + label : label}
+          </option>
+        ))}
+      </select>
+      <details className="farm-keys">
+        <summary>
+          <KeyRound size={15} aria-hidden="true" />
+          {active.length === 1
+            ? supplies[active[0]]
+            : active.length
+              ? 'Keys & access · ' + active.length
+              : access.keys
+                ? 'No keys'
+                : 'Keys & access'}
+          <ChevronRight size={15} aria-hidden="true" />
+        </summary>
+        <div className="farm-options">
+          {choices.map((key) => (
+            <label key={key}>
+              <input
+                type="checkbox"
+                checked={checked.includes(key)}
+                onChange={(e) =>
+                  onChange({
+                    ...access,
+                    keys: e.target.checked
+                      ? [...checked, key]
+                      : checked.filter((k) => k !== key),
+                  })
+                }
+              />
+              {supplies[key]}
+            </label>
+          ))}
+          <button type="button" onClick={() => onChange({})}>
+            Reset
+          </button>
+        </div>
+      </details>
+    </div>
+  );
+}
+
 function Source({
   group,
   children,
   fold,
+  pick,
+  access,
 }: {
   group: FarmGroup;
   children: ReactNode;
   fold: boolean;
+  pick: boolean;
+  access: FarmAccess;
 }) {
   const { route, targets } = group;
+  const gate = gateFor(route);
   const Icon =
     route.kind === 'boss'
       ? Skull
@@ -144,10 +247,28 @@ function Source({
   const context = (route.location || route.cost || route.url) && (
     <div className="farm-location">
       {route.location && <span>{route.location}</span>}
+      {gate && (
+        <span
+          data-missing={
+            access.difficulty !== undefined && access.difficulty < gate.tier
+          }
+        >
+          Torment {tiers[gate.tier]}+
+        </span>
+      )}
       {route.cost && (
-        <span>
+        <span
+          data-missing={gate && access.keys && !access.keys.includes(gate.key)}
+        >
           <KeyRound size={13} aria-hidden="true" />
           {route.cost}
+        </span>
+      )}
+      {gate?.expansion && (
+        <span
+          data-missing={access.keys && !access.keys.includes(gate.expansion)}
+        >
+          {supplies[gate.expansion]}
         </span>
       )}
       {route.url && (
@@ -173,8 +294,15 @@ function Source({
       {children}
     </details>
   ) : (
-    <section className="farm-group" data-source={route.id}>
-      <h3>{heading}</h3>
+    <section className="farm-group" data-source={route.id} data-pick={pick}>
+      <h3>
+        {heading}
+        {pick && (
+          <small>
+            <Compass size={15} aria-hidden="true" /> Next run
+          </small>
+        )}
+      </h3>
       {context}
       {children}
     </section>
@@ -190,10 +318,28 @@ export function FarmPanel({
 }: Props) {
   const [next, setNext] = useState(false);
   const plan = useMemo(() => farmPlan(build), [build]);
+  const key = farmKey(build);
+  const [access, setAccess] = useState(() => readAccess(key));
+  const [unsaved, setUnsaved] = useState(false);
+  const updateAccess = (value: FarmAccess) => {
+    setAccess(value);
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      setUnsaved(false);
+    } catch {
+      setUnsaved(true);
+    }
+  };
   const dialog = useRef<HTMLDialogElement>(null);
   const linked = build.variants?.entries.find((v) => v.id === plan.linkedId);
   const skipped = next ? plan.skippedNext : plan.skipped;
   const groups = next ? plan.next : plan.now;
+  const gates = [...plan.now, ...plan.next].map((g) => gateFor(g.route));
+  const choices = (Object.keys(supplies) as Supply[]).filter((k) =>
+    gates.some((g) => g?.key === k || g?.expansion === k),
+  );
+  const pick = selectRun(groups, access);
+  const ordered = pick ? [pick, ...groups.filter((g) => g !== pick)] : groups;
   const found = plan.now
     .flatMap((g) => g.targets)
     .concat(plan.paused)
@@ -262,6 +408,24 @@ export function FarmPanel({
           className="farm-list"
           aria-label={next ? 'Linked targets' : 'Current targets'}
         >
+          {!!choices.length && (
+            <FarmControls
+              choices={choices}
+              access={access}
+              onChange={updateAccess}
+            />
+          )}
+          {unsaved && (
+            <p role="alert" className="farm-skipped">
+              Access not saved
+            </p>
+          )}
+          {!pick &&
+            (access.difficulty === 0 || (access.difficulty && access.keys)) &&
+            groups.some(
+              (g) =>
+                gateFor(g.route) && g.targets.some((t) => t.state === 'wanted'),
+            ) && <output className="farm-skipped">No matching run</output>}
           {groups.length === 0 && skipped.length === 0 && (
             <p className="farm-empty">
               {next
@@ -271,10 +435,12 @@ export function FarmPanel({
                   : 'No confirmed targets'}
             </p>
           )}
-          {groups.map((group, i) => (
+          {ordered.map((group, i) => (
             <Source
               key={group.route.id}
               group={group}
+              pick={pick === group}
+              access={access}
               fold={
                 i > 0 &&
                 (group.route.kind === 'gear' || group.route.id === 'talisman')

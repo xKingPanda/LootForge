@@ -1,5 +1,9 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.18
+
+In **Where to farm**, check the requirements before setting difficulty. Change keys, confirm the top run changes, then try Pre-Torment and Reset. Check the linked profile, reload and refresh. Verify the copied code stays the same. Mark a Charm and a Seal **Found**, check the next run, then undo. A Unique must leave a linked Mythic run available.
+
 ## 0.9.0-rc.17
 
 Mark a named item found in Starter. Reload, switch to Endgame and copy the filter. Check that better rolls still light up. Return to Starter, undo the find and verify the original targets in both profiles. Check that a single ring counts once and an independent build stays unchanged.

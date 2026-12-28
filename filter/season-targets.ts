@@ -9,7 +9,11 @@ import {
   uniques,
 } from '../data/index';
 import type { Build, Equipment } from '../types/index';
-import { hasSealRequirements, validWatch } from './progression';
+import {
+  hasSealRequirements,
+  trackableTalisman,
+  validWatch,
+} from './progression';
 import { goalOptions } from './slot-goals';
 
 export type SeasonTarget = {
@@ -95,7 +99,9 @@ export function targetsFor(build: Build) {
         ids: [...new Set(target.specificIds)],
         rarity: target.rarity,
         state: item.paused ? 'paused' : improving ? 'improving' : 'wanted',
-        obtained: !!obtainedRarity,
+        obtained:
+          !!obtainedRarity ||
+          (!base && !!item.obtained && trackableTalisman(item)),
         obtainedRarity,
         canUpdate: canUpdate && (!watch || !isBase || base === watch),
         alsoNeededNext: false,
@@ -142,7 +148,8 @@ function compatible(a: Build, b: Build) {
 function sameItem(a: SeasonTarget, b: SeasonTarget) {
   return (
     (a.slot === b.slot ||
-      (/^Ring [12]$/.test(a.slot) && /^Ring [12]$/.test(b.slot))) &&
+      (/^Ring [12]$/.test(a.slot) && /^Ring [12]$/.test(b.slot)) ||
+      (/^Charm [1-6]$/.test(a.slot) && /^Charm [1-6]$/.test(b.slot))) &&
     a.ids.some((id) => b.ids.includes(id))
   );
 }
