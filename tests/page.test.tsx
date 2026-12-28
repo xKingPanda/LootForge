@@ -1,10 +1,17 @@
+import './personal-dialog.test';
 import {
   resolveImported,
   VariantReview,
 } from '../components/forge/variant-review';
 import { compile } from '../filter/compiler';
+import { validatedCode } from '../filter/codec';
+import { readCopiedFilter } from '../storage/copied-filter';
+import { importWithVariants, switchVariant } from '../importers/variants';
+import { planUpgrades } from '../filter/upgrade-plan';
+import { lastUpgrade, saveLastUpgrade } from '../storage/last-upgrade';
 import { companionReady, readGuide } from '../importers/browser-guide';
 import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
+import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
@@ -20,6 +27,9 @@ import { release } from '../lib/release';
 import { TargetBehavior } from '../components/forge/target-behavior';
 import { AspectIdentity } from '../components/forge/aspects';
 import aspectIcons from '../data/aspect-icons.json';
+import './manual-session.test';
+import './choice.test';
+import './return-strip.test';
 
 void test('Aspect artwork uses verified URLs and recovers from missing or failed images', async () => {
   const { window } = parseHTML(
@@ -102,7 +112,7 @@ void test('Release label detects changed builds on focus and tolerates offline c
   }
 });
 
-void test('Home initializes and handles HTML imports, cancellation, and saved-build switching', async () => {
+function homeFixture() {
   const { window } = parseHTML(
     '<html><body><div id="root"></div></body></html>',
   );
@@ -143,6 +153,168 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
   });
   window.getComputedStyle = (element: Element) =>
     (element as HTMLElement).style;
+  return { window, storage };
+}
+
+void test('Saved builds resumes the upgraded filter and its undo after switching and restarting', async () => {
+  const { window, storage } = homeFixture();
+  const original = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test#1').build,
+    'starter',
+  );
+  const other = { ...newBuild('Druid'), name: 'Other save' };
+  const plan = planUpgrades(original, ['Helm']);
+  if ('reason' in plan) assert.fail(plan.reason);
+  assert.ok(saveLastUpgrade(original, plan));
+  storage.set('sanctum.saved', JSON.stringify([original, other]));
+  storage.set(
+    'sanctum.current',
+    JSON.stringify({ build: plan.next, baseline: original }),
+  );
+  const current = () => JSON.parse(storage.get('sanctum.current')!).build;
+  const click = async (selector: string) => {
+    const button = document.querySelector(selector);
+    assert.ok(button, selector);
+    await act(async () => {
+      button.dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+  };
+  const open = async (name: string) => {
+    const root = createRoot(document.getElementById('root')!);
+    try {
+      await act(async () => root.render(<Home />));
+      await click('nav button:nth-child(2)');
+      await click('button[aria-label="Load build ' + name + '"]');
+    } finally {
+      await act(async () => root.unmount());
+    }
+  };
+  const write = localStorage.setItem.bind(localStorage);
+  try {
+    localStorage.setItem = (key: string, value: string) => {
+      if (key === 'sanctum.saved') throw Error('Out of space');
+      write(key, value);
+    };
+    await open(other.name);
+    assert.equal(
+      current().id,
+      original.id,
+      'Failed saves must block switching',
+    );
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      plan.exportPlan.code,
+    );
+  } finally {
+    localStorage.setItem = write;
+  }
+  await open(original.name);
+  assert.equal(validatedCode(compile(current()).filter), plan.exportPlan.code);
+  await open(other.name);
+  assert.equal(current().id, other.id);
+  await open(original.name);
+  assert.equal(current().id, original.id);
+  assert.equal(
+    current().equipment[0].stageOverride,
+    'gaps',
+    'A previously saved version must not replace the helm upgrade',
+  );
+  assert.equal(validatedCode(compile(current()).filter), plan.exportPlan.code);
+  const undo = lastUpgrade(current())?.restore();
+  assert.ok(undo);
+  assert.equal(
+    validatedCode(compile(undo).filter),
+    validatedCode(compile(original).filter),
+  );
+  const root = createRoot(document.getElementById('root')!);
+  try {
+    await act(async () => root.render(<Home />));
+    await click('nav button:nth-child(2)');
+    await click('.saved-grid .fine button');
+    assert.notEqual(current().id, original.id);
+    assert.notEqual(
+      current().variants.entries[1].build.id,
+      original.variants!.entries[1].build!.id,
+    );
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      validatedCode(compile(original).filter),
+      'Opening the saved snapshot should not include the newer edits',
+    );
+  } finally {
+    await act(async () => root.unmount());
+  }
+  await open(original.name);
+  assert.equal(validatedCode(compile(current()).filter), plan.exportPlan.code);
+});
+
+void test('Saved builds preserves independent upgrades when leaving through another profile', async () => {
+  const { window, storage } = homeFixture();
+  const original = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test#1').build,
+    'starter',
+  );
+  const second = applyStage(switchVariant(original, '1'), 'starter');
+  const alternate = setSlotStage(second, 'Boots', 'ancestral');
+  const other = newBuild('Druid');
+  const edited = setSlotStage(original, 'Helm', 'gaps');
+  storage.set('sanctum.saved', JSON.stringify([original, alternate, other]));
+  storage.set(
+    'sanctum.current',
+    JSON.stringify({ build: edited, baseline: original }),
+  );
+  const current = () => JSON.parse(storage.get('sanctum.current')!).build;
+  const click = async (button: Element | null | undefined) => {
+    assert.ok(button);
+    await act(async () => {
+      button.dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+  };
+  const choose = async (name: string) =>
+    click(
+      [...document.querySelectorAll('.variant-controls button')].find((b) =>
+        b.textContent?.trim().startsWith(name),
+      ),
+    );
+  const openSaved = async (name: string) => {
+    await click(document.querySelector('nav button:nth-child(2)'));
+    await click(
+      document.querySelector('button[aria-label="Load build ' + name + '"]'),
+    );
+  };
+  let root = createRoot(document.getElementById('root')!);
+  try {
+    await act(async () => root.render(<Home />));
+    await choose('Midgame');
+    assert.equal(current().id, alternate.id);
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      validatedCode(compile(alternate).filter),
+      'The sibling profile must keep its own boots',
+    );
+    await openSaved(other.name);
+    assert.equal(current().id, other.id);
+    await act(async () => root.unmount());
+    root = createRoot(document.getElementById('root')!);
+    await act(async () => root.render(<Home />));
+    await openSaved(original.name);
+    assert.equal(current().id, original.id);
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      validatedCode(compile(edited).filter),
+    );
+    await choose('Midgame');
+    assert.equal(
+      validatedCode(compile(current()).filter),
+      validatedCode(compile(alternate).filter),
+    );
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+void test('Home initializes and handles HTML imports, cancellation, and saved-build switching', async () => {
+  const { window, storage } = homeFixture();
   for (const saved of [false, true]) {
     storage.clear();
     if (saved) {
@@ -170,11 +342,81 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
         document.querySelector('#build-url, textarea[aria-label="Build name"]'),
       );
       assert.equal(document.querySelector('.variant-controls'), null);
-      if (saved)
+      if (saved) {
         assert.equal(
           JSON.parse(storage.get('sanctum.current')!).build.name,
           'Saved hook regression',
         );
+      } else {
+        const input = document.querySelector<HTMLInputElement>('#build-url')!;
+        const paste = async (text: string) => {
+          const event = new window.Event('paste', {
+            bubbles: true,
+            cancelable: true,
+          });
+          Object.assign(event, {
+            clipboardData: {
+              getData: (type: string) => (type === 'text/plain' ? text : ''),
+            },
+          });
+          await act(async () => {
+            input.dispatchEvent(event);
+          });
+          assert.ok(event.defaultPrevented);
+        };
+        const requests: unknown[] = [];
+        const originalFetch = globalThis.fetch;
+        globalThis.fetch = async (path, init) => {
+          if (path !== '/api/import') return Response.json(release);
+          requests.push({ method: init?.method, body: init?.body });
+          return Response.json({ payload: shield });
+        };
+        try {
+          const url = 'https://maxroll.gg/d4/planner/abc123#2';
+          await paste(url + ' or https://maxroll.gg/d4/planner/xyz456');
+          assert.deepEqual(requests, []);
+          assert.equal(input.value, '');
+          assert.match(
+            document.querySelector('#validation-summary')?.textContent ?? '',
+            /one public HTTPS build link/i,
+          );
+          await paste('Try my Paladin build ' + url + '. Good luck!');
+          assert.deepEqual(requests, [
+            { method: 'POST', body: JSON.stringify({ url }) },
+          ]);
+          assert.deepEqual(errors, []);
+          assert.equal(document.querySelector('#validation-summary'), null);
+          const quick = document.querySelector('.quick-filter');
+          assert.ok(quick);
+          assert.equal(
+            quick.querySelector('#quick-profile option:checked')?.textContent,
+            'Midgame',
+          );
+          assert.deepEqual(
+            [...quick.querySelectorAll('.quick-drop strong')].map((el) =>
+              el.textContent?.trim(),
+            ),
+            ['Strong', 'Possible', 'Visible'],
+          );
+          const actions = [...quick.querySelectorAll('button:enabled')];
+          assert.ok(
+            actions.some((b) => b.textContent?.trim() === 'Copy filter'),
+          );
+          const edit = actions.find(
+            (b) => b.textContent?.trim() === 'Open editor',
+          );
+          assert.ok(edit);
+          await act(async () => {
+            edit.dispatchEvent(new window.Event('click', { bubbles: true }));
+          });
+          assert.ok(
+            document.querySelector('textarea[aria-label="Build name"]'),
+          );
+          assert.equal(document.querySelector('.quick-filter'), null);
+        } finally {
+          globalThis.fetch = originalFetch;
+        }
+      }
     } finally {
       await act(async () => root.unmount());
     }
@@ -218,7 +460,12 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     });
     const original = JSON.parse(storage.get('sanctum.current')!).build.id;
     assert.ok(document.querySelector('#build-url'));
-    assert.ok(document.body.textContent?.includes('Try an offline example'));
+    assert.ok(
+      document
+        .querySelector('.library summary')
+        ?.textContent?.includes('Offline examples'),
+    );
+    assert.ok(document.querySelector('.library .examples-list button'));
     let resolve!: (text: string) => void;
     const pending = new Promise<string>((r) => {
       resolve = r;
@@ -288,6 +535,119 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
       /Preview exact/,
     );
     assert.ok(document.querySelector('.export-sample'));
+    const beforeSetup = storage.get('sanctum.current');
+    await click('Set up by hand');
+    const setup = () => document.querySelector('.manual-setup');
+    assert.ok(setup()?.textContent?.includes('No Hide rules'));
+    await click('All rules');
+    await click('Mark entered');
+    assert.match(setup()?.textContent || '', /1 of \d+ entered/);
+    await click('Close setup');
+    assert.equal(setup(), null);
+    await click('Set up by hand');
+    assert.match(setup()?.textContent || '', /1 of \d+ entered/);
+    await click('Undo last');
+    assert.match(setup()?.textContent || '', /0 of \d+ entered/);
+    await click('Close setup');
+    assert.equal(storage.get('sanctum.current'), beforeSetup);
+    await click('Found an upgrade?');
+    const update = document.querySelector('.gear-update');
+    assert.ok(update);
+    const pick = async (index: number) => {
+      const item = document.querySelectorAll('.upgrade-tile:not(:disabled)')[
+        index
+      ];
+      assert.ok(item);
+      await act(async () => {
+        item.dispatchEvent(new window.Event('click', { bubbles: true }));
+      });
+      await click('Good for now');
+    };
+    assert.equal(update.querySelector('.upgrade-drop'), null);
+    assert.equal(update.querySelector('.gold'), null);
+    await pick(0);
+    assert.ok(update.querySelector('.upgrade-drop'));
+    assert.ok(update.textContent?.includes('No Hide rules'));
+    await pick(1);
+    assert.equal(
+      update.querySelectorAll('.combined-updates > details').length,
+      2,
+    );
+    assert.equal(storage.get('sanctum.current'), beforeSetup);
+    await act(async () => {
+      update
+        .querySelector('[aria-label="Close upgrades"]')!
+        .dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+    assert.equal(document.querySelector('.gear-update'), null);
+    assert.equal(storage.get('sanctum.current'), beforeSetup);
+    await click('Resume upgrades');
+    assert.equal(
+      document.querySelectorAll('.upgrade-tile[aria-pressed=true]').length,
+      2,
+    );
+    await click('Clear all');
+    await click('Close');
+    const writes: string[] = [];
+    let denied = false;
+    let delay: Promise<void> | undefined;
+    const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (code: string) => {
+          if (denied) throw Error('Clipboard denied');
+          if (delay) await delay;
+          writes.push(code);
+        },
+      },
+    });
+    try {
+      await click('Copy filter');
+      const first = validatedCode(compile(imported).filter);
+      assert.deepEqual(writes, [first]);
+      assert.equal(readCopiedFilter(imported)?.code, first);
+      assert.ok(
+        document
+          .querySelector('.result-tools')
+          ?.textContent?.includes('Found an upgrade?'),
+      );
+      assert.equal(document.querySelector('.result .upgrade-bar'), null);
+      await click('Found an upgrade?');
+      await pick(0);
+      denied = true;
+      await click('Apply & copy');
+      const updated = JSON.parse(storage.get('sanctum.current')!).build;
+      const second = validatedCode(compile(updated).filter);
+      assert.notEqual(second, first);
+      assert.deepEqual(writes, [first]);
+      assert.equal(readCopiedFilter(updated)?.code, first);
+      assert.match(
+        document.querySelector('.upgrade-bar')?.textContent || '',
+        /Changed since copy/,
+      );
+      denied = false;
+      const pending = Promise.withResolvers<void>();
+      delay = pending.promise;
+      await click('Copy import code');
+      denied = true;
+      await click('Copy import code');
+      assert.equal(readCopiedFilter(updated)?.code, first);
+      await act(async () => {
+        pending.resolve();
+        await pending.promise;
+      });
+      assert.deepEqual(writes, [first, second]);
+      assert.equal(readCopiedFilter(updated)?.code, second);
+      assert.match(
+        document.querySelector('.upgrade-bar')?.textContent || '',
+        /Matches last copy/,
+      );
+      await click('← Back to build');
+    } finally {
+      if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard);
+      else Reflect.deleteProperty(navigator, 'clipboard');
+    }
     await click('Dim');
     assert.equal(
       JSON.parse(storage.get('sanctum.current')!).build.unmatched,
@@ -680,6 +1040,56 @@ void test('previewing an imported stat leaves the full export blocked until a ch
     assert.equal(
       applied[0].equipment.find((s) => s.slot === 'Amulet')!.minimum,
       2,
+    );
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+void test('Changing profiles never carries Hide to new gear without a review', async () => {
+  const { window, storage } = homeFixture();
+  const initial = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test#1').build,
+    'starter',
+    'hide',
+  );
+  const original = validatedCode(compile(initial).filter);
+  storage.set(
+    'sanctum.current',
+    JSON.stringify({ build: initial, baseline: initial }),
+  );
+  const root = createRoot(document.getElementById('root')!);
+  const current = () => JSON.parse(storage.get('sanctum.current')!).build;
+  const select = async (name: string) => {
+    const button = [
+      ...document.querySelectorAll('.variant-controls button'),
+    ].find((b) => b.textContent?.trim().startsWith(name));
+    assert.ok(button, 'Missing profile ' + name);
+    await act(async () => {
+      button.dispatchEvent(new window.Event('click', { bubbles: true }));
+    });
+  };
+  try {
+    await act(async () => root.render(<Home />));
+    assert.equal(current().unmatched, 'hide');
+    await select('Endgame');
+    assert.equal(current().variant, 'Endgame');
+    assert.equal(
+      current().unmatched,
+      'show',
+      'New profiles must start with Show when leaving Hide',
+    );
+    assert.ok(!compile(current()).filter.rules.some((r) => r.visibility === 3));
+    const endgame = storage.get('sanctum.current');
+    await select('Starter');
+    assert.equal(
+      storage.get('sanctum.current'),
+      endgame,
+      'A saved Hide filter needs review first',
+    );
+    assert.equal(
+      validatedCode(compile(current().variants.entries[0].build).filter),
+      original,
     );
   } finally {
     await act(async () => root.unmount());

@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { applyStage } from '../data/index';
+import tables from '../data/farm-sources.json';
+import { seasonStart } from '../filter/season-start';
+import { farmPlan, routeFor, unavailableItem } from '../filter/farm-routes';
+import { seasonTargets } from '../filter/season-targets';
+import { nextUpgrade } from '../filter/upgrade';
+import { importWithVariants } from '../importers/variants';
+import { validatedCode } from '../filter/codec';
+import { compile } from '../filter/compiler';
+import paladin from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
+
+function starter() {
+  const b = applyStage(
+    importWithVariants(paladin, 'https://maxroll.gg/d4/planner/test').build,
+    'starter',
+  );
+  const plan = seasonStart(b);
+  assert.ok(plan?.kind === 'guide');
+  return plan.next;
+}
+
+void test('a seasonal route applies only to matching item IDs, including same-name charms', () => {
+  const t = seasonTargets(starter()).targets[0];
+  const route = (ids: number[], rarity = 16) =>
+    routeFor({ ...t, ids, rarity }).id;
+  assert.equal(route([208264]), 'lair-bosses');
+  assert.equal(route([2583994]), 'cube');
+  assert.equal(route([2583994], 32), 'talisman');
+  assert.equal(route([2684195]), 'council');
+  assert.equal(route([2622269]), 'mephisto');
+  assert.equal(route([2684354]), 'uber-diablo');
+  assert.equal(route([609820, 2646291]), 'shared-mythics');
+  assert.equal(route([2430686]), 'duriel');
+  assert.equal(route([223465]), 'legacy');
+  assert.equal(route([2676290]), 'disabled');
+  assert.ok(unavailableItem(2676290));
+  for (const ids of [[-1], [609820, 208264], [609820, -1], [2583994, 2673878]])
+    assert.equal(route(ids), 'unverified');
+});
+
+void test('season 16 tables assign each native ID once and keep boss locations and costs', () => {
+  assert.equal(tables.season, 16);
+  const ids = new Set<number>();
+  for (const source of tables.sources) {
+    assert.ok(source.url.startsWith('https://'));
+    if (source.kind === 'boss') assert.ok(source.location && source.cost);
+    for (const id of source.items) {
+      assert.ok(!ids.has(id));
+      ids.add(id);
+    }
+  }
+  assert.equal(ids.size, 278);
+});
+
+void test('planning leaves the export unchanged and distinguishes the next quality from an item in hand', () => {
+  const b = starter();
+  const code = validatedCode(compile(b).filter);
+  const before = structuredClone(b);
+  const plan = farmPlan(b);
+  assert.equal(plan.now[0].route.id, 'duriel');
+  assert.ok(plan.next.some((g) => g.route.id === 'council'));
+  assert.ok(plan.next.some((g) => g.route.id === 'mephisto'));
+  assert.ok(!plan.now.some((g) => g.route.id === 'council'));
+  assert.equal(plan.now.at(-1)?.route.id, 'disabled');
+  assert.deepEqual(b, before);
+  assert.equal(validatedCode(compile(b).filter), code);
+  const upgraded = nextUpgrade(b, 'Boots', 'found');
+  if ('reason' in upgraded) assert.fail(upgraded.reason);
+  const later = farmPlan(upgraded.next);
+  assert.equal(
+    later.now.flatMap((g) => g.targets).find((t) => t.slot === 'Boots')
+      ?.obtained,
+    true,
+  );
+  const wanted = later.next
+    .flatMap((g) => g.targets)
+    .find((t) => t.slot === 'Boots');
+  assert.equal(wanted?.rarity, 32);
+  assert.equal(wanted?.canUpdate, false);
+  const pause = nextUpgrade(upgraded.next, 'Boots', 'pause');
+  if ('reason' in pause) assert.fail(pause.reason);
+  const rest = farmPlan(pause.next);
+  assert.ok(rest.paused.some((t) => t.slot === 'Boots'));
+  assert.ok(
+    !rest.now.flatMap((g) => g.targets).some((t) => t.slot === 'Boots'),
+  );
+});
+
+void test('unresolved or ambiguous linked goals never count as a complete transition', () => {
+  const b = starter();
+  const linked = b.variants!.entries.find((e) => e.name === b.journey!.linked)!;
+  linked.build!.equipment.find((s) => s.slot === 'Seal')!.unresolved = [
+    'Unknown',
+  ];
+  assert.ok(farmPlan(b).skippedNext.includes('Seal'));
+  b.variants!.entries.push({ ...linked, id: 'duplicate' });
+  assert.equal(farmPlan(b).linkedId, undefined);
+  assert.deepEqual(farmPlan(b).next, []);
+});

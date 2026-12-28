@@ -1,13 +1,27 @@
 # Loot Forge for Windows x64
 
 1. Extract the whole ZIP into a fresh folder. Open **Loot Forge.exe**. No separate Node installation, administrator rights or GitHub account are needed. The launcher is unsigned. Windows may warn before opening it.
-2. Choose **Try an offline example** or paste a public build link. Check the variant, leave Other gear on Show and choose **Preview drops**. First filter help can be reopened from About.
-3. Choose **Copy filter** to export. If Diablo IV rejects the code, choose **Save rule list** for [manual entry](#enter-rules-manually).
+2. Choose **Try an offline example** or paste one public HTTPS build link. A new link in the empty workspace loads on paste. You can paste a message containing one link. Only the link goes to the importer. If you type it, press Enter. If you have a saved version or are changing builds, choose how to continue.
+3. Choose [Set up by hand](#enter-rules-manually) to enter rules without an import code. **Copy filter** still exports a code for testing.
 4. Double-click the shield in the Windows notification area to reopen the editor. Right-click it and choose **Exit Loot Forge** to stop the server. Closing the tab leaves it running.
 
 If you get a version conflict, exit the older copy first. If files are missing, extract the entire ZIP again. The diagnostic launcher **Start Loot Forge.cmd** shows server messages. Press Enter in its terminal to stop it. The local editor address is http://127.0.0.1:41739/.
 
-Open **Gear plan** to choose a slot and set its **Item stage**. Use **Refresh guide** on a linked build to review changes. Applying an update saves a separate copy in Saved builds. Choose **Compare last change** to inspect the simulated effects.
+## Quick view
+
+Check the guide profile. A linked profile such as Maxroll planner `#2` selects its own gear. **Broad** is the editor's Season start stage. It starts with one matching stat on ordinary Legendary gear. Changing the strictness updates the simulated drops before you copy. Unmatched items stay visible. Check **Filter details** for the slots, first matching rule and guide notes.
+
+When data is missing, review the named slots before copying partial highlights. Opening the editor preserves your work. Choose **Quick view** on a staged Show build to return. **Copy filter** writes to the clipboard only when requested. If clipboard access fails, select the code under **View import code**.
+
+## After finding an upgrade
+
+1. Choose **Found an upgrade?** and select one or more slots. Expand a row to compare simulated drops. If a target stays unchanged, check why before approving the other upgrades. Close to save your selection on this device. Choose **Resume upgrades** to continue.
+2. Choose **Apply only** to keep editing or to follow **Set up by hand**. Choose **Apply & copy** to copy the full updated code. For a partial filter, review the skipped slots first.
+3. Check **Changes since copy** when you come back. This browser remembers the last successful clipboard write for each build variant. It cannot detect your equipped gear or which code you pasted into Diablo IV. Each new code requires another import.
+
+Paste the same guide link to continue an existing build on this device. If you have several versions, choose the one you want. **Start fresh from site** imports the original guide again. **Refresh guide** in the editor checks for changes to a linked build and saves a backup before applying them.
+
+Use **Undo upgrades** to review and restore the last batch while your gear settings still match. Your clipboard and in-game rules stay as they were. Use **Gear plan** for manual item stages. Choose **Follow build** to link an item back to the build stage.
 
 The previously tested Diablo IV build 3.3.1.74542 rejected its own exported code. Keep your usual filter. After a game update, repeat the native control in **Game pilot.html** before trying generated codes. The pilot runs offline. For release observations, use the forms prepared for your exact ZIP. The bundled copies are for practice.
 
@@ -17,10 +31,23 @@ Your builds stay in the browser profile at the address above. Export a configura
 
 ## Enter rules manually
 
-1. Leave **Other gear** on **Show**. Choose **Copy filter** or, for a partial export, **Use ready slots only** and confirm.
-2. Choose **Save rule list**. For **Partial highlights**, review **Skipped slots** before continuing. Older previews show these slots only in the editor. Resolve those targets first if you need them.
-3. Keep your original Diablo IV filter. Create a new filter and enter the numbered rules in order. Include all conditions, thresholds and highlight colors. The first matching rule wins.
-4. Compare a matching item and a near miss with **Preview exact export** or **Preview exact partial export**. Stop on any mismatch. Leave experimental Hide rules disabled during play.
+1. Choose **Set up by hand**. Keep your original Diablo IV filter. Create a separate filter with unmatched items visible. Quick view starts with **Fewer rules** when available. This shorter checklist keeps the targets and drops the bonus color tiers. Your normal import code stays unchanged.
+2. Choose **One item** and pick a target. For example, **Ring 1** uses that slot's requirements for any ring that drops. This separate plan keeps the item stage and required stats. It uses default colors without bonus tiers. Some targets need several rules. Your build stays unchanged.
+3. To recreate the current export instead, choose **All rules**. If a guide needs review, **Ready rules** lists the skipped slots. Resolve those slots first if you need them. The checklist refuses filters with Hide rules. Apply a gear stage with **Show** to remove them.
+4. Enter each rule with its action, color, and conditions. The first matching rule wins. A drop must meet every condition in a rule. For a list of item types or rarities, any listed value can match. Keep separate stat groups and their individual minimums.
+5. Choose **Mark entered** after each rule. **Undo last** steps back one rule. **Save rule list** downloads the selected plan as text. Use **Compare simulated drops** to check a hit and a near miss. If the game differs, restore your original filter. Keep experimental Hide disabled during play.
+
+The browser saves your last checklist per build and variant. Reopen **Resume setup** to continue. **Found an upgrade?** also works after marking manual rules without copying a code. The shorter checklist and exact export have separate rule positions. Changing the plan may require a fresh list. Loot Forge cannot see your in-game filter or confirm a drop.
+
+### Change an existing checklist
+
+A completed checklist can qualify for edits when the filter name, target scope and skipped slots stay the same. Only identical rules in the same position carry over. If the count changes and no rule can be kept, start fresh.
+
+1. Choose **Apply & review edits** in the upgrade preview or open **Set up by hand** after editing.
+2. Expand **Check expected rules**. Choose **Confirm same filter** only if the separate test filter matches the entire list in order. When in doubt, choose **Start fresh**.
+3. Keep the test filter inactive during edits. Replace each numbered rule in place. If the list changes length, follow the instructions to add or remove rules at the end. Mark each step after making the edit. If interrupted, reopen the same build and verify the expected list again. A different target plan during an unfinished update may require a fresh checklist.
+
+In older previews, choose **Copy filter** with Show active, then **Save rule list**. In the public rc.1 preview, check skipped slots in the editor before downloading.
 
 ## Browser import for Mobalytics, D4Builds, InfinityBuilds and Icy Veins
 

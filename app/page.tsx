@@ -10,8 +10,23 @@ import { browserBuildKey } from '@/importers/guide-link';
 import { companionReady, readGuide } from '@/importers/browser-guide';
 import { FirstFilter, BrowserHelp } from '@/components/forge/first-filter';
 import { GearPlan } from '@/components/forge/gear-plan';
+import { GearUpdate, UpgradeBar } from '@/components/forge/gear-update';
+import { readUpgradeDraft, saveUpgradeDraft } from '@/storage/upgrade-draft';
+import { lastUpgrade, saveLastUpgrade } from '@/storage/last-upgrade';
+import {
+  carryCopiedFilters,
+  copyKey,
+  parseCopy,
+  storedCopy,
+  saveCopiedFilter,
+} from '@/storage/copied-filter';
 import { Comparison } from '@/components/forge/comparison';
 import { refreshBuild } from '@/importers/refresh';
+import { matchingBuilds } from '@/importers/resume-guide';
+import { parseBuildLink } from '@/importers/paste-link';
+import { FarmPanel } from '@/components/forge/farm-panel';
+import { QuickFilter } from '@/components/forge/quick-filter';
+import { guideTitle, strictness } from '@/components/forge/guide-labels';
 import { BuildCheck } from '@/components/forge/build-check';
 import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
@@ -24,14 +39,30 @@ import {
   StageChanges,
 } from '@/components/forge/export-check';
 import { newlyHidden } from '@/filter/export-check';
+import { stageResets } from '@/filter/stage-changes';
 import { archivedGuide, examples } from '@/data/examples';
 import { manualRules } from '@/filter/manual';
+import { ManualSetup } from '@/components/forge/manual-setup';
+import {
+  carryManualProgress,
+  type checklistStatus,
+} from '@/storage/manual-progress';
 import { explain } from '@/filter/explain';
 import { Armory } from '@/components/forge/equipment';
 import { LootPolicy } from '@/components/forge/loot-policy';
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import {
+  useState,
+  useEffect,
+  useMemo,
+  useRef,
+  useCallback,
+  useSyncExternalStore,
+} from 'react';
 import {
   Search,
+  Compass,
+  RefreshCw,
+  ArrowRight,
   Shield,
   ArrowUpRight,
   Undo2,
@@ -43,6 +74,7 @@ import {
   Check,
   Link2,
   BookOpen,
+  ListChecks,
 } from 'lucide-react';
 import {
   Select,
@@ -80,9 +112,15 @@ import {
   needsChoice,
 } from '@/components/forge/variant-review';
 import { compile, hasGearTarget } from '@/filter/compiler';
-import { validatedCode } from '@/filter/codec';
+import { validatedCode, decode } from '@/filter/codec';
 import { parseConfig, download, saveCurrent } from '@/storage/index';
-import { Insignia } from '@/components/forge/insignia';
+import {
+  copyBuild,
+  parseSavedBuild,
+  serializeSavedBuilds,
+  type SavedBuild,
+} from '@/storage/saved-builds';
+import { PickupKey } from '@/components/forge/pickup-key';
 import { provider } from '@/importers/shared';
 import type { Build, Rule } from '@/types/index';
 function ImportNotes({ notes }: { notes: string[] }) {
@@ -238,12 +276,29 @@ function BuildTitle({
 }
 const options = (xs: string[]) => xs.map((x) => ({ value: x, label: x }));
 type HistoryEntry = { build: Build; baseline: Build | null };
+function watchCopies(notify: () => void) {
+  window.addEventListener('storage', notify);
+  window.addEventListener('forge:copied', notify);
+  return () => {
+    window.removeEventListener('storage', notify);
+    window.removeEventListener('forge:copied', notify);
+  };
+}
+
+function quickCompatible(b: Build) {
+  return (
+    !!b.stage &&
+    b.unmatched !== 'hide' &&
+    !compile(b).filter.rules.some((rule) => rule.visibility === 3)
+  );
+}
+
 export default function Home() {
   const [build, setBuild] = useState<Build | null>(null),
     [baseline, setBaseline] = useState<Build | null>(null),
     [past, setPast] = useState<HistoryEntry[]>([]),
     [future, setFuture] = useState<HistoryEntry[]>([]),
-    [saved, setSaved] = useState<Build[]>([]),
+    [library, setLibrary] = useState<SavedBuild[]>([]),
     [view, setView] = useState('editor'),
     [mode, setMode] = useState('manual'),
     [url, setUrl] = useState(''),
@@ -256,6 +311,7 @@ export default function Home() {
       body: React.ReactNode;
       action: () => void;
       comparison?: { before: Build; after: Build };
+      collapseComparison?: boolean;
     } | null>(null),
     [result, setResult] = useState<{
       code: string;
@@ -268,37 +324,60 @@ export default function Home() {
     'idle',
   );
   const [savedVersion, setSavedVersion] = useState<Build | null>(null);
+  const saved = library.map(({ snapshot, draft }) => draft ?? snapshot);
+  const libraryVersion = useRef<string | null>(null);
   const savedNow =
     !!build && savedVersion === build && saved.some((x) => x.id === build.id);
+  const [startChoice, setStartChoice] = useState<string | null>(null);
   const copySequence = useRef(0);
+  const successfulCopies = useRef(new Map<string, number>());
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined,
-  );
-  const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
   useEffect(
     () => () => {
       clearTimeout(saveTimer.current);
-      clearTimeout(copyTimer.current);
       copySequence.current++;
     },
     [],
   );
-  async function copyCode(code: string) {
+  const profileKey = build && copyKey(build);
+  const rollback = useMemo(() => build && lastUpgrade(build), [build]);
+  const rawCopy = useSyncExternalStore(
+    watchCopies,
+    () => storedCopy(profileKey),
+    () => null,
+  );
+  const lastCopy = useMemo(
+    () => parseCopy(profileKey, rawCopy),
+    [profileKey, rawCopy],
+  );
+  async function copyCode(
+    snapshot: Build,
+    code: string,
+    skipped: string[] = [],
+  ) {
     const request = ++copySequence.current;
-    clearTimeout(copyTimer.current);
     setCopyState('idle');
     try {
       await navigator.clipboard.writeText(code);
+      const key = copyKey(snapshot);
+      if (request <= (successfulCopies.current.get(key) ?? 0)) return;
+      successfulCopies.current.set(key, request);
+      if (!saveCopiedFilter(snapshot, code, skipped))
+        toast.error('Copied, but this device could not remember the filter.');
+      window.dispatchEvent(new CustomEvent('forge:copied'));
       if (request !== copySequence.current) return;
       setCopyState('copied');
-      copyTimer.current = setTimeout(() => setCopyState('idle'), 2400);
     } catch {
       if (request === copySequence.current) setCopyState('failed');
     }
   }
   const [guidance, setGuidance] = useState(false);
+  const [setupOpen, setSetupOpen] = useState(false);
+  const [gearDialog, setGearDialog] = useState<
+    'farm' | { slot?: string } | null
+  >(null);
   const dismissGuide = () => {
     setGuidance(false);
     try {
@@ -314,11 +393,11 @@ export default function Home() {
   }, [build, view, mode, storageConflict]);
   const companionAbort = useRef<AbortController | null>(null);
   const [guideTicket, setGuideTicket] = useState('');
-  const [canShowGuide, setCanShowGuide] = useState(false);
+  const [delayedTicket, setDelayedTicket] = useState('');
+  const canShowGuide = delayedTicket === guideTicket;
   useEffect(() => {
-    setCanShowGuide(false);
     if (!busy || !guideTicket) return;
-    const timeout = setTimeout(() => setCanShowGuide(true), 8000);
+    const timeout = setTimeout(() => setDelayedTicket(guideTicket), 8000);
     return () => clearTimeout(timeout);
   }, [busy, guideTicket]);
   const [connected, setConnected] = useState(false);
@@ -330,8 +409,23 @@ export default function Home() {
   }, []);
   const slug = browserBuildKey(url);
   const [localGuides, setLocalGuides] = useState<GuideInfo[]>([]);
+  const quick = mode === 'quick' || mode === 'quickImport';
+  const importing = mode === 'import' || mode === 'quickImport';
   useEffect(() => {
-    if (mode !== 'import') return;
+    if (
+      importing &&
+      view === 'editor' &&
+      document.activeElement === document.body &&
+      window.matchMedia?.('(pointer: fine)').matches
+    )
+      document.getElementById('build-url')?.focus({ preventScroll: true });
+  }, [importing, view]);
+  useEffect(() => {
+    if (importing && view === 'editor' && error && !busy)
+      document.getElementById('build-url')?.focus();
+  }, [importing, view, error, busy]);
+  useEffect(() => {
+    if (!importing) return;
     let active = true;
     const update = () =>
       void guideList()
@@ -345,7 +439,7 @@ export default function Home() {
       active = false;
       window.removeEventListener('focus', update);
     };
-  }, [mode]);
+  }, [importing]);
   const recentGuide = useMemo(
     () => localGuides.find((g) => matchesGuide(g, url)),
     [url, localGuides],
@@ -383,6 +477,10 @@ export default function Home() {
           setBuild(restored);
           if (!restored.source && !restored.equipment.some(hasTarget))
             setMode('import');
+          else if (parsed.quick === true && quickCompatible(restored)) {
+            setMode('quick');
+            if (parsed.choosing === true) setStartChoice(restored.id);
+          }
           setBaseline(parseConfig(JSON.stringify(parsed.baseline)));
           setUrl(parsed.build.source || '');
         } else {
@@ -407,19 +505,20 @@ export default function Home() {
         );
       }
       try {
-        const raw = localStorage.getItem('sanctum.saved') || '[]';
+        libraryVersion.current = localStorage.getItem('sanctum.saved');
+        const raw = libraryVersion.current || '[]';
         const candidates = JSON.parse(raw);
         if (!Array.isArray(candidates)) throw Error('Invalid saved collection');
-        const good: Build[] = [];
+        const good: SavedBuild[] = [];
         let rejected = 0;
         for (const value of candidates) {
           try {
-            good.push(parseConfig(JSON.stringify(value)));
+            good.push(parseSavedBuild(value));
           } catch {
             rejected++;
           }
         }
-        setSaved(good);
+        setLibrary(good);
         if (rejected) {
           localStorage.setItem('sanctum.recovery.saved', raw);
           toast.error(
@@ -447,7 +546,7 @@ export default function Home() {
     if (!build || !baseline || storageConflict) return;
     queueMicrotask(() => {
       try {
-        saveCurrent(build, baseline);
+        saveCurrent(build, baseline, quick, startChoice === build.id);
         setSaving('Saved on this device');
       } catch {
         setSaving('Autosave unavailable');
@@ -456,7 +555,7 @@ export default function Home() {
         );
       }
     });
-  }, [build, baseline, storageConflict]);
+  }, [build, baseline, storageConflict, quick, startChoice]);
   useEffect(() => {
     const fn = (e: StorageEvent) => {
       if (e.key === 'sanctum.current') setStorageConflict(true);
@@ -466,6 +565,7 @@ export default function Home() {
   }, []);
   const edit = (next: Build) => {
     if (!build) return;
+    setStartChoice(null);
     setPast((p) => [...p.slice(-79), { build, baseline }]);
     setFuture([]);
     setBuild(
@@ -500,8 +600,10 @@ export default function Home() {
       if (
         (e.ctrlKey || e.metaKey) &&
         view === 'editor' &&
-        mode !== 'import' &&
+        mode === 'manual' &&
         !confirm &&
+        !setupOpen &&
+        !gearDialog &&
         e.key.toLowerCase() === 'z' &&
         !(e.target instanceof HTMLInputElement) &&
         !(e.target instanceof HTMLTextAreaElement)
@@ -513,7 +615,7 @@ export default function Home() {
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
-  }, [undo, redo, view, confirm, mode]);
+  }, [undo, redo, view, confirm, mode, setupOpen, gearDialog]);
   const behavior = useMemo(
     () => (build ? reviewBehavior(build) : null),
     [build],
@@ -523,6 +625,27 @@ export default function Home() {
     () => (build && compiled?.errors.length ? partialHighlights(build) : null),
     [build, compiled],
   );
+  const matchesCopy = useMemo(() => {
+    if (!lastCopy || !compiled || (compiled.errors.length && !partial))
+      return false;
+    try {
+      return (
+        lastCopy.code === validatedCode(partial?.filter ?? compiled.filter) &&
+        JSON.stringify(lastCopy.skipped) ===
+          JSON.stringify(partial?.skipped ?? [])
+      );
+    } catch {
+      return false;
+    }
+  }, [compiled, partial, lastCopy]);
+  const presentExport = (source: Build, output: NonNullable<typeof result>) => {
+    if (guidance) dismissGuide();
+    setError('');
+    setStartChoice(null);
+    setResult(output);
+    setView('result');
+    void copyCode(source, output.code, output.partial?.skipped);
+  };
   const reviewIssue = (message: string) => {
     const slot = build?.equipment.find((s) => message.startsWith(s.slot + ':'));
     if (slot?.unresolved.some(needsChoice)) {
@@ -572,11 +695,7 @@ export default function Home() {
         });
         return;
       }
-      if (guidance) dismissGuide();
-      setError('');
-      setResult({ code, rules });
-      setView('result');
-      void copyCode(code);
+      presentExport(build, { code, rules });
     } catch (e) {
       setError((e as Error).message);
     }
@@ -584,13 +703,24 @@ export default function Home() {
   if (!build || !compiled)
     return (
       <div className="loading">
-        <Shield /> Loading your forge…
+        <Shield /> Loading Loot Forge…
       </div>
     );
-  const persist = (list: Build[]) => {
+  const persist = (list: SavedBuild[]) => {
     try {
-      localStorage.setItem('sanctum.saved', JSON.stringify(list));
-      setSaved(list);
+      if (
+        latest.current.storageConflict ||
+        localStorage.getItem('sanctum.saved') !== libraryVersion.current
+      ) {
+        toast.error(
+          'Another tab changed your builds. Export your changes before reloading.',
+        );
+        return false;
+      }
+      const raw = serializeSavedBuilds(list);
+      localStorage.setItem('sanctum.saved', raw);
+      libraryVersion.current = raw;
+      setLibrary(list);
       return true;
     } catch {
       toast.error('Could not save. Export a configuration backup.');
@@ -608,13 +738,30 @@ export default function Home() {
       toast.error('Original reset snapshot could not be saved.');
       return;
     }
-    if (persist([...saved.filter((s) => s.id !== build.id), build])) {
+    if (
+      persist([
+        ...library.filter((s) => s.snapshot.id !== build.id),
+        { snapshot: build },
+      ])
+    ) {
       if (!build.source) setBaseline(build);
       clearTimeout(saveTimer.current);
       setSavedVersion(build);
       saveTimer.current = setTimeout(() => setSavedVersion(null), 2200);
       return true;
     }
+  };
+  const preserveCurrent = (savedOnly = false) => {
+    if (latest.current.storageConflict || latest.current.build !== build)
+      return false;
+    const entry = library.find((s) => s.snapshot.id === build.id);
+    if (!entry)
+      return savedOnly || !(configured || build.source || loadedFile) || save();
+    const current = JSON.stringify(build);
+    if (current === JSON.stringify(entry.draft ?? entry.snapshot)) return true;
+    const draft =
+      current === JSON.stringify(entry.snapshot) ? undefined : build;
+    return persist(library.map((s) => (s === entry ? { ...s, draft } : s)));
   };
   const resetImportContext = () => {
     importRequest.current++;
@@ -625,8 +772,22 @@ export default function Home() {
     setMode('manual');
     setError('');
   };
-  const load = (b: Build) => {
+  const load = (b: Build, preferQuick = false) => {
+    if (latest.current.storageConflict || latest.current.build !== build)
+      return false;
+    if (b.id === build.id) {
+      cancelImport();
+      setView('editor');
+      return true;
+    }
+    if (!preserveCurrent()) {
+      setError(
+        'Could not save your changes. Export a backup before switching.',
+      );
+      return false;
+    }
     resetImportContext();
+    if (preferQuick && quickCompatible(b)) setMode('quick');
     edit(b);
     let original = b;
     try {
@@ -640,6 +801,7 @@ export default function Home() {
     setBaseline(original);
     setView('editor');
     setUrl(b.source || '');
+    return true;
   };
   const changeClass = (cls: string) => {
     if (cls === build.class) return;
@@ -651,6 +813,7 @@ export default function Home() {
       variants: undefined,
       source: '',
       variant: '',
+      journey: undefined,
     };
     edit(build.stage ? applyStage(next, build.stage) : next);
     setLoadedFile('');
@@ -729,8 +892,7 @@ export default function Home() {
             return;
           }
           const backup = {
-            ...build,
-            id: crypto.randomUUID(),
+            ...copyBuild(build),
             name: 'Before refresh · ' + build.name.slice(0, 180),
           };
           try {
@@ -748,12 +910,20 @@ export default function Home() {
             );
             return;
           }
-          if (!persist([...saved, backup])) return;
+          if (!persist([...library, { snapshot: backup }])) return;
+          const transfers = [checked, backup].flatMap((destination) => [
+            carryCopiedFilters(build, destination),
+            carryManualProgress(build, destination),
+          ]);
+          if (transfers.includes(false))
+            toast.error(
+              'Could not carry over all previous copies or checklists on this device.',
+            );
           edit(checked);
           setBaseline(applyStage(r.build, 'starter'));
           setUrl(checked.source || '');
           setLoadedFile('');
-          setMode('manual');
+          setMode(quick && quickCompatible(checked) ? 'quick' : 'manual');
           setView('editor');
           void rememberGuide(sourceUrl, checked.name, data, variant).catch(() =>
             toast.error(
@@ -768,7 +938,7 @@ export default function Home() {
       return;
     }
     const imported = applyStage(r.build, 'starter');
-    if ((configured || build.source) && !save())
+    if (!preserveCurrent())
       throw Error(
         'Could not save your current build. Export a backup before switching.',
       );
@@ -781,28 +951,35 @@ export default function Home() {
     edit(imported);
     setBaseline(imported);
     setUrl(imported.source || '');
-    setTimeout(() =>
-      document.querySelector<HTMLElement>('.stage-options summary')?.focus(),
-    );
-    setMode('manual');
+    const startQuick = !!sourceUrl || guidance;
+    if (!startQuick)
+      setTimeout(() =>
+        document.querySelector<HTMLElement>('.stage-options summary')?.focus(),
+      );
+    if (startQuick) setStartChoice(imported.id);
+    setMode(startQuick ? 'quick' : 'manual');
+    if (startQuick && guidance) dismissGuide();
     setError('');
     setDragging(false);
     setView('editor');
   };
   const importBuild = async (
     example?: (typeof examples)[number],
-    refresh = false,
+    intent: 'local' | 'fresh' | 'refresh' = 'local',
     originalUrl = url,
   ) => {
     const url = originalUrl;
     const slug = browserBuildKey(url);
-    const updating = refresh && !!build.source && url === build.source;
+    const updating =
+      intent === 'refresh' && !!build.source && url === build.source;
     const request = ++importRequest.current;
     setError('');
     try {
       setBusy(true);
       const local =
-        !example && !refresh && (await cachedGuide(url).catch(() => undefined));
+        !example &&
+        intent === 'local' &&
+        (await cachedGuide(url).catch(() => undefined));
       if (request !== importRequest.current) return;
       if (local) {
         applyImport(local.payload, local.variant, url);
@@ -906,8 +1083,11 @@ export default function Home() {
       const text = await file.text();
       if (request !== importRequest.current) return;
       if (config) {
-        load(parseConfig(text));
-        toast.success('Build configuration imported.');
+        const backup = parseConfig(text);
+        const exists =
+          build.id === backup.id || saved.some((s) => s.id === backup.id);
+        if (load(exists ? copyBuild(backup) : backup))
+          toast.success('Build configuration imported.');
       } else {
         applyImport(text, undefined, '');
         setLoadedFile(file.name);
@@ -940,31 +1120,145 @@ export default function Home() {
   };
   const changeVariant = (id: string) => {
     try {
-      const next = switchVariant(build, id);
-      edit(
-        build.stage && !next.stage
-          ? applyStage(next, build.stage, build.unmatched)
-          : next,
+      const selected = switchVariant(build, id);
+      if (selected === build) return;
+      const savedProfile = saved.find(
+        (s) =>
+          s.id === selected.id &&
+          s.variants?.activeId === id &&
+          s.variants.entries.some((v) => v.build?.id === build.id),
       );
+      const profile = savedProfile
+        ? { ...savedProfile, variants: selected.variants }
+        : selected;
+      const next =
+        build.stage && !profile.stage
+          ? applyStage(
+              profile,
+              build.stage,
+              build.unmatched === 'dim' ? 'dim' : 'show',
+            )
+          : profile;
+      const hides =
+        next.unmatched === 'hide' ||
+        compile(next).filter.rules.some((r) => r.enabled && r.visibility === 3);
+      const apply = () => {
+        if (!preserveCurrent(true)) return;
+        if (quick && hides) setMode('manual');
+        edit(next);
+        setView('editor');
+        if (!hides && build.unmatched === 'hide' && next.unmatched === 'show')
+          toast(
+            'Other gear stays visible in this profile. Your previous profile keeps its Hide settings.',
+          );
+      };
+      if (hides) {
+        setConfirm({
+          title: 'Switch to a profile that hides loot?',
+          label: 'Switch profile',
+          body: (
+            <>
+              <span>
+                {next.variant || next.name} has its own Hide settings. Review
+                them before copying.
+              </span>
+              <StageChanges changes={newlyHidden(build, next)} />
+            </>
+          ),
+          comparison: { before: build, after: next },
+          collapseComparison: true,
+          action: apply,
+        });
+        return;
+      }
+      apply();
     } catch (e) {
       setError((e as Error).message);
     }
   };
-  const archive = error && mode === 'import' ? archivedGuide(url) : undefined;
+  const archive = error && importing ? archivedGuide(url) : undefined;
   const hideCount = compiled.filter.rules.filter(
     (r) => r.visibility === 3,
   ).length;
   const configured = build.equipment.filter(
     (s) => s.enabled && hasTarget(s),
   ).length;
+  const setupFilter = partial?.filter ?? compiled.filter;
+  const draft = readUpgradeDraft(build);
+  const reviewUndo = () => {
+    const before = rollback?.restore();
+    if (!rollback || !before)
+      return toast.error('The previous upgrade no longer matches this build.');
+    setConfirm({
+      title: 'Undo the last upgrade?',
+      body:
+        'Restore the previous targets for ' +
+        rollback.names.join(', ') +
+        '. This changes Loot Forge only. Copy the restored filter or update your manual rules separately.',
+      label: 'Restore targets',
+      comparison: { before: build, after: before },
+      collapseComparison: true,
+      action: () => {
+        if (!rollback.restore())
+          return toast.error('The saved upgrade changed. Reopen your build.');
+        edit(before);
+        setView('editor');
+      },
+    });
+  };
+  const upgradeBar = (manual?: ReturnType<typeof checklistStatus>) =>
+    build.stage &&
+    configured > 0 && (
+      <UpgradeBar
+        manual={manual}
+        recent={rollback?.names}
+        draft={draft}
+        onRevert={rollback ? reviewUndo : undefined}
+        build={build}
+        saved={lastCopy}
+        matches={matchesCopy}
+        blocked={!!compiled.errors.length && !partial}
+        disabled={busy || storageConflict}
+        onOpen={() => setGearDialog({})}
+        onCompare={() =>
+          lastCopy &&
+          setConfirm({
+            title: 'Changes since copy',
+            body: 'Last successful copy → current filter',
+            label: 'Done',
+            comparison: { before: lastCopy.build, after: build },
+            action: () => {},
+          })
+        }
+      />
+    );
+  const cleanCopy =
+    copyState === 'copied' &&
+    matchesCopy &&
+    !rollback &&
+    !draft.length &&
+    !lastCopy?.skipped.length;
+  const setupButton =
+    configured && (!compiled.errors.length || partial) ? (
+      <button
+        className="manual-trigger"
+        aria-haspopup="dialog"
+        onClick={() => setSetupOpen(true)}
+        disabled={busy || storageConflict}
+      >
+        <ListChecks size={18} aria-hidden="true" /> Set up by hand
+      </button>
+    ) : null;
 
   const keepSlots = build.equipment
     .filter((s) => s.behavior === 'highlight')
     .map((s) => s.slot);
   const reviewChange = (next: Build, reset = false) => {
     const changes = newlyHidden(build, next);
+    const replaced = stageResets(build, next);
     if (
       !reset &&
+      !replaced.length &&
       (changes?.length === 0 ||
         (!changes && next.unmatched !== 'hide' && !hideCount))
     ) {
@@ -974,15 +1268,30 @@ export default function Home() {
     setConfirm({
       title: reset
         ? 'Remove keep-visible exceptions?'
-        : 'Review what could disappear',
+        : replaced.length
+          ? 'Replace custom settings?'
+          : 'Review what could disappear',
       label: reset ? 'Remove exceptions' : 'Apply change',
       comparison: { before: build, after: next },
+      collapseComparison:
+        !!replaced.length &&
+        changes?.length === 0 &&
+        !hideCount &&
+        next.unmatched === 'show',
       body: (
         <>
           {reset && (
             <span>
               Use the normal filter rules for {keepSlots.join(', ')}. Other
               settings stay the same.
+            </span>
+          )}
+          {!!replaced.length && (
+            <span>
+              Switching to{' '}
+              {quick ? strictness(next.stage, next.preset) : next.preset} will
+              replace your settings for {replaced.join(', ')}. Cancel to keep
+              them.
             </span>
           )}
           <StageChanges changes={changes} />
@@ -998,14 +1307,140 @@ export default function Home() {
     setDragging(false);
     setError('');
     setUrl(build.source || '');
-    setMode('manual');
+    setMode(quick ? 'quick' : 'manual');
   };
   const switching = !!(configured || build.source || loadedFile);
+  const resumes = importing && url ? matchingBuilds(url, build, saved) : [];
+  const resumeBuild = (candidate: Build) => {
+    if (storageConflict || busy) return;
+    if (candidate === build) return cancelImport();
+    if (load(candidate, quick || !switching)) {
+      toast.success('Continued your saved build.');
+    }
+  };
+  const openLink = (text = url, pasted = false) => {
+    if (busy || storageConflict) return;
+    const parsed = parseBuildLink(text);
+    if ('error' in parsed) {
+      if (pasted) setUrl('');
+      setError(parsed.error);
+      return;
+    }
+    const link = parsed.url;
+    setUrl(link);
+    setError('');
+    const existing = matchingBuilds(link, build, saved);
+    if (
+      pasted &&
+      (switching ||
+        existing.length ||
+        localGuides.some((g) => matchesGuide(g, link)))
+    )
+      return;
+    if (!existing.length) return void importBuild(undefined, 'local', link);
+    if (existing.length === 1) return resumeBuild(existing[0]);
+    document
+      .querySelector<HTMLButtonElement>('.resume-choices button')
+      ?.focus();
+  };
+  const openEditor = (issue?: string) => {
+    setMode('manual');
+    setView('editor');
+    if (issue) setTimeout(() => reviewIssue(issue));
+    else
+      setTimeout(() => {
+        mainRef.current?.focus({ preventScroll: true });
+        mainRef.current?.scrollIntoView?.({ block: 'start' });
+      });
+  };
+  const confirmPartial = () => {
+    if (!partial) return;
+    setConfirm({
+      title: 'Copy partial highlights?',
+      label: 'Copy partial filter',
+      body:
+        'No drops hidden or dimmed. Skipped slots · ' +
+        partial.skipped.join(', ') +
+        '. Your full build stays editable.',
+      action: () => {
+        try {
+          presentExport(build, {
+            code: validatedCode(partial.filter),
+            rules: partial.filter.rules,
+            partial,
+          });
+        } catch (e) {
+          setError((e as Error).message);
+        }
+      },
+    });
+  };
+  const home = view === 'editor' && mode === 'import' && !switching;
+  const quickReady =
+    !!configured && !!build.stage && build.unmatched !== 'hide' && !hideCount;
+  const openCurrent = () => {
+    if (busy) return;
+    if (!switching) setMode('import');
+    else if (quickReady) setMode('quick');
+    setView('editor');
+  };
+  const refreshGuide =
+    build.stage &&
+    build.source?.startsWith('https://') &&
+    (busy ? (
+      <span aria-live="polite">
+        Fetching guide…{' '}
+        {canShowGuide && guideTicket && (
+          <button
+            onClick={() =>
+              void fetch('/api/show-guide', {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                  ticket: guideTicket,
+                }),
+              }).catch(() => toast.error('Open Brave from your taskbar.'))
+            }
+          >
+            Show guide
+          </button>
+        )}{' '}
+        <button onClick={cancelImport}>Cancel refresh</button>
+      </span>
+    ) : (
+      <button
+        disabled={storageConflict}
+        onClick={() => {
+          setGearDialog(null);
+          void importBuild(undefined, 'refresh', build.source);
+        }}
+      >
+        <RefreshCw size={14} aria-hidden="true" /> Refresh guide
+      </button>
+    ));
+  const farmButton =
+    build.stage && (configured > 0 || build.equipment.some((s) => s.paused)) ? (
+      <button
+        type="button"
+        className="farm-trigger"
+        disabled={busy || storageConflict}
+        aria-haspopup="dialog"
+        onClick={() => setGearDialog('farm')}
+      >
+        <Compass size={17} aria-hidden="true" /> Where to farm
+      </button>
+    ) : null;
   const ImportContainer = switching ? 'dialog' : 'div';
   return (
     <main
       className={
-        view === 'editor' && mode === 'import' && !switching ? 'landing' : ''
+        home
+          ? 'landing forge-home'
+          : quick && view === 'editor'
+            ? 'forge-quick'
+            : ''
       }
       ref={mainRef}
       tabIndex={-1}
@@ -1013,29 +1448,45 @@ export default function Home() {
         view === 'result'
           ? 'Generated filter'
           : view === 'editor'
-            ? 'Build editor'
+            ? quick
+              ? 'Quick start'
+              : 'Build editor'
             : view === 'saved'
               ? 'Saved builds'
               : 'About Loot Forge'
       }
     >
-      <Toaster theme="dark" richColors />
       <header>
-        <button className="brand bare" onClick={() => setView('editor')}>
-          <Shield /> SANCTUM <small>LOOT FORGE</small>
+        <button
+          className="brand bare"
+          onClick={openCurrent}
+          disabled={busy}
+          aria-label="Loot Forge"
+        >
+          <span className="forge-sigil" aria-hidden="true" /> Loot Forge
         </button>
-        <nav>
+        <nav aria-label="Main">
           {[
             ['editor', 'Build editor'],
             ['saved', 'Saved builds'],
             ['about', 'About'],
           ].map(([v, label]) => (
             <button
-              aria-current={view === v ? 'page' : undefined}
-              className={'nav-button ' + (view === v ? 'active' : '')}
+              aria-current={
+                view === v && !((quick || home) && v === 'editor')
+                  ? 'page'
+                  : undefined
+              }
+              className={
+                'nav-button ' +
+                (view === v && !((quick || home) && v === 'editor')
+                  ? 'active'
+                  : '')
+              }
               key={v}
               onClick={() => {
                 if (busy) clearImportedFile();
+                if (v === 'editor' && (quick || home)) setMode('manual');
                 setView(v);
               }}
             >
@@ -1067,7 +1518,7 @@ export default function Home() {
         )}
         {view === 'editor' && (
           <>
-            {mode === 'import' && (
+            {importing && (
               <ImportContainer
                 className={
                   switching ? 'import-layout landing' : 'import-layout'
@@ -1107,26 +1558,18 @@ export default function Home() {
                   {dragging && (
                     <output className="drop-overlay">Drop saved HTML</output>
                   )}
-                  <Insignia />
-
-                  <h1>
-                    {switching
-                      ? 'Import another build'
-                      : 'Diablo IV loot filter'}
-                  </h1>
-                  {!switching && (
-                    <p className="start-intro">
-                      Paste a public build link, preview the drops and copy your
-                      filter.
-                    </p>
+                  {switching ? (
+                    <h1>Import another build</h1>
+                  ) : (
+                    <div className="forge-intro">
+                      <h1>
+                        Diablo IV <em>Loot filter</em>
+                      </h1>
+                    </div>
                   )}
                   {switching && (
-                    <p className="fine">
-                      Your current build will be saved in Saved builds before
-                      you switch.
-                    </p>
+                    <p className="fine">Your current build will be saved.</p>
                   )}
-
                   <div className="url-row">
                     <Link2 size={18} />
                     <input
@@ -1142,7 +1585,14 @@ export default function Home() {
                       enterKeyHint="go"
                       autoComplete="off"
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter' && !busy) void importBuild();
+                        if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                          e.preventDefault();
+                          if (!e.repeat) openLink();
+                        }
+                      }}
+                      onPaste={(e) => {
+                        e.preventDefault();
+                        openLink(e.clipboardData.getData('text/plain'), true);
                       }}
                       value={url}
                       onChange={(e) => {
@@ -1153,16 +1603,79 @@ export default function Home() {
                     />
                     <button
                       className="gold"
-                      disabled={busy}
-                      onClick={() => void importBuild()}
+                      disabled={busy || storageConflict}
+                      onClick={() => openLink()}
                     >
                       {busy
                         ? 'Reading build…'
-                        : recentGuide
-                          ? 'Open local copy'
-                          : 'Import build'}
+                        : resumes.length > 1
+                          ? 'Choose build'
+                          : resumes.length === 1
+                            ? 'Continue build'
+                            : recentGuide
+                              ? 'Open local copy'
+                              : 'Import build'}
+                      {!busy && <ArrowRight size={18} aria-hidden="true" />}
                     </button>
                   </div>
+                  {!!resumes.length && !busy && (
+                    <section
+                      className="resume-guide"
+                      aria-label="Continue a build"
+                    >
+                      <strong>
+                        {resumes.length === 1
+                          ? 'Pick up where you left off'
+                          : 'Choose the version to continue'}
+                      </strong>
+                      <div className="resume-choices">
+                        {resumes.map((candidate) => {
+                          const pins = candidate.equipment.filter(
+                            (s) => s.enabled && s.stageOverride,
+                          );
+                          const label = (
+                            <>
+                              <strong>
+                                {candidate.name}
+                                {candidate === build && ' · Current'}
+                              </strong>
+                              <span>
+                                {[
+                                  candidate.variant,
+                                  candidate.preset,
+                                  candidate.season,
+                                  pins.length ? pins.length + ' pinned' : '',
+                                  candidate.unmatched === 'hide'
+                                    ? 'Hide active'
+                                    : '',
+                                ]
+                                  .filter(Boolean)
+                                  .join(' · ')}
+                              </span>
+                            </>
+                          );
+                          return resumes.length === 1 ? (
+                            <div key={candidate.id}>{label}</div>
+                          ) : (
+                            <button
+                              key={candidate.id}
+                              disabled={storageConflict}
+                              onClick={() => resumeBuild(candidate)}
+                            >
+                              {label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <p>Continues with your local edits.</p>
+                      <button
+                        disabled={storageConflict}
+                        onClick={() => void importBuild(undefined, 'fresh')}
+                      >
+                        Start fresh from site
+                      </button>
+                    </section>
+                  )}
                   {error && (
                     <p
                       className="error"
@@ -1182,7 +1695,7 @@ export default function Home() {
                       )}
                     </p>
                   )}
-                  {(slug || recentGuide) && (
+                  {(slug || recentGuide) && (busy || !resumes.length) && (
                     <div className="guide-help">
                       {recentGuide && !busy ? (
                         <div className="guide-ready">
@@ -1192,7 +1705,7 @@ export default function Home() {
                             { dateStyle: 'short', timeStyle: 'short' },
                           )}{' '}
                           <button
-                            onClick={() => void importBuild(undefined, true)}
+                            onClick={() => void importBuild(undefined, 'fresh')}
                           >
                             Get latest from site
                           </button>
@@ -1275,25 +1788,6 @@ export default function Home() {
                         ));
                     })()}
                   </p>
-                  {!switching && (
-                    <div className="example-start">
-                      <button
-                        disabled={busy}
-                        onClick={() =>
-                          void importBuild(
-                            examples.find(
-                              (e) =>
-                                e.id ===
-                                'maxroll-shield-of-retribution-paladin-guide',
-                            )!,
-                          )
-                        }
-                      >
-                        Try an offline example
-                      </button>
-                      <span>Shield of Retribution · Paladin</span>
-                    </div>
-                  )}
                   <div className="alternate">
                     <button
                       disabled={busy}
@@ -1337,9 +1831,7 @@ export default function Home() {
                       Local imports <span>{localGuides.length} saved</span>
                     </summary>
                     <p className="fine">
-                      Choose a build, then open your local copy or get the
-                      latest from the site. Your edited builds are in Saved
-                      builds.
+                      Original guides. For your edits, open Saved builds.
                     </p>
                     <div className="examples-list">
                       {localGuides.map((g) => (
@@ -1365,7 +1857,7 @@ export default function Home() {
                 )}
                 <details className="library">
                   <summary>
-                    Example builds <span>{examples.length} offline</span>
+                    Offline examples <span>{examples.length}</span>
                   </summary>
                   <div className="examples-list">
                     {examples.map((e) => (
@@ -1384,7 +1876,7 @@ export default function Home() {
                 </details>
               </ImportContainer>
             )}
-            {mode !== 'import' && error && (
+            {!importing && error && (
               <div
                 id="validation-summary"
                 tabIndex={-1}
@@ -1394,7 +1886,55 @@ export default function Home() {
                 {error}
               </div>
             )}
-            {(mode !== 'import' || switching) && (
+            {quick && busy && !importing && (
+              <div className="quick-refresh">{refreshGuide}</div>
+            )}
+            {quick && (
+              <QuickFilter
+                farmButton={farmButton}
+                build={build}
+                disabled={busy || storageConflict}
+                saving={saving}
+                profileName={variantTitle}
+                progress={upgradeBar}
+                onPersonalize={() => setGearDialog({})}
+                returning={!!lastCopy || !!draft.length || !!rollback}
+                recent={rollback?.names}
+                onProfile={changeVariant}
+                offerStart={startChoice === build.id && !lastCopy}
+                onChoose={(next) => {
+                  if (next !== build) {
+                    if (!preserveCurrent(true)) return;
+                    edit(next);
+                    setBaseline(next);
+                  }
+                  setStartChoice(null);
+                }}
+                onVisibility={(unmatched) =>
+                  reviewChange({ ...build, unmatched })
+                }
+                onStage={(id) =>
+                  reviewChange(applyStage(build, id, build.unmatched))
+                }
+                onEditor={() => openEditor()}
+                onReview={() => openEditor(compiled.errors[0])}
+                onCopy={partial ? confirmPartial : () => generate()}
+                onSetup={() => setSetupOpen(true)}
+                onImport={() => {
+                  setMode('quickImport');
+                  setUrl('');
+                  setTimeout(() =>
+                    document.getElementById('build-url')?.focus(),
+                  );
+                }}
+                notes={
+                  <ImportNotes
+                    notes={[...build.warnings, ...compiled.warnings]}
+                  />
+                }
+              />
+            )}
+            {!quick && (mode !== 'import' || switching) && (
               <>
                 <div className="editor-layout">
                   <section>
@@ -1495,6 +2035,7 @@ export default function Home() {
                         dismiss={dismissGuide}
                       />
                     )}
+                    {(lastCopy || draft.length > 0 || rollback) && upgradeBar()}
                     <VariantReview build={build} onChange={reviewChange} />
                     {build.variants && !configured && (
                       <div className="empty-profile">
@@ -1639,47 +2180,30 @@ export default function Home() {
                       )}
                     </div>
                     <div className="plan-tools">
+                      {quickReady && (
+                        <button
+                          disabled={busy}
+                          onClick={() => setMode('quick')}
+                        >
+                          Quick view
+                        </button>
+                      )}
+                      {farmButton}
                       {build.stage && <GearPlan build={build} />}
-                      {build.stage &&
-                        build.source?.startsWith('https://') &&
-                        (busy ? (
-                          <span role="status">
-                            Fetching guide…{' '}
-                            {canShowGuide && guideTicket && (
-                              <button
-                                onClick={() =>
-                                  void fetch('/api/show-guide', {
-                                    method: 'POST',
-                                    headers: {
-                                      'Content-Type': 'application/json',
-                                    },
-                                    body: JSON.stringify({
-                                      ticket: guideTicket,
-                                    }),
-                                  }).catch(() =>
-                                    toast.error(
-                                      'Open Brave from your taskbar.',
-                                    ),
-                                  )
-                                }
-                              >
-                                Show guide
-                              </button>
-                            )}{' '}
-                            <button onClick={cancelImport}>
-                              Cancel refresh
-                            </button>
-                          </span>
-                        ) : (
+                      {!lastCopy &&
+                        !draft.length &&
+                        !rollback &&
+                        !!configured &&
+                        build.stage && (
                           <button
-                            disabled={storageConflict}
-                            onClick={() =>
-                              void importBuild(undefined, true, build.source)
-                            }
+                            aria-haspopup="dialog"
+                            disabled={busy || storageConflict}
+                            onClick={() => setGearDialog({})}
                           >
-                            Refresh guide
+                            Found an upgrade?
                           </button>
-                        ))}
+                        )}
+                      {refreshGuide}
                       {past.length > 0 && (
                         <button
                           onClick={() =>
@@ -1707,32 +2231,7 @@ export default function Home() {
                           </strong>{' '}
                           · {partial.skipped.length} slots need review
                         </p>
-                        <button
-                          onClick={() =>
-                            setConfirm({
-                              title: 'Copy partial highlights?',
-                              label: 'Copy partial filter',
-                              body:
-                                'No drops hidden or dimmed. Skipped slots · ' +
-                                partial.skipped.join(', ') +
-                                '. Your full build stays editable.',
-                              action: () => {
-                                try {
-                                  const code = validatedCode(partial.filter);
-                                  setResult({
-                                    code,
-                                    rules: partial.filter.rules,
-                                    partial,
-                                  });
-                                  setView('result');
-                                  void copyCode(code);
-                                } catch (e) {
-                                  setError((e as Error).message);
-                                }
-                              },
-                            })
-                          }
-                        >
+                        <button onClick={confirmPartial}>
                           Use ready slots only
                         </button>
                       </div>
@@ -1755,7 +2254,7 @@ export default function Home() {
                     <div className="editor-utilities">
                       <DropColors
                         build={build}
-                        onChange={edit}
+                        onChange={reviewChange}
                         levels={compiled?.highlightLevels}
                       />
                       {!build.stage && (
@@ -1925,6 +2424,7 @@ export default function Home() {
                               ? 'Review & copy'
                               : 'Copy filter'}
                       </button>
+                      {setupButton}
                     </div>
                     {build.stage && (
                       <details className="protection">
@@ -2000,23 +2500,43 @@ export default function Home() {
           </>
         )}
         {view === 'result' && result && (
-          <section className="result">
+          <section className="result" data-copy={copyState}>
             <div className="result-nav">
               <button onClick={() => setView('editor')}>
                 <span aria-hidden="true">←</span> Back to build
               </button>
-              <button onClick={save} aria-live="polite">
+              {farmButton}
+              <button
+                onClick={save}
+                aria-live="polite"
+                className="result-save"
+                aria-label={savedNow ? 'Saved' : 'Save build'}
+                title={savedNow ? 'Saved' : 'Save build'}
+              >
                 {savedNow ? <Check size={16} /> : <Save size={16} />}{' '}
-                {savedNow ? 'Saved' : 'Save build'}
+                <span>{savedNow ? 'Saved' : 'Save build'}</span>
               </button>
             </div>
             <div className="result-title">
-              <h1>{result.partial ? 'Partial highlights' : 'Filter ready'}</h1>
+              {copyState === 'copied' && <Check size={26} aria-hidden="true" />}
+              <h1 aria-live="polite">
+                {copyState === 'copied'
+                  ? result.partial
+                    ? 'Partial code copied'
+                    : 'Code copied'
+                  : copyState === 'failed'
+                    ? 'Copy the code manually'
+                    : 'Copying code…'}
+              </h1>
             </div>
             <p className="result-build">
-              {build.name} · {build.preset}
+              {quick ? guideTitle(build) : build.name}
+              {build.variant && ' · ' + build.variant} ·{' '}
+              {quick ? strictness(build.stage, build.preset) : build.preset}
             </p>
-            {(result.partial || compiled.filter.name !== build.name) && (
+            {(result.partial ||
+              compiled.filter.name.trimEnd() !==
+                (quick ? guideTitle(build) : build.name)) && (
               <p className="game-name">
                 In-game name ·{' '}
                 <strong>
@@ -2030,23 +2550,25 @@ export default function Home() {
                 {result.partial.skipped.join(', ')}
               </p>
             )}
-            <ExportCheck
-              build={result.partial?.preview ?? build}
-              code={result.code}
-              skipped={result.partial?.skipped}
-            />
-            <p className="game-advice">
-              Diablo IV may reject import codes. Use{' '}
-              <strong>Save rule list</strong> to enter the rules manually in a
-              new filter. Keep your original filter.
-            </p>
+            <div className="import-path">
+              <h2>In Diablo IV</h2>
+              <ol aria-label="Import in Diablo IV">
+                <li>Loot Filter</li>
+                <li>New Filter</li>
+                <li>Import Loot Filter</li>
+                <li>Paste code</li>
+              </ol>
+            </div>
+            <p className="game-advice">Keep your original filter.</p>
             <div className="result-tools">
               <button
                 className="gold"
                 aria-label="Copy import code"
                 title="Copy import code"
                 data-copied={copyState === 'copied'}
-                onClick={() => copyCode(result.code)}
+                onClick={() =>
+                  copyCode(build, result.code, result.partial?.skipped)
+                }
               >
                 {copyState === 'copied' ? (
                   <Check size={18} />
@@ -2054,43 +2576,34 @@ export default function Home() {
                   <Copy size={17} />
                 )}
                 <span aria-live="polite">
-                  {copyState === 'copied' ? 'Copied' : 'Copy import code'}
+                  {copyState === 'copied' ? 'Copy again' : 'Copy import code'}
                 </span>
               </button>
-              <button
-                onClick={() =>
-                  download(
-                    build.name + '-rules.txt',
-                    manualRules(
-                      build.name,
-                      result.rules,
-                      result.partial?.skipped ?? [],
-                    ),
-                  )
-                }
-              >
-                <Download size={17} /> Save rule list
-              </button>
-              <button
-                onClick={() => download(build.name + '.txt', result.code)}
-              >
-                <Download size={17} /> Save code
-              </button>
+              {setupButton}
+              {cleanCopy && build.stage && configured > 0 && (
+                <button
+                  aria-haspopup="dialog"
+                  disabled={busy || storageConflict}
+                  onClick={() => setGearDialog({})}
+                >
+                  Found an upgrade?
+                </button>
+              )}
             </div>
-            <div className="import-path">
-              <ol aria-label="Import in Diablo IV">
-                <li>Diablo IV</li>
-                <li>Loot Filter</li>
-                <li>New Filter</li>
-                <li>Import</li>
-              </ol>
-            </div>
+            {copyState === 'copied' && (
+              <div className="result-key">
+                <PickupKey
+                  build={result.partial?.preview ?? build}
+                  rules={decode(result.code).rules}
+                />
+              </div>
+            )}
             <details
               className="raw-code"
               key={copyState === 'failed' ? 'manual' : 'auto'}
               open={copyState === 'failed'}
             >
-              <summary>View import code</summary>
+              <summary>View code and downloads</summary>
               {copyState === 'failed' && (
                 <p role="alert">
                   Clipboard unavailable. Select the code below and copy it
@@ -2104,7 +2617,34 @@ export default function Home() {
                 spellCheck={false}
                 value={result.code}
               />
+              <div className="code-downloads">
+                <button
+                  onClick={() =>
+                    download(
+                      build.name + '-rules.txt',
+                      manualRules(
+                        build.name,
+                        result.rules,
+                        result.partial?.skipped ?? [],
+                      ),
+                    )
+                  }
+                >
+                  <Download size={17} /> Save rule list
+                </button>
+                <button
+                  onClick={() => download(build.name + '.txt', result.code)}
+                >
+                  <Download size={17} /> Save code
+                </button>
+              </div>
             </details>
+            {!cleanCopy && upgradeBar()}
+            <ExportCheck
+              build={result.partial?.preview ?? build}
+              code={result.code}
+              skipped={result.partial?.skipped}
+            />
             {(result.partial?.warnings || compiled.warnings).length > 0 && (
               <details className="result-notes">
                 <summary>
@@ -2232,7 +2772,9 @@ export default function Home() {
                 className="saved-grid"
                 aria-label="Builds saved in this browser"
               >
-                {saved.map((b) => {
+                {library.map((entry) => {
+                  const { snapshot, draft } = entry;
+                  const b = draft ?? snapshot;
                   const targets = b.equipment.filter(
                     (s) => s.enabled && hasTarget(s),
                   ).length;
@@ -2241,22 +2783,44 @@ export default function Home() {
                       <BuildTitle
                         value={b.name}
                         label={'Rename ' + b.name}
-                        onChange={(name) =>
-                          persist(
-                            saved.map((x) =>
-                              x.id === b.id ? { ...x, name } : x,
-                            ),
+                        onChange={(name) => {
+                          const renamed = {
+                            snapshot: { ...snapshot, name },
+                            draft: draft && { ...draft, name },
+                          };
+                          if (
+                            persist(
+                              library.map((x) => (x === entry ? renamed : x)),
+                            ) &&
+                            build.id === b.id
                           )
-                        }
+                            setBuild({ ...build, name });
+                        }}
                       />
 
                       <p className="fine">
-                        {b.class} · {b.preset} · {targets}{' '}
+                        {b.class}
+                        {b.variant && ' · ' + b.variant} ·{' '}
+                        {strictness(b.stage, b.preset)} · {targets}{' '}
                         {targets === 1 ? 'target' : 'targets'}
+                        {b.unmatched === 'hide' && ' · Hide active'}
+                        {draft && (
+                          <>
+                            {' · Latest edits · '}
+                            <button
+                              className="bare"
+                              disabled={storageConflict}
+                              onClick={() => load(copyBuild(snapshot))}
+                            >
+                              Open last save as a copy
+                            </button>
+                          </>
+                        )}
                       </p>
                       <div className="saved-actions">
                         <button
-                          onClick={() => load(b)}
+                          onClick={() => load(b, quick && !!b.source)}
+                          disabled={storageConflict}
                           aria-label={'Load build ' + b.name}
                         >
                           Load build
@@ -2280,11 +2844,12 @@ export default function Home() {
                           onClick={() => {
                             if (
                               persist([
-                                ...saved,
+                                ...library,
                                 {
-                                  ...b,
-                                  id: crypto.randomUUID(),
-                                  name: b.name.slice(0, 193) + ' (copy)',
+                                  snapshot: {
+                                    ...copyBuild(b),
+                                    name: b.name.slice(0, 193) + ' (copy)',
+                                  },
                                 },
                               ])
                             )
@@ -2305,7 +2870,7 @@ export default function Home() {
                                 (b.name || 'Untitled build') +
                                 '” from this browser? This cannot be undone.',
                               action: () => {
-                                if (persist(saved.filter((x) => x.id !== b.id)))
+                                if (persist(library.filter((x) => x !== entry)))
                                   toast.success('Build deleted');
                               },
                             })
@@ -2441,7 +3006,7 @@ export default function Home() {
           </section>
         )}
 
-        {(view !== 'editor' || mode === 'import') && (
+        {(view !== 'editor' || importing) && (
           <div className="site-footer">
             {view !== 'about' && <ReleaseLabel />}
             <span title={version}>Season 16 · Tyrael’s Gambit</span>
@@ -2449,6 +3014,59 @@ export default function Home() {
         )}
       </div>
 
+      {(gearDialog === 'farm' || gearDialog?.slot) && !storageConflict && (
+        <FarmPanel
+          build={build}
+          onClose={() => setGearDialog(null)}
+          onSlot={(slot) => setGearDialog({ slot })}
+          onProfile={changeVariant}
+          refresh={view === 'editor' && quick && refreshGuide}
+        />
+      )}
+      {gearDialog && gearDialog !== 'farm' && !storageConflict && (
+        <GearUpdate
+          initialSlot={gearDialog.slot}
+          build={build}
+          previous={!matchesCopy ? lastCopy : null}
+          hasCopy={!!lastCopy}
+          onClose={() => setGearDialog(gearDialog.slot ? 'farm' : null)}
+          apply={(plan, action, remaining, chasing, goals) => {
+            const { next, exportPlan } = plan;
+            if (
+              !saveUpgradeDraft(next, remaining, chasing, goals) &&
+              remaining.length
+            )
+              toast.error('Could not save the items left for review.');
+            if (!saveLastUpgrade(build, plan))
+              toast.error(
+                'The upgrade could not be saved for undo after closing.',
+              );
+            setGearDialog(null);
+            edit(next);
+            if (action === 'copy') {
+              presentExport(next, {
+                code: exportPlan.code,
+                rules: exportPlan.filter.rules,
+                partial: exportPlan.partial ?? undefined,
+              });
+            } else {
+              setView('editor');
+              if (action === 'manual') setSetupOpen(true);
+              else toast.success('Gear updated');
+            }
+          }}
+        />
+      )}
+      {setupOpen && (
+        <ManualSetup
+          build={build}
+          source={setupFilter}
+          partial={!!partial}
+          preferFull={view === 'result'}
+          preferCompact={quick}
+          onClose={() => setSetupOpen(false)}
+        />
+      )}
       <AlertDialog
         open={!!confirm}
         onOpenChange={(o) => !o && setConfirm(null)}
@@ -2460,7 +3078,15 @@ export default function Home() {
             <AlertDialogTitle>{confirm?.title}</AlertDialogTitle>
             <AlertDialogDescription>{confirm?.body}</AlertDialogDescription>
           </AlertDialogHeader>
-          {confirm?.comparison && <Comparison {...confirm.comparison} />}
+          {confirm?.comparison &&
+            (confirm.collapseComparison ? (
+              <details className="comparison-slot">
+                <summary>Compare simulated drops</summary>
+                <Comparison {...confirm.comparison} />
+              </details>
+            ) : (
+              <Comparison {...confirm.comparison} />
+            ))}
           <AlertDialogFooter>
             {confirm?.label !== 'Done' && (
               <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -2480,6 +3106,7 @@ export default function Home() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <Toaster theme="dark" richColors />
     </main>
   );
 }

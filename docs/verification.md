@@ -1,5 +1,90 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.15
+
+1. [Check the bundled sources](farm-sources.md). Test gear and Charms with the same name, disabled runewords, unresolved IDs and shared drops.
+2. Open **Where to farm** from Quick view, the editor and the copy screen. Check keyboard navigation, small screens and return focus. Preview the linked profile before switching.
+3. Update a slot, reload and check its new target. Undo and compare the original code. Refresh a guide and test both cancel and apply. Keep client observations separate.
+
+## 0.9.0-rc.14
+
+1. Begin from empty browser storage. Test the build field, a malformed link, an offline example and a fresh public guide. Reload before and after a starting choice. Review suggested slots and back out without applying.
+2. Switch the simulated slot. Confirm the examples follow the first matching rule and leave the filter unchanged. Check Copy, manual fallback, change detection, restored drafts and Undo. Check keyboard control and narrow widths.
+3. Repeat the RC13 live sweep, keeping clipboard reads separate. Compare the original and personalized bytes for each matching profile and choice. Treat native game acceptance separately.
+
+## 0.9.0-rc.13
+
+1. Repeat the RC12 clipboard and progression checks. Match builds by input, profile and targets. Decode the actual copied text and test named IDs, stat pairs, unrelated Greater Affixes, required stats and shared item types against the first matching rule.
+2. Compare archived profiles across all stages with Show, Dim and Hide. Check protections and look for lost targets. Exercise crowded profiles with a pinned slot, a named watch and a preferred Greater Affix.
+3. Compare the Quick view key and sample labels against exported colors. Switch to a custom palette, reload, restore pickup colors and copy again. Check desktop and narrow screens.
+4. Keep Diablo IV import and rendering as separate native checks.
+
+## 0.9.0-rc.12
+
+1. Import public guides into isolated sessions. Check every selectable profile. Compare the ordinary code and a personalized copy with the displayed text and Windows clipboard, then undo. Decode both versions. Check one actual changed match, a surviving target and other slots.
+2. Follow a linked dual-rarity goal on Starter. Report the Unique, require a second Greater Affix, then report the Mythic. Check ordinary and better copies of each rarity at every step.
+3. Mix a pause with Final rolls. Close, reload, resume and apply once. Reopen the profile and undo. Try a Charm and a Seal, including a shared requirement and an empty slot. Check Show, Dim, Hide review and a guide refresh.
+4. Keep the native pilot separate from clipboard and simulated-drop evidence.
+
+## 0.9.0-rc.11
+
+1. Use fresh public guide links. Copy both the linked and starting profiles. Decode the clipboard and simulate each eligible Starter target without a Greater Affix. Check each named goal separately with no matching stats.
+2. Compare weak and strong rolls against the preview. Change Boots to **Good for now**, then **Only chasing** the named goal. Check other slots, reload and undo. Check Dim and verify the named goal survives.
+3. Review a guide without a Starter. Choose a suggested base, verify the original profile is still selectable and confirm the saved choice on reload. Verify guide refresh preserves a valid pairing and blocks an incompatible change.
+4. Repeat the previous checks on the packaged desktop app. Record game-client acceptance and observed loot separately from simulation.
+
+## 0.9.0-rc.10
+
+1. Save a Starter Paladin and duplicate it. Upgrade Helm and copy the filter. Load the duplicate and reload. Return to the original. Check the upgraded code, the previous snapshot as a copy and Undo. Repeat with a full storage quota and separate saved profiles.
+2. Select Hide in Starter and open an untouched Endgame profile. Expect Show and no Hide rules. Return to Starter, cancel once, then confirm. Check the original code and the separate review before copying.
+3. In the Starter Paladin, try Legendary gloves with Life On Hit alone, an unrelated Greater Affix, and a starred Greater Strength. Only the last should trigger the preferred Greater Affix color. Check mixed requirements and Final rolls separately.
+4. Import fresh links in isolated browser sessions. Select every available profile. Compare the actual clipboard with the displayed code and decoded rules. Log blocked sources and empty profiles separately. A successful copy does not verify the game client.
+
+## 0.9.0-rc.9
+
+1. Copy a Show filter and reload. Select Helm, Gloves and Boots. Close without applying. Check that the gear and clipboard are unchanged. Reload, resume, then clear the selection. Switch profiles and check draft isolation.
+2. Select Helm, Boots and a ring with a manually required stat. Check that the ring is named as unchanged. Copy the two ready changes and decode the result. Confirm the other targets, required stat and skipped slots survived. Check a shared ring rule, a rule budget conflict and a Hide refusal.
+3. Reload and choose **Undo upgrades**. Cancel once, then restore. Verify the original code and unchanged clipboard. Changing the targets before restoring should invalidate the saved action.
+4. Finish a full checklist for the offline Paladin. Upgrade Helm, Boots and Ring 1 and confirm the prior list. Verify unchanged positions, replacements and the appended rule. Interrupt before appending, reload and compare the intermediate filter before resuming. Restore the old targets and repeat in reverse, removing only the last rule.
+5. Keep native acceptance, real drops and independent player evidence separate from browser and archive simulations.
+
+## 0.9.0-rc.8
+
+1. In an empty browser profile, paste two links together. Confirm no request is sent. Paste a message containing only one Maxroll planner link ending in `#2.`. Confirm that only the cleaned URL is submitted, the second profile opens and the clipboard is untouched.
+2. Change the strictness and reload. Check the profile, stage and simulated hit and near miss against the decoded code. Reject clipboard permission and verify the visible code and successful retry. Confirm that skipped slots require approval before copying. Cancel a build switch and check the original is still active.
+3. Compare **Fewer rules**, **All rules** and **One item** with their downloaded lists. Mark the first short rule, close and reload. Confirm that **Resume setup** opens rule two. Finish the checklist. Use **Found an upgrade?** and confirm eligible replacements in place. Changing scope or losing a target must invalidate stale progress.
+4. Check narrow and desktop layouts. Treat browser and simulated results separately from Diablo IV. A match here does not establish native import acceptance or actual drop behavior.
+5. Require a custom stat, Ancestral and one Greater Affix on a ring. Switch from Broad to Fill gaps. Verify the warning names the ring and requirements. Cancel, compare the original, then apply and verify other pinned slots are unchanged. In two tabs, update a checklist in the second tab and verify the first tab cannot overwrite it with **Mark entered** or **Undo last**.
+
+## 0.9.0-rc.7
+
+1. Paste a guide link, pin an item and copy the filter. Paste the same link under **Import another build**. Verify that continuing needs no guide request and restores the same code. Add a second saved version. Pressing Enter should focus the choices without opening either. Check that **Start fresh from site** keeps the old build in Saved builds.
+2. Select two slots under **Found an upgrade?**. Expand each and verify the sample outcomes against the original and final decoded filters. Remove one, cancel and check that nothing changed. Apply both and copy. Undo and redo should each take one action. Check the 25-rule cap, Hide refusal, a partial result and the exact skipped slots.
+3. Try two rings with overlapping targets. If a second target is named, verify the proposed first matching rule. Removing the named target should stop the example from highlighting in the simulation. Include both in the preview and check each item independently.
+4. Complete a full manual checklist. Make an upgrade that keeps the same rule count. Confirm the expected previous filter, then replace only differing positions. Interrupt and resume after a reload. Verify a stale checklist cannot mark a replacement, a different rule count requires a fresh list and an unchanged approved refresh preserves progress.
+
+Use an isolated browser and a clipboard substitute for automation. Keep game and player evidence separate.
+
+## 0.9.0-rc.6
+
+1. Copy the offline Paladin Endgame example with Show active. Choose **Found an upgrade?** and select Ring 1. Expect one of six listed stats to become two. Inspect the near miss and a qualifying example. Cancel and confirm the original build stays intact.
+2. Choose **Apply only**. Check **Changes since copy**, undo, redo and reload. Deny clipboard access during a copy. Confirm the earlier copy remains available for comparison. Retry successfully and check that the exported text matches the displayed code.
+3. Upgrade Ring 1 again using **Apply & copy**. Decode the code and verify the Ancestral gate. Change the build stage and confirm the ring remains pinned. Check Hide refusal, a partial export with an unresolved Helm and a second ring that still matches the first ring's misses.
+4. Import a fresh linked guide. Repeat the copy and upgrade on each variant. Refresh, approve the update and switch through all variants again. Compare each code with its own earlier copy.
+
+These checks cover simulated drops. Keep [client validation](game-pilot.md) and the [frozen RC3 study](usability.md#frozen-rc3-study) separate.
+
+## 0.9.0-rc.5
+
+This local candidate tests manual setup. Keep its results separate from the [RC3 study](usability.md#frozen-rc3-study) and the [game pilot](game-pilot.md).
+
+1. In a fresh browser profile, open the offline Paladin example. Choose **Set up by hand** without copying a code. Choose **Ring 1**. Check the name, color, stat count, and specific item against **Save rule list**. Mark the rule entered and reopen the editor. The checklist should resume.
+2. Move the build from Season start to Fill gaps. Reopen setup. Check that the new list starts at zero. A simulated one-stat ring should lose its highlight and remain visible. Return to the previous stage without marking a new rule to recover the old checklist.
+3. Try **All rules**. Confirm the order, actions, and conditions against the decoded export. Mark a rule, reload, undo it, and press Escape. Check that focus returns to the setup button. Repeat at 375 pixels.
+4. In the editor only, select Hide. Confirm the checklist blocks **All rules**. A single target must have no Hide rules and leave the editor unchanged. Restore Show. With an unresolved Helm, check the skipped slot in both the partial checklist and its text file.
+
+Run `pnpm test` to exercise the archived profiles. The single-item regression covers 3,210 targets across 33 profiles and six stages. It checks decoded highlights and the absence of Hide. Extra simulated Greater Affixes can satisfy an overall minimum without increasing the listed stat count. These examples do not establish that a roll exists in the game.
+
 ## 0.9.0-rc.4
 
 This test build is separate from the [RC3 player study](usability.md#frozen-rc3-study). Compare the imported Amulet with a replacement and with a note. Changing the selection must leave the saved build untouched. After confirmation, inspect the copied code for the expected one or two matching stats. Verify that another unresolved requirement still blocks full copy. Check a pinned item stage independently of the build stage.

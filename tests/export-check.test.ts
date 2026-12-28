@@ -40,6 +40,21 @@ void test('exact export follows the supplied code even when draft rules differ',
   assert.throws(() => exportSamples(b, '!'), /Invalid native/);
 });
 
+void test('a short target can satisfy the overall Greater Affix minimum with an unrelated roll', () => {
+  const build = applyStage(fixture(), 'final', 'show');
+  const helm = build.equipment[0];
+  helm.affixes = helm.affixes.slice(0, 1);
+  helm.minimum = 1;
+  const rows = exportSamples(build, code(build))[0].samples;
+  assert.match(rows[0].label, /2 GA/);
+  assert.equal(rows[0].appearance, 'Highlighted');
+  assert.equal(
+    rows.find((x) => x.label === '1 listed stat · no GA')?.appearance,
+    'Show normally',
+  );
+  assert.ok(!rows.some((x) => x.label.includes('2 listed stats')));
+});
+
 void test('stage comparison catches one-stat misses, loss of Ancestral eligibility and explicit resets', () => {
   const b = fixture();
   b.equipment.find((s) => s.slot === 'Ring 1')!.behavior = 'highlight';

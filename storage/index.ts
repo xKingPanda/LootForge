@@ -1,6 +1,10 @@
 import { legacyAspectById } from '../data/aspect-catalog';
 import type { Build, AffixChoice, Equipment } from '../types/index';
-import { validProgression } from '../filter/progression';
+import {
+  validJourney,
+  validProgression,
+  validWatch,
+} from '../filter/progression';
 import {
   legacyVersion,
   previousVersion,
@@ -25,6 +29,7 @@ export function parseConfig(raw: string): Build {
     typeof b.preset !== 'string' ||
     (b.source !== undefined && typeof b.source !== 'string') ||
     (b.variant !== undefined && typeof b.variant !== 'string') ||
+    !validJourney(b.journey) ||
     !classes.includes(b.class) ||
     typeof b.weaponMode !== 'string' ||
     !['show', 'hide', 'dim'].includes(b.unmatched) ||
@@ -102,6 +107,7 @@ export function parseConfig(raw: string): Build {
     if (
       !s ||
       typeof s.slot !== 'string' ||
+      !validWatch(b, s) ||
       !validSlotStage(b, s) ||
       (s.baseSelected !== undefined && typeof s.baseSelected !== 'boolean') ||
       (s.setId !== undefined && !Number.isInteger(s.setId)) ||
@@ -110,12 +116,17 @@ export function parseConfig(raw: string): Build {
       (s.quality !== undefined &&
         !['unique', 'mythic', 'either'].includes(s.quality)) ||
       typeof s.enabled !== 'boolean' ||
+      (s.paused !== undefined && (s.paused !== true || s.enabled)) ||
+      (s.obtained !== undefined && s.obtained !== true) ||
+      (s.linkedTarget !== undefined && s.linkedTarget !== true) ||
       (s.behavior !== undefined &&
         !['highlight', 'only'].includes(s.behavior)) ||
       !Array.isArray(s.typeIds) ||
       !s.typeIds.every(Number.isInteger) ||
       !Array.isArray(s.specificIds) ||
       !s.specificIds.every(Number.isInteger) ||
+      ((s.obtained || s.linkedTarget) &&
+        (!s.specificIds.length || ![16, 32, 48].includes(s.rarity))) ||
       (s.alternatives !== undefined && typeof s.alternatives !== 'boolean') ||
       !Array.isArray(s.affixes) ||
       s.affixes.length > 15 ||
@@ -251,9 +262,19 @@ export const download = (
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
-export function saveCurrent(b: Build, baseline: Build) {
+export function saveCurrent(
+  b: Build,
+  baseline: Build,
+  quick = false,
+  choosing = false,
+) {
   localStorage.setItem(
     'sanctum.current',
-    JSON.stringify({ build: b, baseline }),
+    JSON.stringify({
+      build: b,
+      baseline,
+      quick: quick || undefined,
+      choosing: (quick && choosing) || undefined,
+    }),
   );
 }

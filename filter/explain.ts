@@ -1,5 +1,13 @@
 import { affixes, itemTypes, uniques, talismanSets } from '../data/index';
 import type { Condition } from '../types/index';
+export function affixNames(c: Condition) {
+  return c.ids.map(
+    (id) =>
+      (c.greater.includes(id) ? '★ Greater ' : '') +
+      (affixes.find((a) => a.id === id)?.name || id),
+  );
+}
+
 export function explain(c: Condition): string {
   switch (c.type) {
     case 0:
@@ -53,16 +61,7 @@ export function explain(c: Condition): string {
       );
     case 6:
     case 7:
-      return (
-        `Match at least ${c.value1} of: ` +
-        c.ids
-          .map(
-            (id) =>
-              (c.greater.includes(id) ? '★ Greater ' : '') +
-              (affixes.find((a) => a.id === id)?.name || id),
-          )
-          .join(', ')
-      );
+      return `Match at least ${c.value1} of: ` + affixNames(c).join(', ');
     default:
       return 'Native condition ' + c.type;
   }

@@ -1,11 +1,20 @@
 import { rollLimit } from '../filter/roll-limit';
 import { colorFor } from './colors';
+import {
+  allocatePickups,
+  pickupHighlights,
+  type PickupBonuses,
+} from './allocation';
+import { isPickupMode, pickupColors } from './pickup';
 import { mobaEquivalents } from '../data/moba-season';
 import { requiresStarredGA } from './target-policy';
 import {
   expandHighlights,
   hasSealRequirements,
+  validJourney,
+  validWatch,
   validProgression,
+  type SlotBonuses,
 } from './progression';
 import { optimize } from './optimizer';
 import { horadricWarning } from './seasonal';
@@ -20,6 +29,7 @@ import {
   classes,
   version,
   slotsFor,
+  hasBaseTarget,
   hasTarget,
   talismanSets,
 } from '../data/index';
@@ -56,6 +66,7 @@ export function validateBuild(b: Build) {
   }
   if (!validProgression(b.highlighting))
     errors.push('Choose valid match highlight levels and colors.');
+  if (!validJourney(b.journey)) errors.push('Choose a valid linked setup.');
   if (b.format !== 1 || b.dataVersion !== version)
     errors.push(
       'This build uses a different data version. Review it against the bundled game data.',
@@ -80,9 +91,11 @@ export function validateBuild(b: Build) {
   for (const s of b.equipment) {
     if (seen.has(s.slot)) errors.push('Duplicate equipment slot: ' + s.slot);
     seen.add(s.slot);
+    if (!validWatch(b, s, validSlots))
+      errors.push('Check the linked item and its rarity for ' + s.slot + '.');
     if (!validSlotStage(b, s))
       errors.push(s.slot + ': choose a valid equipment stage.');
-    if (!s.enabled || !hasTarget(s)) continue;
+    if (!s.enabled || !hasBaseTarget(s)) continue;
     if (s.behavior !== undefined && !['highlight', 'only'].includes(s.behavior))
       errors.push(s.slot + ': choose a supported match behavior.');
     if (
@@ -250,6 +263,7 @@ function compileRules(
   options?: {
     optimize?: boolean;
     levels?: number[];
+    extra?: SlotBonuses;
     preferredHighlights?: boolean;
   },
 ): {
@@ -294,6 +308,8 @@ function compileRules(
       conditions,
     });
   const targets: Parameters<typeof expandHighlights>[1] = [];
+  const pickup = isPickupMode(b);
+  const bonuses: PickupBonuses = new Map();
 
   // Keep all Mythic Seals visible. Only an explicit Mythic Seal highlight can precede this guard.
   add(
@@ -305,15 +321,37 @@ function compileRules(
     0,
     colorFor(b, 'mythic'),
   );
+  for (const { enabled, slot, watch } of b.equipment) {
+    if (!enabled || !watch) continue;
+    add(
+      'Goal - ' + slot,
+      [
+        condition(5, watch.typeIds),
+        condition(1, [], watch.rarity),
+        condition(8, watch.specificIds),
+      ],
+      2,
+      pickup
+        ? pickupColors.named
+        : colorFor(b, watch.rarity === 32 ? 'mythic' : 'unique'),
+    );
+  }
+  const targetStart = rules.length;
   for (const s of [...b.equipment]
     .sort((a, z) => (z.priority || 0) - (a.priority || 0))
     .filter((s) => s.enabled)) {
     const active = s.affixes.filter((a) => a.mode !== 'ignored');
-    if (!hasTarget(s)) continue;
+    if (!hasBaseTarget(s)) continue;
     if (s.slot === 'Seal' && !hasSealRequirements(s)) continue;
     const starred = active.filter((a) => a.greater).map((a) => a.id);
     const requireStarred = requiresStarredGA(b, s);
-    for (const prefer of options?.preferredHighlights !== false &&
+    const namedHighlight =
+      pickup &&
+      s.specificIds.length &&
+      (s.behavior === 'highlight' || s.action === 2);
+    for (const prefer of (options?.preferredHighlights !== false ||
+      options.extra?.get(s.slot)?.preferred) &&
+    !namedHighlight &&
     !requireStarred &&
     starred.length &&
     s.behavior !== 'only'
@@ -390,6 +428,7 @@ function compileRules(
           );
           continue;
         }
+        const alternatives = [base];
         if (required.length) {
           base.push(condition(6, required, required.length, greater));
           const extra = minimum - required.length;
@@ -401,6 +440,19 @@ function compileRules(
                 extra,
               ),
             );
+        } else if (
+          alternativeGA &&
+          prefer &&
+          active.length - starred.length >= minimum
+        ) {
+          const ordinary = active.filter((a) => !a.greater).map((a) => a.id);
+          for (let stars = 1; stars < minimum; stars++)
+            alternatives.push([
+              ...base,
+              condition(6, starred, stars, starred),
+              condition(7, ordinary, minimum - stars),
+            ]);
+          base.push(condition(6, starred, minimum, starred));
         } else if (active.length)
           base.push(
             condition(
@@ -410,53 +462,61 @@ function compileRules(
               alternativeGA ? starred : [],
             ),
           );
-        add(
-          (prefer
-            ? 'Preferred GA - '
-            : s.specificIds.length
-              ? 'Target - '
-              : greater.length || s.minGreater
-                ? 'Greater - '
-                : 'Upgrade - ') + s.slot,
-          base,
-          s.behavior === 'only'
-            ? 0
-            : s.behavior === 'highlight' || prefer
-              ? 2
-              : s.action,
-          colorFor(
-            b,
-            prefer
-              ? 'greater'
-              : /Charm/.test(s.slot)
-                ? 'charm'
-                : s.slot === 'Seal'
-                  ? 'seal'
-                  : s.rarity === 32
-                    ? 'mythic'
-                    : [16, 48].includes(s.rarity)
-                      ? 'unique'
-                      : greater.length || s.minGreater
-                        ? 'greater'
-                        : 'legendary',
-          ),
-        );
-        targets.push({
-          rule: rules[rules.length - 1],
-          slot: s,
-          preferred: prefer,
-        });
+        for (const conditions of alternatives) {
+          add(
+            (prefer
+              ? 'Preferred GA - '
+              : s.specificIds.length
+                ? 'Target - '
+                : greater.length || s.minGreater
+                  ? 'Greater - '
+                  : 'Upgrade - ') + s.slot,
+            conditions,
+            s.behavior === 'only'
+              ? 0
+              : s.behavior === 'highlight' || prefer
+                ? 2
+                : s.action,
+            colorFor(
+              b,
+              prefer
+                ? 'greater'
+                : /Charm/.test(s.slot)
+                  ? 'charm'
+                  : s.slot === 'Seal'
+                    ? 'seal'
+                    : s.rarity === 32
+                      ? 'mythic'
+                      : [16, 48].includes(s.rarity)
+                        ? 'unique'
+                        : greater.length || s.minGreater
+                          ? 'greater'
+                          : 'legendary',
+            ),
+          );
+          targets.push({
+            rule: rules[rules.length - 1],
+            slot: s,
+            preferred: prefer,
+          });
+        }
       }
     }
   }
   rules.splice(
-    1,
+    targetStart,
     targets.length,
-    ...expandHighlights(
-      b,
-      targets.flatMap(equivalentTargets),
-      options?.levels || [1, 2, 3, 4],
-    ),
+    ...(pickup
+      ? pickupHighlights(
+          targets.flatMap(equivalentTargets),
+          options?.levels?.length === 0 ? undefined : bonuses,
+        )
+      : expandHighlights(
+          b,
+          targets.flatMap(equivalentTargets),
+          options?.levels || [1, 2, 3, 4],
+          options?.extra,
+        )),
   );
   const sealType = itemTypes.find((t) => t.name === 'Horadric Seal')!.id;
   const sealHighlights = rules.filter(
@@ -481,7 +541,7 @@ function compileRules(
   for (const s of b.equipment.filter(
     (s) =>
       s.enabled &&
-      hasTarget(s) &&
+      hasBaseTarget(s) &&
       s.behavior &&
       (s.slot !== 'Seal' || hasSealRequirements(s)),
   ))
@@ -667,14 +727,22 @@ function compileRules(
       conditions: [condition(5, gear), condition(1, [], 15)],
     });
   }
-  const pre = rules.length;
-  const uniqueRules = options?.optimize === false ? rules : optimize(rules);
+  const allocation = pickup
+    ? allocatePickups(rules, bonuses, options?.optimize === false)
+    : undefined;
+  if (allocation) warnings.push(...allocation.warnings);
+  const uniqueRules =
+    allocation?.rules ??
+    (options?.optimize === false ? rules : optimize(rules));
   const seasonal = horadricWarning(uniqueRules);
   if (seasonal) warnings.push(seasonal);
-  const merged = pre - uniqueRules.length;
+  const merged = allocation?.merged ?? rules.length - uniqueRules.length;
   if (uniqueRules.length > 25)
     errors.push(
-      `Your filter needs ${uniqueRules.length} rules; Diablo IV allows 25. Use fewer match highlight levels, reduce Greater Affix alternatives, or simplify targets. No requirements were discarded.`,
+      `Your filter needs ${uniqueRules.length} rules. Diablo IV allows 25. ` +
+        (b.equipment.some((s) => s.enabled && s.watch)
+          ? 'Keep the linked setup or choose fewer temporary targets. Linked goals and protection rules are still included.'
+          : 'Use fewer match highlight levels, reduce Greater Affix alternatives, or simplify targets. No requirements were discarded.'),
     );
   if (!b.equipment.some((s) => s.enabled && hasTarget(s)))
     warnings.push(
@@ -705,8 +773,76 @@ function compileRules(
   };
 }
 
+export function compileBasicHighlights(b: Build) {
+  return compileRules(b, validateBuild(b), {
+    preferredHighlights: false,
+    levels: [],
+  });
+}
+
+function bonusCandidates(
+  b: Build,
+  levels: number[],
+  preferredHighlights: boolean,
+) {
+  const open = b.equipment
+    .filter(
+      (s) =>
+        s.enabled &&
+        !/Charm|Seal/.test(s.slot) &&
+        (s.behavior === 'highlight' || s.action === 2) &&
+        !s.greater &&
+        !s.affixes.some((a) => a.equivalent),
+    )
+    .sort(
+      (a, z) =>
+        (z.priority ?? 0) - (a.priority ?? 0) ||
+        Number(!!z.watch) - Number(!!a.watch) ||
+        Number(!!z.stageOverride) - Number(!!a.stageOverride) ||
+        Number(a.affixes.some((x) => x.greater)) -
+          Number(z.affixes.some((x) => x.greater)),
+    );
+  type Bonus = { slot: string; kind: number | 'preferred' };
+  const watched: Bonus[] = [],
+    preferred: Bonus[] = [],
+    strongest: Bonus[] = [],
+    middle: Bonus[] = [];
+  for (const s of open) {
+    const active = s.affixes.filter((a) => a.mode !== 'ignored');
+    const starred = active.filter((a) => a.greater).length;
+    const slot = s.slot;
+    if (
+      !preferredHighlights &&
+      starred &&
+      !requiresStarredGA(b, s) &&
+      (starred <= rollLimit(s) ||
+        s.minimum === 1 ||
+        active.length - starred < s.minimum)
+    )
+      preferred.push({ slot, kind: 'preferred' });
+    if (s.specificIds.length) continue;
+    const base = Math.max(
+      1,
+      s.minimum,
+      active.filter((a) => a.mode === 'required').length,
+    );
+    const top = Math.min(4, active.length);
+    if (!levels.includes(4) && top > base)
+      (s.watch ? watched : strongest).push({ slot, kind: top });
+    if (base < 2 && top > 2) middle.push({ slot, kind: 2 });
+  }
+  return [...watched, ...preferred, ...strongest, ...middle];
+}
+
 export function compile(b: Build, options?: { optimize?: boolean }) {
   const validation = validateBuild(b);
+  if (isPickupMode(b)) {
+    const result = compileRules(b, validation, options);
+    const hasStrong = result.filter.rules.some(
+      (rule) => rule.visibility === 2 && rule.color === pickupColors.strong,
+    );
+    return { ...result, highlightLevels: hasStrong ? [1, 2] : [1] };
+  }
   const automatic =
     b.highlighting?.enabled !== false && !b.highlighting?.levels;
   const choices = automatic
@@ -734,20 +870,63 @@ export function compile(b: Build, options?: { optimize?: boolean }) {
     preferredHighlights = false;
     result = compileRules(b, validation, { levels, preferredHighlights });
   }
+  let extra: SlotBonuses | undefined;
+  if (
+    automatic &&
+    !levels.includes(2) &&
+    !result.errors.length &&
+    result.filter.rules.length < 25
+  ) {
+    const candidates = bonusCandidates(b, levels, preferredHighlights);
+    // The optimizer may merge several bonuses into one rule. Retry with the
+    // actual spare count and keep the last candidate that met the limit.
+    let used = 0;
+    for (
+      let n = Math.min(candidates.length, 25 - result.filter.rules.length);
+      n > used;
+    ) {
+      const selected: SlotBonuses = new Map();
+      for (const { slot, kind } of candidates.slice(0, n)) {
+        const item = selected.get(slot) ?? { levels: [], preferred: false };
+        if (kind === 'preferred') item.preferred = true;
+        else item.levels.push(kind);
+        selected.set(slot, item);
+      }
+      const trial = compileRules(b, validation, {
+        levels,
+        preferredHighlights,
+        extra: selected,
+      });
+      const spare = 25 - trial.filter.rules.length;
+      if (spare < 0) {
+        n += spare;
+        continue;
+      }
+      extra = selected;
+      result = trial;
+      used = n;
+      n = Math.min(candidates.length, n + spare);
+    }
+  }
   const fits = result.filter.rules.length <= 25;
   if (options?.optimize === false)
     result = compileRules(b, validation, {
       levels,
+      extra,
       optimize: false,
       preferredHighlights,
     });
   if (!preferredHighlights)
     result.warnings.push(
-      'Bonus Greater Affix colors are omitted to fit the 25-rule limit. Target highlights and visibility requirements are unchanged.',
+      'Some bonus Greater Affix colors do not fit the 25-rule limit. Target highlights and visibility requirements are unchanged.',
     );
   if (automatic && levels.length < 4)
     result.warnings.push(
-      `Match highlights use ${levels.join(', ')}-affix levels${fits ? ' to fit the 25-rule limit' : '; this filter still exceeds 25 rules'}. Matching and visibility requirements are unchanged.`,
+      extra
+        ? 'Extra match colors fit for ' +
+            [...extra.keys()].join(', ') +
+            '. Other slots keep their required matches.'
+        : `Match highlights use ${levels.join(', ')}-affix levels${fits ? ' to fit the 25-rule limit' : '; this filter still exceeds 25 rules'}. Matching and visibility requirements are unchanged.`,
     );
   return {
     ...result,

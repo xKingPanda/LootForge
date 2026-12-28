@@ -1,5 +1,51 @@
 import { rollLimit } from '../filter/roll-limit';
+import { itemTypeException, slotsFor, uniques } from '../data/index';
 import type { Build, Equipment, Rule } from '../types/index';
+export function validJourney(journey: Build['journey']) {
+  const label = (v: unknown) =>
+    typeof v === 'string' && v.trim().length > 0 && v.length <= 200;
+  return (
+    journey === undefined ||
+    (!!journey &&
+      typeof journey === 'object' &&
+      Object.keys(journey).every((k) => k === 'linked' || k === 'starter') &&
+      label(journey.linked) &&
+      (journey.starter === undefined || label(journey.starter)))
+  );
+}
+
+export function validWatch(b: Build, s: Equipment, layout?: Equipment[]) {
+  const w = s.watch;
+  if (w === undefined) return true;
+  if (
+    !w ||
+    typeof w !== 'object' ||
+    /Charm|Seal/.test(s.slot) ||
+    !Object.keys(w).every(
+      (k) => k === 'typeIds' || k === 'specificIds' || k === 'rarity',
+    ) ||
+    ![16, 32, 48].includes(w.rarity) ||
+    !Array.isArray(w.typeIds) ||
+    w.typeIds.length !== 1 ||
+    !Array.isArray(w.specificIds) ||
+    !w.specificIds.length ||
+    !w.specificIds.every(Number.isInteger) ||
+    new Set(w.specificIds).size !== w.specificIds.length
+  )
+    return false;
+  const [id] = w.typeIds;
+  const slot = (layout ?? slotsFor(b.class, b.weaponMode)).find(
+    (x) => x.slot === s.slot,
+  );
+  return (
+    !!slot &&
+    (slot.typeIds.includes(id) ||
+      itemTypeException({ ...s, ...w }, b.class, id)) &&
+    uniques.some(
+      (u) => u.typeId === id && w.specificIds.every((n) => u.ids.includes(n)),
+    )
+  );
+}
 export const progressionColors = {
   1: '#65b7b0',
   2: '#58bfff',
@@ -11,6 +57,7 @@ export function validProgression(value: unknown): boolean {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const p = value as Build['highlighting'];
   return (
+    (p!.style === undefined || p!.style === 'classic') &&
     (p!.enabled === undefined || typeof p!.enabled === 'boolean') &&
     (p!.levels === undefined ||
       (Array.isArray(p!.levels) &&
@@ -55,16 +102,19 @@ export function hasSealRequirements(s: Equipment) {
     s.ancestral
   );
 }
+export type SlotBonuses = Map<string, { levels: number[]; preferred: boolean }>;
 export function expandHighlights(
   b: Build,
   targets: { rule: Rule; slot: Equipment; preferred: boolean }[],
   levels: number[],
+  extra?: SlotBonuses,
 ) {
   if (b.highlighting?.enabled === false) return targets.map((t) => t.rule);
   const output: {
     rule: Rule;
     priority: number;
     count: number;
+    bonus: number;
     preferred: boolean;
   }[] = [];
   for (const { rule, slot, preferred } of targets) {
@@ -77,11 +127,13 @@ export function expandHighlights(
     const base = conditions.reduce((n, c) => n + (c.value1 || 0), 0);
     const progressive =
       rule.visibility === 2 && active.length > 0 && !preferred;
+    const bonus = extra?.get(slot.slot)?.levels ?? [];
     const counts = progressive
       ? [
           ...new Set([
             base,
             ...levels
+              .concat(bonus)
               .map((n) => Math.min(n, active.length, rollLimit(slot)))
               .filter((n) => n > base),
           ]),
@@ -131,10 +183,13 @@ export function expandHighlights(
           ],
         };
       }
+      // Added tiers refine the ordinary match, after its preferred GA rules.
+      const added = bonus.includes(count) && count > base;
       output.push({
         rule: next,
         priority: slot.priority || 0,
-        count,
+        count: added ? base : count,
+        bonus: added ? count : 0,
         preferred,
       });
     }
@@ -144,7 +199,8 @@ export function expandHighlights(
       (a, z) =>
         z.priority - a.priority ||
         z.count - a.count ||
-        Number(z.preferred) - Number(a.preferred),
+        Number(z.preferred) - Number(a.preferred) ||
+        z.bonus - a.bonus,
     )
     .map((x) => x.rule);
 }

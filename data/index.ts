@@ -539,9 +539,11 @@ export function applyStage(
     protectCodex: true,
     hideLowRarity: false,
     categories: {},
-    equipment: b.equipment.map((s) =>
-      resetExceptions ? stageTarget(s, id) : stagedSlot(s, id, s.stageOverride),
-    ),
+    equipment: b.equipment.map((s) => {
+      if (resetExceptions) return stageTarget(s, id);
+      if (s.paused || (b.stage && s.stageOverride)) return structuredClone(s);
+      return stagedSlot(s, id, s.stageOverride);
+    }),
   };
 }
 
@@ -618,7 +620,9 @@ export const talismanSets = raw.talismanSets.map((s) => ({
       .map((i) => i.internal),
   ],
 }));
-export const hasTarget = (s: Equipment) =>
+export const hasTarget = (s: Equipment) => !!s.watch || hasBaseTarget(s);
+
+export const hasBaseTarget = (s: Equipment) =>
   !!(
     s.baseSelected ||
     s.aspectId ||

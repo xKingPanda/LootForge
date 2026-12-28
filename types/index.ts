@@ -5,8 +5,27 @@ export type AffixChoice = {
   mode?: 'required' | 'preferred' | 'ignored';
   priority?: number;
 };
+export type SlotGoal =
+  | 'improve'
+  | 'chase'
+  | 'found'
+  | 'mythic'
+  | 'final'
+  | 'pause'
+  | 'resume';
+export type SlotGoals = Partial<
+  Record<string, Exclude<SlotGoal, 'improve' | 'chase'>>
+>;
 export type Equipment = {
+  paused?: true;
+  obtained?: true;
+  linkedTarget?: true;
   slot: string;
+  watch?: {
+    typeIds: number[];
+    rarity: number;
+    specificIds: number[];
+  };
   stageOverride?: string;
   enabled: boolean;
   typeIds: number[];
@@ -43,6 +62,10 @@ export type Build = {
   equipment: Equipment[];
   source?: string;
   variant?: string;
+  journey?: {
+    linked: string;
+    starter?: string;
+  };
   variants?: {
     activeId: string;
     entries: { id: string; name: string; build?: Build; error?: string }[];
@@ -53,6 +76,7 @@ export type Build = {
   protectGA?: boolean;
   hideLowRarity?: boolean;
   highlighting?: {
+    style?: 'classic';
     enabled?: boolean;
     levels?: number[];
     colors?: Partial<Record<1 | 2 | 3 | 4, string>>;

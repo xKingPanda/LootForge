@@ -82,7 +82,19 @@ const [client, server, styles] = await Promise.all([
   ),
 ]);
 const css = await transform(
-  styles.css + '\n' + readFileSync('app/forge.css', 'utf8'),
+  [
+    styles.css,
+    ...[
+      'app/forge.css',
+      'components/forge/season-start.css',
+      'components/forge/slot-goals.css',
+      'app/season.css',
+      'components/forge/pickup-key.css',
+      'app/armory.css',
+      'components/forge/return-strip.css',
+      'components/forge/farm-panel.css',
+    ].map((file) => readFileSync(file, 'utf8')),
+  ].join('\n'),
   {
     loader: 'css',
     minify: true,
@@ -144,6 +156,7 @@ for (const [name, digest] of Object.entries(pinned)) {
   if (!matches(destination, digest))
     copyFileSync(join(nodeDir, name), destination);
 }
+copyFileSync('public/armory.webp', join(runtime, 'armory.webp'));
 copyFileSync('public/favicon.svg', join(runtime, 'favicon.svg'));
 copyFileSync('data/NOTICE.md', join(runtime, 'NOTICE.md'));
 writeFileSync(join(runtime, 'THIRD-PARTY.txt'), notices.join('\n\n'));
@@ -155,7 +168,7 @@ writeFileSync(
   [
     '<!doctype html><html lang="en" class="dark"><head><meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<title>Sanctum | Diablo IV Loot Forge</title><link rel="icon" href="/favicon.svg">',
+    '<title>Loot Forge | Diablo IV</title><link rel="icon" href="/favicon.svg">',
     '<link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>',
     '</head><body class="antialiased"><div id="root"></div></body></html>',
   ].join(''),

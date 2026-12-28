@@ -7,7 +7,7 @@ import {
   talismanSets,
   uniques,
 } from '../data/index';
-import type { Build, Equipment, Rule } from '../types/index';
+import type { Build, Equipment, NativeFilter, Rule } from '../types/index';
 import { decode, validatedCode } from './codec';
 import { compile } from './compiler';
 import { comparisonSamples, outcome } from './export-check';
@@ -113,6 +113,24 @@ function changes(
     }
   }
   return rows.sort((a, b) => Number(b.hidden) - Number(a.hidden));
+}
+
+export function firstSetupChange(
+  previousCode: string,
+  next: { preview: Build; filter: NativeFilter },
+) {
+  let prior: NativeFilter;
+  try {
+    prior = decode(previousCode);
+  } catch {
+    return;
+  }
+  if (prior.rules.length > 25 || prior.rules.some((r) => r.visibility === 3))
+    return;
+  for (const item of next.preview.equipment) {
+    const [row] = changes([item], prior.rules, next.filter.rules);
+    if (row) return row;
+  }
 }
 
 export function compareBuilds(before: Build, after: Build) {

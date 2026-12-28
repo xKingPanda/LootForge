@@ -1,6 +1,8 @@
 import { applyStage, hasTarget } from '../data/index';
 import type { Build, Equipment } from '../types/index';
-import { variantSnapshot } from './variants';
+import { namedOnly } from '../filter/upgrade';
+import { seasonStart, suggestSeasonStart } from '../filter/season-start';
+import { switchVariant, variantSnapshot } from './variants';
 
 function source(link?: string) {
   if (!link || !URL.canParse(link)) return;
@@ -42,6 +44,30 @@ function indexOfProfile(list: ReturnType<typeof profiles>, name: string) {
   return i;
 }
 
+export function matchingRefreshProfiles(previous: Build, refreshed: Build) {
+  const link = source(previous.source);
+  if (!link || source(refreshed.source) !== link) return [];
+  const before = profiles(previous);
+  const after = profiles(refreshed);
+  return after.flatMap(({ name, build: next }) => {
+    const prior = before[indexOfProfile(before, name)]?.build;
+    if (
+      !prior ||
+      !next ||
+      indexOfProfile(after, name) < 0 ||
+      nameKey(prior.variant ?? '') !== nameKey(name) ||
+      nameKey(next.variant ?? '') !== nameKey(name) ||
+      source(prior.source) !== link ||
+      source(next.source) !== link ||
+      prior.class !== next.class ||
+      prior.dataVersion !== next.dataVersion ||
+      prior.season !== next.season
+    )
+      return [];
+    return [{ prior, next }];
+  });
+}
+
 function sameIds(a: number[], b: number[]) {
   return a.length === b.length && a.every((id) => b.includes(id));
 }
@@ -51,6 +77,20 @@ function sameItem(a: Equipment, b: Equipment) {
     sameIds(a.specificIds, b.specificIds) &&
     a.setId === b.setId &&
     a.quality === b.quality
+  );
+}
+function sameWatch(a: Equipment['watch'], b: Equipment['watch']) {
+  return a && b
+    ? a.rarity === b.rarity &&
+        sameIds(a.typeIds, b.typeIds) &&
+        sameIds(a.specificIds, b.specificIds)
+    : a === b;
+}
+function supportsGoal(goal: Equipment, rarity: number) {
+  const required = goal.rarity | (goal.watch?.rarity ?? 0);
+  return (
+    rarity === required ||
+    (goal.obtained && rarity === 48 && (required === 16 || required === 32))
   );
 }
 function fingerprint(s: Equipment) {
@@ -93,15 +133,60 @@ function mergeProfile(
     const item = input.equipment.find((s) => s.slot === prior.slot);
     const original = baseline?.equipment.find((s) => s.slot === prior.slot);
     const label = prior.slot + ' · ';
+    const personal = prior.paused || prior.obtained;
+    const identity: Equipment =
+      prior.obtained &&
+      !prior.linkedTarget &&
+      item &&
+      supportsGoal(prior, item.rarity)
+        ? {
+            ...prior,
+            watch: undefined,
+            rarity: item.rarity,
+            quality: item.quality,
+          }
+        : prior;
+    const watchChanged = !sameWatch(identity.watch, item?.watch);
+    if (watchChanged)
+      changed(
+        label +
+          (item?.watch
+            ? 'Linked target changed. Check its new item.'
+            : 'Linked target no longer available.'),
+      );
     if (!item || !item.enabled || !hasTarget(item)) {
-      if (prior.enabled && hasTarget(prior))
+      if ((prior.enabled || prior.paused) && hasTarget(prior))
         changed(
           label + 'Target missing. Check the previous build for its settings.',
         );
       continue;
     }
-    if (!prior.enabled || !hasTarget(prior) || !sameItem(prior, item)) {
+    if (
+      (!prior.enabled && !prior.paused) ||
+      !hasTarget(prior) ||
+      !sameItem(identity, item)
+    ) {
       changed(label + 'New or different target. Using guide settings.');
+      continue;
+    }
+    const sameSource =
+      original &&
+      sameItem(original, identity) &&
+      fingerprint(original) === fingerprint(item) &&
+      old.season === fresh.season;
+    if (
+      personal &&
+      (old.season !== fresh.season ||
+        old.dataVersion !== fresh.dataVersion ||
+        watchChanged ||
+        (identity.specificIds.length && identity.rarity !== item.rarity) ||
+        (!sameSource &&
+          fingerprint({ ...identity, enabled: true }) !== fingerprint(item)))
+    ) {
+      changed(
+        label +
+          'Guide target changed. Using the new target until you review it.',
+      );
       continue;
     }
     item.stageOverride = prior.stageOverride;
@@ -110,16 +195,15 @@ function mergeProfile(
     item.priority = prior.priority;
     // Keep reviewed and manually edited stats if the source target did
     // not change. New notes still come from the fresh guide.
-    if (
-      original &&
-      sameItem(original, prior) &&
-      fingerprint(original) === fingerprint(item) &&
-      old.season === fresh.season
-    ) {
+    if (sameSource || personal) {
       const edited = structuredClone(prior);
+      if (watchChanged) {
+        if (item.watch) edited.watch = item.watch;
+        else delete edited.watch;
+      }
       const notes = new Set([
         ...(item.notes || []),
-        ...(prior.notes || []).filter((n) => !original.notes?.includes(n)),
+        ...(prior.notes || []).filter((n) => !original?.notes?.includes(n)),
       ]);
       if (notes.size) edited.notes = [...notes];
       else delete edited.notes;
@@ -178,6 +262,85 @@ function mergeProfile(
   return merged;
 }
 
+function rebuildSeasonProfiles(previous: Build, fresh: Build) {
+  let updated = fresh;
+  for (const { build: prior } of profiles(previous)) {
+    if (!prior?.journey) continue;
+    const { linked, starter } = prior.journey;
+    const index = indexOfProfile(profiles(fresh), linked);
+    const entry = fresh.variants?.entries[index];
+    const conflict =
+      'The guide changed its starting or linked gear. Import a separate copy to review it. Your current targets are unchanged.';
+    if (fresh.variants && (!entry?.build || index < 0)) throw Error(conflict);
+    const linkedBuild = applyStage(
+      entry ? switchVariant(fresh, entry.id) : fresh,
+      'starter',
+    );
+    if (
+      prior.class !== linkedBuild.class ||
+      linkedBuild.season !== prior.season
+    )
+      throw Error(conflict);
+    const only = prior.equipment.filter((s) => s.linkedTarget || namedOnly(s));
+    let active: Build;
+    if (starter) {
+      const plan = seasonStart(linkedBuild);
+      if (plan?.kind !== 'guide' || nameKey(plan.starter) !== nameKey(starter))
+        throw Error(conflict);
+      active = plan.next;
+    } else {
+      const slots = prior.equipment
+        .filter((s) => (s.watch && !s.obtained) || only.includes(s))
+        .map((s) => s.slot);
+      if (!slots.length) throw Error(conflict);
+      active = suggestSeasonStart(linkedBuild, slots);
+    }
+    const next = variantSnapshot(active);
+    for (const goal of only) {
+      const i = next.equipment.findIndex((s) => s.slot === goal.slot);
+      const target = next.equipment[i]?.watch;
+      if (
+        !target ||
+        !sameIds(target.specificIds, goal.specificIds) ||
+        !sameIds(target.typeIds, goal.typeIds) ||
+        !supportsGoal(goal, target.rarity)
+      )
+        throw Error(conflict);
+      const restored = structuredClone(goal);
+      restored.enabled = true;
+      delete restored.paused;
+      next.equipment[i] = restored;
+    }
+    if (!starter) {
+      const choices = active.variants!;
+      updated = {
+        ...active,
+        variants: {
+          ...choices,
+          entries: choices.entries.map((e) =>
+            e.id === choices.activeId ? { ...e, build: next } : e,
+          ),
+        },
+        ...next,
+      };
+    } else {
+      const choices = updated.variants!;
+      updated = {
+        ...updated,
+        variants: {
+          ...choices,
+          entries: choices.entries.map((e) =>
+            e.id === active.variants!.activeId ? { ...e, build: next } : e,
+          ),
+        },
+      };
+      if (choices.activeId === active.variants!.activeId)
+        updated = { ...updated, ...next };
+    }
+  }
+  return updated;
+}
+
 export function refreshBuild(
   previous: Build,
   fresh: Build,
@@ -188,6 +351,7 @@ export function refreshBuild(
     throw Error('Refresh requires the same public guide link.');
   if (!previous.stage)
     throw Error('Choose a gear stage before refreshing this guide.');
+  fresh = rebuildSeasonProfiles(previous, fresh);
   const before = profiles(previous),
     after = profiles(fresh);
   const original =
