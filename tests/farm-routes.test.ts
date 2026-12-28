@@ -4,12 +4,14 @@ import { applyStage } from '../data/index';
 import tables from '../data/farm-sources.json';
 import { seasonStart } from '../filter/season-start';
 import { farmPlan, routeFor, unavailableItem } from '../filter/farm-routes';
+import { selectRun } from '../filter/farm-run';
 import { seasonTargets } from '../filter/season-targets';
 import { nextUpgrade } from '../filter/upgrade';
 import { importWithVariants } from '../importers/variants';
 import { validatedCode } from '../filter/codec';
 import { compile } from '../filter/compiler';
 import paladin from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
+import druid from './fixtures/requested-builds/maxroll-trampleslide-druid-guide.json';
 
 function starter() {
   const b = applyStage(
@@ -20,6 +22,73 @@ function starter() {
   assert.ok(plan?.kind === 'guide');
   return plan.next;
 }
+
+void test('the best run depends on keys, difficulty and the missing targets in this profile', () => {
+  const build = applyStage(
+    importWithVariants(druid, 'https://maxroll.gg/d4/planner/test').build,
+    'starter',
+  );
+  const code = validatedCode(compile(build).filter);
+  const { now } = farmPlan(build);
+  const before = structuredClone(now);
+  assert.equal(selectRun(now, {}), undefined);
+  assert.equal(selectRun(now, { difficulty: 12 }), undefined);
+  assert.equal(selectRun(now, { keys: ['lair'] }), undefined);
+  assert.equal(selectRun(now, { difficulty: 0, keys: ['lair'] }), undefined);
+  assert.equal(
+    selectRun(now, { difficulty: 1, keys: ['lair'] })?.route.id,
+    'grigoire',
+  );
+  assert.equal(
+    selectRun(now, { difficulty: 1, keys: ['greater'] })?.route.id,
+    'duriel',
+  );
+  assert.equal(
+    selectRun(now, { difficulty: 1, keys: ['compass'] })?.route.id,
+    'bartuc',
+  );
+  assert.equal(selectRun(now, { difficulty: 9, keys: ['coins'] }), undefined);
+  assert.equal(
+    selectRun(now, { difficulty: 10, keys: ['coins'] })?.route.id,
+    'council',
+  );
+  const found = nextUpgrade(build, 'Two-handed weapon', 'found');
+  if ('reason' in found) assert.fail(found.reason);
+  assert.equal(
+    selectRun(farmPlan(found.next).now, { difficulty: 12, keys: ['lair'] }),
+    undefined,
+  );
+  assert.deepEqual(now, before);
+  assert.equal(validatedCode(compile(build).filter), code);
+});
+
+void test('shared targets break ties and incomplete access never promotes a locked run', () => {
+  const { now, next } = farmPlan(starter());
+  const boss = now.find((g) => g.route.id === 'duriel')!;
+  const council = next.find((g) => g.route.id === 'council')!;
+  const groups = [council, boss];
+  assert.equal(
+    selectRun(groups, { difficulty: 12, keys: ['coins', 'greater'] }),
+    boss,
+  );
+  assert.equal(selectRun(next, { difficulty: 12, keys: ['crux'] }), undefined);
+  assert.equal(
+    selectRun(next, { difficulty: 10, keys: ['crux', 'lord'] })?.route.id,
+    'mephisto',
+  );
+  assert.equal(
+    selectRun(next, { difficulty: 9, keys: ['crux', 'lord'] }),
+    undefined,
+  );
+  assert.equal(selectRun(groups, { difficulty: 10, keys: [] }), undefined);
+  assert.equal(
+    selectRun(
+      now.filter((g) => g !== boss),
+      { difficulty: 12, keys: ['greater', 'lair'] },
+    ),
+    undefined,
+  );
+});
 
 void test('a seasonal route applies only to matching item IDs, including same-name charms', () => {
   const t = seasonTargets(starter()).targets[0];
