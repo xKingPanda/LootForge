@@ -9,6 +9,8 @@ If you get a version conflict, exit the older copy first. If files are missing, 
 
 ## Filter settings
 
+In RC21, saved Hide settings remain in your editable backup. New filters use Show for those settings. Keep matches only is paused. Regenerate an older filter to apply the [current protections](FILTERING.md). For optional gear updates, replace a saved global Hide preference with Show or Dim.
+
 Open the sliders beside **Generate filter** to review gear settings. A linked profile such as Maxroll planner `#2` selects its own gear. **Broad** is the editor's Season start stage. It starts with one matching stat on ordinary Legendary gear. Changing the strictness updates the simulated drops before you copy. Unmatched items stay visible. Check **Filter details** for the slots, first matching rule and guide notes.
 
 When data is missing, review the named slots before copying partial highlights. Opening the editor preserves your work. Choose **Generator** to return. If clipboard access fails, copy the selected code or choose **Retry copy**.
@@ -33,9 +35,9 @@ Your builds stay in the browser profile at the address above. Export a configura
 
 1. Choose **Set up by hand**. Keep your original Diablo IV filter. Create a separate filter with unmatched items visible. Quick view starts with **Fewer rules** when available. This shorter checklist keeps the targets and drops the bonus color tiers. Your normal import code stays unchanged.
 2. Choose **One item** and pick a target. For example, **Ring 1** uses that slot's requirements for any ring that drops. This separate plan keeps the item stage and required stats. It uses default colors without bonus tiers. Some targets need several rules. Your build stays unchanged.
-3. To recreate the current export instead, choose **All rules**. If a guide needs review, **Ready rules** lists the skipped slots. Resolve those slots first if you need them. The checklist refuses filters with Hide rules. Apply a gear stage with **Show** to remove them.
+3. To recreate the current export instead, choose **All rules**. If a guide needs review, **Ready rules** lists the skipped slots. Resolve those slots first if you need them. The checklist requires a validated filter with no Hide rules.
 4. Enter each rule with its action, color, and conditions. The first matching rule wins. A drop must meet every condition in a rule. For a list of item types or rarities, any listed value can match. Keep separate stat groups and their individual minimums.
-5. Choose **Mark entered** after each rule. **Undo last** steps back one rule. **Save rule list** downloads the selected plan as text. Use **Compare simulated drops** to check a hit and a near miss. If the game differs, restore your original filter. Keep experimental Hide disabled during play.
+5. Choose **Mark entered** after each rule. **Undo last** steps back one rule. **Save rule list** downloads the selected plan as text. Use **Compare simulated drops** to check a hit and a near miss. If the game differs, restore your original filter.
 
 The browser saves your last checklist per build and variant. Reopen **Resume setup** to continue. **Found an upgrade?** also works after marking manual rules without copying a code. The shorter checklist and exact export have separate rule positions. Changing the plan may require a fresh list. Loot Forge cannot see your in-game filter or confirm a drop.
 

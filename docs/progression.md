@@ -46,7 +46,7 @@ Copy the changed filter and import it again in Diablo IV. **Dim others** lowers 
 
 **Load build** resumes the latest edits, including gear upgrades made since your last save. In **Saved builds**, **Open last save as a copy** gives you the earlier version under a separate identity. Save again to replace your snapshot. If browser storage fills up or another tab changes the library, resolve the conflict or export your configuration before switching.
 
-When you leave Hide for a new guide profile, the new profile starts with Show. Dim carries over. Returning to a profile with Hide opens a review first. Cancel to leave your current profile untouched. Only an explicit copy changes your clipboard.
+Returning to a profile with saved Hide preferences shows a notice. New exports keep those items visible. Selecting Show or Dim in Other gear explicitly replaces the saved global choice. Only an explicit copy changes your clipboard.
 
 Paste a familiar link and choose **Continue build**. This opens the current or saved build in this browser, with its variant, gear settings and pins. If several versions match, choose one by name. No guide fetch is needed to continue. A cached guide is the original import and can differ from your edited build.
 
@@ -72,7 +72,7 @@ Changing drop strictness updates the whole build except pinned items. If this wo
 
 Loot Forge tries stricter stages in order. It checks the first matching rule in both decoded codes. The suggested stage must stop highlighting at least one example for that slot and still highlight a target example. This skips changes that only affect color. A second ring can still match a drop that misses the first ring. If no example distinguishes the two filters, use the item editor.
 
-The preview lists any other slots where sample colors change. A different number of rules can fit under the 25-rule limit when Loot Forge combines rules or adjusts automatic color levels. Check the new count, skipped slots and any earlier edits before copying. The shortcut refuses Hide, requirements it would weaken and filters over budget.
+The preview lists any other slots where sample colors change. A different number of rules can fit under the 25-rule limit when Loot Forge combines rules or adjusts automatic color levels. Check the new count, skipped slots and any earlier edits before copying. The shortcut requires replacing saved global Hide with Show or Dim. It refuses edits that weaken requirements or exceed the rule budget.
 
 - **Apply & copy** pins the item and copies the previewed code. A partial copy requires an explicit choice and names the missing slots. Paste each new code in the game. Keep your original filter.
 - **Apply only** pins the item without touching the clipboard. Use this to update several slots before copying or to follow the manual checklist.

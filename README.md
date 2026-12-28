@@ -6,7 +6,9 @@ Turn a public Diablo IV build link into a loot filter. Choose a variant and sele
 
 [Supported guides and limitations](docs/compatibility.md) · [Stable release checklist](docs/release.md) · [Season updates](docs/season-update.md)
 
-This branch builds an unpublished 0.9.0-rc.20. Use the sliders beside **Generate filter** for gear stages, drop previews and [manual setup](docs/portable.md#enter-rules-manually).
+[Product](docs/PRODUCT.md) · [Filtering guarantees](docs/FILTERING.md) · [Roadmap](ROADMAP.md)
+
+This branch builds an unpublished 0.9.0-rc.21. New filters leave every drop visible. If you previously used Hide, regenerate the filter. An existing in-game filter does not change automatically. Use the sliders beside **Generate filter** for gear stages, drop previews and [manual setup](docs/portable.md#enter-rules-manually).
 
 [Where to farm](docs/farm-sources.md) suggests a run for your difficulty, keys and missing gear. Select a drop to record a find.
 
@@ -42,7 +44,7 @@ Follow the [moderator guide](docs/usability.md) to prepare offline forms for the
 
 ## Test this candidate
 
-To try progression, open an example and choose **Gear plan**. After a client update or credible recovery, use **Game pilot.html** in the [moderator folder](docs/release.md#check-a-candidate). Follow the [client test plan](docs/game-pilot.md) and record the game patch. Hide remains experimental. [Changes](CHANGELOG.md)
+To try progression, open an example and choose **Gear plan**. After a client update or credible recovery, use **Game pilot.html** in the [moderator folder](docs/release.md#check-a-candidate). Follow the [client test plan](docs/game-pilot.md) and record the game patch. Hide is paused for this candidate. [Changes](CHANGELOG.md)
 
 ## Create your first filter
 
@@ -71,7 +73,7 @@ Short lists use the available stat count. Charms and Seals skip the stage's Ance
 
 Still missing a ring? Pick the ring and choose **Highlight & keep others** under **Advanced item rules**. This keeps other rings visible because the game uses the same item type for both ring slots. Adjust individual slots after choosing a stage. Changing stage reapplies match requirements and retains explicit **Highlight & keep others** choices in this variant. Use **Reset exceptions** under Gear stage to remove these choices.
 
-**Show** leaves other drops visible. **Dim** uses a gray label. **Hide** requires confirmation. All six stages keep Uniques, Mythics, Greater Affixes and Codex upgrades visible. Older saved presets retain their original behavior until you select a stage.
+**Show** leaves other drops visible. **Dim** uses a gray label. Saved **Hide** and **Keep matches only** settings remain recoverable but cannot hide drops. Ordinary versions of active Mythic gear targets can highlight when the catalog confirms their identity.
 
 ## Progress one item at a time
 

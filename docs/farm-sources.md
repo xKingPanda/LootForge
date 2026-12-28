@@ -28,7 +28,7 @@ Access stays on this device across profiles of the same build. The app cannot re
 
 [Astaroth](https://d4guides.gg/en/guides/endgame/nightmare-dungeons-how-to-get-sigils-and-escalate-to-astaroth) and [Bartuc](https://d4guides.gg/en/guides/endgame/infernal-hordes-compass-aether-bartuc-which-spoils-pay-off) require Torment I. Earn Bartuc’s Aether during the run. [The Pit](https://d4guides.gg/en/guides/endgame/the-pit-in-diablo-4-unlock-torment-tiers-and-rewards) costs three Artificer’s Stones. Loot Forge suggests it from Torment I for [Charms and Seals](https://www.duskforge.gg/d4/guides/farming/charm-seal-farming).
 
-**Now** follows the active profile. Select a row with an arrow to review an upgrade. The linked profile shows missing named items at the quality it asks for. Switching profiles uses the existing saved settings and Hide review. Refresh only runs on request.
+**Now** follows the active profile. Select a row with an arrow to review an upgrade. The linked profile shows missing named items at the quality it asks for. Switching profiles respects saved settings with Hide paused. Refresh only runs on request.
 
 ## Other sources
 

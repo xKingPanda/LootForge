@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0-rc.21 (unpublished)
+
+- Pause Hide and Keep matches only across new exports. Missed targets, unlisted slots and Horadric equipment stay visible.
+- Highlight verified ordinary versions of active Mythic equipment goals. Preserve the preferred quality and individual gear settings.
+- Restore unknown presets with Show. Block unsafe copy and manual output. Regenerate older filters to apply these changes.
+
 ## 0.9.0-rc.20 (unpublished)
 
 - Paste a guide, select a variant and choose **Generate filter**. The button confirms the copy in place. If the browser blocks copying, the code appears below the button.
