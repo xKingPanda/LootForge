@@ -10,6 +10,19 @@ For release evidence, [prepare the two forms](release.md#check-a-candidate) befo
 4. **D is optional during individual sessions.** After A through C pass, check the saved Hide preference after a stage change. Both a Rare ring and a Rare helm should stay visible. Use naturally occurring drops. Leave unseen items pending.
 5. Restore your original filter and copy the report before closing. Include exact errors or mismatches. Do not include account data. Report in [issue 1](https://github.com/xKingPanda/LootForge/issues/1).
 
+## Measure editor limits separately
+
+After the native self-import and pilot control 0 pass, use disposable filters. For each row below use one highlight, one condition and a one-match threshold where applicable. Start below the proposed limit. Change only the list count. Use available items in the client and keep the same selections when adding one more.
+
+| Condition | Counts to try |
+| --- | --- |
+| Required affixes | 14, 15, 16 |
+| Optional affixes | 14, 15, 16 |
+| Specific Uniques | 9, 10, 11 |
+| Talisman sets | 4, 5, 6 |
+
+Record build, platform, class, catalog, ZIP checksum, attempted count, selectable count, saved count and reimported count in [#39](https://github.com/xKingPanda/LootForge/issues/39). Keep exported codes with private evidence. An editor refusal, a smaller available catalog and a failed import are different observations. Never bypass a UI limit. Stop on rejection or changed selections. Compare a generated two-group ring filter with the native rule order and saved IDs. Record actual drop observations separately in [#1](https://github.com/xKingPanda/LootForge/issues/1). Restore the original filter.
+
 ## Check Horadric gear separately
 
 Season 16 equipment can have a Horadric property. A Horadric Seal occupies a separate slot. The export preview shows a simulated Horadric Legendary beside an otherwise identical ordinary Legendary. Loot Forge evaluates both using the same rules. An ordinary match can highlight either item. RC21 emits no Hide actions.

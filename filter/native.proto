@@ -11,8 +11,8 @@ message Filter {
   repeated Rule rules = 1;
 
   // Unknown fields, maybe a version?
-  int32 unknown1 = 3; // always 3
-  int32 unknown2 = 4; // always 3
+  int32 unknown1 = 3; // generated 3, historical control 4
+  int32 unknown2 = 4; // generated 3, historical control 4
 }
 
 enum Visibility {

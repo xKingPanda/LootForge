@@ -1,5 +1,13 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.22
+
+Local Windows tests increased from 442 to 457. The RC21 archive replay below produced identical stage and legacy code hashes. Separately, 314 archived files including the historical control re-encoded byte for byte. This establishes compatibility with the sampled bytes only.
+
+Run `pnpm test`. The [wire fixtures](../tests/native-wire.test.ts) compare three generated codes with hand-specified protobuf bytes across all ten condition kinds, including UTF-8, paired IDs and rule order. The [historical control](https://github.com/ThunderEagle/D4LootBench/blob/73d95ec0ed9419c3ed46ef77f13cf1fa2c95dba3/docs/reference-codes/crit-filter.txt) ends in 4/4 where the generator writes 3/3. The meaning of these fields is unknown. Preserve the observed values without inferring acceptance.
+
+[Boundary tests](../tests/native-limits.test.ts) exercise exact-cap and over-cap merges, eleven ordinary counterpart IDs and empty output. [Codec tests](../tests/native-codec.test.ts) exercise malformed and mixed wire data. [Native checks](game-pilot.md) remain pending after the failed self-import on 3.3.1.74542.
+
 ## 0.9.0-rc.21
 
 Run `pnpm test`. The bundled planner matrix exercises 33 profiles across six stages and three stored visibility choices. It checks all 594 decoded exports and 2,142 ordinary counterpart samples. The generator tests inject an unsafe encoded result after a successful copy and require a blocked export followed by a working retry.
