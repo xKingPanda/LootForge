@@ -64,6 +64,26 @@ void test('the same item stays one goal across a temporary roll, a Unique, and a
   assert.ok(!seasonTargets(mythic).next.some((row) => row.slot === 'Boots'));
 });
 
+void test('a confirmed ring follows its item to the other finger and counts only once', () => {
+  const first = start();
+  const earned = nextUpgrade(first, 'Ring 1', 'mythic');
+  if ('reason' in earned) assert.fail(earned.reason);
+  const linked = earned.next.variants!.entries.find(
+    (v) => v.name === 'Endgame',
+  )!.build!;
+  const rings = linked.equipment.filter((s) => s.slot.startsWith('Ring'));
+  [rings[0].slot, rings[1].slot] = [rings[1].slot, rings[0].slot];
+  const remaining = () => {
+    const { targets, next } = seasonTargets(earned.next);
+    return [...targets.filter((t) => t.alsoNeededNext), ...next].filter(
+      (t) => t.name === 'Stone of Jordan',
+    );
+  };
+  assert.equal(remaining().length, 0, 'Ring moved to the other finger');
+  Object.assign(rings[1], { ...rings[0], slot: 'Ring 1' });
+  assert.equal(remaining().length, 1, 'A second ring still needs a drop');
+});
+
 void test('Done for now preserves ownership and never awards a drop', () => {
   const first = start();
   for (const build of [first, change(first, 'mythic')]) {

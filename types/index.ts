@@ -68,6 +68,7 @@ export type Build = {
   };
   variants?: {
     activeId: string;
+    shared?: { slot: string; rarity: number }[];
     entries: { id: string; name: string; build?: Build; error?: string }[];
   };
   warnings: string[];

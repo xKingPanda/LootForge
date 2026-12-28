@@ -34,8 +34,14 @@ import {
 import { BuildCheck } from '@/components/forge/build-check';
 import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
-import { importWithVariants, switchVariant } from '@/importers/variants';
+import {
+  importWithVariants,
+  resumeProfile,
+  savedVariant,
+  switchVariant,
+} from '@/importers/variants';
 import { starterForProfile } from '@/filter/season-start';
+import { localProfile, shareGear } from '@/filter/shared-gear';
 import { DropColors } from '@/components/forge/colors';
 import { reviewBehavior } from '@/filter/review';
 import {
@@ -478,7 +484,7 @@ export default function Home() {
         );
         if (c) {
           const parsed = JSON.parse(c);
-          const restored = parseConfig(JSON.stringify(parsed.build));
+          const restored = shareGear(parseConfig(JSON.stringify(parsed.build)));
           setBuild(restored);
           if (!restored.source && !restored.equipment.some(hasTarget))
             setMode('import');
@@ -792,6 +798,7 @@ export default function Home() {
       return false;
     }
     resetImportContext();
+    b = resumeProfile(b, [build, ...saved]);
     if (preferQuick && quickCompatible(b)) setMode('quick');
     edit(b);
     let original = b;
@@ -1127,28 +1134,24 @@ export default function Home() {
     try {
       const selected = switchVariant(build, id);
       if (selected === build) return;
-      const savedProfile = saved.find(
-        (s) =>
-          s.id === selected.id &&
-          s.variants?.activeId === id &&
-          s.variants.entries.some((v) => v.build?.id === build.id),
-      );
+      const savedProfile = savedVariant(build, id, saved);
       const starter =
         !savedProfile && build.stage
           ? (prepared ?? starterForProfile(baseline, selected))
           : undefined;
       const profile = {
-        ...(savedProfile ?? starter ?? selected),
+        ...(savedProfile ? localProfile(savedProfile) : (starter ?? selected)),
         variants: selected.variants,
       };
-      const next =
+      const next = shareGear(
         build.stage && (!profile.stage || starter)
           ? applyStage(
               profile,
               build.stage,
               build.unmatched === 'dim' ? 'dim' : 'show',
             )
-          : profile;
+          : profile,
+      );
       const hides =
         next.unmatched === 'hide' ||
         compile(next).filter.rules.some((r) => r.enabled && r.visibility === 3);

@@ -45,7 +45,7 @@ function slotLabel(slot: string, item: Item) {
   return slot;
 }
 
-function targetsFor(build: Build) {
+export function targetsFor(build: Build) {
   const targets: SeasonTarget[] = [];
   const skipped: string[] = [];
   const layout = slotsFor(build.class, build.weaponMode);
@@ -74,13 +74,12 @@ function targetsFor(build: Build) {
     if (item.slot === 'Seal' && !hasSealRequirements(item)) continue;
     const canUpdate = goalOptions(build, item).length > 0;
     const add = (target: Item, name: string, isBase: boolean) => {
-      // A stricter "either" filter records no specific quality as found.
       const obtainedRarity =
-        isBase &&
-        base &&
-        item.obtained &&
-        (item.rarity === 16 || item.rarity === 32)
-          ? item.rarity
+        isBase && base && item.obtained
+          ? item.rarity === 48
+            ? (build.variants?.shared?.find((s) => s.slot === item.slot)
+                ?.rarity ?? 0)
+            : item.rarity
           : 0;
       const improving =
         isBase &&
@@ -131,20 +130,70 @@ function targetsFor(build: Build) {
   return { targets, skipped };
 }
 
+function compatible(a: Build, b: Build) {
+  return (
+    a.class === b.class &&
+    a.source === b.source &&
+    a.dataVersion === b.dataVersion &&
+    a.season === b.season
+  );
+}
+
+function sameItem(a: SeasonTarget, b: SeasonTarget) {
+  return (
+    (a.slot === b.slot ||
+      (/^Ring [12]$/.test(a.slot) && /^Ring [12]$/.test(b.slot))) &&
+    a.ids.some((id) => b.ids.includes(id))
+  );
+}
+
+export function matchingFinds(
+  build: Build,
+  goals: SeasonTarget[],
+  destinationId: string,
+) {
+  const matches = new Map<SeasonTarget, number>();
+  const variants = build.variants;
+  if (!variants) return matches;
+  for (const entry of variants.entries) {
+    if (entry.id === destinationId) continue;
+    const source = entry.id === variants.activeId ? build : entry.build;
+    if (
+      !source ||
+      !compatible(build, source) ||
+      !source.equipment.some((s) => s.obtained)
+    )
+      continue;
+    const finds = targetsFor(source).targets.filter((t) => t.obtainedRarity);
+    if (!finds.length) continue;
+    const used = new Set<SeasonTarget>();
+    for (const find of finds.toSorted(
+      (a, b) => b.obtainedRarity - a.obtainedRarity,
+    )) {
+      const accepts = (g: SeasonTarget) =>
+        !used.has(g) && sameItem(g, find) && g.rarity & find.obtainedRarity;
+      const candidates = goals.filter(accepts);
+      const goal =
+        candidates.find(
+          (g) => (g.obtainedRarity || matches.get(g)) === find.obtainedRarity,
+        ) ??
+        candidates.find((g) => g.slot === find.slot) ??
+        candidates[0];
+      if (!goal) continue;
+      used.add(goal);
+      matches.set(goal, Math.max(matches.get(goal) ?? 0, find.obtainedRarity));
+    }
+  }
+  return matches;
+}
+
 function destination(build: Build) {
   const { journey, variants } = build;
   if (!journey || !variants) return;
   const matches = variants.entries.filter((e) => e.name === journey.linked);
   if (matches.length !== 1 || matches[0].id === variants.activeId) return;
   const linked = matches[0].build;
-  if (
-    linked &&
-    linked.class === build.class &&
-    linked.source === build.source &&
-    linked.dataVersion === build.dataVersion &&
-    linked.season === build.season
-  )
-    return matches[0];
+  if (linked && compatible(build, linked)) return matches[0];
 }
 
 export function seasonTargets(build: Build) {
@@ -152,15 +201,22 @@ export function seasonTargets(build: Build) {
   const next: SeasonTarget[] = [];
   const linked = destination(build);
   const destinationTargets = linked?.build && targetsFor(linked.build);
-  if (destinationTargets) {
+  if (destinationTargets && linked) {
+    const owned = matchingFinds(build, destinationTargets.targets, linked.id);
     for (const goal of destinationTargets.targets) {
-      if (!goal.ids.length || goal.state === 'paused' || goal.obtained)
+      if (
+        !goal.ids.length ||
+        goal.state === 'paused' ||
+        goal.obtained ||
+        owned.has(goal)
+      )
         continue;
       const current = targets.find(
         (t) =>
-          t.slot === goal.slot && t.ids.some((id) => goal.ids.includes(id)),
+          !t.alsoNeededNext &&
+          !(t.obtainedRarity & goal.rarity) &&
+          sameItem(t, goal),
       );
-      if (current && current.obtainedRarity & goal.rarity) continue;
       if (current && current.rarity & goal.rarity) {
         current.alsoNeededNext = true;
         current.nextRarity = goal.rarity;

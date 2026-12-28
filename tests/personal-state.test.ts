@@ -2,10 +2,17 @@ import assert from 'node:assert/strict';
 import test, { type TestContext } from 'node:test';
 import { applyStage } from '../data/index';
 import { manualSetup } from '../filter/manual-setup';
+import { compile } from '../filter/compiler';
+import { shareGear, localProfile } from '../filter/shared-gear';
+import { seasonTargets } from '../filter/season-targets';
 import { seasonStart, suggestSeasonStart } from '../filter/season-start';
 import { planUpgrades } from '../filter/upgrade-plan';
 import { refreshBuild } from '../importers/refresh';
-import { importWithVariants, switchVariant } from '../importers/variants';
+import {
+  importWithVariants,
+  resumeProfile,
+  switchVariant,
+} from '../importers/variants';
 import { parseConfig } from '../storage/index';
 import { lastUpgrade, saveLastUpgrade } from '../storage/last-upgrade';
 import {
@@ -16,6 +23,7 @@ import {
 } from '../storage/upgrade-draft';
 import type { Build, SlotGoals } from '../types/index';
 import shield from './fixtures/requested-builds/maxroll-shield-of-retribution-paladin-guide.json';
+import warlock from './fixtures/requested-builds/maxroll-blazing-scream-warlock-guide.json';
 
 function memory(t: TestContext) {
   const prior = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
@@ -60,6 +68,112 @@ const reload = (b: Build) => parseConfig(JSON.stringify(b));
 const slot = (b: Build, name = 'Boots') =>
   b.equipment.find((s) => s.slot === name)!;
 const code = (b: Build) => manualSetup(b, null).code;
+function visit(build: Build, name: string) {
+  const entry = build.variants!.entries.find((e) => e.name === name)!;
+  const selected = switchVariant(build, entry.id);
+  return reload(
+    shareGear(selected.stage ? selected : applyStage(selected, 'starter')),
+  );
+}
+void test('returning to a linked goal retains a stricter personal roll without counting a second find', () => {
+  const found = update(visit(starter(), 'Endgame'), { Boots: 'found' }).next;
+  const early = visit(found, 'Starter');
+  assert.equal(slot(early).minGreater, 1);
+  const raised = update(early, { Boots: 'found' }).next;
+  const end = visit(raised, 'Endgame');
+  assert.equal(slot(end).minGreater, 1);
+  const again = visit(end, 'Starter');
+  assert.equal(slot(again).minGreater, 2);
+  assert.equal(code(again), code(raised));
+  assert.ok(!slot(localProfile(again)).obtained);
+});
+
+void test('an acquired linked off-hand takes over from the temporary named item only while credited', () => {
+  const initial = seasonStart(
+    applyStage(
+      importWithVariants(warlock, 'https://maxroll.gg/d4/planner/test').build,
+      'starter',
+    ),
+  );
+  assert.ok(initial?.kind === 'guide');
+  const found = update(visit(initial.next, 'Endgame'), {
+    'Off-hand': 'found',
+  }).next;
+  const back = visit(found, 'Starter');
+  assert.ok(slot(back, 'Off-hand').obtained);
+  assert.deepEqual(
+    slot(back, 'Off-hand').specificIds,
+    slot(found, 'Off-hand').specificIds,
+  );
+  assert.equal(code(localProfile(back)), code(initial.next));
+});
+
+void test('only confirmed matching gear carries through Midgame, never an unearned Mythic', () => {
+  const unique = update(starter(), { Boots: 'found' }).next;
+  const mid = visit(unique, 'Midgame');
+  assert.equal(slot(mid).obtained, true);
+  assert.equal(slot(mid).rarity, 16);
+  const end = visit(mid, 'Endgame');
+  assert.equal(slot(end).obtained, undefined);
+  assert.equal(slot(end).minGreater, 0);
+  const paused = update(starter(), { Boots: 'pause' }).next;
+  assert.equal(slot(visit(paused, 'Endgame')).obtained, undefined);
+  const earned = update(starter(), { Boots: 'mythic' }).next;
+  const detour = visit(earned, 'Midgame');
+  assert.equal(slot(detour).obtained, undefined);
+  assert.equal(slot(visit(detour, 'Push')).obtained, true);
+});
+
+void test('shared gear preserves a profile’s stricter settings, visibility and compatible refresh', () => {
+  const original = starter();
+  const owned = update(original, { Boots: 'mythic' }).next;
+  const active = visit(owned, 'Endgame');
+  const refreshed = reload(refreshBuild(active, fresh(), original).build);
+  assert.equal(slot(refreshed).obtained, true);
+  assert.equal(code(refreshed), code(active));
+  const destination = switchVariant(owned, active.variants!.activeId);
+  slot(destination).minGreater = 3;
+  slot(destination).minPower = 835;
+  destination.unmatched = 'dim';
+  const projected = shareGear(destination);
+  assert.equal(slot(projected).minGreater, 3);
+  assert.equal(slot(projected).minPower, 835);
+  assert.ok(slot(projected).obtained);
+  assert.equal(projected.unmatched, 'dim');
+  const hidden = applyStage(destination, 'starter', 'hide');
+  assert.deepEqual(compile(shareGear(hidden)).filter, compile(hidden).filter);
+  const other = structuredClone(destination);
+  other.source = 'https://maxroll.gg/d4/planner/other';
+  assert.equal(slot(shareGear(other)).obtained, undefined);
+  assert.ok(!seasonTargets(other).targets.some((t) => t.obtained));
+});
+void test('a shared Unique credits an either-quality target without tightening its Mythic stats', () => {
+  const unique = update(starter(), { Boots: 'found' }).next;
+  const target = switchVariant(unique, linked().variants!.activeId);
+  slot(target).rarity = 48;
+  slot(target).quality = 'either';
+  const projected = reload(shareGear(target));
+  const earned = seasonTargets(projected).targets.find(
+    (t) => t.slot === 'Boots',
+  );
+  assert.equal(earned?.obtainedRarity, 16);
+  assert.equal(code(projected), code(target));
+  assert.equal(slot(localProfile(projected)).obtained, undefined);
+});
+void test('a saved profile uses the latest finds from its own build only', () => {
+  const first = starter();
+  const end = visit(first, 'Endgame');
+  const earned = update(first, { Boots: 'mythic' }).next;
+  const sibling = resumeProfile(end, [earned]);
+  assert.equal(slot(sibling).obtained, true);
+  assert.equal(
+    slot(resumeProfile(reload(sibling), [first])).obtained,
+    undefined,
+  );
+  const separate = visit(starter(), 'Endgame');
+  assert.equal(slot(resumeProfile(separate, [earned])).obtained, undefined);
+});
+
 const goals: SlotGoals = {
   Boots: 'found',
   Gloves: 'final',

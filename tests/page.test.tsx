@@ -4,10 +4,14 @@ import {
   VariantReview,
 } from '../components/forge/variant-review';
 import { compile } from '../filter/compiler';
-import { validatedCode } from '../filter/codec';
+import { decode, validatedCode } from '../filter/codec';
 import { readCopiedFilter } from '../storage/copied-filter';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { planUpgrades } from '../filter/upgrade-plan';
+import { seasonStart } from '../filter/season-start';
+import { targetSample } from '../filter/sample';
+import { previewDrop } from '../filter/preview';
+import type { Build } from '../types/index';
 import { lastUpgrade, saveLastUpgrade } from '../storage/last-upgrade';
 import { companionReady, readGuide } from '../importers/browser-guide';
 import mobalyticsFixture from './fixtures/mobalytics-lightning.json';
@@ -222,6 +226,68 @@ void test('Starter keeps the same linked drops through quick setup, Profile and 
     }
   }
   assert.equal(new Set(exports).size, 1);
+});
+
+void test('Found Mythic survives profile switches and reload without promoting a duplicate after Undo', async () => {
+  const { window, storage } = homeFixture();
+  const end = applyStage(
+    importWithVariants(shield, 'https://maxroll.gg/d4/planner/test').build,
+    'starter',
+  );
+  const start = seasonStart(end);
+  assert.ok(start?.kind === 'guide');
+  const upgrade = planUpgrades(start.next, ['Boots'], [], { Boots: 'mythic' });
+  if ('reason' in upgrade) assert.fail(upgrade.reason);
+  assert.ok(saveLastUpgrade(start.next, upgrade));
+  const boots = (b: Build) => b.equipment.find((s) => s.slot === 'Boots')!;
+  const sample = targetSample(boots(end));
+  const switchTo = async (build: Build, name: string) => {
+    storage.set(
+      'sanctum.current',
+      JSON.stringify({ build, baseline: start.next, quick: true }),
+    );
+    const root = createRoot(document.getElementById('root')!);
+    try {
+      await act(async () => root.render(<Home />));
+      const select =
+        document.querySelector<HTMLSelectElement>('#quick-profile')!;
+      await act(async () => {
+        Array.from(select.options).find(
+          (o) => o.textContent === name,
+        )!.selected = true;
+        select.dispatchEvent(new window.Event('change', { bubbles: true }));
+      });
+      const next: Build = JSON.parse(storage.get('sanctum.current')!).build;
+      assert.equal(next.variant, name);
+      return next;
+    } finally {
+      await act(async () => root.unmount());
+    }
+  };
+  const active = await switchTo(upgrade.next, 'Endgame');
+  assert.equal(boots(active).obtained, true, 'Endgame forgot the Mythic boots');
+  assert.equal(boots(active).minGreater, 1);
+  assert.deepEqual(boots(active).affixes, boots(end).affixes);
+  const rules = decode(validatedCode(compile(active).filter)).rules;
+  assert.equal(
+    previewDrop(rules, { ...sample, greater: [] }).appearance,
+    'Show normally',
+  );
+  assert.equal(
+    previewDrop(rules, { ...sample, greater: sample.affixes.slice(0, 1) })
+      .appearance,
+    'Highlighted',
+  );
+  const returned = await switchTo(active, 'Starter');
+  assert.equal(boots(returned).minGreater, 1);
+  const undone = lastUpgrade(returned)?.restore();
+  assert.ok(undone);
+  const reset = await switchTo(undone, 'Endgame');
+  assert.equal(boots(reset).obtained, undefined);
+  assert.equal(
+    validatedCode(compile(reset).filter),
+    validatedCode(compile(end).filter),
+  );
 });
 
 void test('Saved builds resumes the upgraded filter and its undo after switching and restarting', async () => {

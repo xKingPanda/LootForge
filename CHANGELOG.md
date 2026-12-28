@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0-rc.17 (unpublished)
+
+- Confirmed Unique and Mythic finds carry across profiles in the same build. Each profile keeps its own stat and Greater Affix targets.
+
 ## 0.9.0-rc.16 (unpublished)
 
 - Selecting a compatible Starter profile now keeps the same linked goals as **Starting fresh**. The Copy button names the active profile.
