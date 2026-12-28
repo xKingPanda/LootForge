@@ -79,6 +79,13 @@ export function parseConfig(raw: string): Build {
       !Array.isArray(variants.entries) ||
       variants.entries.length < 2 ||
       variants.entries.length > 20 ||
+      (variants.shared !== undefined &&
+        (!Array.isArray(variants.shared) ||
+          variants.shared.length > b.equipment.length ||
+          !variants.shared.every(
+            (s) =>
+              s && typeof s.slot === 'string' && [16, 32].includes(s.rarity),
+          ))) ||
       typeof variants.activeId !== 'string' ||
       !variants.entries.some((v) => v?.id === variants.activeId && v.build)
     )

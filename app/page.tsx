@@ -36,6 +36,7 @@ import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
 import { importWithVariants, switchVariant } from '@/importers/variants';
 import { starterForProfile } from '@/filter/season-start';
+import { localProfile, shareGear } from '@/filter/shared-gear';
 import { DropColors } from '@/components/forge/colors';
 import { reviewBehavior } from '@/filter/review';
 import {
@@ -1138,17 +1139,18 @@ export default function Home() {
           ? (prepared ?? starterForProfile(baseline, selected))
           : undefined;
       const profile = {
-        ...(savedProfile ?? starter ?? selected),
+        ...(savedProfile ? localProfile(savedProfile) : (starter ?? selected)),
         variants: selected.variants,
       };
-      const next =
+      const next = shareGear(
         build.stage && (!profile.stage || starter)
           ? applyStage(
               profile,
               build.stage,
               build.unmatched === 'dim' ? 'dim' : 'show',
             )
-          : profile;
+          : profile,
+      );
       const hides =
         next.unmatched === 'hide' ||
         compile(next).filter.rules.some((r) => r.enabled && r.visibility === 3);

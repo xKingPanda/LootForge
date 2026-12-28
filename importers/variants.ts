@@ -1,4 +1,5 @@
 import type { Build } from '../types/index';
+import { localProfile } from '../filter/shared-gear';
 import { parseImport } from './index';
 export function variantSnapshot(build: Build): Build {
   const { variants: _variants, ...snapshot } = build;
@@ -49,7 +50,9 @@ export function switchVariant(build: Build, id: string): Build {
   if (!target?.build)
     throw Error(target?.error || 'This variant is unavailable.');
   const entries = workspace.entries.map((v) =>
-    v.id === workspace.activeId ? { ...v, build: variantSnapshot(build) } : v,
+    v.id === workspace.activeId
+      ? { ...v, build: variantSnapshot(localProfile(build)) }
+      : v,
   );
   return {
     ...variantSnapshot(target.build),

@@ -1,6 +1,7 @@
 import { applyStage, hasTarget } from '../data/index';
 import type { Build, Equipment } from '../types/index';
 import { namedOnly } from '../filter/upgrade';
+import { localProfile, shareGear } from '../filter/shared-gear';
 import { seasonStart, suggestSeasonStart } from '../filter/season-start';
 import { switchVariant, variantSnapshot } from './variants';
 
@@ -351,6 +352,7 @@ export function refreshBuild(
     throw Error('Refresh requires the same public guide link.');
   if (!previous.stage)
     throw Error('Choose a gear stage before refreshing this guide.');
+  previous = localProfile(previous);
   fresh = rebuildSeasonProfiles(previous, fresh);
   const before = profiles(previous),
     after = profiles(fresh);
@@ -411,5 +413,5 @@ export function refreshBuild(
         build: merged[i] ? variantSnapshot(merged[i]) : undefined,
       })),
     };
-  return { build, notes: [...notes] };
+  return { build: shareGear(build), notes: [...notes] };
 }

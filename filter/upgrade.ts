@@ -223,7 +223,7 @@ function chaseTarget(item: Equipment): Equipment {
   };
 }
 
-function obtainedTarget(
+export function obtainedTarget(
   build: Build,
   item: Equipment,
   mythic: boolean,
