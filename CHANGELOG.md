@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-rc.14 (unpublished)
+
+- Start with a link or an offline example. Compare the guide's early targets with the linked setup. An unfinished choice survives a restart, and reviewing temporary gear keeps Copy out of the way until you confirm or go back.
+- Compare examples by slot in Quick view. A stronger two-stat roll appears only when the filter actually distinguishes it. The copy screen includes the color key for the exported rules.
+- See the last changes, unfinished upgrades and whether the current filter matches the last copy. Continue on this device, review differences or undo the last batch.
+- Include the armory artwork and etched slot illustrations in the offline package.
+
 ## 0.9.0-rc.13 (unpublished)
 
 - Read the new Drop colors key in Quick view. Named targets stay gold across both rarities. Preferred Greater Affixes, stronger rolls and other matches have separate cues.

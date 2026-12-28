@@ -5,6 +5,8 @@ import '../components/forge/season-start.css';
 import '../components/forge/slot-goals.css';
 import './season.css';
 import '../components/forge/pickup-key.css';
+import './armory.css';
+import '../components/forge/return-strip.css';
 
 export const metadata: Metadata = {
   title: 'Loot Forge | Diablo IV',

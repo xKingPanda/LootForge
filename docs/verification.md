@@ -1,5 +1,11 @@
 # Season 16 Windows preview checks
 
+## 0.9.0-rc.14
+
+1. Begin from empty browser storage. Test the build field, a malformed link, an offline example and a fresh public guide. Reload before and after a starting choice. Review suggested slots and back out without applying.
+2. Switch the simulated slot. Confirm the examples follow the first matching rule and leave the filter unchanged. Check Copy, manual fallback, change detection, restored drafts and Undo. Check keyboard control and narrow widths.
+3. Repeat the RC13 live sweep, keeping clipboard reads separate. Compare the original and personalized bytes for each matching profile and choice. Treat native game acceptance separately.
+
 ## 0.9.0-rc.13
 
 1. Repeat the RC12 clipboard and progression checks. Match builds by input, profile and targets. Decode the actual copied text and test named IDs, stat pairs, unrelated Greater Affixes, required stats and shared item types against the first matching rule.

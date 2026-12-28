@@ -90,6 +90,8 @@ const css = await transform(
       'components/forge/slot-goals.css',
       'app/season.css',
       'components/forge/pickup-key.css',
+      'app/armory.css',
+      'components/forge/return-strip.css',
     ].map((file) => readFileSync(file, 'utf8')),
   ].join('\n'),
   {
@@ -153,6 +155,7 @@ for (const [name, digest] of Object.entries(pinned)) {
   if (!matches(destination, digest))
     copyFileSync(join(nodeDir, name), destination);
 }
+copyFileSync('public/armory.webp', join(runtime, 'armory.webp'));
 copyFileSync('public/favicon.svg', join(runtime, 'favicon.svg'));
 copyFileSync('data/NOTICE.md', join(runtime, 'NOTICE.md'));
 writeFileSync(join(runtime, 'THIRD-PARTY.txt'), notices.join('\n\n'));

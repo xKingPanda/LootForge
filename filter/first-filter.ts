@@ -20,7 +20,7 @@ type FirstFilter = {
   gear: string[];
   missing: string[];
   talismans: string[];
-  example?: { slot: string; hit: Example; miss: Example };
+  example?: { slot: string; hit: Example; miss: Example; stronger?: Example };
 };
 
 const rarities: Record<number, string> = {
@@ -166,7 +166,41 @@ function namedPicks(plan: Plan, targets: Equipment[]) {
   return picks;
 }
 
-function exampleFor(plan: Plan, targets: Equipment[], recent: string[]) {
+function secondStat(
+  plan: Plan,
+  item: Equipment,
+  drop: Drop,
+): Example | undefined {
+  if (drop.affixes.length !== 1 || drop.greater.length || drop.uniqueId) return;
+  for (const id of targetSample(item).affixes) {
+    if (id <= 0 || drop.affixes.includes(id)) continue;
+    const pair = { ...drop, affixes: [...drop.affixes, id] };
+    const cue = pickupCue(
+      plan.preview,
+      previewDrop(plan.filter.rules, pair).rule,
+    );
+    if (cue !== 'Strong') continue;
+    const text = label(pair, item);
+    if (text)
+      return { label: text, result: outcome(plan.filter.rules, pair), cue };
+  }
+}
+
+export function slotExamples({ plan, gear, example }: FirstFilter) {
+  if (!example) return [];
+  return plan.preview.equipment.flatMap((item) => {
+    if (!gear.includes(item.slot)) return [];
+    const pair =
+      item.slot === example.slot ? example : exampleFor(plan, [item], []);
+    return pair ? [pair] : [];
+  });
+}
+
+function exampleFor(
+  plan: Plan,
+  targets: Equipment[],
+  recent: string[],
+): FirstFilter['example'] {
   const candidates = targets.flatMap((item) =>
     item.typeIds.flatMap((id) =>
       comparisonSamples(item, id)
@@ -220,16 +254,14 @@ function exampleFor(plan: Plan, targets: Equipment[], recent: string[]) {
       } catch {
         continue;
       }
+      const cue = pickupCue(
+        plan.preview,
+        previewDrop(plan.filter.rules, drop).rule,
+      );
       return {
         slot: item.slot,
-        hit: {
-          label: hitLabel,
-          result: hit,
-          cue: pickupCue(
-            plan.preview,
-            previewDrop(plan.filter.rules, drop).rule,
-          ),
-        },
+        hit: { label: hitLabel, result: hit, cue },
+        stronger: cue === 'Possible' ? secondStat(plan, item, drop) : undefined,
         miss: { label: missLabel, result: miss },
       };
     }

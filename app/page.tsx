@@ -42,7 +42,10 @@ import { stageResets } from '@/filter/stage-changes';
 import { archivedGuide, examples } from '@/data/examples';
 import { manualRules } from '@/filter/manual';
 import { ManualSetup } from '@/components/forge/manual-setup';
-import { carryManualProgress } from '@/storage/manual-progress';
+import {
+  carryManualProgress,
+  type checklistStatus,
+} from '@/storage/manual-progress';
 import { explain } from '@/filter/explain';
 import { Armory } from '@/components/forge/equipment';
 import { LootPolicy } from '@/components/forge/loot-policy';
@@ -56,6 +59,7 @@ import {
 } from 'react';
 import {
   Search,
+  ArrowRight,
   Shield,
   ArrowUpRight,
   Undo2,
@@ -105,7 +109,7 @@ import {
   needsChoice,
 } from '@/components/forge/variant-review';
 import { compile, hasGearTarget } from '@/filter/compiler';
-import { validatedCode } from '@/filter/codec';
+import { validatedCode, decode } from '@/filter/codec';
 import { parseConfig, download, saveCurrent } from '@/storage/index';
 import {
   copyBuild,
@@ -113,7 +117,7 @@ import {
   serializeSavedBuilds,
   type SavedBuild,
 } from '@/storage/saved-builds';
-import { Insignia } from '@/components/forge/insignia';
+import { PickupKey } from '@/components/forge/pickup-key';
 import { provider } from '@/importers/shared';
 import type { Build, Rule } from '@/types/index';
 function ImportNotes({ notes }: { notes: string[] }) {
@@ -278,6 +282,14 @@ function watchCopies(notify: () => void) {
   };
 }
 
+function quickCompatible(b: Build) {
+  return (
+    !!b.stage &&
+    b.unmatched !== 'hide' &&
+    !compile(b).filter.rules.some((rule) => rule.visibility === 3)
+  );
+}
+
 export default function Home() {
   const [build, setBuild] = useState<Build | null>(null),
     [baseline, setBaseline] = useState<Build | null>(null),
@@ -404,6 +416,10 @@ export default function Home() {
       document.getElementById('build-url')?.focus({ preventScroll: true });
   }, [importing, view]);
   useEffect(() => {
+    if (importing && view === 'editor' && error && !busy)
+      document.getElementById('build-url')?.focus();
+  }, [importing, view, error, busy]);
+  useEffect(() => {
     if (!importing) return;
     let active = true;
     const update = () =>
@@ -456,13 +472,10 @@ export default function Home() {
           setBuild(restored);
           if (!restored.source && !restored.equipment.some(hasTarget))
             setMode('import');
-          else if (
-            parsed.quick === true &&
-            restored.stage &&
-            restored.unmatched !== 'hide' &&
-            !compile(restored).filter.rules.some((r) => r.visibility === 3)
-          )
+          else if (parsed.quick === true && quickCompatible(restored)) {
             setMode('quick');
+            if (parsed.choosing === true) setStartChoice(restored.id);
+          }
           setBaseline(parseConfig(JSON.stringify(parsed.baseline)));
           setUrl(parsed.build.source || '');
         } else {
@@ -528,7 +541,7 @@ export default function Home() {
     if (!build || !baseline || storageConflict) return;
     queueMicrotask(() => {
       try {
-        saveCurrent(build, baseline, quick);
+        saveCurrent(build, baseline, quick, startChoice === build.id);
         setSaving('Saved on this device');
       } catch {
         setSaving('Autosave unavailable');
@@ -537,7 +550,7 @@ export default function Home() {
         );
       }
     });
-  }, [build, baseline, storageConflict, quick]);
+  }, [build, baseline, storageConflict, quick, startChoice]);
   useEffect(() => {
     const fn = (e: StorageEvent) => {
       if (e.key === 'sanctum.current') setStorageConflict(true);
@@ -685,7 +698,7 @@ export default function Home() {
   if (!build || !compiled)
     return (
       <div className="loading">
-        <Shield /> Loading your forge…
+        <Shield /> Loading Loot Forge…
       </div>
     );
   const persist = (list: SavedBuild[]) => {
@@ -754,7 +767,7 @@ export default function Home() {
     setMode('manual');
     setError('');
   };
-  const load = (b: Build) => {
+  const load = (b: Build, preferQuick = false) => {
     if (latest.current.storageConflict || latest.current.build !== build)
       return false;
     if (b.id === build.id) {
@@ -769,6 +782,7 @@ export default function Home() {
       return false;
     }
     resetImportContext();
+    if (preferQuick && quickCompatible(b)) setMode('quick');
     edit(b);
     let original = b;
     try {
@@ -1186,28 +1200,38 @@ export default function Home() {
       },
     });
   };
-  const upgradeBar = build.stage && configured > 0 && (
-    <UpgradeBar
-      draft={draft}
-      onRevert={rollback ? reviewUndo : undefined}
-      build={build}
-      saved={lastCopy}
-      matches={matchesCopy}
-      blocked={!!compiled.errors.length && !partial}
-      disabled={busy || storageConflict}
-      onOpen={() => setUpgradeOpen(true)}
-      onCompare={() =>
-        lastCopy &&
-        setConfirm({
-          title: 'Changes since copy',
-          body: 'Last successful copy → current filter',
-          label: 'Done',
-          comparison: { before: lastCopy.build, after: build },
-          action: () => {},
-        })
-      }
-    />
-  );
+  const upgradeBar = (manual?: ReturnType<typeof checklistStatus>) =>
+    build.stage &&
+    configured > 0 && (
+      <UpgradeBar
+        manual={manual}
+        recent={rollback?.names}
+        draft={draft}
+        onRevert={rollback ? reviewUndo : undefined}
+        build={build}
+        saved={lastCopy}
+        matches={matchesCopy}
+        blocked={!!compiled.errors.length && !partial}
+        disabled={busy || storageConflict}
+        onOpen={() => setUpgradeOpen(true)}
+        onCompare={() =>
+          lastCopy &&
+          setConfirm({
+            title: 'Changes since copy',
+            body: 'Last successful copy → current filter',
+            label: 'Done',
+            comparison: { before: lastCopy.build, after: build },
+            action: () => {},
+          })
+        }
+      />
+    );
+  const cleanCopy =
+    copyState === 'copied' &&
+    matchesCopy &&
+    !rollback &&
+    !draft.length &&
+    !lastCopy?.skipped.length;
   const setupButton =
     configured && (!compiled.errors.length || partial) ? (
       <button
@@ -1284,14 +1308,7 @@ export default function Home() {
   const resumeBuild = (candidate: Build) => {
     if (storageConflict || busy) return;
     if (candidate === build) return cancelImport();
-    if (load(candidate)) {
-      if (
-        quick &&
-        candidate.stage &&
-        candidate.unmatched !== 'hide' &&
-        !compile(candidate).filter.rules.some((r) => r.visibility === 3)
-      )
-        setMode('quick');
+    if (load(candidate, quick || !switching)) {
       toast.success('Continued your saved build.');
     }
   };
@@ -1352,11 +1369,24 @@ export default function Home() {
       },
     });
   };
+  const home = view === 'editor' && mode === 'import' && !switching;
+  const quickReady =
+    !!configured && !!build.stage && build.unmatched !== 'hide' && !hideCount;
+  const openCurrent = () => {
+    if (busy) return;
+    if (!switching) setMode('import');
+    else if (quickReady) setMode('quick');
+    setView('editor');
+  };
   const ImportContainer = switching ? 'dialog' : 'div';
   return (
     <main
       className={
-        view === 'editor' && mode === 'import' && !switching ? 'landing' : ''
+        home
+          ? 'landing forge-home'
+          : quick && view === 'editor'
+            ? 'forge-quick'
+            : ''
       }
       ref={mainRef}
       tabIndex={-1}
@@ -1372,12 +1402,16 @@ export default function Home() {
               : 'About Loot Forge'
       }
     >
-      <Toaster theme="dark" richColors />
       <header>
-        <button className="brand bare" onClick={() => setView('editor')}>
-          <Shield /> LOOT FORGE
+        <button
+          className="brand bare"
+          onClick={openCurrent}
+          disabled={busy}
+          aria-label="Loot Forge"
+        >
+          <span className="forge-sigil" aria-hidden="true" /> Loot Forge
         </button>
-        <nav>
+        <nav aria-label="Main">
           {[
             ['editor', 'Build editor'],
             ['saved', 'Saved builds'],
@@ -1385,16 +1419,20 @@ export default function Home() {
           ].map(([v, label]) => (
             <button
               aria-current={
-                view === v && !(quick && v === 'editor') ? 'page' : undefined
+                view === v && !((quick || home) && v === 'editor')
+                  ? 'page'
+                  : undefined
               }
               className={
                 'nav-button ' +
-                (view === v && !(quick && v === 'editor') ? 'active' : '')
+                (view === v && !((quick || home) && v === 'editor')
+                  ? 'active'
+                  : '')
               }
               key={v}
               onClick={() => {
                 if (busy) clearImportedFile();
-                if (v === 'editor' && quick) setMode('manual');
+                if (v === 'editor' && (quick || home)) setMode('manual');
                 setView(v);
               }}
             >
@@ -1466,26 +1504,18 @@ export default function Home() {
                   {dragging && (
                     <output className="drop-overlay">Drop saved HTML</output>
                   )}
-                  <Insignia />
-
-                  <h1>
-                    {switching
-                      ? 'Import another build'
-                      : 'Diablo IV loot filter'}
-                  </h1>
-                  {!switching && (
-                    <p className="start-intro">
-                      Paste a public build link to load your gear. Other drops
-                      stay visible.
-                    </p>
+                  {switching ? (
+                    <h1>Import another build</h1>
+                  ) : (
+                    <div className="forge-intro">
+                      <h1>
+                        Diablo IV <em>Loot filter</em>
+                      </h1>
+                    </div>
                   )}
                   {switching && (
-                    <p className="fine">
-                      Your current build will be saved in Saved builds before
-                      you switch.
-                    </p>
+                    <p className="fine">Your current build will be saved.</p>
                   )}
-
                   <div className="url-row">
                     <Link2 size={18} />
                     <input
@@ -1531,6 +1561,7 @@ export default function Home() {
                             : recentGuide
                               ? 'Open local copy'
                               : 'Import build'}
+                      {!busy && <ArrowRight size={18} aria-hidden="true" />}
                     </button>
                   </div>
                   {!!resumes.length && !busy && (
@@ -1582,11 +1613,7 @@ export default function Home() {
                           );
                         })}
                       </div>
-                      <p>
-                        Keep your settings offline. Use{' '}
-                        <strong>Refresh guide</strong> in the editor to check
-                        for updates.
-                      </p>
+                      <p>Continues with your local edits.</p>
                       <button
                         disabled={storageConflict}
                         onClick={() => void importBuild(undefined, 'fresh')}
@@ -1707,25 +1734,6 @@ export default function Home() {
                         ));
                     })()}
                   </p>
-                  {!switching && (
-                    <div className="example-start">
-                      <button
-                        disabled={busy}
-                        onClick={() =>
-                          void importBuild(
-                            examples.find(
-                              (e) =>
-                                e.id ===
-                                'maxroll-shield-of-retribution-paladin-guide',
-                            )!,
-                          )
-                        }
-                      >
-                        Try an offline example
-                      </button>
-                      <span>Shield of Retribution · Paladin</span>
-                    </div>
-                  )}
                   <div className="alternate">
                     <button
                       disabled={busy}
@@ -1769,9 +1777,7 @@ export default function Home() {
                       Local imports <span>{localGuides.length} saved</span>
                     </summary>
                     <p className="fine">
-                      Choose a build, then open your local copy or get the
-                      latest from the site. Your edited builds are in Saved
-                      builds.
+                      Original guides. For your edits, open Saved builds.
                     </p>
                     <div className="examples-list">
                       {localGuides.map((g) => (
@@ -1797,7 +1803,7 @@ export default function Home() {
                 )}
                 <details className="library">
                   <summary>
-                    Example builds <span>{examples.length} offline</span>
+                    Offline examples <span>{examples.length}</span>
                   </summary>
                   <div className="examples-list">
                     {examples.map((e) => (
@@ -1971,7 +1977,7 @@ export default function Home() {
                         dismiss={dismissGuide}
                       />
                     )}
-                    {(lastCopy || draft.length > 0 || rollback) && upgradeBar}
+                    {(lastCopy || draft.length > 0 || rollback) && upgradeBar()}
                     <VariantReview build={build} onChange={reviewChange} />
                     {build.variants && !configured && (
                       <div className="empty-profile">
@@ -2116,17 +2122,14 @@ export default function Home() {
                       )}
                     </div>
                     <div className="plan-tools">
-                      {!!configured &&
-                        build.stage &&
-                        build.unmatched !== 'hide' &&
-                        !hideCount && (
-                          <button
-                            disabled={busy}
-                            onClick={() => setMode('quick')}
-                          >
-                            Quick view
-                          </button>
-                        )}
+                      {quickReady && (
+                        <button
+                          disabled={busy}
+                          onClick={() => setMode('quick')}
+                        >
+                          Quick view
+                        </button>
+                      )}
                       {build.stage && <GearPlan build={build} />}
                       {!lastCopy &&
                         !draft.length &&
@@ -2481,7 +2484,7 @@ export default function Home() {
           </>
         )}
         {view === 'result' && result && (
-          <section className="result">
+          <section className="result" data-copy={copyState}>
             <div className="result-nav">
               <button onClick={() => setView('editor')}>
                 <span aria-hidden="true">←</span> Back to build
@@ -2492,6 +2495,7 @@ export default function Home() {
               </button>
             </div>
             <div className="result-title">
+              {copyState === 'copied' && <Check size={26} aria-hidden="true" />}
               <h1 aria-live="polite">
                 {copyState === 'copied'
                   ? result.partial
@@ -2524,18 +2528,15 @@ export default function Home() {
               </p>
             )}
             <div className="import-path">
+              <h2>In Diablo IV</h2>
               <ol aria-label="Import in Diablo IV">
-                <li>Diablo IV</li>
                 <li>Loot Filter</li>
                 <li>New Filter</li>
                 <li>Import Loot Filter</li>
                 <li>Paste code</li>
               </ol>
             </div>
-            <p className="game-advice">
-              Keep your original filter. If the game rejects the code, choose{' '}
-              <strong>Set up by hand</strong>.
-            </p>
+            <p className="game-advice">Keep your original filter.</p>
             <div className="result-tools">
               <button
                 className="gold"
@@ -2552,11 +2553,28 @@ export default function Home() {
                   <Copy size={17} />
                 )}
                 <span aria-live="polite">
-                  {copyState === 'copied' ? 'Copied' : 'Copy import code'}
+                  {copyState === 'copied' ? 'Copy again' : 'Copy import code'}
                 </span>
               </button>
               {setupButton}
+              {cleanCopy && build.stage && configured > 0 && (
+                <button
+                  aria-haspopup="dialog"
+                  disabled={busy || storageConflict}
+                  onClick={() => setUpgradeOpen(true)}
+                >
+                  Found an upgrade?
+                </button>
+              )}
             </div>
+            {copyState === 'copied' && (
+              <div className="result-key">
+                <PickupKey
+                  build={result.partial?.preview ?? build}
+                  rules={decode(result.code).rules}
+                />
+              </div>
+            )}
             <details
               className="raw-code"
               key={copyState === 'failed' ? 'manual' : 'auto'}
@@ -2598,7 +2616,7 @@ export default function Home() {
                 </button>
               </div>
             </details>
-            {upgradeBar}
+            {!cleanCopy && upgradeBar()}
             <ExportCheck
               build={result.partial?.preview ?? build}
               code={result.code}
@@ -2758,8 +2776,11 @@ export default function Home() {
                       />
 
                       <p className="fine">
-                        {b.class} · {b.preset} · {targets}{' '}
+                        {b.class}
+                        {b.variant && ' · ' + b.variant} ·{' '}
+                        {strictness(b.stage, b.preset)} · {targets}{' '}
                         {targets === 1 ? 'target' : 'targets'}
+                        {b.unmatched === 'hide' && ' · Hide active'}
                         {draft && (
                           <>
                             {' · Latest edits · '}
@@ -2775,7 +2796,7 @@ export default function Home() {
                       </p>
                       <div className="saved-actions">
                         <button
-                          onClick={() => load(b)}
+                          onClick={() => load(b, quick && !!b.source)}
                           disabled={storageConflict}
                           aria-label={'Load build ' + b.name}
                         >
@@ -2998,8 +3019,7 @@ export default function Home() {
             } else {
               setView('editor');
               if (action === 'manual') setSetupOpen(true);
-              else
-                toast.success('Gear updated. Undo is available in the editor.');
+              else toast.success('Gear updated');
             }
           }}
         />
@@ -3053,6 +3073,7 @@ export default function Home() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <Toaster theme="dark" richColors />
     </main>
   );
 }

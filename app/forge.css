@@ -1266,10 +1266,6 @@ textarea:focus-visible,
 .landing .import-panel.drag-active {
   outline: 2px dashed #c7a36b;
 }
-.insignia {
-  width: min(74%, 355px);
-  margin: 0 auto 14px;
-}
 .season-line {
   font-size: 15px;
   color: #d6b37c;
@@ -1496,9 +1492,6 @@ textarea:focus-visible,
   }
   .landing .import-panel > label {
     font-size: 15px;
-  }
-  .insignia {
-    margin-bottom: 15px;
   }
   .landing .url-row {
     display: grid;
@@ -1768,9 +1761,6 @@ header {
 
 .landing .import-panel {
   padding: 0 0 22px;
-}
-.landing .insignia {
-  width: min(52%, 230px);
 }
 .landing .import-panel h1 {
   font-size: clamp(30px, 4vw, 48px);
@@ -3555,9 +3545,6 @@ dialog.import-layout {
 }
 dialog.import-layout::backdrop {
   background: #060709cc;
-}
-dialog.import-layout .insignia {
-  display: none;
 }
 dialog.import-layout .import-panel h1 {
   font-size: 24px;

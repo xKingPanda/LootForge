@@ -1,50 +1,99 @@
 .season-start {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  padding: 14px 0;
   margin: 0 0 18px;
-  border-block: 1px solid #423b30;
   line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: #d5d0c8;
+  font-size: 14px;
 }
 .season-start strong {
   display: block;
-  color: #f7e3be;
+  color: #f7efdd;
   font-size: 16px;
   font-weight: 600;
 }
 .season-start p {
-  color: #ccc9c2;
+  margin: 0;
+  color: #d5d0c8;
   font-size: 14px;
-  margin: 3px 0 0;
 }
 .season-start .season-tradeoff,
+.season-blocked > svg,
 .season-start [role='alert'] {
   color: #f2c589;
+}
+.season-start .season-tradeoff {
   margin-top: 6px;
 }
-.season-buttons {
-  display: flex;
-  gap: 8px;
-  flex: none;
-}
 .season-start button {
-  min-height: 42px;
+  min-height: 44px;
   font-size: 14px;
   padding: 8px 12px;
 }
-.season-buttons button:first-child {
-  border-color: #876638;
-  background: #33281b;
+.season-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.season-paths button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  text-align: left;
+  padding: 13px 15px;
+  background: #1a1b1c;
+  border: 1px solid #454542;
+  color: #cbc9c3;
+  line-height: 1.4;
+}
+.season-paths button strong {
+  margin-bottom: 3px;
+}
+.season-paths button > svg:first-child {
+  color: #b7b7b0;
+}
+.season-paths button > svg:last-child {
+  align-self: center;
+}
+.season-paths button:first-child {
+  border-color: #80633d;
+  background: #25211b;
+  color: #ded4c1;
+}
+.season-paths button:first-child strong,
+.season-paths button:first-child > svg {
+  color: #f1cc90;
+}
+.season-paths button:hover:not(:disabled) {
+  background: #292927;
+  border-color: #968671;
+}
+.season-buttons button:first-child,
+.season-paths button:first-child:hover:not(:disabled) {
+  border-color: #b08b50;
+  background: #342919;
   color: #ffe1aa;
+}
+.season-blocked,
+.season-slots {
+  display: grid;
+  gap: 12px;
+  border-block: 1px solid #514536;
+  padding: 14px 0;
+}
+.season-blocked {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.season-heading,
+.season-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .season-buttons button:first-child:hover:not(:disabled) {
   background: #47351f;
   border-color: #bf9459;
-}
-.season-slots {
-  display: grid;
 }
 .season-slots fieldset {
   display: grid;
@@ -53,7 +102,7 @@
   min-width: 0;
   padding: 0;
   margin: 0;
-  gap: 6px 16px;
+  gap: 8px 12px;
 }
 .season-slots legend {
   position: absolute;
@@ -66,43 +115,60 @@
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  border: 1px solid #3c3c3e;
+  border: 1px solid #454542;
   border-radius: 6px;
   padding: 10px 12px;
   cursor: pointer;
-  color: #ddd8ce;
+  color: #e2dbcd;
   font-size: 14px;
 }
+.season-slots label:hover {
+  border-color: #968671;
+}
 .season-slots label:has(input:checked) {
-  border-color: #947443;
+  border-color: #ad884f;
   background: #2a241b;
+}
+.season-start button:focus-visible,
+.season-slots label:has(input:focus-visible) {
+  outline: 2px solid #f1cc90;
+  outline-offset: 2px;
 }
 .season-slots input {
   width: 18px;
   height: 18px;
-  margin-top: 1px;
+  margin: 1px 0 0;
   flex: none;
   accent-color: #e8c48d;
 }
 .season-slots small {
   display: block;
   font-size: 13px;
-  color: #bdbab4;
+  color: #c6c2b9;
   margin-top: 4px;
 }
 @media (max-width: 740px) {
-  .season-start {
-    display: grid;
-    justify-content: stretch;
+  .season-paths,
+  .season-slots fieldset {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .season-paths button {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .season-blocked {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .season-blocked button {
+    grid-column: 1 / -1;
   }
   .season-buttons {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
-  .season-start button {
+  .season-buttons button {
     padding: 7px;
-  }
-  .season-slots fieldset {
-    grid-template-columns: minmax(0, 1fr);
   }
 }

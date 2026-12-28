@@ -44,6 +44,13 @@ test(
       assert.equal(response.status, 200);
       assert.ok((await response.text()).length > 0);
     }
+    const art = await fetch(origin + '/armory.webp');
+    assert.equal(art.status, 200);
+    assert.equal(art.headers.get('content-type'), 'image/webp');
+    assert.deepEqual(
+      Buffer.from(await art.arrayBuffer()),
+      readFileSync(resolve(runtime, 'armory.webp')),
+    );
     const companion = resolve(runtime, '../Mobalytics');
     const manifest = JSON.parse(
       readFileSync(resolve(companion, 'manifest.json'), 'utf8'),

@@ -2,7 +2,12 @@ import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
+  ChevronDown,
+  CircleCheck,
+  CircleAlert,
+  ClipboardList,
   Copy,
+  History,
   ShieldCheck,
   TrendingUp,
   X,
@@ -24,6 +29,7 @@ import { compactManualSetup, manualSetup } from '@/filter/manual-setup';
 import {
   manualUpdate,
   readManualProgress,
+  type checklistStatus,
   type ManualProgress,
 } from '@/storage/manual-progress';
 import type { Build, Equipment, SlotGoal, SlotGoals } from '@/types/index';
@@ -87,17 +93,48 @@ function targetName(item: Equipment) {
   return unique ? item.slot + ' · ' + unique.name : item.slot;
 }
 
-export function UpgradeBar({
-  build,
-  saved,
-  matches,
-  blocked,
-  disabled,
-  onOpen,
-  onCompare,
-  draft,
-  onRevert,
-}: {
+function setupLabel(manual: NonNullable<ReturnType<typeof checklistStatus>>) {
+  if (manual.state === 'started') return 'Manual setup in progress';
+  if (manual.state === 'complete') return 'Checklist marked complete';
+  return 'Review manual setup';
+}
+
+function targetProgress(build: Build, item: Equipment) {
+  const name =
+    !item.paused && (item.obtained || namedOnly(item))
+      ? targetName(item)
+      : item.slot;
+  return name + ' · ' + progressLabel(build, item);
+}
+
+function progressSummary(
+  build: Build,
+  slots: Equipment[],
+  recent: string[],
+  draft: string[],
+) {
+  const names = (list: string[]) =>
+    list.length > 2 ? list.length + ' slots' : list.join(', ');
+  if (draft.length) return 'Pending · ' + names(draft);
+  if (!slots.length) return;
+  if (recent.length > 1) return 'Last update · ' + names(recent);
+  const first = slots[0];
+  const paused = slots.filter((s) => s.paused).length;
+  if (slots.length > 1 && !recent.length)
+    return (
+      slots.length +
+      ' personalized slots' +
+      (paused ? ' · ' + paused + ' done for now' : '')
+    );
+  return [
+    targetProgress(build, first),
+    slots.length > 1 && '+' + (slots.length - 1) + ' more',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+}
+
+type UpgradeBarProps = {
   build: Build;
   saved: CopiedFilter | null;
   matches: boolean;
@@ -107,54 +144,143 @@ export function UpgradeBar({
   onCompare: () => void;
   draft: string[];
   onRevert?: () => void;
-}) {
-  const pins = build.equipment.filter(
-    (item) =>
-      item.paused || (item.enabled && (item.stageOverride || item.obtained)),
-  );
-  const paused = pins.filter((item) => item.paused).length;
-  const summary =
-    pins.length > 2
-      ? pins.length +
-        ' personalized slots' +
-        (paused ? ' · ' + paused + ' done for now' : '')
-      : pins
-          .map((item) => item.slot + ' · ' + progressLabel(build, item))
-          .join(' / ');
+  recent?: string[];
+  manual?: ReturnType<typeof checklistStatus>;
+};
+
+function filterStatus({
+  build,
+  saved,
+  matches,
+  blocked,
+  manual,
+}: UpgradeBarProps) {
+  if (blocked)
+    return {
+      label: 'Review needed',
+      note: 'Resolve the filter issues before copying.',
+      Icon: CircleAlert,
+    };
+  if (saved && !matches)
+    return {
+      label: 'Changed since copy',
+      note: 'Copy again to apply.',
+      Icon: CircleAlert,
+    };
+  const review = manual?.state === 'changed' || manual?.state === 'replace';
+  if (saved)
+    return {
+      label: saved.skipped.length
+        ? 'Matches last partial copy'
+        : 'Matches last copy',
+      note: saved.skipped.length
+        ? 'Left out · ' + saved.skipped.join(', ')
+        : manual && setupLabel(manual),
+      Icon: review ? CircleAlert : CircleCheck,
+    };
+  if (manual)
+    return {
+      label: setupLabel(manual),
+      note: manual.scope,
+      Icon: review ? CircleAlert : ClipboardList,
+    };
+  return {
+    label: build.journey
+      ? 'Working toward ' + build.journey.linked
+      : 'Your gear targets',
+    Icon: TrendingUp,
+  };
+}
+
+export function UpgradeBar(props: UpgradeBarProps) {
+  const {
+    build,
+    saved,
+    matches,
+    disabled,
+    onOpen,
+    onCompare,
+    draft,
+    onRevert,
+    recent = [],
+  } = props;
+  const slots = build.equipment
+    .filter(
+      (item) =>
+        recent.includes(item.slot) ||
+        item.paused ||
+        (item.enabled && (item.stageOverride || item.obtained)),
+    )
+    .sort(
+      (a, b) =>
+        Number(recent.includes(b.slot)) - Number(recent.includes(a.slot)),
+    );
+  const summary = progressSummary(build, slots, recent, draft);
+  const expandable =
+    slots.length > 1 ||
+    draft.length > 2 ||
+    (draft.length > 0 && slots.length > 0);
+  const { label, note, Icon } = filterStatus(props);
   return (
-    <section className="upgrade-bar" aria-label="Gear progression">
-      <div>
+    <section
+      className="upgrade-bar return-strip"
+      aria-label="Gear progression"
+      data-attention={Icon === CircleAlert}
+    >
+      <div className="return-status">
         <strong aria-live="polite">
-          {matches && <Check size={17} aria-hidden="true" />}
-          {!saved
-            ? 'Your next upgrade'
-            : blocked
-              ? 'Review needed'
-              : matches
-                ? saved.skipped.length
-                  ? 'Matches last partial copy'
-                  : 'Matches last copy'
-                : 'Changed since copy'}
+          <Icon size={17} aria-hidden="true" />
+          {label}
         </strong>
-        <span>
-          {draft.length
-            ? 'Pending · ' +
-              (draft.length > 3 ? draft.length + ' slots' : draft.join(', '))
-            : summary || 'Update one or more targets as your gear improves.'}
-        </span>
+        {note && <p>{note}</p>}
+        {summary &&
+          (expandable ? (
+            <details
+              key={JSON.stringify([
+                build.id,
+                build.variant,
+                build.variants?.activeId,
+                draft,
+                recent,
+              ])}
+            >
+              <summary>
+                {summary}
+                <ChevronDown size={15} aria-hidden="true" />
+              </summary>
+              {draft.length > 0 && <p>Awaiting review · {draft.join(', ')}</p>}
+              {!!slots.length && (
+                <ul aria-label="Current gear targets">
+                  {slots.map((item) => (
+                    <li key={item.slot}>
+                      <SlotIcon slot={item.slot} size={16} />
+                      {targetProgress(build, item)}
+                      {recent.includes(item.slot) && <small>Last update</small>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </details>
+          ) : (
+            <p>{summary}</p>
+          ))}
       </div>
-      {onRevert && (
-        <button disabled={disabled} onClick={onRevert}>
-          Undo upgrades
+      <div className="return-actions">
+        {onRevert && (
+          <button disabled={disabled} onClick={onRevert}>
+            <History size={16} aria-hidden="true" /> Undo upgrades
+          </button>
+        )}
+        {saved && !matches && (
+          <button disabled={disabled} onClick={onCompare}>
+            Changes since copy
+          </button>
+        )}
+        <button aria-haspopup="dialog" disabled={disabled} onClick={onOpen}>
+          <TrendingUp size={17} aria-hidden="true" />{' '}
+          {draft.length ? 'Resume upgrades' : 'Found an upgrade?'}
         </button>
-      )}
-      {saved && !matches && (
-        <button onClick={onCompare}>Changes since copy</button>
-      )}
-      <button aria-haspopup="dialog" disabled={disabled} onClick={onOpen}>
-        <TrendingUp size={18} aria-hidden="true" />{' '}
-        {draft.length ? 'Resume upgrades' : 'Found an upgrade?'}
-      </button>
+      </div>
     </section>
   );
 }
@@ -642,15 +768,6 @@ export function GearUpdate({
                   </button>
                 ))}
               </div>
-              {activeGoal === 'keep' && (
-                <p>
-                  {focused.paused
-                    ? 'Resume looking to bring back your previous rules.'
-                    : options.includes('improve')
-                      ? 'Good for now previews a stricter match. Done for now pauses this target.'
-                      : 'Done for now pauses this target. You can resume it later.'}
-                </p>
-              )}
             </fieldset>
           )}
           {pending ? (
@@ -661,8 +778,8 @@ export function GearUpdate({
                 {focused.paused
                   ? 'This target stays paused.'
                   : hasCopy && !previous
-                    ? 'Your filter already covers this. No new code needed.'
-                    : 'Your current targets stay in place.'}
+                    ? 'Already covered by your filter.'
+                    : 'No changes.'}
               </output>
             ) : (
               <div className="upgrade-empty">

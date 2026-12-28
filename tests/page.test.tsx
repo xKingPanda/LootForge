@@ -28,6 +28,8 @@ import { TargetBehavior } from '../components/forge/target-behavior';
 import { AspectIdentity } from '../components/forge/aspects';
 import aspectIcons from '../data/aspect-icons.json';
 import './manual-session.test';
+import './choice.test';
+import './return-strip.test';
 
 void test('Aspect artwork uses verified URLs and recovers from missing or failed images', async () => {
   const { window } = parseHTML(
@@ -394,7 +396,7 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
             [...quick.querySelectorAll('.quick-drop strong')].map((el) =>
               el.textContent?.trim(),
             ),
-            ['Possible', 'Visible'],
+            ['Strong', 'Possible', 'Visible'],
           );
           const actions = [...quick.querySelectorAll('button:enabled')];
           assert.ok(
@@ -458,7 +460,12 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
     });
     const original = JSON.parse(storage.get('sanctum.current')!).build.id;
     assert.ok(document.querySelector('#build-url'));
-    assert.ok(document.body.textContent?.includes('Try an offline example'));
+    assert.ok(
+      document
+        .querySelector('.library summary')
+        ?.textContent?.includes('Offline examples'),
+    );
+    assert.ok(document.querySelector('.library .examples-list button'));
     let resolve!: (text: string) => void;
     const pending = new Promise<string>((r) => {
       resolve = r;
@@ -600,6 +607,12 @@ void test('Home initializes and handles HTML imports, cancellation, and saved-bu
       const first = validatedCode(compile(imported).filter);
       assert.deepEqual(writes, [first]);
       assert.equal(readCopiedFilter(imported)?.code, first);
+      assert.ok(
+        document
+          .querySelector('.result-tools')
+          ?.textContent?.includes('Found an upgrade?'),
+      );
+      assert.equal(document.querySelector('.result .upgrade-bar'), null);
       await click('Found an upgrade?');
       await pick(0);
       denied = true;

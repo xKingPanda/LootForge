@@ -1,0 +1,679 @@
+main {
+  --gold-ink: #e6c38b;
+  --paper: #f6efdf;
+  --fine-ink: #bdb9af;
+  --etched: #393833;
+  --display: Georgia, 'Times New Roman', serif;
+}
+main > header {
+  position: relative;
+  z-index: 3;
+  padding-inline: clamp(20px, 4.5vw, 92px);
+  min-height: 66px;
+  height: auto;
+  background: #101112;
+}
+main .brand.bare {
+  font: 600 19px/1.2 var(--display);
+  letter-spacing: 0.13em;
+  color: var(--paper);
+  text-transform: uppercase;
+  white-space: nowrap;
+  gap: 11px;
+}
+.forge-sigil {
+  width: 30px;
+  height: 35px;
+  flex-shrink: 0;
+  background: url('/favicon.svg') center / contain no-repeat;
+}
+main nav .nav-button {
+  min-height: 44px;
+  padding: 18px 0;
+  color: #cbc6bd;
+  font-size: 14px;
+}
+main nav .nav-button.active {
+  color: var(--gold-ink);
+}
+main .gold {
+  color: #261a0a;
+  background: linear-gradient(#f4d6a1, #dfb675);
+  border: 1px solid #f4d399;
+  box-shadow:
+    inset 0 1px #ffe6ba59,
+    0 2px 6px #0003;
+}
+main .gold:enabled:hover {
+  color: #211404;
+  background: #f9ddab;
+  border-color: #ffdfaa;
+}
+main.forge-home {
+  position: relative;
+  isolation: isolate;
+  background: #101112;
+}
+.forge-home::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 66px 0 auto;
+  height: clamp(530px, 42vw, 830px);
+  background:
+    linear-gradient(to top, #101112 0%, #10111270 14%, transparent 45%),
+    linear-gradient(
+      to right,
+      #101112 0%,
+      #101112df 20%,
+      #10111273 51%,
+      transparent 77%
+    ),
+    url('/armory.webp') 64% 30% / cover no-repeat;
+}
+main.forge-home .workspace {
+  display: block;
+  padding: 0;
+  max-width: none;
+  min-height: auto;
+}
+.forge-home .import-layout {
+  width: min(85vw, 1320px);
+  padding: clamp(85px, 12vh, 158px) 0 0;
+  margin: auto;
+}
+main.forge-home .import-panel {
+  width: min(64%, 736px);
+  text-align: left;
+  padding: 0 0 76px;
+  margin: 0;
+}
+.forge-quick .quick-kicker > span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--gold-ink);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  margin: 0;
+}
+main.forge-home .import-panel .forge-intro h1 {
+  color: var(--paper);
+  font: normal clamp(48px, 5vw, 79px)/1.02 var(--display);
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+  margin: 10px 0 34px;
+}
+.forge-intro h1 em {
+  color: #efc88d;
+  display: block;
+  font-weight: normal;
+}
+main.forge-home .url-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #806541;
+  border-radius: 7px;
+  padding: 6px 6px 6px 18px;
+  margin: 0;
+  background: #121414f7;
+  box-shadow: 0 4px 20px #0005;
+}
+.forge-home .url-row:focus-within {
+  outline: 2px solid #efc887;
+  outline-offset: 2px;
+}
+.forge-home .url-row input {
+  min-width: 0;
+  flex: 1;
+  color: var(--paper);
+}
+.forge-home .url-row input::placeholder {
+  color: #aaa79e;
+}
+.forge-home .url-row > svg {
+  color: var(--gold-ink);
+  flex-shrink: 0;
+}
+.forge-home .url-row .gold {
+  display: inline-flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 4px;
+  font-size: 16px;
+}
+.forge-home .import-panel .providers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  justify-content: start;
+  color: var(--fine-ink);
+  font-size: 14px;
+}
+.forge-home .alternate {
+  justify-content: start;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 22px 0 0;
+}
+.forge-home .alternate button {
+  padding: 8px 0;
+  color: #c8c6bf;
+}
+.forge-home .alternate button:hover {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.forge-home .library {
+  width: 100%;
+  border-block-start: 1px solid var(--etched);
+}
+.forge-home .library summary {
+  color: #d6d3ca;
+  padding: 16px 0;
+  font-size: 15px;
+}
+.forge-home .workspace .site-footer {
+  width: min(85vw, 1320px);
+  max-width: none;
+  padding: 18px 0 26px;
+  border-top: 1px solid var(--etched);
+  margin: 0 auto;
+}
+main.forge-quick .workspace {
+  padding-top: 18px;
+}
+.forge-quick .quick-filter {
+  max-width: 976px;
+  width: 100%;
+  margin-inline: auto;
+}
+.forge-quick .quick-kicker {
+  min-height: 36px;
+  gap: 8px;
+}
+.forge-quick .quick-kicker > span {
+  letter-spacing: 0.13em;
+}
+.forge-quick .quick-filter h1 {
+  font: normal clamp(31px, 3vw, 48px)/1.12 var(--display);
+  letter-spacing: -0.03em;
+  margin: 2px 0 19px;
+  color: var(--paper);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.forge-quick .quick-choices {
+  margin-block: 10px 5px;
+  gap: 12px 24px;
+}
+.forge-quick .quick-tuning {
+  margin: 6px 0 9px;
+}
+.forge-quick .quick-sample h2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 10px;
+}
+.forge-quick .quick-sample h2 select {
+  margin: 0 0 0 auto;
+  padding: 3px 8px;
+  min-width: 0;
+  max-width: 60%;
+  width: auto;
+  min-height: 32px;
+  height: auto;
+  font-size: 14px;
+  color: var(--gold-ink);
+  border: 1px solid #49443b;
+  background: #1a1a19;
+}
+.forge-quick .quick-examples h2 {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  color: var(--paper);
+}
+.forge-quick .quick-examples .goal-row span {
+  color: #c9c3b8;
+}
+.forge-quick .quick-actions .gold {
+  font-size: 16px;
+}
+.forge-quick .quick-filter .quick-tools {
+  margin-top: 12px;
+}
+.forge-quick .pickup-key {
+  margin-bottom: 10px;
+}
+main .result .result-nav {
+  margin-bottom: 18px;
+}
+.result .result-title {
+  justify-content: flex-start;
+  gap: 14px;
+}
+.result .result-title > svg {
+  color: #b2edd5;
+  width: 40px;
+  height: 40px;
+  padding: 7px;
+  border: 1px solid #568275;
+  background: #18352d;
+  border-radius: 50%;
+}
+.result .import-path h2 {
+  color: var(--gold-ink);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.result .import-path {
+  padding: 16px 20px;
+  background: #1c1c1a;
+  border: 1px solid #393934;
+  border-radius: 6px;
+}
+.result .import-path ol {
+  margin: 0;
+}
+.result .pickup-key {
+  margin-top: 18px;
+}
+.result .result-tools {
+  gap: 12px;
+}
+.result .result-tools button {
+  min-height: 44px;
+}
+@media (max-width: 980px) {
+  .forge-home .import-layout,
+  .forge-home .workspace .site-footer {
+    width: 91vw;
+  }
+  main.forge-home .import-panel {
+    width: min(69%, 650px);
+  }
+  .forge-home::before {
+    background-position: 55% 0;
+  }
+}
+@media (max-width: 760px) {
+  main > header {
+    gap: 6px;
+    flex-wrap: wrap;
+    min-height: 66px;
+    padding-block: 8px;
+  }
+  main nav {
+    gap: 20px;
+  }
+  main nav .nav-button {
+    font-size: 14px;
+    padding: 8px 0;
+    min-height: 40px;
+  }
+  main .brand.bare {
+    font-size: 16px;
+    letter-spacing: 0.11em;
+    gap: 8px;
+  }
+  .forge-sigil {
+    width: 24px;
+    height: 29px;
+  }
+  main.forge-home .import-panel {
+    width: 100%;
+    padding-bottom: 20px;
+  }
+  .forge-home .import-layout {
+    padding-top: 36px;
+  }
+  .forge-home::before {
+    height: 340px;
+    background-position: 62% 0;
+    background-image:
+      linear-gradient(to top, #101112 0%, #101112d9 28%, transparent 75%),
+      linear-gradient(to right, #101112 0%, #101112c2 33%, #10111222 72%),
+      url('/armory.webp');
+  }
+  main.forge-home .import-panel .forge-intro h1 {
+    font-size: clamp(38px, 7vw, 50px);
+    margin: 14px 0;
+  }
+  .forge-home .url-row .gold {
+    font-size: 15px;
+  }
+  .forge-quick .quick-filter h1 {
+    margin-top: 5px;
+  }
+  .forge-quick .quick-sample h2 select {
+    min-height: 40px;
+    font-size: 15px;
+  }
+  .forge-quick .quick-kicker > span {
+    font-size: 11px;
+  }
+  .forge-quick .quick-filter .quick-actions button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 550px) {
+  main > header {
+    gap: 2px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 10px 18px 0;
+  }
+  main > header nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  main.forge-quick .workspace {
+    padding: 10px 16px 26px;
+  }
+  .forge-home::before {
+    top: 82px;
+    height: 260px;
+    background-position: 71% top;
+  }
+  .forge-home .import-layout,
+  main.forge-home .workspace .site-footer {
+    width: calc(100% - 36px);
+  }
+  .forge-home .import-layout {
+    padding-top: 26px;
+  }
+  main.forge-home .import-panel .forge-intro h1 {
+    font-size: clamp(34px, 8.8vw, 43px);
+    line-height: 1.05;
+    margin-bottom: 40px;
+  }
+  main.forge-home .url-row {
+    display: grid;
+    grid-template-columns: min-content minmax(0, 1fr);
+    gap: 6px 10px;
+    padding: 6px;
+  }
+  .forge-home .url-row > svg {
+    margin-left: 10px;
+  }
+  main.forge-home .url-row .gold {
+    width: 100%;
+    grid-column: 1/-1;
+  }
+  .forge-home .import-panel .providers {
+    font-size: 13px;
+    gap: 4px 12px;
+  }
+
+  .forge-quick .quick-kicker {
+    flex-wrap: wrap;
+  }
+  .result .import-path {
+    padding: 12px;
+  }
+}
+
+main.forge-quick {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 66px,
+      #10111299 120px,
+      #101112 360px
+    ),
+    linear-gradient(
+      to right,
+      #101112 4%,
+      #101112da 48%,
+      #1011126b 78%,
+      #101112ba
+    ),
+    url('/armory.webp') center 32% / cover no-repeat;
+  background-size:
+    auto,
+    auto,
+    max(1240px, 100vw) auto;
+  background-position:
+    center,
+    center,
+    center 15%;
+  min-height: 100vh;
+}
+.forge-quick .quick-kicker button {
+  background: #151515b3;
+  border: 1px solid #514534;
+  padding: 7px 12px;
+  border-radius: 5px;
+}
+.forge-quick .quick-heading h1 {
+  margin-bottom: 14px;
+}
+.forge-quick .quick-choices {
+  margin-top: 8px;
+}
+.forge-quick .guide-goals h2,
+.forge-quick .quick-sample h2 {
+  margin-bottom: 7px;
+}
+.forge-quick .quick-filter .quick-examples {
+  margin: 6px 0 13px;
+}
+.forge-quick .quick-examples .guide-goals .goal-row {
+  grid-template-columns: 50px minmax(0, 1fr) auto;
+  min-height: 72px;
+  padding: 9px 12px;
+  gap: 10px;
+  background: linear-gradient(110deg, #251f16, #1c1914);
+  border: 1px solid #493a28;
+  margin-bottom: 5px;
+}
+.forge-quick .quick-examples .guide-goals .goal-row small {
+  color: #dbccaf;
+}
+.forge-quick .goal-row small:empty {
+  display: none;
+}
+.forge-quick .goal-row strong {
+  margin: 0 5px 0 0;
+}
+.forge-quick .guide-goals summary {
+  padding-top: 4px;
+}
+.target-icon {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse, #a2753933, transparent 72%);
+}
+.drop-list {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  border: 1px solid #403f3b;
+  border-radius: 6px;
+  background: #151617;
+}
+.drop-list .target-icon {
+  grid-area: 1 / 1 / span 3 / 2;
+  border-right: 1px solid #353633;
+  align-content: center;
+}
+.forge-quick .quick-filter .drop-list .quick-drop {
+  min-width: 0;
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 8px;
+  padding: 9px 13px;
+  min-height: 49px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 1.42;
+  font-size: 14px;
+}
+.forge-quick .quick-filter .drop-list .quick-drop + .quick-drop {
+  border-top: 1px solid #383937;
+}
+.forge-quick .drop-list .quick-drop > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.forge-quick .quick-filter .drop-list .quick-drop strong {
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.copy-scope {
+  font-size: 13px;
+  color: #c8c4b9;
+  grid-column: 1/-1;
+  text-align: left;
+}
+@media (min-width: 821px) {
+  .forge-quick .quick-actions:has(.copy-scope) {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+  }
+  .copy-scope {
+    grid-column: 1;
+  }
+}
+@media (max-width: 820px) {
+  .forge-quick .quick-sample h2 {
+    justify-content: space-between;
+  }
+  .forge-quick .quick-sample h2 select {
+    height: 40px;
+    max-width: 62%;
+  }
+  .forge-quick .quick-filter .quick-actions {
+    gap: 6px 8px;
+  }
+  .forge-quick .quick-filter .quick-actions .copy-scope {
+    overflow-wrap: anywhere;
+  }
+  .forge-quick .quick-heading {
+    margin-bottom: 12px;
+  }
+}
+@media (max-width: 550px) {
+  .forge-quick .quick-examples .guide-goals .goal-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 2px 10px;
+    padding: 10px;
+  }
+  .forge-quick .goal-row .target-icon {
+    grid-row: 1/span 2;
+  }
+  .forge-quick .quick-examples .guide-goals .goal-row small {
+    grid-column: 2;
+  }
+  .forge-quick .quick-examples .quick-sample h2 select {
+    width: auto;
+    max-width: 52%;
+  }
+  .drop-list {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+  .drop-list .target-icon {
+    align-items: start;
+    align-content: start;
+    padding-top: 14px;
+  }
+  .forge-quick .quick-filter .drop-list .quick-drop {
+    align-items: start;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 12px;
+  }
+  .forge-quick .quick-filter .drop-list .quick-drop > span {
+    grid-column: auto;
+  }
+  .forge-quick .quick-filter .drop-list .quick-drop strong svg {
+    display: block;
+  }
+  .forge-quick .quick-kicker button {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .forge-quick .quick-filter h1 {
+    font-size: 29px;
+  }
+}
+@media (max-width: 365px) {
+  .forge-home::before {
+    background-position: 68% 0;
+  }
+  .forge-home .import-panel .providers {
+    gap: 4px 10px;
+  }
+  .forge-quick .quick-sample h2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .forge-quick .quick-examples .quick-sample h2 select {
+    width: 100%;
+    max-width: none;
+  }
+}
+@media (max-height: 800px) and (min-width: 821px) {
+  main.forge-quick .workspace {
+    padding-top: 10px;
+  }
+  .forge-quick .quick-heading h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+  .forge-quick .season-start {
+    margin-bottom: 10px;
+  }
+  .forge-quick .quick-filter .quick-tuning {
+    margin-block: 0;
+  }
+  .forge-quick .quick-filter .quick-choices {
+    margin-top: 0;
+  }
+  .forge-quick .pickup-key {
+    margin-bottom: 7px;
+  }
+}
+.forge-quick .drop-list .target-icon small {
+  letter-spacing: normal;
+  text-wrap: balance;
+  color: #c7bda9;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  padding-inline: 4px;
+  max-width: 100%;
+}
+@media (min-width: 821px) and (max-height: 820px) {
+  .forge-quick .quick-filter .quick-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    background: #101112;
+    padding: 8px 0;
+    border-top: 1px solid #393833;
+  }
+  html:has(.forge-quick) {
+    scroll-padding-bottom: 100px;
+  }
+}

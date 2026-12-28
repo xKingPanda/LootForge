@@ -6,7 +6,7 @@ import { affixes, applyStage, newBuild, setSlotStage } from '../data/index';
 import { decode, validatedCode } from '../filter/codec';
 import { compile } from '../filter/compiler';
 import { outcome } from '../filter/export-check';
-import { firstFilter } from '../filter/first-filter';
+import { firstFilter, slotExamples } from '../filter/first-filter';
 import { partialHighlights } from '../filter/partial';
 import { targetSample } from '../filter/sample';
 import { stageResets } from '../filter/stage-changes';
@@ -74,6 +74,37 @@ void test('first filter shows the pinned threshold using the same decoded rules 
   assert.deepEqual(example.miss.result, outcome(rules, miss));
   assert.equal(example.hit.result.appearance, 'Highlighted');
   assert.equal(example.miss.result.appearance, 'Show normally');
+});
+
+void test('slot comparisons use the actual decoded first match without editing the filter', () => {
+  const b = rings();
+  const ring = slot(b, 'Ring 1');
+  const before = structuredClone(b);
+  const initial = ready(b);
+  const [sample] = slotExamples(initial);
+  assert.equal(sample.slot, 'Ring 1');
+  assert.equal(sample.hit.cue, 'Possible');
+  assert.ok(sample.stronger);
+  assert.equal(sample.stronger.cue, 'Strong');
+  const rules = decode(initial.plan.code).rules;
+  assert.deepEqual(
+    sample.stronger.result,
+    outcome(rules, { ...targetSample(ring), greater: [] }),
+  );
+  assert.equal(sample.miss.result.appearance, 'Show normally');
+  assert.equal(
+    slotExamples(ready({ ...b, unmatched: 'dim' }))[0].miss.result.appearance,
+    'Dimmed',
+  );
+  assert.deepEqual(b, before);
+  assert.equal(
+    slotExamples(ready({ ...b, highlighting: { style: 'classic' } }))[0]
+      .stronger,
+    undefined,
+  );
+  const strict = slotExamples(ready(applyStage(b, 'gaps')))[0];
+  assert.equal(strict.hit.cue, 'Strong');
+  assert.equal(strict.stronger, undefined);
 });
 
 void test('partial plans distinguish skipped targets, absent gear and ready talismans', () => {

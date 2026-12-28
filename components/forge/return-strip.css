@@ -1,0 +1,130 @@
+.upgrade-bar.return-strip {
+  --status-ink: #a2dfcc;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 14px 0;
+  padding: 12px 15px;
+  background: #191d1c;
+  border-color: #35443e;
+  border-radius: 7px;
+  line-height: 1.45;
+}
+
+.upgrade-bar.return-strip[data-attention='true'] {
+  --status-ink: #ffd392;
+  background: #211e1a;
+  border-color: #5a4a33;
+}
+
+.upgrade-bar .return-status {
+  min-width: 0;
+  flex: 1 1 226px;
+  font-size: 14px;
+  color: #d4d1c9;
+}
+
+.return-strip .return-status strong {
+  color: var(--status-ink);
+  gap: 7px;
+  line-height: 1.4;
+}
+
+.return-strip .return-status p {
+  margin: 3px 0 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.return-strip svg {
+  flex: none;
+}
+
+.return-strip .return-status summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 32px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 0;
+  color: #e0d6c5;
+  list-style: none;
+}
+
+.return-strip summary::-webkit-details-marker {
+  display: none;
+}
+
+.return-strip summary:hover,
+.return-strip .return-status summary svg {
+  color: #efcc91;
+}
+
+.return-strip details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.return-status ul {
+  padding: 0;
+  margin: 7px 0 0;
+  list-style: none;
+}
+
+.return-status li {
+  display: flex;
+  align-items: center;
+  gap: 5px 8px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+  border-top: 1px solid #3f403c;
+}
+
+.return-status li svg,
+.return-status li small {
+  color: #e7c78e;
+}
+
+.return-strip .return-actions {
+  display: flex;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.return-strip .return-actions button:not(:last-child) {
+  background: none;
+  color: #d7d3cb;
+  border-color: transparent;
+  padding-inline: 8px;
+}
+
+.return-strip .return-actions button:not(:last-child):hover {
+  color: #f6deb2;
+  background: #fff1cf0c;
+}
+
+.return-strip:has(details[open]) .return-status {
+  flex-basis: 100%;
+}
+
+@media (max-width: 640px) {
+  .upgrade-bar.return-strip {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .return-strip .return-actions {
+    flex: 1 1 100%;
+  }
+
+  .return-strip .return-actions button:last-child {
+    flex-basis: 100%;
+    min-height: 44px;
+  }
+
+  .return-strip .return-status summary {
+    min-height: 40px;
+  }
+}

@@ -165,6 +165,7 @@ const files = new Map(
     ['/app.js', ['app.js', 'text/javascript']],
     ['/app.css', ['app.css', 'text/css']],
     ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+    ['/armory.webp', ['armory.webp', 'image/webp']],
   ].map(([path, [name, type]]) => [
     path,
     { type, body: readFileSync(join(import.meta.dirname, name)) },
