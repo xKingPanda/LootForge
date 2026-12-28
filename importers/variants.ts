@@ -1,5 +1,5 @@
 import type { Build } from '../types/index';
-import { localProfile } from '../filter/shared-gear';
+import { localProfile, shareGear } from '../filter/shared-gear';
 import { parseImport } from './index';
 export function variantSnapshot(build: Build): Build {
   const { variants: _variants, ...snapshot } = build;
@@ -58,4 +58,33 @@ export function switchVariant(build: Build, id: string): Build {
     ...variantSnapshot(target.build),
     variants: { activeId: id, entries },
   };
+}
+
+export function savedVariant(build: Build, id: string, saved: Build[]) {
+  const target = build.variants?.entries.find((v) => v.id === id)?.build;
+  return (
+    target &&
+    saved.find(
+      (s) =>
+        s.id === target.id &&
+        s.variants?.activeId === id &&
+        s.variants.entries.some(
+          (v) => v.id === build.variants?.activeId && v.build?.id === build.id,
+        ),
+    )
+  );
+}
+
+export function resumeProfile(build: Build, saved: Build[]) {
+  const local = localProfile(build);
+  const variants = local.variants;
+  if (!variants) return local;
+  const entries = variants.entries.map((entry) => {
+    if (entry.id === variants.activeId) return entry;
+    const peer = savedVariant(local, entry.id, saved);
+    return peer
+      ? { ...entry, build: variantSnapshot(localProfile(peer)) }
+      : entry;
+  });
+  return shareGear({ ...local, variants: { ...variants, entries } });
 }

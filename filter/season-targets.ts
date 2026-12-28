@@ -74,13 +74,12 @@ export function targetsFor(build: Build) {
     if (item.slot === 'Seal' && !hasSealRequirements(item)) continue;
     const canUpdate = goalOptions(build, item).length > 0;
     const add = (target: Item, name: string, isBase: boolean) => {
-      // A stricter "either" filter records no specific quality as found.
       const obtainedRarity =
-        isBase &&
-        base &&
-        item.obtained &&
-        (item.rarity === 16 || item.rarity === 32)
-          ? item.rarity
+        isBase && base && item.obtained
+          ? item.rarity === 48
+            ? (build.variants?.shared?.find((s) => s.slot === item.slot)
+                ?.rarity ?? 0)
+            : item.rarity
           : 0;
       const improving =
         isBase &&
@@ -159,7 +158,12 @@ export function matchingFinds(
   for (const entry of variants.entries) {
     if (entry.id === destinationId) continue;
     const source = entry.id === variants.activeId ? build : entry.build;
-    if (!source || !compatible(build, source)) continue;
+    if (
+      !source ||
+      !compatible(build, source) ||
+      !source.equipment.some((s) => s.obtained)
+    )
+      continue;
     const finds = targetsFor(source).targets.filter((t) => t.obtainedRarity);
     if (!finds.length) continue;
     const used = new Set<SeasonTarget>();

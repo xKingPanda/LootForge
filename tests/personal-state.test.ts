@@ -8,7 +8,11 @@ import { seasonTargets } from '../filter/season-targets';
 import { seasonStart, suggestSeasonStart } from '../filter/season-start';
 import { planUpgrades } from '../filter/upgrade-plan';
 import { refreshBuild } from '../importers/refresh';
-import { importWithVariants, switchVariant } from '../importers/variants';
+import {
+  importWithVariants,
+  resumeProfile,
+  switchVariant,
+} from '../importers/variants';
 import { parseConfig } from '../storage/index';
 import { lastUpgrade, saveLastUpgrade } from '../storage/last-upgrade';
 import {
@@ -156,6 +160,20 @@ void test('a shared Unique credits an either-quality target without tightening i
   assert.equal(code(projected), code(target));
   assert.equal(slot(localProfile(projected)).obtained, undefined);
 });
+void test('a saved profile uses the latest finds from its own build only', () => {
+  const first = starter();
+  const end = visit(first, 'Endgame');
+  const earned = update(first, { Boots: 'mythic' }).next;
+  const sibling = resumeProfile(end, [earned]);
+  assert.equal(slot(sibling).obtained, true);
+  assert.equal(
+    slot(resumeProfile(reload(sibling), [first])).obtained,
+    undefined,
+  );
+  const separate = visit(starter(), 'Endgame');
+  assert.equal(slot(resumeProfile(separate, [earned])).obtained, undefined);
+});
+
 const goals: SlotGoals = {
   Boots: 'found',
   Gloves: 'final',
