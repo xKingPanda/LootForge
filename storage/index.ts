@@ -8,6 +8,7 @@ import {
   classes,
   slotsFor,
   stages,
+  validSlotStage,
 } from '../data/index';
 export function parseConfig(raw: string): Build {
   if (raw.length > 1000000) throw Error('Build configuration is too large.');
@@ -101,6 +102,7 @@ export function parseConfig(raw: string): Build {
     if (
       !s ||
       typeof s.slot !== 'string' ||
+      !validSlotStage(b, s) ||
       (s.baseSelected !== undefined && typeof s.baseSelected !== 'boolean') ||
       (s.setId !== undefined && !Number.isInteger(s.setId)) ||
       !Number.isInteger(s.rarity) ||

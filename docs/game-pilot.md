@@ -1,4 +1,6 @@
-# In-game acceptance for 0.7.0-rc.1
+# In-game acceptance for Windows candidates
+
+The game rejected its own export on Windows build 3.3.1.74542 in the [previous control](https://github.com/xKingPanda/LootForge/issues/1#issuecomment-8113706838). Repeat that control after a client update before trying generated codes.
 
 Open **Game pilot.html** in the extracted Windows package. Alternatively run `node scripts/game-pilot.mjs ../Pilot` after installing dependencies. No app server is needed. All codes are synthetic fixtures generated with the candidate codec. The report stays on this page until you copy it. Record the game build in the form.
 

@@ -76,7 +76,7 @@ function examples(slot: Equipment, typeId: number) {
   return samples;
 }
 
-function outcome(rules: Rule[], drop: Drop) {
+export function outcome(rules: Rule[], drop: Drop) {
   const result = previewDrop(rules, drop);
   const appearance =
     result.rule?.visibility === 2 && result.rule.color === 0xff777777
@@ -84,6 +84,7 @@ function outcome(rules: Rule[], drop: Drop) {
       : result.appearance;
   return {
     appearance,
+    color: result.rule?.color,
     first: result.rule
       ? '#' + (result.index + 1) + ' · ' + result.rule.name
       : 'No matching rule',
@@ -111,6 +112,59 @@ export function exportSamples(build: Build, code: string) {
   );
 }
 
+export function comparisonSamples(slot: Equipment, typeId: number) {
+  // A lost keep-visible exception should show an ordinary miss first.
+  const candidates = examples(slot, typeId).sort(
+    (a, b) => a.drop.affixes.length - b.drop.affixes.length,
+  );
+  if (hasTarget(slot) && !/Charm|Seal/.test(slot.slot)) {
+    const target = targetSample(slot);
+    // Probe alternatives beyond the leading stats. A guide can replace a
+    // secondary affix while the first threshold sample still passes.
+    const count = Math.max(slot.minimum, 1);
+    if (target.affixes.length >= count) {
+      const leading = target.affixes.slice(0, count - 1);
+      for (const stat of slot.affixes) {
+        if (stat.mode === 'ignored' || leading.includes(stat.id)) continue;
+        const affixes = [...leading, stat.id];
+        candidates.push({
+          label: listedStats(count) + ' · no GA',
+          drop: { ...target, typeId, affixes, greater: [] },
+        });
+      }
+    }
+    // A perfect all-GA target would mask a change from one GA to two.
+    if (target.ancestral && target.greater.length > 1) {
+      candidates.push({
+        label: 'Ancestral · 1 GA',
+        drop: { ...target, typeId, greater: target.greater.slice(0, 1) },
+      });
+    }
+    for (const rarity of [8, 4]) {
+      for (let n = target.affixes.length; n >= 0; n--) {
+        candidates.push({
+          label:
+            (rarity === 8 ? 'Legendary' : 'Rare') +
+            ' · ' +
+            listedStats(n) +
+            ' · no GA' +
+            (target.ancestral ? ' · Ancestral' : ''),
+          drop: {
+            ...target,
+            typeId,
+            rarity,
+            uniqueId: undefined,
+            setId: undefined,
+            affixes: target.affixes.slice(0, n),
+            greater: [],
+          },
+        });
+      }
+    }
+  }
+  return candidates;
+}
+
 export type Change = {
   slot: string;
   example: string;
@@ -131,34 +185,7 @@ export function newlyHidden(before: Build, after: Build): Change[] | null {
     const changes: Change[] = [];
     for (const slot of sampleSlots(before)) {
       for (const typeId of slot.typeIds) {
-        // A lost keep-visible exception should show an ordinary miss first.
-        const candidates = examples(slot, typeId).sort(
-          (a, b) => a.drop.affixes.length - b.drop.affixes.length,
-        );
-        if (hasTarget(slot) && !/Charm|Seal/.test(slot.slot)) {
-          const target = targetSample(slot);
-          for (const rarity of [8, 4]) {
-            for (let n = target.affixes.length; n >= 0; n--) {
-              candidates.push({
-                label:
-                  (rarity === 8 ? 'Legendary' : 'Rare') +
-                  ' · ' +
-                  listedStats(n) +
-                  ' · no GA' +
-                  (target.ancestral ? ' · Ancestral' : ''),
-                drop: {
-                  ...target,
-                  typeId,
-                  rarity,
-                  uniqueId: undefined,
-                  setId: undefined,
-                  affixes: target.affixes.slice(0, n),
-                  greater: [],
-                },
-              });
-            }
-          }
-        }
+        const candidates = comparisonSamples(slot, typeId);
         for (const { label, drop } of candidates) {
           const current = outcome(right, drop);
           if (current.appearance !== 'Hidden') continue;

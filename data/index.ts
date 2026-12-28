@@ -458,7 +458,7 @@ export function stageTarget(s: Equipment, id: string): Equipment {
   const stage = stages.find((x) => x.id === id);
   if (!stage) throw Error('Choose a valid progression stage.');
   const special = /Charm|Seal/.test(s.slot);
-  const { behavior: _behavior, ...slot } = s;
+  const { behavior: _behavior, stageOverride: _override, ...slot } = s;
   const affixes = slot.affixes.map((a) =>
     a.mode === 'ignored' ? a : { ...a, mode: 'preferred' as const },
   );
@@ -480,6 +480,48 @@ export function stageTarget(s: Equipment, id: string): Equipment {
   };
 }
 
+export function validSlotStage(build: Build, slot: Equipment) {
+  return (
+    slot.stageOverride === undefined ||
+    (!!build.stage &&
+      !/Charm|Seal/.test(slot.slot) &&
+      stages.some((stage) => stage.id === slot.stageOverride))
+  );
+}
+
+function stagedSlot(
+  slot: Equipment,
+  global: string,
+  override?: string,
+): Equipment {
+  const target = stageTarget(slot, override ?? global);
+  if (override) target.stageOverride = override;
+  if (slot.behavior === 'highlight') target.behavior = 'highlight';
+  return target;
+}
+
+export function setSlotStage(
+  build: Build,
+  slot: string,
+  stage?: string,
+): Build {
+  const current = build.equipment.find((s) => s.slot === slot);
+  const global = build.stage;
+  if (
+    !global ||
+    !current?.enabled ||
+    !hasTarget(current) ||
+    /Charm|Seal/.test(slot)
+  )
+    throw Error('Choose an active gear target and a build stage first.');
+  return {
+    ...build,
+    equipment: build.equipment.map((s) =>
+      s === current ? stagedSlot(s, global, stage) : s,
+    ),
+  };
+}
+
 export function applyStage(
   b: Build,
   id: string,
@@ -497,14 +539,9 @@ export function applyStage(
     protectCodex: true,
     hideLowRarity: false,
     categories: {},
-    equipment: b.equipment.map((s) => {
-      const target = stageTarget(s, id);
-      // A stage changes match thresholds within this variant. Keep explicit
-      // visibility choices, but never carry a legacy "only" rule into a stage.
-      if (!resetExceptions && s.behavior === 'highlight')
-        target.behavior = 'highlight';
-      return target;
-    }),
+    equipment: b.equipment.map((s) =>
+      resetExceptions ? stageTarget(s, id) : stagedSlot(s, id, s.stageOverride),
+    ),
   };
 }
 
@@ -523,7 +560,7 @@ export function preset(b: Build, p: string): Build {
     protectCodex: true,
     protectGA: p === 'Loose' || p === 'Upgrade Hunting',
     hideLowRarity: p !== 'Loose',
-    equipment: b.equipment.map((s) => ({
+    equipment: b.equipment.map(({ stageOverride: _override, ...s }) => ({
       ...s,
       rarity:
         s.slot === 'Seal' && !s.specificIds.length

@@ -4,7 +4,8 @@ import type { Build, Equipment } from '../types/index';
 export function requiresStarredGA(build: Build, slot: Equipment) {
   return (
     slot.behavior === 'only' ||
-    (build.stage === 'final' && !/Charm|Seal/.test(slot.slot)) ||
+    ((slot.stageOverride ?? build.stage) === 'final' &&
+      !/Charm|Seal/.test(slot.slot)) ||
     build.preset === 'Best-in-Slot' ||
     (build.preset === 'Endgame' &&
       !!slot.minGreater &&

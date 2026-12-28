@@ -6,7 +6,7 @@ Turn a public Diablo IV build link into a loot filter. Choose how far your gear 
 
 ![The link importer with options for saved HTML and manual builds](docs/import.png)
 
-## Windows preview · 0.7.0-rc.1
+## Windows preview · 0.8.0-rc.1
 
 Download **LootForge-Windows-x64** from the artifacts of a successful [Checks run](https://github.com/xKingPanda/LootForge/actions/workflows/checks.yml). Sign in to GitHub to download artifacts. Extract the whole ZIP and double-click **Start Loot Forge.cmd**. Keep the terminal open while you play. Press Enter there to stop the app.
 
@@ -20,7 +20,7 @@ Check the source season. A live link can still point to last season’s gear. Th
 
 ## Test this candidate
 
-Start with **Game pilot.html** in the extracted ZIP. It works offline. Follow the [client test plan](docs/game-pilot.md) and record the game patch. Hide remains experimental. [Changes](CHANGELOG.md)
+To try progression, open an example and choose **Gear plan**. For in-game testing after the client issue is fixed, open **Game pilot.html** in the extracted ZIP. It works offline. Follow the [client test plan](docs/game-pilot.md) and record the game patch. Hide remains experimental. [Changes](CHANGELOG.md)
 
 ## Create your first filter
 
@@ -44,9 +44,17 @@ Start with **Game pilot.html** in the extracted ZIP. It works offline. Follow th
 
 Short lists use the available stat count. Charms and Seals skip the stage's Ancestral and Greater Affix requirements. Stages cannot inspect your inventory or check individual roll values.
 
-Still missing a ring? Pick the ring and choose **Highlight & keep others** under Loot behavior. This keeps other rings visible because the game uses the same item type for both ring slots. Adjust individual slots after choosing a stage. Changing stage reapplies match requirements and retains explicit **Highlight & keep others** choices in this variant. Use **Reset exceptions** under Gear stage to remove these choices.
+Still missing a ring? Pick the ring and choose **Highlight & keep others** under **Advanced item rules**. This keeps other rings visible because the game uses the same item type for both ring slots. Adjust individual slots after choosing a stage. Changing stage reapplies match requirements and retains explicit **Highlight & keep others** choices in this variant. Use **Reset exceptions** under Gear stage to remove these choices.
 
 **Show** leaves other drops visible. **Dim** uses a gray label. **Hide** requires confirmation. All six stages keep Uniques, Mythics, Greater Affixes and Codex upgrades visible. Older saved presets retain their original behavior until you select a stage.
+
+## Progress one item at a time
+
+Open **Gear plan** and pick a slot. If it has no target, choose an item or stat first. Set **Item stage** to keep that slot independent. For example, keep boots at Season start while changing your build to Final rolls. Choose **Follow build** to remove the override. Charms and Seals keep their existing rules.
+
+**Compare last change** shows target edits and examples evaluated against both exports. A partial filter names skipped slots. A blocked export cannot predict drop behavior. These simulations do not inspect your inventory.
+
+On a linked build, choose **Refresh guide** to bypass the local copy. Review the changes and any settings that need attention. Cancel leaves the current build intact. **Apply update** saves a separate copy of the previous build in **Saved builds**. See [character progression](docs/progression.md).
 
 ## Reading a planner
 

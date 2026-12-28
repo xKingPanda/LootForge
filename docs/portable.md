@@ -1,6 +1,8 @@
 # Loot Forge for Windows x64
 
-For the client test, open **Game pilot.html** directly after extracting. No server or guide is required.
+Open **Gear plan** to choose a slot and set its **Item stage**. Use **Refresh guide** on a linked build to review changes. Applying an update saves a separate copy in Saved builds. Choose **Compare last change** to inspect the simulated effects.
+
+The previously tested Diablo IV build 3.3.1.74542 rejected its own exported code. Keep your usual filter. After a game update, repeat the native control in **Game pilot.html** before trying generated codes. The pilot runs offline.
 
 1. Extract the entire ZIP to a folder. Leave the runtime folder beside Start Loot Forge.cmd.
 2. Double-click Start Loot Forge.cmd. If the browser stays closed, open http://127.0.0.1:41739 in your browser.

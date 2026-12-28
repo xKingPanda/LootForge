@@ -43,6 +43,8 @@ import {
   talismanSets,
   hasTarget,
   preset,
+  setSlotStage,
+  stages,
 } from '@/data/index';
 import { score, relevantMatches } from './search';
 import type { Build, Equipment } from '@/types/index';
@@ -238,11 +240,20 @@ export function Armory({
           (problem ? ' invalid-slot' : '')
         }
         data-slot-name={slot.slot}
-        title={filled ? equippedName : slot.slot}
+        title={
+          slot.stageOverride
+            ? equippedName +
+              ' · ' +
+              stages.find((stage) => stage.id === slot.stageOverride)?.label
+            : filled
+              ? equippedName
+              : slot.slot
+        }
         aria-label={
           'Edit ' +
           slot.slot +
           (filled ? ', ' + equippedName : ', empty') +
+          (slot.stageOverride ? ', independent stage' : '') +
           (problem ? ', needs review' : '')
         }
         aria-pressed={s.slot === slot.slot}
@@ -469,6 +480,44 @@ export function Armory({
                 </p>
               </div>
             </div>
+          )}
+          {build.stage && occupied && s.enabled && current === gear && (
+            <label className="slot-stage">
+              Item stage
+              <select
+                aria-label={s.slot + ' stage'}
+                value={s.stageOverride ?? ''}
+                onChange={(e) =>
+                  onChange(
+                    setSlotStage(build, s.slot, e.target.value || undefined),
+                  )
+                }
+              >
+                <option value="">Follow build · {build.preset}</option>
+                {stages.map((stage) => (
+                  <option key={stage.id} value={stage.id}>
+                    {stage.label}
+                  </option>
+                ))}
+              </select>
+              <small aria-live="polite">
+                {[
+                  s.stageOverride ? 'Independent' : '',
+                  s.ancestral ? 'Ancestral only' : '',
+                  s.minimum
+                    ? s.minimum + (s.minimum === 1 ? ' match' : ' matches')
+                    : 'No minimum matches',
+                  s.minGreater
+                    ? s.minGreater + (s.minGreater === 1 ? ' GA' : ' GAs')
+                    : '',
+                  requiresStarredGA(build, s) && active.some((a) => a.greater)
+                    ? 'Starred stats must be Greater'
+                    : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </small>
+            </label>
           )}
           <div className="unified-search">
             <Search size={17} />
@@ -709,7 +758,7 @@ export function Armory({
               <details className="slot-advanced">
                 <summary>Advanced item rules</summary>
                 <p className="fine">
-                  Your gear stage sets these rules automatically. Change them
+                  Your item stage sets these rules automatically. Change them
                   only if this item needs different requirements.
                 </p>
                 <TargetBehavior build={build} slot={s} onChange={edit} />

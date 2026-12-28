@@ -8,6 +8,9 @@ import {
 } from '@/importers/recent-guide';
 import { browserBuildKey } from '@/importers/guide-link';
 import { companionReady, readGuide } from '@/importers/browser-guide';
+import { GearPlan } from '@/components/forge/gear-plan';
+import { Comparison } from '@/components/forge/comparison';
+import { refreshBuild } from '@/importers/refresh';
 import { BuildCheck } from '@/components/forge/build-check';
 import { ReleaseLabel } from '@/components/forge/release-label';
 import { BehaviorBadge } from '@/components/forge/behavior-badge';
@@ -233,11 +236,12 @@ function BuildTitle({
   );
 }
 const options = (xs: string[]) => xs.map((x) => ({ value: x, label: x }));
+type HistoryEntry = { build: Build; baseline: Build | null };
 export default function Home() {
   const [build, setBuild] = useState<Build | null>(null),
     [baseline, setBaseline] = useState<Build | null>(null),
-    [past, setPast] = useState<Build[]>([]),
-    [future, setFuture] = useState<Build[]>([]),
+    [past, setPast] = useState<HistoryEntry[]>([]),
+    [future, setFuture] = useState<HistoryEntry[]>([]),
     [saved, setSaved] = useState<Build[]>([]),
     [view, setView] = useState('editor'),
     [mode, setMode] = useState('manual'),
@@ -250,6 +254,7 @@ export default function Home() {
       label: string;
       body: React.ReactNode;
       action: () => void;
+      comparison?: { before: Build; after: Build };
     } | null>(null),
     [result, setResult] = useState<{
       code: string;
@@ -293,6 +298,10 @@ export default function Home() {
     }
   }
   const importRequest = useRef(0);
+  const latest = useRef({ build, view, mode, storageConflict });
+  useEffect(() => {
+    latest.current = { build, view, mode, storageConflict };
+  }, [build, view, mode, storageConflict]);
   const companionAbort = useRef<AbortController | null>(null);
   const [guideTicket, setGuideTicket] = useState('');
   const [canShowGuide, setCanShowGuide] = useState(false);
@@ -442,7 +451,7 @@ export default function Home() {
   }, []);
   const edit = (next: Build) => {
     if (!build) return;
-    setPast((p) => [...p.slice(-79), build]);
+    setPast((p) => [...p.slice(-79), { build, baseline }]);
     setFuture([]);
     setBuild(
       next.stage && next.unmatched === 'hide' && !hasGearTarget(next)
@@ -454,18 +463,23 @@ export default function Home() {
   };
   const undo = useCallback(() => {
     if (!build || !past.length) return;
-    setFuture((f) => [build, ...f]);
-    setBuild(past.at(-1)!);
+    setFuture((f) => [{ build, baseline }, ...f]);
+    const previous = past.at(-1)!;
+    setBuild(previous.build);
+    setBaseline(previous.baseline);
+    setUrl(previous.build.source || '');
     setPast((p) => p.slice(0, -1));
     setResult(null);
-  }, [build, past]);
+  }, [build, baseline, past]);
   const redo = useCallback(() => {
     if (!build || !future.length) return;
-    setPast((p) => [...p, build]);
-    setBuild(future[0]);
+    setPast((p) => [...p, { build, baseline }]);
+    setBuild(future[0].build);
+    setBaseline(future[0].baseline);
+    setUrl(future[0].build.source || '');
     setFuture((f) => f.slice(1));
     setResult(null);
-  }, [build, future]);
+  }, [build, baseline, future]);
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
       if (
@@ -639,6 +653,7 @@ export default function Home() {
     sourceUrl = url,
     archive = false,
     storeCopy = false,
+    updating = false,
   ) => {
     const r = importWithVariants(data, sourceUrl, variant);
     if (archive) {
@@ -654,6 +669,87 @@ export default function Home() {
               ? ' · ' + item.season
               : '');
         }
+    }
+    if (updating) {
+      const unchanged = () =>
+        latest.current.build === build &&
+        latest.current.mode === mode &&
+        latest.current.view === view &&
+        !latest.current.storageConflict;
+      if (!unchanged())
+        throw Error(
+          'This build changed during refresh. Try again from the current version.',
+        );
+      const { build: next, notes } = refreshBuild(
+        build,
+        r.build,
+        baseline ?? undefined,
+      );
+      const checked = parseConfig(JSON.stringify(next));
+      if (compiled.errors.length === 0 && compile(checked).errors.length)
+        notes.unshift(
+          'This update blocks full export. Review the flagged slots before copying.',
+        );
+      setConfirm({
+        title: 'Review guide update',
+        label: 'Apply update',
+        comparison: { before: build, after: checked },
+        body: (
+          <>
+            <span>
+              The current build will be saved separately before applying this
+              update.
+            </span>
+            {notes.map((n, i) => (
+              <span className="refresh-note" key={i}>
+                {n}
+              </span>
+            ))}
+          </>
+        ),
+        action: () => {
+          if (!unchanged()) {
+            setError('This build changed. Refresh again.');
+            return;
+          }
+          const backup = {
+            ...build,
+            id: crypto.randomUUID(),
+            name: 'Before refresh · ' + build.name.slice(0, 180),
+          };
+          try {
+            const originals = JSON.parse(
+              localStorage.getItem('sanctum.baselines') || '{}',
+            );
+            originals[backup.id] = baseline ?? build;
+            localStorage.setItem(
+              'sanctum.baselines',
+              JSON.stringify(originals),
+            );
+          } catch {
+            setError(
+              'Could not back up the original guide. Your build has not changed.',
+            );
+            return;
+          }
+          if (!persist([...saved, backup])) return;
+          edit(checked);
+          setBaseline(applyStage(r.build, 'starter'));
+          setUrl(checked.source || '');
+          setLoadedFile('');
+          setMode('manual');
+          setView('editor');
+          void rememberGuide(sourceUrl, checked.name, data, variant).catch(() =>
+            toast.error(
+              'Your build was updated, but the guide cache could not be saved.',
+            ),
+          );
+          toast.success(
+            'Guide updated. The previous version is in Saved builds.',
+          );
+        },
+      });
+      return;
     }
     const imported = applyStage(r.build, 'starter');
     if ((configured || build.source) && !save())
@@ -680,7 +776,11 @@ export default function Home() {
   const importBuild = async (
     example?: (typeof examples)[number],
     refresh = false,
+    originalUrl = url,
   ) => {
+    const url = originalUrl;
+    const slug = browserBuildKey(url);
+    const updating = refresh && !!build.source && url === build.source;
     const request = ++importRequest.current;
     setError('');
     try {
@@ -738,8 +838,9 @@ export default function Home() {
             url,
             false,
             true,
+            updating,
           );
-          setLoadedFile('');
+          if (!updating) setLoadedFile('');
           return;
         }
         if (request !== importRequest.current) return;
@@ -763,8 +864,9 @@ export default function Home() {
         example ? 'https://' + example.provider.toLowerCase() + '.gg/' : url,
         !!example,
         !example,
+        updating,
       );
-      setLoadedFile('');
+      if (!updating) setLoadedFile('');
     } catch (e) {
       if (request !== importRequest.current) return;
       setError(
@@ -858,6 +960,7 @@ export default function Home() {
         ? 'Remove keep-visible exceptions?'
         : 'Review what could disappear',
       label: reset ? 'Remove exceptions' : 'Apply change',
+      comparison: { before: build, after: next },
       body: (
         <>
           {reset && (
@@ -1345,7 +1448,7 @@ export default function Home() {
                         )}
                       </section>
                     )}
-                    <VariantReview build={build} onChange={edit} />
+                    <VariantReview build={build} onChange={reviewChange} />
                     {build.variants && !configured && (
                       <div className="empty-profile">
                         No gear in this variant.{' '}
@@ -1388,8 +1491,8 @@ export default function Home() {
                         </summary>
                         <fieldset className="stage-picker">
                           <legend>
-                            Stages reset match requirements. Keep-visible
-                            exceptions stay in this variant.
+                            Custom item stages and keep-visible choices stay in
+                            this variant. Other targets follow the build stage.
                           </legend>
                           <div className="stage-row">
                             {stages.map((stage) => (
@@ -1469,6 +1572,7 @@ export default function Home() {
                       )}
                       <button
                         className="import-entry"
+                        disabled={busy}
                         title="Import another build"
                         onClick={() => {
                           setMode('import');
@@ -1485,6 +1589,67 @@ export default function Home() {
                     <div className="build-meta">
                       {build.variants && (
                         <BuildCheck build={build} onSelect={changeVariant} />
+                      )}
+                    </div>
+                    <div className="plan-tools">
+                      {build.stage && <GearPlan build={build} />}
+                      {build.stage &&
+                        build.source?.startsWith('https://') &&
+                        (busy ? (
+                          <span role="status">
+                            Fetching guide…{' '}
+                            {canShowGuide && guideTicket && (
+                              <button
+                                onClick={() =>
+                                  void fetch('/api/show-guide', {
+                                    method: 'POST',
+                                    headers: {
+                                      'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                      ticket: guideTicket,
+                                    }),
+                                  }).catch(() =>
+                                    toast.error(
+                                      'Open Brave from your taskbar.',
+                                    ),
+                                  )
+                                }
+                              >
+                                Show guide
+                              </button>
+                            )}{' '}
+                            <button onClick={cancelImport}>
+                              Cancel refresh
+                            </button>
+                          </span>
+                        ) : (
+                          <button
+                            disabled={storageConflict}
+                            onClick={() =>
+                              void importBuild(undefined, true, build.source)
+                            }
+                          >
+                            Refresh guide
+                          </button>
+                        ))}
+                      {past.length > 0 && (
+                        <button
+                          onClick={() =>
+                            setConfirm({
+                              title: 'Compare last change',
+                              label: 'Done',
+                              body: 'Previous filter → current filter',
+                              comparison: {
+                                before: past.at(-1)!.build,
+                                after: build,
+                              },
+                              action: () => {},
+                            })
+                          }
+                        >
+                          Compare last change
+                        </button>
                       )}
                     </div>
                     {partial && (
@@ -1528,7 +1693,16 @@ export default function Home() {
                     <Armory
                       key={`${build.id}:${build.variants?.activeId || ''}`}
                       build={build}
-                      onChange={edit}
+                      onChange={(next) =>
+                        next.equipment.some(
+                          (s, i) =>
+                            s.stageOverride !==
+                              build.equipment[i]?.stageOverride ||
+                            s.behavior !== build.equipment[i]?.behavior,
+                        )
+                          ? reviewChange(next)
+                          : edit(next)
+                      }
                       errors={compiled.errors}
                     />
                     <div className="editor-utilities">
@@ -2215,13 +2389,18 @@ export default function Home() {
         open={!!confirm}
         onOpenChange={(o) => !o && setConfirm(null)}
       >
-        <AlertDialogContent className="popup">
+        <AlertDialogContent
+          className={confirm?.comparison ? 'popup compare-popup' : 'popup'}
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>{confirm?.title}</AlertDialogTitle>
             <AlertDialogDescription>{confirm?.body}</AlertDialogDescription>
           </AlertDialogHeader>
+          {confirm?.comparison && <Comparison {...confirm.comparison} />}
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            {confirm?.label !== 'Done' && (
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+            )}
             <AlertDialogAction
               data-destructive={
                 confirm?.label === 'Delete build' ||
