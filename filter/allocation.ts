@@ -1,4 +1,5 @@
 import type { Equipment, Rule } from '../types/index';
+import type { Focus } from './equipment-plan';
 import { optimize } from './optimizer';
 import { pickupColors } from './pickup';
 import { rollLimit } from './roll-limit';
@@ -50,7 +51,43 @@ function twoStatRule(rule: Rule, slot: Equipment): Rule | undefined {
   };
 }
 
-export function pickupHighlights(targets: Target[], bonuses?: PickupBonuses) {
+function wantedRolls(
+  rule: Rule,
+  slot: Equipment,
+  focus: Extract<Focus, { kind: 'stats' }>,
+): Rule[] {
+  const { preferred, minimum } = focus;
+  if (!preferred.length) return [];
+  const listed = rule.conditions.find((c) => c.type === 6);
+  if (!listed) return [];
+  const base = rule.conditions.filter((c) => c !== listed);
+  const groups = minimum === 1 ? [preferred] : preferred.map((id) => [id]);
+  return groups.map((ids) => ({
+    ...rule,
+    name: ('Wanted GA - ' + slot.slot).slice(0, 24),
+    color: pickupColors.preferred,
+    conditions: [
+      ...base,
+      { type: 6, ids, greater: ids, value1: 1 },
+      ...(minimum === 1
+        ? []
+        : [
+            {
+              type: 7,
+              ids: listed.ids.filter((id) => !ids.includes(id)),
+              greater: [],
+              value1: minimum - 1,
+            },
+          ]),
+    ],
+  }));
+}
+
+export function pickupHighlights(
+  targets: Target[],
+  bonuses?: PickupBonuses,
+  focus?: ReadonlyMap<string, Focus>,
+) {
   const named: Rule[] = [],
     starred: Rule[] = [];
   const ordinary: { rule: Rule; priority: number; count: number }[] = [];
@@ -67,6 +104,13 @@ export function pickupHighlights(targets: Target[], bonuses?: PickupBonuses) {
     });
   };
   for (const { rule, slot, preferred } of targets) {
+    const goal = focus?.get(slot.slot);
+    if (goal?.kind === 'stats' && bonuses && rule.visibility === 2) {
+      for (const candidate of wantedRolls(rule, slot, goal)) {
+        starred.push(candidate);
+        bonuses.set(candidate, { slot, kind: 'preferred' });
+      }
+    }
     if (rule.visibility !== 2) {
       add(rule, slot);
     } else if (slot.specificIds.length) {
@@ -88,9 +132,13 @@ export function pickupHighlights(targets: Target[], bonuses?: PickupBonuses) {
       }
     }
   }
-  // Exact identities and preferred GAs win first. Honor explicit player
-  // priorities, then resolve shared item types by the stronger match.
-  ordinary.sort((a, b) => b.priority - a.priority || b.count - a.count);
+  // At equal priority, Show on one ring must not swallow a highlight on the other.
+  ordinary.sort(
+    (a, b) =>
+      b.priority - a.priority ||
+      Number(b.rule.visibility === 2) - Number(a.rule.visibility === 2) ||
+      b.count - a.count,
+  );
   return [...named, ...starred, ...ordinary.map((row) => row.rule)];
 }
 

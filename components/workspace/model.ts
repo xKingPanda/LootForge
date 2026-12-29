@@ -1,5 +1,6 @@
-import type { Build, Equipment } from '@/types/index';
-import { canonicalAspectId } from '@/data/aspect-catalog';
+import type { Build } from '@/types/index';
+import { equipmentPlan, type Gear } from '@/filter/equipment-plan';
+export { target, type Gear } from '@/filter/equipment-plan';
 import { importWithVariants } from '@/importers/variants';
 import { browserBuildKey } from '@/importers/guide-link';
 import { companionReady, readGuide } from '@/importers/browser-guide';
@@ -8,12 +9,6 @@ import { parseBuildLink } from '@/importers/paste-link';
 import { compile } from '@/filter/compiler';
 import { validatedExport } from '@/filter/export-check';
 
-export type Gear = {
-  owned: boolean;
-  tier: 'base' | 'ancestral' | 'myth';
-  stats: number[];
-  greater: number[];
-};
 export type Plan = {
   id: string;
   name: string;
@@ -23,16 +18,6 @@ export type Plan = {
 export type Character = { id: string; name: string; plans: Plan[] };
 export type Library = { characters: Character[] };
 export const storageKey = 'loot-forge/equipment/v1';
-export function target(e: Equipment) {
-  return JSON.stringify([
-    e.slot,
-    e.specificIds.length
-      ? [...e.specificIds].sort((a, b) => a - b)
-      : e.aspectId
-        ? canonicalAspectId(e.aspectId)
-        : e.notes?.find((n) => n.startsWith('Aspect:')) || e.typeIds,
-  ]);
-}
 export function blank(): Gear {
   return { owned: false, tier: 'base', stats: [], greater: [] };
 }
@@ -53,9 +38,14 @@ export function toggleStat(g: Gear, id: number, star: boolean): Gear {
   };
 }
 export function exportPlan(plan: Plan) {
-  const { filter, errors } = compile(plan.build);
+  const { build, focus } = equipmentPlan(plan.build, plan.gear);
+  const { filter, errors } = compile(build, { focus });
   if (errors.length) throw Error(errors.join(' '));
-  return validatedExport(plan.build, filter);
+  if (!filter.rules.some((r) => r.enabled && r.visibility === 2))
+    throw Error(
+      'No usable targets in this variant. Choose another variant or guide.',
+    );
+  return validatedExport(build, filter);
 }
 export async function loadPlan(input: string, signal: AbortSignal) {
   const link = parseBuildLink(input);

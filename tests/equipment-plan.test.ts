@@ -94,6 +94,8 @@ void test('named drops use exact identity, higher quality and confirmed ownershi
   const plan = guide(),
     chest = slot(plan, 'Chest Armor'),
     helm = slot(plan, 'Helm');
+  assert.equal(exported(plan)(chest, []), undefined);
+  chest.specificIds = [2549203];
   const first = exported(plan);
   for (const item of [chest, helm]) {
     assert.equal(first(item, []), pickupColors.named);

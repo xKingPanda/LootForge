@@ -50,15 +50,6 @@ function normalize(rule: Rule): Rule {
     ),
   };
 }
-function sameShape(a: Condition, b: Condition) {
-  return (
-    a.type === b.type &&
-    (a.type === 1 || a.value1 === b.value1) &&
-    a.value2 === b.value2 &&
-    a.value3 === b.value3 &&
-    sameIds(a.greater, b.greater)
-  );
-}
 // A prior predicate covers a later one only when every later match necessarily satisfies it.
 function covers(a: Rule, b: Rule) {
   return (
@@ -112,6 +103,24 @@ function disjoint(a: Rule, b: Rule) {
     )
   );
 }
+function unionCondition(a: Condition, b: Condition): Condition | undefined {
+  if (a.type !== b.type || a.value2 !== b.value2 || a.value3 !== b.value3)
+    return;
+  const oneOf =
+    (a.type === 6 || a.type === 7) && a.value1 === 1 && b.value1 === 1;
+  const starred =
+    oneOf && sameIds(a.ids, a.greater) && sameIds(b.ids, b.greater);
+  if (!starred && !sameIds(a.greater, b.greater)) return;
+  if (a.type === 4 && sameIds(a.ids, b.ids))
+    return { ...a, value1: Math.min(a.value1 ?? 0, b.value1 ?? 0) };
+  if (a.type === 1) return { ...a, value1: (a.value1 ?? 0) | (b.value1 ?? 0) };
+  if (a.value1 !== b.value1) return;
+  // Merge one-of lists only when all choices use the same star policy.
+  if (!membership.has(a.type) && !(oneOf && (starred || !a.greater.length)))
+    return;
+  const ids = [...new Set([...a.ids, ...b.ids])];
+  return { ...a, ids, greater: starred ? ids : a.greater };
+}
 function union(a: Rule, b: Rule): Rule | undefined {
   if (
     a.enabled !== b.enabled ||
@@ -122,35 +131,11 @@ function union(a: Rule, b: Rule): Rule | undefined {
     return;
   for (let i = 0; i < a.conditions.length; i++)
     for (let j = 0; j < b.conditions.length; j++) {
-      const c = a.conditions[i],
-        d = b.conditions[j];
-      if (c.type !== d.type) continue;
-      const minimumGA =
-        c.type === 4 &&
-        c.value2 === d.value2 &&
-        c.value3 === d.value3 &&
-        sameIds(c.ids, d.ids) &&
-        sameIds(c.greater, d.greater);
-      const anyAffix =
-        [6, 7].includes(c.type) &&
-        c.value1 === 1 &&
-        d.value1 === 1 &&
-        !c.greater.length &&
-        !d.greater.length;
-      if (
-        (!sameShape(c, d) && !minimumGA) ||
-        (!membership.has(c.type) && c.type !== 1 && !anyAffix && !minimumGA)
-      )
-        continue;
+      const merged = unionCondition(a.conditions[i], b.conditions[j]);
+      if (!merged || listOverflow(merged)) continue;
       const left = a.conditions.filter((_, n) => n !== i);
       const right = b.conditions.filter((_, n) => n !== j);
       if (!left.every((x, index) => equal(x, right[index]))) continue;
-      const merged = minimumGA
-        ? { ...c, value1: Math.min(c.value1 ?? 0, d.value1 ?? 0) }
-        : membership.has(c.type) || anyAffix
-          ? { ...c, ids: [...new Set([...c.ids, ...d.ids])] }
-          : { ...c, value1: (c.value1 || 0) | (d.value1 || 0) };
-      if (listOverflow(merged)) continue;
       const result = normalize({
         ...a,
         conditions: [...left, merged],

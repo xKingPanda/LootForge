@@ -6,6 +6,7 @@ import { uniqueRecords, uniques } from '../data/index';
 const ordinary = new Set(
   uniqueRecords.filter((u) => u.isMythic === false).map((u) => Number(u.snoId)),
 );
+export const hasOrdinaryVersion = (id: number) => ordinary.has(id);
 
 export function ordinaryTargetIds(build: Build) {
   const ids = new Set<number>();
@@ -15,7 +16,8 @@ export function ordinaryTargetIds(build: Build) {
     for (const target of [item, item.watch]) {
       if (target?.rarity !== 32) continue;
       if (target === item && item.action === 0 && !item.behavior) continue;
-      for (const id of target.specificIds) if (ordinary.has(id)) ids.add(id);
+      for (const id of target.specificIds)
+        if (hasOrdinaryVersion(id)) ids.add(id);
     }
   }
   return [...ids];

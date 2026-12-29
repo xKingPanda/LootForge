@@ -1,4 +1,6 @@
 import './native-limits.test';
+import './equipment-plan.test';
+import './optimizer-priority.test';
 import './native-codec.test';
 import './native-wire.test';
 import './slot-stage.test';
@@ -4097,3 +4099,4 @@ void test('InfinityBuilds helper can read every accepted host and localized path
       assert.ok(routes.includes(base + '*'));
     }
 });
+import './guide-identity.test';

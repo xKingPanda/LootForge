@@ -6,6 +6,7 @@ import {
   type PickupBonuses,
 } from './allocation';
 import { isPickupMode, pickupColors } from './pickup';
+import type { Focus } from './equipment-plan';
 import { mobaEquivalents } from '../data/moba-season';
 import {
   ordinaryFallbackIndex,
@@ -261,11 +262,14 @@ function equivalentTargets(
   }
   return choices;
 }
+type CompileOptions = {
+  optimize?: boolean;
+  focus?: ReadonlyMap<string, Focus>;
+};
 function compileRules(
   b: Build,
   validation: string[],
-  options?: {
-    optimize?: boolean;
+  options?: CompileOptions & {
     levels?: number[];
     extra?: SlotBonuses;
     preferredHighlights?: boolean;
@@ -341,10 +345,17 @@ function compileRules(
   for (const s of [...b.equipment]
     .sort((a, z) => (z.priority || 0) - (a.priority || 0))
     .filter((s) => s.enabled)) {
-    const active = s.affixes.filter((a) => a.mode !== 'ignored');
+    const focus = options?.focus?.get(s.slot);
+    const active =
+      focus?.kind === 'identity'
+        ? []
+        : s.affixes.filter((a) => a.mode !== 'ignored');
     if (!hasBaseTarget(s)) continue;
     if (s.slot === 'Seal' && !hasSealRequirements(s)) continue;
-    const starred = active.filter((a) => a.greater).map((a) => a.id);
+    const starred =
+      focus?.kind === 'stats'
+        ? []
+        : active.filter((a) => a.greater).map((a) => a.id);
     const requireStarred = requiresStarredGA(b, s);
     const namedHighlight =
       pickup &&
@@ -408,6 +419,7 @@ function compileRules(
             : []),
         ];
         if (s.specificIds.length) base.push(condition(8, s.specificIds));
+        if (focus?.kind === 'codex') base.push({ ...condition(3), value3: 1 });
         if (s.setId) base.push(condition(9, [s.setId]));
         if (s.minGreater)
           base.push({ ...condition(4, [], s.minGreater), value3: 1 });
@@ -506,6 +518,7 @@ function compileRules(
       ? pickupHighlights(
           targets.flatMap(equivalentTargets),
           options?.levels?.length === 0 ? undefined : bonuses,
+          options?.focus,
         )
       : expandHighlights(
           b,
@@ -730,11 +743,7 @@ export function hasPausedHides(b: Build) {
   );
 }
 
-function generate(
-  build: Build,
-  options?: { optimize?: boolean },
-  basic = false,
-) {
+function generate(build: Build, options?: CompileOptions, basic = false) {
   const paused = hasPausedHides(build);
   const b = seasonalBuild(
     paused
@@ -833,7 +842,7 @@ function bonusCandidates(
   return [...watched, ...preferred, ...strongest, ...middle];
 }
 
-export function compile(b: Build, options?: { optimize?: boolean }) {
+export function compile(b: Build, options?: CompileOptions) {
   return generate(b, options);
 }
 
@@ -853,7 +862,7 @@ export function matchesPreviousCode(b: Build, code: string, partial?: Build) {
   );
 }
 
-function compileTargets(b: Build, options?: { optimize?: boolean }) {
+function compileTargets(b: Build, options?: CompileOptions) {
   const validation = validateBuild(b);
   if (isPickupMode(b)) {
     const result = compileRules(b, validation, options);
