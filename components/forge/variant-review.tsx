@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { StatImpact } from './stat-impact';
-import { affixesForSlot, hasTarget, stageTarget } from '@/data/index';
+import {
+  affixesForSlot,
+  hasTarget,
+  selectedAffix,
+  stageTarget,
+} from '@/data/index';
 import {
   aspects,
   aspectClassAllowed,
@@ -40,12 +45,12 @@ function replacements(build: Build, slots: Equipment[], aspect: boolean) {
       .map((a) => ({ id: a.id, name: a.name }));
   if (slots.some((s) => s.affixes.length >= rollLimit(s))) return [];
   const lists = slots.map((s) =>
-    affixesForSlot(s.slot, s.specificIds, s.rarity).filter(
+    affixesForSlot(s.slot, s.specificIds, s.rarity, s.typeIds).filter(
       (a) =>
         (!a.classes.length ||
           a.classes.includes('All') ||
           a.classes.includes(build.class)) &&
-        !s.affixes.some((x) => x.id === a.id),
+        !selectedAffix(s, a.id),
     ),
   );
   return lists[0].filter((a) =>

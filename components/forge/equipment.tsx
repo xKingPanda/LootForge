@@ -46,6 +46,7 @@ import {
 import {
   affixes,
   affixesForSlot,
+  selectedAffix,
   uniques,
   itemTypes,
   talismanSets,
@@ -243,29 +244,20 @@ export function Armory({
       !editable || !query
         ? []
         : relevantMatches(
-            affixesForSlot(s.slot, s.specificIds, s.rarity)
+            affixesForSlot(s.slot, s.specificIds, s.rarity, s.typeIds)
               .filter(
                 (a) =>
                   (!a.classes.length ||
                     a.classes.includes('All') ||
                     a.classes.includes(build.class)) &&
-                  !s.affixes.some((x) => x.id === a.id),
+                  !selectedAffix(s, a.id),
               )
               .map((a) => ({ ...a, rank: score(query, a.name, a.keys) })),
           )
             .filter((a) => !disabledQuery || a.rank >= 80)
             .sort((a, b) => b.rank - a.rank)
             .slice(0, 8),
-    [
-      query,
-      disabledQuery,
-      editable,
-      s.slot,
-      s.affixes,
-      s.specificIds,
-      s.rarity,
-      build.class,
-    ],
+    [query, disabledQuery, editable, s, build.class],
   );
   function selectTarget(row: TargetResult) {
     const result = applyTarget(build, row, s.slot);

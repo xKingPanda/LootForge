@@ -9,6 +9,7 @@ import affixAliases from '../data/affix-aliases.json';
 import {
   affixes,
   affixesForSlot,
+  canonicalStatId,
   affixFitsItem,
   uniques,
   norm,
@@ -84,12 +85,12 @@ const affixKeys = new Map(
   ]),
 );
 const slotPools = new Map<string, typeof affixes>();
-function affixPool(slot?: string, rarity?: number) {
-  const key = JSON.stringify([slot, rarity]);
+function affixPool(slot?: string, rarity?: number, typeIds?: number[]) {
+  const key = JSON.stringify([slot, rarity, typeIds]);
   const cached = slotPools.get(key);
   if (cached) return cached;
   const pool = slot
-    ? affixesForSlot(slot, undefined, rarity)
+    ? affixesForSlot(slot, undefined, rarity, typeIds)
     : affixes.filter((a) => a.scope === 'gear');
   if (slotPools.size >= 128) slotPools.clear();
   slotPools.set(key, pool);
@@ -100,9 +101,10 @@ export function findAffix(
   slot?: string,
   characterClass?: string,
   rarity?: number,
+  typeIds?: number[],
 ) {
   name = affixWording(name);
-  const pool = affixPool(slot, rarity).filter(
+  const pool = affixPool(slot, rarity, typeIds).filter(
     (a) =>
       !characterClass ||
       !a.classes.length ||
@@ -110,8 +112,6 @@ export function findAffix(
       a.classes.includes(characterClass),
   );
   const literalKey = norm(name);
-  if (literalKey === 'lucky-hit-chance' && slot && /^Ring [12]$/.test(slot))
-    return pool.find((a) => a.id === 1829675);
   const literal = pool.filter((a) => affixKeys.get(a)!.name === literalKey);
   if (literal.length === 1) return literal[0];
   if (literalKey === 'talisman-charm-slot-count' && slot === 'Seal')
@@ -151,7 +151,8 @@ export function findAffix(
       (affixAliases as Record<string, number>)[String(numeric)] ||
       (affixVariants as Record<string, number>)[String(numeric)] ||
       numeric;
-    return pool.find((a) => a.id === canonical);
+    const id = slot ? canonicalStatId(slot, canonical, typeIds) : canonical;
+    return pool.find((a) => a.id === id);
   }
   // A multiplier alias is valid only when the native attribute is multiplicative.
   if (key.endsWith('-multiplier')) {
@@ -461,7 +462,7 @@ export function normalize(p: Parsed, url: string): Build {
         );
         continue;
       }
-      const m = findAffix(a.name, s.slot, cls, s.rarity);
+      const m = findAffix(a.name, s.slot, cls, s.rarity, s.typeIds);
       if (m && affixFitsItem(m.id, s.specificIds)) {
         const greater =
           a.greater ||

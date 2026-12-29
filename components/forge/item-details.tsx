@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Star, Shield } from 'lucide-react';
 import catalog from '@/data/item-details.json';
+import { selectedAffix } from '@/data/index';
 import { findAffix } from '@/importers/shared';
 import type { Equipment } from '@/types/index';
 const itemKey = (name: string) => name.toLowerCase().replace(/[’']/g, '');
@@ -111,21 +112,14 @@ function ItemFacts({
             Reported affixes. Star a mapped affix to require it as Greater.
           </p>
           {detail.stats.map((stat, i) => {
-            const core = /Primary Core Stat/i.test(stat)
-              ? ['Barbarian', 'Paladin'].includes(characterClass)
-                ? 'Strength'
-                : ['Rogue', 'Spiritborn'].includes(characterClass)
-                  ? 'Dexterity'
-                  : characterClass === 'Druid'
-                    ? 'Willpower'
-                    : 'Intelligence'
-              : stat;
             const affix = findAffix(
-              core.replace(/^[+\d.,%\s[\]–-]+/, ''),
+              stat.replace(/^[+\d.,%\s[\]–-]+/, ''),
               slot.slot,
               characterClass,
+              slot.rarity,
+              slot.typeIds,
             );
-            const choice = slot.affixes.find((a) => a.id === affix?.id);
+            const choice = affix && selectedAffix(slot, affix.id);
             return (
               <div className="reference-stat" key={i}>
                 <span>{stat}</span>
@@ -139,7 +133,7 @@ function ItemFacts({
                       if (choice)
                         onChange({
                           affixes: slot.affixes.map((a) =>
-                            a.id === affix.id
+                            a === choice
                               ? { ...a, greater: !a.greater, mode: 'required' }
                               : a,
                           ),

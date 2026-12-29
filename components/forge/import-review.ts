@@ -1,4 +1,9 @@
-import { affixes, affixesForSlot } from '../../data';
+import {
+  affixes,
+  affixesForSlot,
+  canonicalStatId,
+  selectedAffix,
+} from '../../data';
 import type { Equipment } from '../../types';
 
 export const overflowPrefix =
@@ -8,11 +13,15 @@ export function reviewedAffix(slot: Equipment, text: string) {
   const label = text.slice(overflowPrefix.length);
   const greater = label.endsWith(' (Greater Affix)');
   const name = label.replace(/ \(Greater Affix\)$/, '');
+  const ids = affixes
+    .filter((a) => a.name === name)
+    .map((a) => canonicalStatId(slot.slot, a.id, slot.typeIds));
   const candidates = affixesForSlot(
     slot.slot,
     slot.specificIds,
     slot.rarity,
-  ).filter((a) => a.name === name);
+    slot.typeIds,
+  ).filter((a) => ids.includes(a.id));
   return candidates.length === 1
     ? { id: candidates[0].id, greater, mode: 'preferred' as const }
     : undefined;
@@ -35,12 +44,12 @@ export function classifyReviewedStat(
     };
   const stat = reviewedAffix(slot, text);
   if (!stat) throw Error('This stat cannot be mapped to the selected item.');
-  const existing = slot.affixes.find((a) => a.id === stat.id);
+  const existing = selectedAffix(slot, stat.id);
   if (existing)
     return {
       unresolved: slot.unresolved.filter((_, i) => i !== index),
       affixes: slot.affixes.map((a) =>
-        a.id === stat.id ? { ...a, greater: a.greater || stat.greater } : a,
+        a === existing ? { ...a, greater: a.greater || stat.greater } : a,
       ),
     };
   if (slot.affixes.length >= 4)

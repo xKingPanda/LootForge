@@ -8,7 +8,8 @@
       "All"
     ],
     "keys": [
-      "S04_Thorns_Shields"
+      "S04_Thorns_Shields",
+      "Thorns"
     ],
     "slots": [
       "Off-hand"
@@ -23,7 +24,9 @@
       "All"
     ],
     "keys": [
-      "S04_CritChanceJewelry"
+      "S04_CritChanceJewelry",
+      "Critical Strike Chance",
+      "crit-chance"
     ],
     "slots": [
       "Ring 1",
@@ -168,7 +171,8 @@
       "All"
     ],
     "keys": [
-      "S04_LuckJewelry"
+      "S04_LuckJewelry",
+      "Lucky Hit Chance"
     ],
     "slots": [
       "Ring 1",

@@ -126,6 +126,30 @@ export const affixFitsItem = (id: number, itemIds: number[]) => {
   return !restricted || restricted.itemIds.some((id) => itemIds.includes(id));
 };
 const affixById = new Map(affixes.map((a) => [a.id, a]));
+export function canonicalStatId(
+  slot: string,
+  id: number,
+  typeIds?: readonly number[],
+): number {
+  if (slot === 'Ring 1' || slot === 'Ring 2') {
+    if (id === 1829582) return 1829584;
+    if (id === 1829596) return 1829675;
+  }
+  if (
+    slot === 'Off-hand' &&
+    id === 1829666 &&
+    typeIds?.length === 1 &&
+    typeIds[0] === 446834
+  )
+    return 1829668;
+  return id;
+}
+export function selectedAffix(slot: Equipment, id: number) {
+  const canonical = canonicalStatId(slot.slot, id, slot.typeIds);
+  return slot.affixes.find(
+    (a) => canonicalStatId(slot.slot, a.id, slot.typeIds) === canonical,
+  );
+}
 const affixFitsSlot = (
   a: (typeof affixes)[number],
   slot: string,
@@ -161,7 +185,18 @@ export const affixesForSlot = (
   slot: string,
   specificIds?: number[],
   rarity?: number,
-) => affixes.filter((a) => affixFitsSlot(a, slot, specificIds, rarity));
+  typeIds?: number[],
+) =>
+  affixes.filter(
+    (a) =>
+      canonicalStatId(slot, a.id, typeIds) === a.id &&
+      !(
+        slot === 'Off-hand' &&
+        typeIds?.length &&
+        (a.id === 1829666 || (a.id === 1829668 && !typeIds.includes(446834)))
+      ) &&
+      affixFitsSlot(a, slot, specificIds, rarity),
+  );
 export function validTargetAffix(id: number, slot: Equipment, cls: string) {
   const a = affixById.get(id);
   return (
