@@ -1,6 +1,26 @@
 # Filtering specification
 
-## RC22 behavior
+## Equipment workspace
+
+The workspace builds a temporary plan from the selected variant and its saved gear. It counts each active stat once. A different named item or aspect in the same slot has a separate record. The classic editor keeps its explicit settings.
+
+| Situation | What gets highlighted |
+| --- | --- |
+| Untracked Legendary slot | Two listed stats, or one if the guide lists just one. A leveling variant also accepts a Rare or Legendary with one listed stat until you record stats or Ancestral gear. |
+| Recorded stats | Aim for one more listed stat, up to four or the guide's available count. Once you mark Ancestral, the replacement must also be Ancestral. |
+| Wanted Greater Affix | Prefer a guide star you lack. If those are covered, prioritize missing stats, then listed stats you have yet to star. A wanted star can qualify with the current match count. An unrelated star cannot satisfy this rule. |
+| Missing aspect | A Codex upgrade on a compatible requested base gets a lower priority than a stat match. The game condition cannot identify the exact aspect. Checking the aspect removes that extra lead. A base with no listed stats or power target uses Codex upgrades only. |
+| First copy of a named item | Match by exact ID without a stat requirement. Include Mythic versions and verified ordinary counterparts. Checked stats alone never prove ownership. |
+| Named item in hand | Look for Ancestral or Mythic copies. After an Ancestral find, look for a closer stat match or a Mythic. After a Mythic find, highlight further Mythic rolls of that item. |
+| Charm or Seal | Match named items by identity. A set alone can identify a Charm. Where a set and stats are both specified, require that set and a listed stat. |
+
+Gold marks named targets, mint marks preferred Greater Affixes, blue marks strong matches, and teal marks possibilities. A highlight invites inspection. The game cannot compare every roll or power with your equipped item.
+
+The compiler groups exact IDs with matching quality requirements. It reserves room for wanted Greater Affixes and Codex upgrades before extra color distinctions. Close to 25 rules, a wanted Greater Affix can qualify on its own. The generator never drops a base target to fit a bonus. Before copying, it decodes the actual output and tests a candidate for every active target. Empty variants, unresolved requirements, and missing target highlights block copying.
+
+Ring Critical Strike Chance and Lucky Hit Chance use the jewelry IDs. Shield Thorns uses its shield ID. Older workspace records use these mappings during generation without rewriting the save. See [catalog notes](../data/NOTICE.md).
+
+## Shared safety rules
 
 The compiler emits Show and Highlight actions only. Dim is a gray highlight. A drop without a matching rule stays visible in the model. These guarantees apply to new Loot Forge outputs, including manual plans. They cannot change a filter already in Diablo IV.
 

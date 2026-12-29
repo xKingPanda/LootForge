@@ -8,7 +8,7 @@ On the equipment branch, create a character with a name and a supported guide li
 
 The equipment workspace remembers the last active character and plan in this browser. A green check marks the requested aspect or named item. Matched stats alone light up the slot. Stars show Greater Affixes. The two optional tier controls indicate Ancestral and Mythic quality. Selecting a higher tier for a named Unique also marks that Unique owned. Switching guide variants restores entries for the same target and keeps replacements separate.
 
-**Branch boundary.** Gear entries are saved separately from the imported guide. Generate filter still compiles the selected guide variant. It does not yet personalize rules using the equipment entries.
+**Generate filter** uses the active variant and the gear recorded for that plan. It adapts each slot independently. Clearing a slot restores its guide defaults. Generation leaves the imported guide and all saved gear intact. The [matching policy](FILTERING.md) explains how to interpret the highlights.
 
 Paste a build URL. Confirm a variant when needed. Generate the filter, copy the code and return to Diablo IV. A successful clipboard write can combine generation and copying. Show actionable exceptions before export. Preserve a manual route when the clipboard or game import fails.
 

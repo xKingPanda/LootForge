@@ -3,7 +3,9 @@
 ## Unreleased
 
 - Add a local character and build library with a returning-player equipment view. Record matched items, aspects, stats, Greater Affixes and item quality per build. Keep the existing editor and its saves accessible.
-- Preserve the current guide-based filter compiler. Gear-based personalization is pending.
+- Adapt highlights to the recorded gear in each slot. Prioritize first copies, missing Greater Affixes, and Codex upgrades. Check the final filter against the active targets before copying.
+- Correct ring and shield stat IDs across providers. Keep a Show rule on one ring from masking an equal-priority highlight on the other.
+- Accept set-only Charms, reject empty variants, and combine compatible Greater Affix alternatives within the rule limit.
 
 ## 0.9.0-rc.22 (unpublished)
 

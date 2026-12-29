@@ -1,13 +1,21 @@
 # Loot Forge for Windows x64
 
 1. Extract the whole ZIP into a fresh folder. Open **Loot Forge.exe**. No separate Node installation, administrator rights or GitHub account are needed. The launcher is unsigned. Windows may warn before opening it.
-2. Paste a public HTTPS build link. If you type the link, press Enter. Open the three dots below the field for saved HTML or offline examples.
-3. Select a variant and choose **Generate filter**. Wait for **Copied**. Paste the code into a new filter in Diablo IV. Keep your original filter. In-game import remains unverified. If the game rejects the code, use the checklist icon to [enter rules manually](#enter-rules-manually).
+2. Choose **New character**, enter a name, paste a public build link, and select **Import build**. If you already have a character, open a saved build.
+3. Select a variant. You can record gear by opening a slot. Choose **Generate filter** and wait for **Copied**. Paste the code into a separate filter in Diablo IV. Keep your original filter. In-game import remains unverified.
 4. Double-click the shield in the Windows notification area to reopen the editor. Right-click it and choose **Exit Loot Forge** to stop the server. Closing the tab leaves it running.
 
 If you get a version conflict, exit the older copy first. If files are missing, extract the entire ZIP again. The diagnostic launcher **Start Loot Forge.cmd** shows server messages. Press Enter in its terminal to stop it. The local editor address is http://127.0.0.1:41739/.
 
-## Filter settings
+## After you find gear
+
+Open the slot and check the item or aspect you have. Mark your stats and any Greater Affixes. Select the tier if applicable. Generate again to copy a filter that looks for the next useful drops. Clearing your entries restores the original targets. The guide stays intact.
+
+Gold marks named items. Look for mint on wanted Greater Affixes and blue on strong stat matches. Teal marks possibilities, including Codex upgrades on relevant gear. Check the actual aspect and roll before replacing an item. Unmatched gear stays visible.
+
+## Classic editor settings
+
+Choose **Classic editor** on the Characters screen for the following controls. This editor keeps separate saves. Its manual checklist reflects the classic configuration.
 
 Since RC21, saved Hide settings remain in your editable backup. New filters use Show for those settings. Keep matches only is paused. Regenerate an older filter to apply the [current protections](FILTERING.md). For optional gear updates, replace a saved global Hide preference with Show or Dim.
 
