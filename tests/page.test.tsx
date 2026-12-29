@@ -24,7 +24,7 @@ import { DropColors } from '../components/forge/colors';
 import { selectedTheme } from '../filter/colors';
 import { BehaviorBadge } from '../components/forge/behavior-badge';
 import { createRoot } from 'react-dom/client';
-import Home from '../app/page';
+import Home from '../app/classic';
 import { applyStage, newBuild, preset, setSlotStage } from '../data/index';
 import { ReleaseLabel } from '../components/forge/release-label';
 import { release } from '../lib/release';
@@ -1443,3 +1443,4 @@ void test('Changing profiles keeps Hide dormant and shows the effective visibili
     await act(async () => root.unmount());
   }
 });
+import './workspace.test';

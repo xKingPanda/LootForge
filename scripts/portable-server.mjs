@@ -1,5 +1,5 @@
 import { execFile, spawn } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -161,6 +161,12 @@ const address = host + ':' + port;
 const origin = 'http://' + address;
 const files = new Map(
   [
+    ...readdirSync(join(import.meta.dirname, 'gear'))
+      .filter((name) => /\.(webp|png)$/.test(name))
+      .map((name) => [
+        '/gear/' + name,
+        ['gear/' + name, name.endsWith('.png') ? 'image/png' : 'image/webp'],
+      ]),
     ['/', ['index.html', 'text/html']],
     ['/app.js', ['app.js', 'text/javascript']],
     ['/app.css', ['app.css', 'text/css']],

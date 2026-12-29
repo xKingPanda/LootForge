@@ -1,0 +1,1476 @@
+#armyforge {
+  container-type: inline-size;
+  background: #111217;
+  color: #f7f2ea;
+  font:
+    14px/1.35 'Segoe UI',
+    sans-serif;
+  color-scheme: dark;
+  border-radius: 16px;
+  overflow: hidden;
+  max-width: 1080px;
+  margin: auto;
+  --gold: #efc38f;
+  --soft: #b4b4be;
+  --line: #33343b;
+}
+#armyforge * {
+  box-sizing: border-box;
+}
+#armyforge :is(button, select) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+}
+#armyforge button:hover {
+  filter: brightness(1.22);
+}
+#armyforge .top,
+#armyforge .dock {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#armyforge .top {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #191a20;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#armyforge small {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+}
+#armyforge .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+}
+#armyforge h2 {
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 4px 0;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: inherit;
+}
+#armyforge select {
+  border: 1px solid #47464b;
+  background: #24252b;
+  padding: 9px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+#armyforge .main {
+  display: grid;
+  grid-template-columns: 49% 51%;
+}
+#armyforge .stage {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #45312b,
+    #141316 64%,
+    #0c0c10
+  );
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+#armyforge .board {
+  width: 100%;
+  max-width: 444px;
+  aspect-ratio: 0.86;
+  position: relative;
+  isolation: isolate;
+}
+#armyforge .hero {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 0.564;
+  left: 20%;
+  top: 1%;
+  background: url(/gear/art-reference.png) 17.2% 24% / 390% auto no-repeat;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 21%, #000 79%, transparent),
+    linear-gradient(transparent, #000 7%, #000 87%, transparent);
+  mask-composite: intersect;
+  z-index: -1;
+}
+#armyforge .tile {
+  --tone: #ff914c;
+  background: radial-gradient(
+    ellipse at 50% 96%,
+    color-mix(in srgb, var(--tone) 38%, #171318),
+    #221c1d 78%
+  );
+  border: 1px solid color-mix(in srgb, var(--tone) 58%, #342c26);
+  border-radius: 10px;
+}
+#armyforge .unique {
+  --tone: #f3d3a9;
+}
+#armyforge .tile {
+  position: absolute;
+  width: 20%;
+  height: 18.2%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 18px;
+  justify-items: center;
+  transition:
+    box-shadow 0.15s,
+    filter 0.15s;
+}
+#armyforge .tile[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px #171617,
+    0 0 0 4px #ffe2ac,
+    0 0 24px #eb9d4e55;
+}
+#armyforge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  min-height: 0;
+  filter: drop-shadow(0 2px 3px #0009);
+}
+#armyforge .tile span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  text-shadow: 0 1px 3px #151210;
+}
+#armyforge .tile b {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  font-size: 11px;
+  background: #94e1bd;
+  color: #122821;
+  border-radius: 12px;
+  padding: 2px 6px;
+}
+#armyforge .tile b:empty {
+  display: none;
+}
+#armyforge .tile:last-child {
+  width: 35%;
+  height: 17%;
+  left: 32.5%;
+  bottom: 1%;
+}
+#armyforge .tile:last-child img {
+  transform: rotate(53deg) scale(1.26);
+}
+#armyforge .panel {
+  padding: 22px 24px;
+  align-self: center;
+  min-width: 0;
+}
+#armyforge .prompt {
+  margin: 19px 0 9px;
+  font-weight: 600;
+}
+#armyforge .opt {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 11px;
+  padding: 9px 12px;
+  background: #1d1f26;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  margin: 5px 0;
+  min-height: 40px;
+}
+#armyforge .opt:before {
+  content: '';
+  border: 1px solid #71717c;
+  border-radius: 5px;
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-content: center;
+  flex: none;
+}
+#armyforge .opt[aria-pressed='true'] {
+  background: #1a302c;
+  border-color: #36685a;
+  color: #b9f6db;
+}
+#armyforge .opt[aria-pressed='true']:before {
+  content: '✓';
+  background: #8de2bd;
+  color: #162822;
+  border-color: transparent;
+  font-weight: 700;
+}
+#armyforge .own {
+  margin-top: 14px;
+  background: #2b2521;
+  color: #ffdbac;
+}
+#armyforge .dock {
+  padding: 14px 22px;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  background: #191a20;
+  flex-wrap: wrap;
+}
+#armyforge .go {
+  padding: 12px 20px;
+  background: #efbd86;
+  border-radius: 9px;
+  color: #241b16;
+  font-weight: 650;
+}
+@container (max-width:680px) {
+  #armyforge .main {
+    grid-template-columns: 1fr;
+  }
+  #armyforge .board {
+    max-width: 320px;
+  }
+  #armyforge .panel,
+  #armyforge .top,
+  #armyforge .dock {
+    padding: 14px;
+  }
+  #armyforge .tile span {
+    font-size: 10px;
+  }
+  #armyforge .opt {
+    min-height: 44px;
+  }
+  #armyforge .go {
+    flex: auto;
+  }
+  #armyforge .top {
+    gap: 8px;
+  }
+}
+#armyforge .opt:before {
+  display: none;
+}
+#armyforge .opt {
+  min-height: 39px;
+  padding: 8px 11px;
+}
+#armyforge .opt input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin: 0;
+  accent-color: #93e6bf;
+}
+#armyforge .opt:has(:checked) {
+  background: #1a302c;
+  border-color: #36685a;
+  color: #b9f6db;
+}
+#armyforge .own small {
+  margin-left: auto;
+  color: var(--gold);
+}
+@media (pointer: coarse) {
+  #armyforge .opt {
+    min-height: 44px;
+  }
+}
+#armyforge .line {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  margin: 5px 0;
+}
+#armyforge .line .opt {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+#armyforge .star {
+  flex: none;
+  width: 45px;
+  min-height: 42px;
+  background: #21232b;
+  color: #b0b1be;
+  font-size: 23px;
+  line-height: 1;
+  border-radius: 8px;
+  border: 1px solid #373943;
+}
+#armyforge .star[aria-pressed='true'] {
+  background: #3b301e;
+  border-color: #b38846;
+  color: #ffcf72;
+}
+#armyforge .prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin: 15px 0 9px;
+}
+#armyforge .prompt small {
+  color: #ffcf84;
+  font-weight: 400;
+}
+#armyforge .own {
+  margin: 12px 0 0;
+}
+#armyforge [hidden] {
+  display: none !important;
+}
+#armyforge details {
+  margin-top: 15px;
+  color: #cccbd2;
+  font-size: 13px;
+}
+#armyforge textarea {
+  margin-top: 10px;
+  font: 12px monospace !important;
+}
+#armyforge .dock {
+  gap: 12px;
+}
+#armyforge .dock .go {
+  margin-left: auto;
+}
+#armyforge .top .eyebrow {
+  margin-bottom: 5px;
+}
+#armyforge .top {
+  padding: 15px 20px;
+}
+#armyforge .line .opt {
+  min-height: 38px;
+}
+#armyforge .panel {
+  padding: 16px 20px;
+}
+#armyforge .dock .go {
+  min-width: 158px;
+}
+#armyforge .tile span {
+  display: none;
+}
+#armyforge .tile {
+  grid-template-rows: minmax(0, 1fr);
+  padding: 5px;
+}
+#armyforge .tile:hover {
+  transform: translateY(-2px);
+}
+#armyforge textarea {
+  width: 100%;
+}
+#armyforge .own {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+#armyforge .prompt {
+  font-weight: 400;
+  color: #c4c2bc;
+}
+#armyforge .dock .go {
+  min-width: 0;
+}
+#armyforge .top h2 {
+  font-size: 19px;
+}
+#armyforge .top select {
+  border-color: #98734e;
+  color: #ffdaac;
+  max-width: 100%;
+  min-height: 44px;
+}
+#armyforge .top small {
+  margin-top: 5px;
+}
+#armyforge .tabs {
+  display: flex;
+  background: #101115;
+  border-radius: 10px;
+  padding: 4px;
+  gap: 3px;
+  max-width: 100%;
+}
+#armyforge .tabs button {
+  padding: 11px clamp(7px, 2cqw, 20px);
+  border-radius: 7px;
+  color: #cccbd1;
+}
+#armyforge .tabs button[aria-pressed='true'] {
+  background: #efbd86;
+  color: #241913;
+  font-weight: 600;
+}
+#armyforge .panel {
+  min-width: 0;
+}
+#armyforge {
+  max-width: 600px;
+}
+#armyforge .main {
+  display: block;
+  position: relative;
+}
+#armyforge .panel {
+  position: absolute;
+  z-index: 2;
+  left: 23%;
+  width: 54%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #15161b;
+  border: 1px solid #46413e;
+  border-radius: 13px;
+  padding: 12px;
+  box-shadow: 0 8px 36px #000b;
+}
+#armyforge .panel .opt {
+  padding: 6px;
+  min-height: 39px;
+  font-size: 13px;
+}
+#armyforge .panel .star {
+  width: 38px;
+}
+#armyforge .board {
+  max-width: 400px;
+}
+#armyforge .top h2 {
+  font-size: 17px;
+}
+#armyforge .tile b {
+  background: #f6d396;
+  color: #25180a;
+}
+#armyforge .dock {
+  padding: 12px 16px;
+}
+@container (max-width:500px) {
+  #armyforge .panel {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+  #armyforge .top {
+    justify-content: center;
+  }
+  #armyforge .panel .star {
+    width: 44px;
+  }
+}
+#armyforge .tile.empty img {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+#armyforge .tile.empty {
+  border-color: #62584e;
+  background: #201f22;
+}
+#armyforge .tile.empty b {
+  background: #423e3b;
+  color: #fff;
+}
+#armyforge .intro {
+  text-align: center;
+  padding: 35px 20px;
+  background: radial-gradient(ellipse at top, #362820, #15151a 70%);
+}
+#armyforge .intro h2 {
+  margin: 8px 0 20px;
+}
+#armyforge .intro input,
+#armyforge .intro button {
+  display: block;
+  width: 100%;
+  max-width: 395px;
+  margin: 12px auto;
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 15px;
+}
+#armyforge .intro input {
+  border: 1px solid #575050;
+  background: #131419;
+  color: #fff;
+}
+#armyforge .intro button {
+  background: #efbd86;
+  color: #231812;
+  font-weight: 600;
+}
+#armyforge .intro .link {
+  background: transparent;
+  color: #edc799;
+  font-size: 14px;
+  padding: 11px;
+}
+#armyforge .intro img {
+  width: 68px;
+  height: 72px;
+}
+#armyforge .intro textarea {
+  max-width: 380px;
+  width: 100%;
+}
+#armyforge .dock {
+  justify-content: space-between;
+}
+#armyforge .dock .link {
+  color: var(--gold);
+  padding: 12px;
+}
+#armyforge .dock .go {
+  min-width: 158px;
+}
+#armyforge .make {
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+#armyforge button.make.success {
+  background: #69d6a4;
+  color: #0e3022;
+}
+#armyforge .star svg,
+#armyforge b svg,
+#armyforge .prompt svg {
+  vertical-align: middle;
+}
+#armyforge .star[aria-pressed='true'] svg,
+#armyforge b svg,
+#armyforge .prompt svg {
+  fill: currentColor;
+}
+#armyforge .panelhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+#armyforge .panelhead img {
+  width: 35px;
+  height: 38px;
+}
+#armyforge .tile b {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+#armyforge .tile b:empty {
+  display: none;
+}
+#armyforge .tile.empty b {
+  display: none;
+}
+#armyforge .panel .star {
+  min-width: 40px;
+}
+#armyforge .make {
+  min-height: 46px;
+  position: relative;
+  transition: background-color 0.15s;
+}
+#armyforge .make svg {
+  vertical-align: middle;
+  margin-right: 7px;
+}
+#armyforge .make.success {
+  box-shadow: 0 0 0 3px #6de5a52b;
+}
+@keyframes lfspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#armyforge .dock .go {
+  min-width: 178px;
+}
+#armyforge .intro .make {
+  max-width: 300px;
+}
+#armyforge .panel {
+  --rarity: #ffa15d;
+  --col: 58px;
+  border-color: color-mix(in srgb, var(--rarity) 48%, #17181a);
+  padding: 12px 14px;
+}
+#armyforge .panel.named {
+  --rarity: #f3d3a9;
+}
+#armyforge .panelhead {
+  color: var(--rarity);
+}
+#armyforge .panelhead {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  text-align: center;
+  font-weight: 600;
+}
+#armyforge .panelhead img {
+  border: 1px solid color-mix(in srgb, var(--rarity) 55%, #282224);
+  border-radius: 7px;
+  background: radial-gradient(
+    ellipse at bottom,
+    color-mix(in srgb, var(--rarity) 32%, #221c1c),
+    #251f21
+  );
+}
+#armyforge .panel .own {
+  color: var(--rarity);
+  background: color-mix(in srgb, var(--rarity) 9%, #18191f);
+  padding: 9px;
+  border: 1px solid color-mix(in srgb, var(--rarity) 34%, #18191f);
+  gap: 9px;
+}
+#armyforge .panel .own:has(:checked) {
+  border-color: var(--rarity);
+}
+#armyforge .panel .own input {
+  accent-color: var(--rarity);
+}
+#armyforge .effect {
+  display: block;
+  color: #e4dfda;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-top: 4px;
+}
+#armyforge .panel :is(.line, .prompt) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--col);
+  gap: 7px;
+  align-items: stretch;
+}
+#armyforge .panel .prompt {
+  align-items: center;
+  padding: 8px 0 0;
+  margin: 10px 0 6px;
+  font-size: 13px;
+}
+#armyforge .panel .prompt small {
+  display: block;
+  text-align: center;
+  line-height: 1.15;
+  font-size: 12px;
+}
+#armyforge .panel .line .star {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+}
+#armyforge .star svg,
+#armyforge .make svg {
+  display: block;
+  margin: 0;
+  flex: none;
+}
+#armyforge .panel .line .opt {
+  font-size: 13px;
+  gap: 8px;
+  padding: 7px;
+}
+#armyforge button.make {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 20px;
+  text-align: center;
+}
+#armyforge button.make {
+  box-sizing: border-box;
+  padding: 13px 18px;
+  min-height: 46px;
+}
+#armyforge .tile[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px #181519,
+    0 0 0 4px var(--tone),
+    0 0 20px color-mix(in srgb, var(--tone) 25%, transparent);
+}
+#armyforge .main:has(.panel:not([hidden])) {
+  min-height: 470px;
+}
+@container (max-width:500px) {
+  #armyforge .panel {
+    border-radius: 10px;
+  }
+  #armyforge .main:has(.panel:not([hidden])) {
+    min-height: 0;
+  }
+}
+#armyforge .dock {
+  display: grid;
+  grid-template-columns: 1fr minmax(178px, 65%) 1fr;
+  gap: 0;
+  padding: 12px;
+}
+#armyforge .dock .go {
+  margin: 0;
+  width: 100%;
+  padding-inline: 6px;
+}
+#armyforge .dock .link {
+  justify-self: start;
+}
+#armyforge .tile b svg {
+  fill: none;
+}
+#armyforge .tile b svg:not(:only-child) {
+  fill: currentColor;
+}
+#armyforge .tile.empty[aria-pressed='true'] {
+  background: radial-gradient(
+    ellipse at bottom,
+    color-mix(in srgb, var(--tone) 35%, #171318),
+    #221c1d 80%
+  );
+  border-color: var(--tone);
+}
+#armyforge .panelhead img {
+  justify-self: start;
+}
+#armyforge .panelhead {
+  align-items: center;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  height: 44px;
+  margin-bottom: 8px;
+}
+#armyforge .panelhead img {
+  width: 40px;
+  height: 40px;
+  justify-self: center;
+}
+#armyforge .panel .own {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  font-size: 14px;
+  line-height: 19px;
+  padding: 11px;
+}
+#armyforge .effect {
+  font-size: 13px;
+  line-height: 1.42;
+  color: #ffad70;
+  font-weight: 400;
+  margin-top: 6px;
+}
+#armyforge .gt-value {
+  color: #95cfff;
+  white-space: nowrap;
+}
+#armyforge .gt-c_important {
+  color: #ffdaa3;
+}
+#armyforge .gt-u {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+#armyforge .gt-mark {
+  font-size: 11px;
+  vertical-align: 2px;
+}
+#armyforge .tile b:not(:empty) {
+  height: 23px;
+  min-width: 23px;
+  right: -6px;
+  top: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #123b2e;
+  color: #86f7bc;
+  border: 1px solid #53ba87;
+  box-shadow: 0 2px 5px #0009;
+  border-radius: 50%;
+  padding: 0;
+}
+#armyforge .tile b svg {
+  display: block;
+  stroke-width: 3;
+}
+#armyforge .tile b img.ga,
+#armyforge .star img.ga {
+  object-fit: contain;
+  display: block;
+  transform: none;
+  filter: none;
+  max-width: none;
+}
+#armyforge .tile b img.ga {
+  width: 17px;
+  height: 17px;
+}
+#armyforge .star img.ga {
+  width: 24px;
+  height: 24px;
+}
+#armyforge .star[aria-pressed='false'] img.ga {
+  opacity: 0.41;
+  filter: grayscale(1);
+}
+#armyforge .star[aria-pressed='true'] {
+  background: #442720;
+  border-color: #c18065;
+}
+#armyforge .main:has(.panel:not([hidden])) {
+  display: grid;
+  grid-template-columns: 100%;
+  min-height: 0;
+}
+#armyforge .main .stage,
+#armyforge .main .panel {
+  grid-area: 1/1;
+}
+#armyforge .main .panel {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  align-self: center;
+  justify-self: center;
+  width: 56%;
+  margin: 10px 0;
+}
+@container (max-width:500px) {
+  #armyforge .main .panel {
+    width: calc(100% - 28px);
+    box-shadow: 0 0 0 14px #0005;
+  }
+}
+#armyforge .panelhead button.slotDismiss {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: block;
+  justify-self: center;
+  color: #f3e9dd;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  line-height: 0;
+  box-sizing: border-box;
+}
+#armyforge .slotDismiss:before {
+  position: absolute;
+  content: '';
+  inset: 5px;
+  border-radius: 9px;
+  background: #29292f;
+  border: 1px solid #434349;
+}
+#armyforge .slotDismiss:hover:before {
+  background: #414147;
+}
+#armyforge .panelhead .slotDismiss svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  display: block;
+  pointer-events: none;
+  transform: none;
+}
+#armyforge .tile.empty[aria-pressed='true'] {
+  background: #242529;
+  border-color: #929299;
+  box-shadow:
+    0 0 0 2px #171519,
+    0 0 0 4px #aeaeb4;
+}
+#armyforge .tile.empty img {
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+#armyforge .tile.empty b:not(:empty) {
+  display: none;
+}
+#armyforge .navback {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 17px;
+  color: #efc38f;
+  background: #191a20;
+  min-height: 44px;
+}
+#armyforge .dock .go {
+  grid-column: 2;
+}
+#armyforge .top {
+  padding-top: 4px;
+}
+#armyforge:has(.navback:not([hidden])) .intro {
+  padding-top: 8px;
+  background: #191a20;
+}
+#armyforge .homebar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: #191a20;
+  min-height: 48px;
+}
+#armyforge .brand {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #efc38f;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  min-height: 44px;
+}
+#armyforge .brand:hover {
+  color: #ffe3bc;
+}
+#armyforge .navback {
+  grid-column: 1;
+  justify-self: start;
+  padding: 10px;
+}
+#armyforge .intro .savedRow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  background: #29272a;
+  border: 1px solid #786046;
+  color: #fff4e4;
+}
+#armyforge .savedRow img {
+  width: 44px;
+  height: 54px;
+}
+#armyforge .savedRow small {
+  font-weight: 400;
+  margin-top: 3px;
+}
+#armyforge .savedRow strong {
+  font-size: 13px;
+  color: #ffcb96;
+  margin-left: auto;
+}
+#armyforge .intro form button {
+  background: #333239;
+  color: #eee;
+}
+#armyforge .intro form {
+  margin: 28px auto 0;
+  border-top: 1px solid #393940;
+  max-width: 395px;
+  padding-top: 10px;
+}
+#armyforge .intro .savedRow {
+  margin: 10px auto;
+}
+#armyforge .intro .savedRow:hover {
+  border-color: #efbd86;
+}
+#armyforge .intro .savedRow span {
+  flex: 1;
+}
+#armyforge .intro .savedRow small {
+  line-height: 1.5;
+}
+#armyforge .tabs {
+  background: none;
+}
+#armyforge .tabs select {
+  width: 100%;
+  max-width: 220px;
+}
+#armyforge .switcher {
+  color: #efbd86;
+  padding: 8px 0;
+  font-size: 14px;
+}
+#armyforge .top {
+  gap: 8px;
+}
+#armyforge .intro .addBuild[aria-expanded='true'] {
+  background: transparent;
+  color: #efbd86;
+}
+#armyforge .intro form {
+  margin-top: 0;
+  padding-top: 0;
+  border: 0;
+}
+#armyforge .intro form:not([hidden]) {
+  animation: openForm 0.18s ease-out;
+}
+@keyframes openForm {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+
+#armyforge .buildrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 440px;
+  margin: 10px auto;
+}
+#armyforge .buildrow .savedRow {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  padding: 9px;
+  gap: 7px;
+}
+#armyforge .intro .removeNow {
+  background: #ad393e;
+  color: white;
+}
+
+#armyforge .buildrow {
+  position: relative;
+}
+#armyforge .intro .buildrow .savedRow {
+  padding-right: 43px;
+}
+#armyforge .intro .more {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: #cabeb2;
+  margin: 0;
+  padding: 0;
+}
+#armyforge .intro .more:hover {
+  color: white;
+}
+#armyforge .intro .popoverDelete {
+  position: absolute;
+  top: calc(50% + 18px);
+  right: 4px;
+  width: auto;
+  background: #302329;
+  color: #ffaaa4;
+  border: 1px solid #694044;
+  z-index: 4;
+  margin: 0;
+  box-shadow: 0 7px 18px #0007;
+}
+#armyforge .intro .removeNow {
+  width: auto;
+  padding: 10px 18px;
+  margin-top: 20px;
+}
+
+#armyforge .intro .popoverDelete {
+  background: #24252b;
+  border-color: #49454a;
+  padding: 4px;
+  min-width: 162px;
+  top: auto;
+  bottom: 0;
+  right: 42px;
+}
+#armyforge .intro .popoverDelete button {
+  background: transparent;
+  text-align: left;
+  color: #fff;
+  padding: 10px;
+  margin: 0;
+  font-size: 14px;
+}
+#armyforge .intro .popoverDelete button:hover {
+  background: #38383e;
+}
+#armyforge .intro .popoverDelete .danger {
+  color: #ffa49b;
+}
+#armyforge .savedRow span {
+  overflow-wrap: anywhere;
+}
+
+#armyforge .intro .buildrow,
+#armyforge .intro .newchar,
+#armyforge .intro .addBuild {
+  width: 100%;
+  max-width: 430px;
+  margin: 10px auto;
+}
+#armyforge .intro .buildrow .savedRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 58px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: none;
+  padding: 12px 48px 12px 12px;
+  margin: 0;
+}
+#armyforge .savedRow strong {
+  text-align: right;
+  margin: 0;
+}
+#armyforge .intro .buildrow .more {
+  right: 3px;
+  place-items: center;
+}
+#armyforge .intro .buildrow .more svg {
+  display: block;
+}
+
+@container (max-width:400px) {
+  #armyforge .intro {
+    padding-inline: 12px;
+  }
+  #armyforge .intro .buildrow .savedRow {
+    grid-template-columns: 32px minmax(0, 1fr) 51px;
+    gap: 6px;
+    padding-left: 7px;
+    padding-right: 42px;
+  }
+  #armyforge .intro .savedRow img {
+    width: 32px;
+  }
+}
+
+#armyforge .intro .buildrow .savedRow {
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 54px 12px 14px;
+  min-height: 82px;
+  text-align: left;
+}
+#armyforge .intro .buildrow .savedRow img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+#armyforge .intro .buildrow .savedRow span {
+  font-size: 16px;
+  line-height: 21px;
+}
+#armyforge .intro .buildrow .savedRow small {
+  font-weight: 400;
+  line-height: 18px;
+}
+#armyforge .intro .buildrow .more {
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+}
+#armyforge .intro .buildrow .more:hover {
+  background: #ffffff0d;
+}
+#armyforge .savedRow strong {
+  color: #a6e6c8;
+  font-size: 12px;
+}
+#armyforge .top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 10px 20px 16px;
+}
+#armyforge .top > div:first-child {
+  grid-column: 1/3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+#armyforge .top .tabs {
+  padding: 0;
+  min-width: 0;
+}
+#armyforge .top .tabs select,
+#armyforge .top .switcher {
+  height: 44px;
+  border-radius: 10px;
+  margin: 0;
+  font:
+    500 14px 'Segoe UI',
+    sans-serif;
+}
+#armyforge .top .tabs select {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  text-overflow: ellipsis;
+  padding: 0 12px;
+}
+#armyforge .top .switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #332a23;
+  color: #f4cb9b;
+  border: 1px solid #735438;
+  padding: 0 16px;
+}
+#armyforge .switcher:hover {
+  background: #493726;
+}
+#armyforge .switcher svg {
+  display: block;
+  flex: none;
+}
+#armyforge .intro .buildrow .popoverDelete {
+  bottom: auto;
+  top: 0;
+  right: 45px;
+}
+#armyforge .intro form {
+  max-width: 430px;
+}
+#armyforge .intro form :is(input, button) {
+  max-width: none;
+}
+@container (max-width:410px) {
+  #armyforge .top {
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  #armyforge .top .switcher {
+    padding: 0 10px;
+  }
+  #armyforge .intro .buildrow .savedRow {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 7px;
+    padding-left: 9px;
+    padding-right: 45px;
+  }
+  #armyforge .intro .buildrow .savedRow img {
+    width: 36px;
+    height: 36px;
+  }
+  #armyforge .intro .buildrow .more {
+    right: 1px;
+  }
+}
+
+#armyforge .top .tabs {
+  position: relative;
+}
+#armyforge .top .tabs select {
+  appearance: none;
+  padding-right: 33px;
+}
+#armyforge .top .tabs:after {
+  content: '';
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: solid #efbd86;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+#armyforge .intro .buildrow .savedRow strong:empty {
+  display: none;
+}
+
+#armyforge .tile .gaStrip {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 1px;
+  display: flex;
+  border-radius: 10px;
+  background: #101015ed;
+  padding: 1px 2px;
+  max-width: 102%;
+}
+#armyforge .tile .gaStrip:empty {
+  display: none;
+}
+#armyforge .tile .gaStrip img.ga {
+  width: 16px;
+  height: 16px;
+  min-width: 0;
+  object-fit: contain;
+  transform: none;
+  filter: none;
+  opacity: 1;
+}
+#armyforge .tile.myth {
+  border-color: #ce93ff;
+  background: radial-gradient(#683799, #281338);
+}
+#armyforge .top .tabs {
+  width: min(100%, 195px);
+  justify-self: start;
+}
+#armyforge .tier {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px 0 12px;
+}
+#armyforge .tier button {
+  min-width: 88px;
+  font-size: 13px;
+  color: #c3c2ca;
+  border: 1px solid #42434c;
+  border-radius: 20px;
+  min-height: 32px;
+  padding: 0 14px;
+  background: #1d1e24;
+}
+#armyforge .tier button:hover,
+#armyforge .tier button[aria-pressed='true'] {
+  border-color: currentColor;
+}
+@media (pointer: coarse) {
+  #armyforge .tier button {
+    min-height: 44px;
+  }
+}
+#armyforge .tier button[aria-pressed='true'] {
+  background: #39383e;
+  color: white;
+}
+#armyforge .tier button[data-tier='ancestral'][aria-pressed='true'] {
+  background: #293e51;
+  color: #caf0ff;
+}
+#armyforge .tier button[data-tier='myth'][aria-pressed='true'] {
+  background: #482963;
+  color: #eccaff;
+}
+#armyforge .tile.ancient {
+  --edge: #b4e6ff;
+  border-color: var(--edge);
+  box-shadow:
+    inset 0 0 14px #9ddfff59,
+    0 0 7px #9ddfff40;
+}
+#armyforge .tile.ancient.myth {
+  --edge: #da9aff;
+  box-shadow:
+    inset 0 0 15px #b561ff88,
+    0 0 8px #b561ff66;
+}
+#armyforge .tile.ancient:before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 12px;
+  background: var(--edge);
+  clip-path: polygon(
+    0 25%,
+    35% 25%,
+    50% 0,
+    65% 25%,
+    100% 25%,
+    67% 55%,
+    50% 100%,
+    33% 55%
+  );
+}
+
+@container (min-width:501px) {
+  #armyforge .main .panel.rightSlot {
+    left: -13%;
+  }
+  #armyforge .main .panel.leftSlot {
+    left: 13%;
+  }
+}
+
+#armyforge button,
+#armyforge select,
+#armyforge label {
+  cursor: pointer;
+}
+#armyforge .intro form button.primary {
+  background: #efbd86;
+  color: #241812;
+}
+#armyforge .problem {
+  text-align: center;
+  color: #ffc5ab;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+#armyforge .problem textarea {
+  display: block;
+  width: 100%;
+}
+#armyforge .make {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+#armyforge .intro a {
+  color: #b4b4be;
+  font-size: 13px;
+}
+#armyforge .hero.generic {
+  background: url(/armory.webp) center/cover;
+}
+#armyforge .intro .buildrow .savedRow span {
+  overflow-wrap: anywhere;
+}
+#armyforge .intro {
+  overflow: visible;
+  padding-bottom: 64px;
+}
+#armyforge .stage {
+  min-width: 0;
+}
+#armyforge .tile > img {
+  max-height: 100%;
+}
+#armyforge .panel .line .opt {
+  justify-content: flex-start;
+}
+#armyforge dialog.panel {
+  color: #eee;
+  max-width: none;
+}
+#armyforge .top small,
+#armyforge .prompt small {
+  letter-spacing: normal;
+}
+#armyforge .tile > img {
+  width: 100%;
+  object-fit: contain;
+}

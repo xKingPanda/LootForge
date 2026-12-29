@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   readFileSync,
@@ -94,6 +95,7 @@ const css = await transform(
       'components/forge/return-strip.css',
       'components/forge/farm-panel.css',
       'app/generator.css',
+      'app/workspace.css',
     ].map((file) => readFileSync(file, 'utf8')),
   ].join('\n'),
   {
@@ -157,6 +159,7 @@ for (const [name, digest] of Object.entries(pinned)) {
   if (!matches(destination, digest))
     copyFileSync(join(nodeDir, name), destination);
 }
+cpSync('public/gear', join(runtime, 'gear'), { recursive: true });
 copyFileSync('public/armory.webp', join(runtime, 'armory.webp'));
 copyFileSync('public/favicon.svg', join(runtime, 'favicon.svg'));
 copyFileSync('data/NOTICE.md', join(runtime, 'NOTICE.md'));

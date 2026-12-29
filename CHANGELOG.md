@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add a local character and build library with a returning-player equipment view. Record matched items, aspects, stats, Greater Affixes and item quality per build. Keep the existing editor and its saves accessible.
+- Preserve the current guide-based filter compiler. Gear-based personalization is pending.
+
 ## 0.9.0-rc.22 (unpublished)
 
 - Keep separate rules when combining them would exceed provisional editor limits. Retain one Show rule for visibility-only filters.

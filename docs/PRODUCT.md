@@ -4,6 +4,12 @@ Loot Forge helps Diablo IV players turn a supported public build guide into a re
 
 ## Primary experience
 
+On the equipment branch, create a character with a name and a supported guide link. Choose a variant and generate immediately, or open an equipment slot first. The logo returns to Characters. Switch build opens that character's saved plans. Use the three-dot menus to rename or delete. The classic editor and its existing saves remain available from Characters.
+
+The equipment workspace remembers the last active character and plan in this browser. A green check marks the requested aspect or named item. Matched stats alone light up the slot. Stars show Greater Affixes. The two optional tier controls indicate Ancestral and Mythic quality. Selecting a higher tier for a named Unique also marks that Unique owned. Switching guide variants restores entries for the same target and keeps replacements separate.
+
+**Branch boundary.** Gear entries are saved separately from the imported guide. Generate filter still compiles the selected guide variant. It does not yet personalize rules using the equipment entries.
+
 Paste a build URL. Confirm a variant when needed. Generate the filter, copy the code and return to Diablo IV. A successful clipboard write can combine generation and copying. Show actionable exceptions before export. Preserve a manual route when the clipboard or game import fails.
 
 ## Product principles

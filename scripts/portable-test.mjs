@@ -44,6 +44,13 @@ test(
       assert.equal(response.status, 200);
       assert.ok((await response.text()).length > 0);
     }
+    for (const name of ['gear/greater-affix.webp', 'gear/art-reference.png']) {
+      const asset = await fetch(origin + '/' + name);
+      assert.deepEqual(
+        Buffer.from(await asset.arrayBuffer()),
+        readFileSync(resolve(runtime, name)),
+      );
+    }
     const art = await fetch(origin + '/armory.webp');
     assert.equal(art.status, 200);
     assert.equal(art.headers.get('content-type'), 'image/webp');
