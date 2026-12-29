@@ -5,7 +5,11 @@ import { pickupColors } from './pickup';
 import { rollLimit } from './roll-limit';
 
 type Target = { rule: Rule; slot: Equipment; preferred: boolean };
-type Bonus = { slot: Equipment; kind: 'strong' | 'preferred' };
+type Bonus = {
+  slot: Equipment;
+  kind: 'strong' | 'preferred' | 'codex' | 'upgrade';
+  compact?: Rule;
+};
 export type PickupBonuses = Map<Rule, Bonus>;
 
 // Greater flags constrain only the affixes they mark. An ordinary alternative
@@ -89,7 +93,8 @@ export function pickupHighlights(
   focus?: ReadonlyMap<string, Focus>,
 ) {
   const named: Rule[] = [],
-    starred: Rule[] = [];
+    starred: Rule[] = [],
+    codex: Rule[] = [];
   const ordinary: { rule: Rule; priority: number; count: number }[] = [];
   const add = (rule: Rule, slot: Equipment) => {
     const count = rule.conditions.reduce(
@@ -106,9 +111,33 @@ export function pickupHighlights(
   for (const { rule, slot, preferred } of targets) {
     const goal = focus?.get(slot.slot);
     if (goal?.kind === 'stats' && bonuses && rule.visibility === 2) {
-      for (const candidate of wantedRolls(rule, slot, goal)) {
+      if (goal.codexTypes.length) {
+        const lead = {
+          ...rule,
+          name: 'Codex upgrade',
+          color: pickupColors.possible,
+          conditions: [
+            { type: 5, ids: goal.codexTypes, greater: [] },
+            { type: 1, ids: [], greater: [], value1: 8 },
+            { type: 3, ids: [], greater: [], value3: 1 },
+          ],
+        };
+        codex.push(lead);
+        bonuses.set(lead, { slot, kind: 'codex' });
+      }
+      const candidates = wantedRolls(rule, slot, goal);
+      const additional = goal.minimum < slot.minimum;
+      const bonus: Bonus = {
+        slot,
+        kind: additional ? 'upgrade' : 'preferred',
+        compact:
+          additional && candidates.length > 1
+            ? wantedRolls(rule, slot, { ...goal, minimum: 1 })[0]
+            : undefined,
+      };
+      for (const candidate of candidates) {
         starred.push(candidate);
-        bonuses.set(candidate, { slot, kind: 'preferred' });
+        bonuses.set(candidate, bonus);
       }
     }
     if (rule.visibility !== 2) {
@@ -139,7 +168,7 @@ export function pickupHighlights(
       Number(b.rule.visibility === 2) - Number(a.rule.visibility === 2) ||
       b.count - a.count,
   );
-  return [...named, ...starred, ...ordinary.map((row) => row.rule)];
+  return [...named, ...starred, ...ordinary.map((row) => row.rule), ...codex];
 }
 
 function rankedBonuses(bonuses: PickupBonuses) {
@@ -163,6 +192,8 @@ function rankedBonuses(bonuses: PickupBonuses) {
       Number(!!b.slot.stageOverride) - Number(!!a.slot.stageOverride) ||
       Number(/Charm|Seal/.test(a.slot.slot)) -
         Number(/Charm|Seal/.test(b.slot.slot)) ||
+      Number(b.kind === 'upgrade') - Number(a.kind === 'upgrade') ||
+      Number(b.kind === 'codex') - Number(a.kind === 'codex') ||
       Number(secondary(a)) - Number(secondary(b)) ||
       Number(!!b.slot.watch) - Number(!!a.slot.watch) ||
       Number(b.kind === 'preferred') - Number(a.kind === 'preferred'),
@@ -182,24 +213,43 @@ export function allocatePickups(
     selected = rules.filter((r) => !bonuses.has(r));
     optimized = optimize(selected);
     if (optimized.length <= 25) {
-      const chosen = new Set<Bonus>();
-      for (const group of ranked) {
-        chosen.add(group);
-        const trial = rules.filter(
-          (r) => !bonuses.has(r) || chosen.has(bonuses.get(r)!),
-        );
+      const chosen = new Map<Bonus, Rule | undefined>();
+      const tryGroup = (group: Bonus, replacement?: Rule) => {
+        const included = new Set<Rule>();
+        for (const rule of rules) {
+          const bonus = bonuses.get(rule);
+          if (!bonus) included.add(rule);
+          else if (bonus === group) included.add(replacement ?? rule);
+          else if (chosen.has(bonus)) included.add(chosen.get(bonus) ?? rule);
+        }
+        const trial = [...included];
         // Even at 25, another slot may merge for free. An expensive group
         // that doesn't fit must never block the cheaper groups after it.
         const result = optimize(trial);
         if (result.length <= 25) {
+          chosen.set(group, replacement);
           selected = trial;
           optimized = result;
-        } else chosen.delete(group);
-      }
+        }
+      };
+      const addsCandidates = (b: Bonus) =>
+        b.kind === 'upgrade' || b.kind === 'codex';
+      for (const group of ranked.filter(addsCandidates))
+        tryGroup(group, group.compact);
+      for (const [group, replacement] of chosen)
+        if (replacement) tryGroup(group);
+      for (const group of ranked) if (!addsCandidates(group)) tryGroup(group);
+      const compact = ranked.filter((group) => chosen.get(group));
+      if (compact.length)
+        warnings.push(
+          'The 25-rule limit keeps a wanted Greater Affix without supporting stats for ' +
+            compact.map((b) => b.slot.slot).join(', ') +
+            '.',
+        );
       const missing = ranked.filter((group) => !chosen.has(group));
       if (missing.length)
         warnings.push(
-          'The 25-rule limit leaves fewer bonus colors for ' +
+          'The 25-rule limit leaves fewer bonus highlights for ' +
             [...new Set(missing.map((group) => group.slot.slot))].join(', ') +
             '. Target and protection rules are unchanged.',
         );

@@ -6,6 +6,79 @@ import { previewDrop, type Drop } from './preview';
 import { targetSample } from './sample';
 import { seasonalBuild } from './seasonal';
 import { ordinaryFallbackIndex, ordinaryTargetIds } from './target-policy';
+import type { Focus } from './equipment-plan';
+import { hasSealRequirements } from './progression';
+
+export function validatedEquipmentExport(
+  build: Build,
+  filter: NativeFilter,
+  focus: ReadonlyMap<string, Focus>,
+) {
+  const code = validatedExport(build, filter);
+  const { rules } = decode(code);
+  let targets = 0;
+  for (const item of build.equipment) {
+    if (
+      !item.enabled ||
+      !hasTarget(item) ||
+      (item.slot === 'Seal' && !hasSealRequirements(item))
+    )
+      continue;
+    const mode = focus.get(item.slot)?.kind;
+    const sample = targetSample(item);
+    const check = (drop: Drop) => {
+      const { rule } = previewDrop(rules, drop);
+      if (
+        rule?.visibility !== 2 ||
+        rule.color === 0xff777777 ||
+        (drop.uniqueId &&
+          !rule.conditions.some(
+            (c) => c.type === 8 && c.ids.includes(drop.uniqueId!),
+          ))
+      )
+        throw Error(
+          item.slot +
+            ' lost a target in the exported filter. Check the variant before copying.',
+        );
+      targets++;
+    };
+    const base = {
+      ...sample,
+      affixes: mode === 'identity' ? [] : sample.affixes.slice(0, item.minimum),
+      greater: [],
+      codex: mode === 'codex',
+    };
+    for (const typeId of item.typeIds) {
+      if (!item.specificIds.length) check({ ...base, typeId });
+      for (const uniqueId of item.specificIds) {
+        for (const rarity of [16, 32])
+          if (item.rarity & rarity)
+            check({
+              ...base,
+              typeId,
+              uniqueId,
+              rarity,
+              ancestral: item.ancestral || rarity === 32,
+            });
+      }
+    }
+    if (item.watch)
+      for (const uniqueId of item.watch.specificIds)
+        check({
+          ...base,
+          typeId: item.watch.typeIds[0],
+          uniqueId,
+          rarity: 32,
+          ancestral: true,
+          affixes: [],
+        });
+  }
+  if (!targets)
+    throw Error(
+      'No usable targets in this variant. Choose another variant or guide.',
+    );
+  return code;
+}
 
 export function validatedExport(build: Build, filter: NativeFilter) {
   const code = validatedCode(filter);

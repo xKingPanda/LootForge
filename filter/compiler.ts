@@ -32,6 +32,7 @@ import {
   itemTypeException,
   stages,
   itemTypes,
+  typeByName,
   uniques,
   classes,
   version,
@@ -266,6 +267,49 @@ type CompileOptions = {
   optimize?: boolean;
   focus?: ReadonlyMap<string, Focus>;
 };
+
+// An exact Unique ID fixes its item type. Pack only adjacent gold targets
+// with the same quality checks, never an affix roll, Seal guard or fallback.
+function packNamedGear(rules: Rule[]) {
+  const special = [typeByName('Charm')!.id, typeByName('Horadric Seal')!.id];
+  const packs = new Map<string, Rule>();
+  const output: Rule[] = [];
+  for (const rule of rules) {
+    const types = rule.conditions.find((c) => c.type === 5);
+    const names = rule.conditions.find((c) => c.type === 8);
+    if (
+      rule.visibility !== 2 ||
+      rule.color !== pickupColors.named ||
+      !types ||
+      !names ||
+      rule.conditions.some((c) => ![1, 2, 5, 8].includes(c.type)) ||
+      types.ids.some((id) => special.includes(id))
+    ) {
+      packs.clear();
+      output.push(rule);
+      continue;
+    }
+    const key = JSON.stringify(
+      rule.conditions.filter((c) => c.type !== 5 && c.type !== 8),
+    );
+    const pack = packs.get(key);
+    if (pack) {
+      const items = pack.conditions.find((c) => c.type === 8)!;
+      const ids = [...new Set([...items.ids, ...names.ids])];
+      if (ids.length <= uniqueLimit) {
+        const bases = pack.conditions.find((c) => c.type === 5)!;
+        bases.ids = [...new Set([...bases.ids, ...types.ids])];
+        items.ids = ids;
+        pack.name = 'Named gear';
+        continue;
+      }
+    }
+    const merged = structuredClone(rule);
+    packs.set(key, merged);
+    output.push(merged);
+  }
+  return output;
+}
 function compileRules(
   b: Build,
   validation: string[],
@@ -683,8 +727,9 @@ function compileRules(
       0xff777777,
     );
   }
+  const packed = pickup && options?.focus ? packNamedGear(rules) : rules;
   const allocation = pickup
-    ? allocatePickups(rules, bonuses, options?.optimize === false)
+    ? allocatePickups(packed, bonuses, options?.optimize === false)
     : undefined;
   if (allocation) warnings.push(...allocation.warnings);
   const uniqueRules =
@@ -697,7 +742,7 @@ function compileRules(
   const unsafe = visibilityError(rules) ?? visibilityError(uniqueRules);
   if (unsafe) errors.push(unsafe);
   const merged = allocation
-    ? allocation.merged - Number(retained)
+    ? rules.length - packed.length + allocation.merged - Number(retained)
     : rules.length - uniqueRules.length;
   if (uniqueRules.length > 25)
     errors.push(

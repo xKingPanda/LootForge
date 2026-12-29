@@ -9,6 +9,9 @@ import {
 } from '../components/workspace/model';
 import { importWithVariants, switchVariant } from '../importers/variants';
 import { decode } from '../filter/codec';
+import { equipmentPlan } from '../filter/equipment-plan';
+import { validatedEquipmentExport } from '../filter/export-check';
+import { newBuild } from '../data/index';
 import { previewDrop, type Drop } from '../filter/preview';
 import { pickupColors } from '../filter/pickup';
 import type { Equipment } from '../types/index';
@@ -162,4 +165,115 @@ void test('changing targets, switching variants and obsolete stat IDs cannot fab
   const current = slot(plan, 'Boots');
   current.aspectId = 1234567;
   assert.equal(exportPlan(plan), exportPlan({ ...plan, gear: {} }));
+});
+
+void test('a mixed ID ring still accepts its real Ancestral version after the first copy', () => {
+  const plan = guide(),
+    ring = slot(plan, 'Ring 1');
+  const [mythic, ordinary] = ring.specificIds;
+  assert.deepEqual([mythic, ordinary], [1306338, 2629581]);
+  const first = exported(plan);
+  assert.ok(first(ring, [], { uniqueId: ordinary }));
+  assert.equal(first(ring, [], { uniqueId: mythic }), undefined);
+  track(plan, ring, { owned: true });
+  const worn = exported(plan);
+  assert.equal(worn(ring, [], { uniqueId: ordinary }), undefined);
+  assert.ok(worn(ring, [], { uniqueId: ordinary, ancestral: true }));
+  assert.equal(
+    worn(ring, [], { uniqueId: mythic, ancestral: true }),
+    undefined,
+  );
+  for (const uniqueId of ring.specificIds)
+    assert.equal(worn(ring, [], { uniqueId, rarity: 32 }), pickupColors.named);
+});
+
+void test('Codex leads on the requested type end when the aspect is checked', () => {
+  const plan = guide(),
+    boots = slot(plan, 'Boots');
+  plan.build.equipment = [boots];
+  const pair = boots.affixes.slice(0, 2).map((a) => a.id);
+  const unowned = exported(plan);
+  assert.equal(unowned(boots, [], { codex: true }), pickupColors.possible);
+  assert.equal(unowned(boots, [], { codex: true, typeId: 446830 }), undefined);
+  assert.equal(unowned(boots, pair, { codex: true }), pickupColors.strong);
+  track(plan, boots, { owned: true });
+  const owned = exported(plan);
+  assert.equal(owned(boots, [], { codex: true }), undefined);
+  assert.equal(owned(boots, pair, { codex: true }), pickupColors.strong);
+});
+
+void test('a well-formed code missing a required highlight fails the workspace copy check', () => {
+  const plan = guide();
+  const { build, focus } = equipmentPlan(plan.build, plan.gear);
+  const filter = decode(exportPlan(plan));
+  const boots = slot(plan, 'Boots');
+  const remove = filter.rules.find(
+    (r) =>
+      r.conditions.some(
+        (c) => c.type === 5 && c.ids.includes(boots.typeIds[0]),
+      ) && r.color === pickupColors.strong,
+  )!;
+  assert.ok(remove);
+  filter.rules = filter.rules.filter((r) => r !== remove);
+  assert.throws(
+    () => validatedEquipmentExport(build, filter, focus),
+    /Boots lost a target/,
+  );
+});
+
+void test('under budget pressure every slot retains stat gains and every wanted GA alternative', () => {
+  const plan = guide();
+  plan.build = newBuild('Barbarian');
+  plan.build.equipment = plan.build.equipment.slice(0, 12);
+  const ids = [1829592, 1829586, 1834112, 1829570];
+  for (const [i, s] of plan.build.equipment.entries()) {
+    s.minPower = 700 + i;
+    s.affixes = ids.map((id) => ({ id, greater: true }));
+    track(plan, s, { stats: ids.slice(0, 2), greater: [], owned: true });
+  }
+  const check = exported(plan);
+  for (const s of plan.build.equipment) {
+    assert.ok(check(s, ids.slice(0, 3)));
+    assert.equal(check(s, ids.slice(0, 2)), undefined);
+    assert.equal(
+      check(s, [ids[0], -1], { ancestral: true, greater: [-1] }),
+      undefined,
+    );
+    for (const id of ids) {
+      const pair = [id, ids.find((x) => x !== id)!];
+      assert.equal(
+        check(s, pair, { ancestral: true, greater: [id] }),
+        pickupColors.preferred,
+      );
+      assert.equal(
+        check(s, pair, { ancestral: true, greater: [id], power: 600 }),
+        undefined,
+      );
+    }
+  }
+});
+
+void test('a saved general ring stat and its jewelry alias count once without modifying the save', () => {
+  const plan = guide(),
+    ring = slot(plan, 'Ring 2');
+  plan.build.equipment = [ring];
+  ring.affixes = [1829582, 1829584, 1829592, 1829586, 1834112].map((id, i) => ({
+    id,
+    greater: i === 0,
+  }));
+  track(plan, ring, {
+    stats: [1829582, 1829584, 1829592],
+    greater: [1829582],
+    tier: 'ancestral',
+  });
+  const check = exported(plan);
+  assert.equal(
+    check(ring, [1829584, 1829592], { ancestral: true, greater: [1829584] }),
+    undefined,
+  );
+  assert.ok(check(ring, [1829584, 1829592, 1829586], { ancestral: true }));
+  assert.equal(
+    check(ring, [1829582, 1829592, 1829586], { ancestral: true }),
+    undefined,
+  );
 });

@@ -1,5 +1,10 @@
 import { applyStage, canonicalStatId, hasBaseTarget } from '../data/index';
-import { canonicalAspectId } from '../data/aspect-catalog';
+import {
+  aspectById,
+  aspectClassAllowed,
+  aspectTypes,
+  canonicalAspectId,
+} from '../data/aspect-catalog';
 import type { AffixChoice, Build, Equipment } from '../types/index';
 import { rollLimit } from './roll-limit';
 import { seasonalSlot } from './seasonal';
@@ -26,7 +31,12 @@ export function target(e: Equipment) {
 export type Focus =
   | { kind: 'identity' }
   | { kind: 'codex' }
-  | { kind: 'stats'; preferred: number[]; minimum: number };
+  | {
+      kind: 'stats';
+      preferred: number[];
+      minimum: number;
+      codexTypes: number[];
+    };
 
 function currentAffixes(item: Equipment) {
   const byId = new Map<number, AffixChoice>();
@@ -70,14 +80,14 @@ export function equipmentPlan(guide: Build, gear: Record<string, Gear>) {
     const next = Math.min(rollLimit(item), ids.length, count + 1);
     if (specificIds.length) {
       focus.set(slot, { kind: 'identity' });
-      const ordinary = specificIds.every(hasOrdinaryVersion);
+      const ordinary = specificIds.filter(hasOrdinaryVersion);
       const owned = worn?.owned === true;
-      if (!owned || worn.tier === 'myth' || !ordinary)
+      if (!owned || worn.tier === 'myth' || !ordinary.length)
         return {
           ...item,
           affixes,
           minimum: 0,
-          rarity: ordinary && !owned ? 48 : 32,
+          rarity: ordinary.length === specificIds.length && !owned ? 48 : 32,
           ...(owned && { obtained: true as const }),
         };
       const refine = worn.tier === 'ancestral';
@@ -85,6 +95,7 @@ export function equipmentPlan(guide: Build, gear: Record<string, Gear>) {
       return {
         ...item,
         affixes,
+        specificIds: ordinary,
         rarity: 16,
         obtained: true as const,
         ancestral: true,
@@ -107,7 +118,18 @@ export function equipmentPlan(guide: Build, gear: Record<string, Gear>) {
     const ancestral = worn?.tier === 'ancestral';
     const early = leveling && !count && !ancestral;
     const minimum = Math.min(ids.length, Math.max(early ? 1 : 2, next));
-    focus.set(slot, { kind: 'stats', preferred, minimum: Math.max(1, count) });
+    const aspect =
+      item.aspectId && !worn?.owned ? aspectById(item.aspectId) : undefined;
+    const codexTypes =
+      aspect && aspectClassAllowed(aspect, build.class)
+        ? aspectTypes(aspect.labels, item.typeIds)
+        : [];
+    focus.set(slot, {
+      kind: 'stats',
+      preferred,
+      minimum: Math.max(1, count),
+      codexTypes,
+    });
     return { ...item, affixes, minimum, ancestral, rarity: early ? 12 : 8 };
   });
   return { build, focus };

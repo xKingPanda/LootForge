@@ -1,13 +1,13 @@
 import type { Build } from '@/types/index';
 import { equipmentPlan, type Gear } from '@/filter/equipment-plan';
-export { target, type Gear } from '@/filter/equipment-plan';
 import { importWithVariants } from '@/importers/variants';
 import { browserBuildKey } from '@/importers/guide-link';
 import { companionReady, readGuide } from '@/importers/browser-guide';
 import { provider } from '@/importers/shared';
 import { parseBuildLink } from '@/importers/paste-link';
 import { compile } from '@/filter/compiler';
-import { validatedExport } from '@/filter/export-check';
+import { validatedEquipmentExport } from '@/filter/export-check';
+export { target, type Gear } from '@/filter/equipment-plan';
 
 export type Plan = {
   id: string;
@@ -41,11 +41,7 @@ export function exportPlan(plan: Plan) {
   const { build, focus } = equipmentPlan(plan.build, plan.gear);
   const { filter, errors } = compile(build, { focus });
   if (errors.length) throw Error(errors.join(' '));
-  if (!filter.rules.some((r) => r.enabled && r.visibility === 2))
-    throw Error(
-      'No usable targets in this variant. Choose another variant or guide.',
-    );
-  return validatedExport(build, filter);
+  return validatedEquipmentExport(build, filter, focus);
 }
 export async function loadPlan(input: string, signal: AbortSignal) {
   const link = parseBuildLink(input);
