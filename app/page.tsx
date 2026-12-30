@@ -20,8 +20,8 @@ import {
 } from '@/components/workspace/model';
 import { switchVariant } from '@/importers/variants';
 
-type Screen = 'home' | 'new' | 'builds' | 'gear';
-function Generate({ plan }: { plan: Plan }) {
+type Screen = 'home' | 'new' | 'builds' | 'start' | 'gear';
+function Generate({ plan, dock = false }: { plan: Plan; dock?: boolean }) {
   const [message, set] = useState('');
   const [fallback, show] = useState('');
   const timer = useRef<number>(0);
@@ -49,7 +49,7 @@ function Generate({ plan }: { plan: Plan }) {
     busy = message === 'Generating…';
   return (
     <>
-      <div className="dock">
+      <div className={dock ? 'dock' : undefined}>
         <button
           aria-live="polite"
           className={'go make ' + (success ? 'success' : '')}
@@ -143,15 +143,7 @@ export default function Page() {
     };
   }, []);
   if (classic) return <Classic />;
-  if (!library)
-    return error ? (
-      <div role="alert">
-        {error}{' '}
-        <button className="link" onClick={() => location.assign('?editor')}>
-          Open editor
-        </button>
-      </div>
-    ) : null;
+  if (!library) return error ? <div role="alert">{error}</div> : null;
   const { characters } = library;
   const character = characters[0],
     plan = character?.plans[0];
@@ -213,7 +205,7 @@ export default function Page() {
       if (screen === 'new')
         save(
           [{ id: crypto.randomUUID(), name, plans: [imported] }, ...characters],
-          'gear',
+          'start',
         );
       else {
         if (plan && plan.build.class !== imported.build.class)
@@ -262,9 +254,9 @@ export default function Page() {
           <span>
             {item.name}
             <small>
-              {person && current?.name}
-              {person && <br />}
-              {current?.build.variant || current?.build.class}
+              {person
+                ? current?.name
+                : current?.build.variant || current?.build.class}
             </small>
           </span>
           <strong>{active ? 'Active' : ''}</strong>
@@ -330,6 +322,33 @@ export default function Page() {
     move(
       dialog || adding ? screen : screen === 'builds' && plan ? 'gear' : 'home',
     );
+  const variant = plan && (
+    <select
+      aria-label="Variant"
+      value={plan.build.variants?.activeId || ''}
+      disabled={!plan.build.variants}
+      onChange={(e) => {
+        try {
+          update({
+            ...plan,
+            build: switchVariant(plan.build, e.target.value),
+          });
+        } catch (err) {
+          report((err as Error).message);
+        }
+      }}
+    >
+      {plan.build.variants ? (
+        plan.build.variants.entries.map((v) => (
+          <option key={v.id} value={v.id}>
+            {v.name}
+          </option>
+        ))
+      ) : (
+        <option value="">{plan.build.variant || 'Default'}</option>
+      )}
+    </select>
+  );
   const form = (
     <form onSubmit={submit}>
       {screen === 'new' && (
@@ -378,33 +397,7 @@ export default function Page() {
               <h2>{character.name}</h2>
               <small>{plan.name}</small>
             </div>
-            <div className="tabs">
-              <select
-                aria-label="Variant"
-                value={plan.build.variants?.activeId || ''}
-                disabled={!plan.build.variants}
-                onChange={(e) => {
-                  try {
-                    update({
-                      ...plan,
-                      build: switchVariant(plan.build, e.target.value),
-                    });
-                  } catch (err) {
-                    report((err as Error).message);
-                  }
-                }}
-              >
-                {plan.build.variants ? (
-                  plan.build.variants.entries.map((v) => (
-                    <option key={v.id} value={v.id}>
-                      {v.name}
-                    </option>
-                  ))
-                ) : (
-                  <option value="">{plan.build.variant || 'Default'}</option>
-                )}
-              </select>
-            </div>
+            <div className="tabs">{variant}</div>
             <button className="switcher" onClick={() => move('builds')}>
               <ArrowLeftRight size={18} />
               Switch build
@@ -416,6 +409,7 @@ export default function Page() {
             save={update}
           />
           <Generate
+            dock
             key={
               plan.id +
               plan.build.variants?.activeId +
@@ -456,6 +450,16 @@ export default function Page() {
                 Cancel
               </button>
             </form>
+          ) : screen === 'start' && plan ? (
+            <>
+              <small className="eyebrow">{character.name}</small>
+              <h2>{plan.name}</h2>
+              {variant}
+              <Generate key={plan.build.variants?.activeId} plan={plan} />
+              <button className="link" onClick={() => move('gear')}>
+                Have gear already?
+              </button>
+            </>
           ) : home ? (
             <>
               {characters.length ? (
@@ -466,12 +470,6 @@ export default function Page() {
               {characters.map(row)}
               <button className="newchar" onClick={() => move('new')}>
                 New character
-              </button>
-              <button
-                className="link"
-                onClick={() => location.assign('?editor')}
-              >
-                Classic editor
               </button>
             </>
           ) : screen === 'new' ? (

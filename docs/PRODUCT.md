@@ -4,7 +4,7 @@ Loot Forge helps Diablo IV players turn a supported public build guide into a re
 
 ## Primary experience
 
-On the equipment branch, create a character with a name and a supported guide link. Choose a variant and generate immediately, or open an equipment slot first. The logo returns to Characters. Switch build opens that character's saved plans. Use the three-dot menus to rename or delete. The classic editor and its existing saves remain available from Characters.
+On the equipment branch, create a character with a name and a supported guide link. After creation, select a variant and choose **Generate filter** or **Have gear already?** to record equipment first. Returning characters open directly on their gear. Character rows show the active build without a separate variant label. Numerical values in aspect effects and stats appear in blue. The logo returns to Characters. Switch build opens that character's saved plans. Use the three-dot menus to rename or delete. The classic editor button is hidden. Its separate saves remain intact.
 
 The equipment workspace remembers the last active character and plan in this browser. A green check marks the requested aspect or named item. Matched stats alone light up the slot. Stars show Greater Affixes. The two optional tier controls indicate Ancestral and Mythic quality. Selecting a higher tier for a named Unique also marks that Unique owned. Switching guide variants restores entries for the same target and keeps replacements separate.
 

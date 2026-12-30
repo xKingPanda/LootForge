@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Restore **Generate filter** and **Have gear already?** after character creation. Hide variant names on character rows and the Classic editor button. Highlight numbers in gear descriptions and stats in blue (#44).
+
 - Add a local character and build library with a returning-player equipment view. Record matched items, aspects, stats, Greater Affixes and item quality per build. Keep the existing editor and its saves accessible.
 - Adapt highlights to the recorded gear in each slot. Prioritize first copies, missing Greater Affixes, and Codex upgrades. Check the final filter against the active targets before copying.
 - Correct ring and shield stat IDs across providers. Keep a Show rule on one ring from masking an equal-priority highlight on the other.
