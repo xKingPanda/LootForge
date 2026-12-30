@@ -1474,3 +1474,15 @@
   width: 100%;
   object-fit: contain;
 }
+
+#armyforge .intro select {
+  width: min(100%, 300px);
+  padding: 10px;
+  color: #eee;
+  background: #131419;
+  border: 1px solid #575050;
+  border-radius: 9px;
+}
+#armyforge .intro h2 {
+  overflow-wrap: anywhere;
+}

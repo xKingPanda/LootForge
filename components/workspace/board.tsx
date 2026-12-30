@@ -42,6 +42,19 @@ function identify(e: Equipment) {
       ((powers as Record<string, string>)[aspect.id] || aspect.description),
   };
 }
+function Values({ text }: { text: string }) {
+  return text
+    .split(/([+−-]?\d+(?:,\d{3})*(?:\.\d+)?%?(?:\[[x+]\])?)/g)
+    .map((part, index) =>
+      index % 2 ? (
+        <span className="gt-value" key={index}>
+          {part}
+        </span>
+      ) : (
+        part
+      ),
+    );
+}
 function Art({ slot, index }: { slot: Equipment; index: number }) {
   const { name, unique } = identify(slot);
   const file =
@@ -164,7 +177,11 @@ export function Board({
             />
             <span>
               {name}
-              {effect && <span className="effect">{effect}</span>}
+              {effect && (
+                <span className="effect">
+                  <Values text={effect} />
+                </span>
+              )}
             </span>
           </label>
         )}
@@ -188,7 +205,9 @@ export function Board({
                   checked={g.stats.includes(id)}
                   onChange={() => update(toggleStat(g, id, false))}
                 />
-                {label}
+                <span>
+                  <Values text={label} />
+                </span>
               </label>
               <button
                 className="star"
@@ -202,7 +221,9 @@ export function Board({
           );
         })}
         {e.unresolved.map((x) => (
-          <small key={x}>{x}</small>
+          <small key={x}>
+            <Values text={x} />
+          </small>
         ))}
         {!name && !e.affixes.length && <small>No target in this guide.</small>}
       </dialog>
